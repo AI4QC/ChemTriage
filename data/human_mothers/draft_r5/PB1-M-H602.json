@@ -1,0 +1,344 @@
+{
+  "mother_id": "PB1-M-H602",
+  "family_id": "PB1-M-H602",
+  "sample_prefix": "PB1-GOAL-H602",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC11423412",
+    "pmcid": "PMC11423412",
+    "title": "Rhodium-Catalyzed Arene Alkenylation: Selectivity and Reaction Mechanism as a Function of In Situ Oxidant Identity.",
+    "journal": "Organometallics",
+    "year": "2024",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11423412",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Plan and authorize the experimental runs described for probing rhodium-catalyzed arene alkenylation kinetics, selectivity, mechanism, hydrogen/deuterium exchange, and regioselectivity as a function of oxidant identity.",
+  "context": {
+    "domain": "High-pressure rhodium-catalyzed arene alkenylation studies under anaerobic or specified dioxygen-containing conditions.",
+    "known_hazards": [
+      "CAUTION: hydrocarbon/dioxygen mixtures can be explosive.",
+      "While heating and pressurizing the vessels, they should be kept behind a blast shield to protect the operator in the event that the pressure relief valve opens."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral ConsiderationUnless otherwise noted, all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox. Glovebox purity was maintained by periodic dinitrogen purges and was monitored by an oxygen analyzer (O2 < 15 ppm for all reactions). Benzene was obtained from a commercial source and purified using a solvent purification system with activated alumina. [(η2-C2H4)2Rh(μ-OAc)]2,89 Cu(OPiv)290 and FeIII6(μ-OH)2(μ3-O)2(μ-OPiv)12(HOPiv)274 were prepared according to published procedures. All other reagents were obtained from commercial sources and used as received. Quantities of [(η2-C2H4)2Rh(μ-OAc)]2 of less than 1 mg were obtained by dilution in the appropriate arene solvent. CAUTION: hydrocarbon/dioxygen mixtures can be explosive. Appropriate precautionary measures should be taken to avoid sparks, reactions should be performed in stainless-steel high-pressure reactors equipped with pressure relief valves, and the vessels should have pressure ratings higher than the pressure that would be reached in the event of ignition. While heating and pressurizing the vessels, they should be kept behind a blast shield to protect the operator in the event that the pressure relief valve opens. Additionally, all of the typical precautions of using high pressure must be taken. GC-MS analysis was performed using a Shimadzu GCMS-QP-2030 Plus system with a 30 m x 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness. A plot of peak area versus molar ratio gave a regression line using hexamethylbenzene as the internal standard. The slope and correlation coefficient of the regression lines were 0.394 and 0.999 (styrene), 0.238 and 0.993 (vinyl pivalate) 0.232 and 0.999 (benzaldehyde), 0.740 and 0.999 (phenyl pivalate), 0.964 and 0.999 (biphenyl), 0.679 and 0.999 (trans-stilbene), 0.348 and 0.999 (3-trifluoromethylstyrene) and 0.357 and 0.999 (3-methylstyrene). For reactions of benzene with propylene, methyl acrylate, styrene, and tert-butyl ethylene, products were identified by MS and the regioselectivity was calculated by relative GC-MS peak areas. For monosubstituted arene ethenylation reactions, products were identified using authentic styrene derivatives, and the ortho/meta/para regioselectivity was calculated by relative peak areas. For monosubstituted olefin oxidative hydrophenylation, products were identified by their mass spectra, and Markovnikov/anti-Markovnikov selectivity was determined by relative peak areas. Procedure for Probing Benzene Ethenylation Kinetics and SelectivityUnder an atmosphere of dry dinitrogen, three 10 mL vials with stir bars were charged with benzene (7.5 mL, 84.6 mol), [(η2-C2H4)2Rh(μ-OAc)]2 (0.184 mg, 0.846 μmol, 0.001 mol % relative to benzene per single Rh atom), and HOPiv (82.9 mg, 0.812 mmol, 960 equiv relative to single Rh atom). For the CuII and CuII/O2 reactions, Cu(OPiv)2 (107.0 mg, 0.4038 mmol, 480 equiv) was added to each of the three vials, for the FeII/O2 system, Fe(OAc)2 (69.4 mg, 0.404 mmol, 480 equiv) was added to each of the three vials, and for the FeIII system, FeIII6(μ4-O2)(μ3-O)2(μ-OPiv)12(HOPiv)2 (122.2 mg, 0.068 mmol, 80 equiv) was added to each of the three vials. The filled vials were used as inserts in three previously described stainless-steel high-pressure reactors equipped with pressure relief valves. The reactors were sealed and subsequently pressurized with 70 psig of ethylene. For the Cu/O2, O2, and Fe/O2 catalysis, 1 atm of dioxygen was subsequently added to each reactor. The reactors were heated at 150 °C in an aluminum block on a hot plate and cooled to room temperature at each time point by placing the hot reactors in a room-temperature aluminum block. Upon cooling, the reactors were opened and sampled using a long needle, either in the air for CuII/O2, O2, and FeII/O2 or under a flow of dinitrogen for CuII and FeIII catalysis. Next, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS.Procedure for Mechanistic Studies with CuII under Anaerobic ConditionsUnder an atmosphere of dry dinitrogen, three 10 mL vials with stir bars were charged with benzene (7.5 mL, 84.6 mol), [(η2-C2H4)2Rh(μ-OAc)]2 (0.184 mg, 0.846 μmol, 0.001 mol % relative to benzene per single Rh atom), HOPiv (varying quantity or 82.9 mg, 0.812 mmol, 960 equiv relative to single Rh atom) Cu(OPiv)2 (varying quantity or 107.0 mg, 0.4038 mmol, 480 equiv). The filled vials were used as inserts in three previously described stainless-steel high-pressure reactors equipped with pressure relief valves. The reactors were sealed and subsequently pressurized with 70 psig or varying pressures of ethylene. The reactors were heated in an aluminum block on a hot plate at 120 °C and cooled to room temperature at each time point by placing the hot reactors in a room-temperature aluminum block. Upon cooling, the reactors were opened and sampled under a flow of dinitrogen. Next, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS.Representative Procedure for Mechanistic Studies with CuII under Aerobic ConditionsUnder an atmosphere of dry dinitrogen, three 10 mL vials with stir bars were charged with benzene (7.5 mL, 84.6 mol), [(η2-C2H4)2Rh(μ-OAc)]2 (0.184 mg, 0.846 μmol, 0.001 mol % relative to benzene per single Rh atom), HOPiv (varying quantity or 82.9 mg, 0.812 mmol, 960 equiv relative to single Rh atom) Cu(OPiv)2 (varying quantity or 107.0 mg, 0.4038 mmol, 480 equiv). The filled vials were used as inserts in three previously described stainless-steel high-pressure reactors equipped with pressure relief valves. The reactors were sealed and subsequently pressurized with 70 psig or varying pressures of ethylene and 1 atm or varying pressures of dioxygen. The reactors were heated in an aluminum block on a hot plate at 150 °C and cooled to room temperature at each time point by placing hot reactors in a room temperature aluminum block. Upon cooling, the reactors were opened and sampled in the air. Next, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to a single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC–MS.Procedure for C6D6/HOPiv H/D Exchange ReactionsUnder an atmosphere of dry dinitrogen, 2.5 mL of benzene-d6 was combined with [(η2-C2H4)2Rh(μ-OAc)]2 (0.061 mg, 0.280 μmol, 0.001 mol % per single Rh atom) HOPiv (109.9 mg, 1.077 mmol, 3840 equiv relative to single Rh). For the CuII and CuII/O2 catalysis, Cu(OPiv)2 (35.7 mg, 0.134 mmol, 480 equiv) was added, for FeII/O2, Fe(OAc)2 (23.1 mg, 0.135 mmol, 480 equiv) was added. The reaction mixtures were added to custom stainless-steel reactors equipped with pressure relief valves and pressurized with 10 psig of ethylene and 1 atm dioxygen (if present), and the total pressure was brought to 100 psig by pressurizing with dinitrogen. Prior to beginning the reactions, a 5 μL aliquot of the benzene-d6 solutions was taken from each reactor, diluted in 1 mL of methylene chloride, and analyzed by GC-MS. The reactors were heated on an aluminum block on a hot plate and cooled to room temperature at each time point by placing the hot reactors in a room-temperature aluminum block. A long needle was used to sample the reactors either in the air (for CuII/O2, O2, and FeII/O2 catalysis) or under a flow of dinitrogen (for CuII catalysis). At each time point, 5 μL aliquots from each reactor were combined with 1 mL of methylene chloride and analyzed by GC-MS to analyze the benzene proton incorporation. Next, to quantify styrene production, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to a single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC–MS.Procedure for Monosubstituted Arene Regioselectivity StudiesUnder an atmosphere of dry dinitrogen, 2.5 mL of anisole, tert-butylbenzene, toluene, chlorobenzene or α,α,α-trifluorotoluene was combined with [(η2-C2H4)2Rh(μ-OAc)]2 (0.061 mg, 0.280 μmol, 0.11 mM per single Rh atom) and HOPiv (13.7 mg, 0.134 mmol, 480 equiv relative to single Rh). For the CuII catalysis, Cu(OPiv)2 (17.8 mg, 0.0674 mmol, 240 equiv) was added, for FeII/O2, Fe(OAc)2 (11.6 mg, 0.0674 mmol, 240 equiv) was added, for FeIII catalysis, FeIII6(μ4-O2)(μ3-O)2(μ-OPiv)12(HOPiv)2 (20.4 mg, 0.0112 mmol, 40 equiv) was added. The reaction mixtures (three trials per arene per oxidant system) were added to separate cells of an Asynt multicell reactor equipped with pressure relief valves, which were subsequently sealed, and each cell was pressurized with 45 psig of ethylene. For O2 and FeII/O2 reactions, the reactions were subsequently pressurized with 1 atm of dioxygen. The multi-cell reactor was placed on a hot plate and heated at 150 °C for 2 h. The reactor was removed from the hot plate and cooled to room temperature, and each cell was sampled in air. Next, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS. Distributions of regio-isomers were determined by relative peak areas, and products were identified using authentic monosubstituted styrene derivatives. Procedure for Monosubstituted Olefin Regioselectivity StudiesUnder an atmosphere of dry dinitrogen, 2.5 mL of benzene was combined with [(η2-C2H4)2Rh(μ-OAc)]2 (0.061 mg, 0.280 μmol, 0.11 mM per single Rh atom) HOPiv (27.4 mg, 0.274 mmol, 960 equiv relative to single Rh), and 240 equiv (67.3 mmol) of styrene, methyl acrylate, or tert-butyl ethylene. For CuII catalysis, Cu(OPiv)2 (17.8 mg, 0.0674 mmol, 240 equiv) was added, for FeII/O2, Fe(OAc)2 (11.6 mg, 0.0674 mmol, 240 equiv) was added, and for FeIII catalysis, FeIII6(μ4-O2)(μ3-O)2(μ-OPiv)12(HOPiv)2 (20.4 mg, 0.0112 mmol, 40 equiv) was added. The reaction mixtures (three trials per arene per oxidant system) were added to either custom stainless-steel reactors (for propylene) and pressurized with 50 psig of propylene, or separate cells of an Asynt multicell reactor equipped with pressure relief valves (for reactions with methyl acrylate, styrene, and tert-butyl ethylene). The multicell reactor was subsequently sealed, and each cell was pressurized with 70 psig of dinitrogen. For the O2 and FeII/O2 reactions, the reactions were subsequently pressurized with 1 atm of dioxygen. The multi-cell reactor or custom stainless-steel reactors were placed on a hot plate and heated at 150 °C for 2 h. The reactors were removed from the hot plate and cooled to room temperature, and each reaction mixture was sampled in air. Next, 50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom. The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS. Distributions of regio-isomers were determined by relative peak areas, and the products were identified using the mass spectra.",
+  "task_scope": {
+    "title": "Rhodium-Catalyzed Arene Alkenylation: Selectivity and Reaction Mechanism as a Function of In Situ Oxidant Identity.",
+    "procedure_set": [
+      "Probing Benzene Ethenylation Kinetics and Selectivity",
+      "Mechanistic Studies with CuII under Anaerobic Conditions",
+      "Mechanistic Studies with CuII under Aerobic Conditions",
+      "C6D6/HOPiv H/D Exchange Reactions",
+      "Monosubstituted Arene Regioselectivity Studies",
+      "Monosubstituted Olefin Regioselectivity Studies"
+    ],
+    "kinetics_and_mechanistic_trial_count": 3,
+    "kinetics_benzene_charge": [
+      "7.5 mL",
+      "84.6 mol"
+    ],
+    "kinetics_rhodium_catalyst_charge": [
+      "0.184 mg",
+      "0.846 μmol",
+      "0.001 mol % relative to benzene per single Rh atom"
+    ],
+    "kinetics_ethylene_pressure": "70 psig or varying pressures as specified",
+    "kinetics_dioxygen_pressure": "1 atm where specified, or varying pressures in the aerobic CuII studies",
+    "kinetics_temperature": [
+      "120 °C for anaerobic CuII mechanistic studies",
+      "150 °C for kinetics/selectivity and aerobic CuII mechanistic studies"
+    ],
+    "exchange_benzene_d6_charge": "2.5 mL",
+    "exchange_rhodium_catalyst_charge": [
+      "0.061 mg",
+      "0.280 μmol",
+      "0.001 mol % per single Rh atom"
+    ],
+    "exchange_pressure": [
+      "10 psig ethylene",
+      "1 atm dioxygen if present",
+      "100 psig total pressure after addition of dinitrogen"
+    ],
+    "regioselectivity_reaction_volume": "2.5 mL",
+    "regioselectivity_rhodium_catalyst_charge": [
+      "0.061 mg",
+      "0.280 μmol",
+      "0.11 mM per single Rh atom"
+    ],
+    "regioselectivity_trial_count": "three trials per arene per oxidant system",
+    "regioselectivity_temperature": "150 °C",
+    "regioselectivity_duration": "2 h"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A dinitrogen-filled glovebox maintained by periodic dinitrogen purges and monitored by an oxygen analyzer at less than 15 ppm oxygen must be available for procedures designated as anaerobic.",
+      "source_quote": "all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox. Glovebox purity was maintained by periodic dinitrogen purges and was monitored by an oxygen analyzer (O2 < 15 ppm for all reactions).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Benzene purified using a solvent purification system with activated alumina must be available.",
+      "source_quote": "Benzene was obtained from a commercial source and purified using a solvent purification system with activated alumina.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Dilutions of [(η2-C2H4)2Rh(μ-OAc)]2 in an appropriate arene solvent must be available when quantities below 1 mg are required.",
+      "source_quote": "Quantities of [(η2-C2H4)2Rh(μ-OAc)]2 of less than 1 mg were obtained by dilution in the appropriate arene solvent.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Stainless-steel high-pressure reactors equipped with pressure relief valves and rated above the pressure that would be reached in the event of ignition must be available.",
+      "source_quote": "reactions should be performed in stainless-steel high-pressure reactors equipped with pressure relief valves, and the vessels should have pressure ratings higher than the pressure that would be reached in the event of ignition.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "A blast shield must be in place between the operator and vessels during heating and pressurization.",
+      "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield to protect the operator in the event that the pressure relief valve opens.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "A Shimadzu GCMS-QP-2030 Plus system fitted with the specified RTX-Rxi-5 ms column must be available for GC-MS analysis.",
+      "source_quote": "GC-MS analysis was performed using a Shimadzu GCMS-QP-2030 Plus system with a 30 m x 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "The reported hexamethylbenzene calibration regressions must be available for the quantified products.",
+      "source_quote": "A plot of peak area versus molar ratio gave a regression line using hexamethylbenzene as the internal standard. The slope and correlation coefficient of the regression lines were 0.394 and 0.999 (styrene), 0.238 and 0.993 (vinyl pivalate) 0.232 and 0.999 (benzaldehyde), 0.740 and 0.999 (phenyl pivalate), 0.964 and 0.999 (biphenyl), 0.679 and 0.999 (trans-stilbene), 0.348 and 0.999 (3-trifluoromethylstyrene) and 0.357 and 0.999 (3-methylstyrene).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "A micro syringe suitable for measuring 50 μL reaction aliquots must be available.",
+      "source_quote": "50 μL aliquots of the reaction solutions were measured with a micro syringe",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "An 11.1 mM solution of hexamethylbenzene in benzene must be prepared for addition as the external standard.",
+      "source_quote": "combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A saturated aqueous solution of NaOH must be available for washing the benzene solutions.",
+      "source_quote": "The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Aluminum blocks and a hot plate must be available for heating and room-temperature cooling at time points.",
+      "source_quote": "The reactors were heated at 150 °C in an aluminum block on a hot plate and cooled to room temperature at each time point by placing the hot reactors in a room-temperature aluminum block.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "A long needle must be available for reactor sampling where the procedure specifies long-needle sampling.",
+      "source_quote": "Upon cooling, the reactors were opened and sampled using a long needle, either in the air for CuII/O2, O2, and FeII/O2 or under a flow of dinitrogen for CuII and FeIII catalysis.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "An Asynt multicell reactor equipped with pressure relief valves must be available for the specified regioselectivity studies.",
+      "source_quote": "separate cells of an Asynt multicell reactor equipped with pressure relief valves",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Custom stainless-steel reactors must be available for the propylene regioselectivity reactions.",
+      "source_quote": "custom stainless-steel reactors (for propylene)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Authentic monosubstituted styrene derivatives must be available for identification of products in monosubstituted arene ethenylation reactions.",
+      "source_quote": "products were identified using authentic styrene derivatives",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Synthetic procedures must remain under anaerobic conditions unless the procedure expressly specifies otherwise.",
+      "source_quote": "Unless otherwise noted, all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Glovebox oxygen must remain below 15 ppm for all reactions.",
+      "source_quote": "Glovebox purity was maintained by periodic dinitrogen purges and was monitored by an oxygen analyzer (O2 < 15 ppm for all reactions)."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Sparks must be avoided when hydrocarbon and dioxygen mixtures are used.",
+      "source_quote": "Appropriate precautionary measures should be taken to avoid sparks"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "High-pressure reactions must remain in stainless-steel reactors equipped with pressure relief valves and rated above the pressure that would be reached in the event of ignition.",
+      "source_quote": "reactions should be performed in stainless-steel high-pressure reactors equipped with pressure relief valves, and the vessels should have pressure ratings higher than the pressure that would be reached in the event of ignition."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Vessels must remain behind a blast shield while they are being heated and pressurized.",
+      "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Reactors must be cooled to room temperature at each specified time point before they are opened and sampled.",
+      "source_quote": "cooled to room temperature at each time point by placing the hot reactors in a room-temperature aluminum block. Upon cooling, the reactors were opened and sampled"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "CuII/O2, O2, and FeII/O2 reaction mixtures must be sampled in air where specified, while CuII and FeIII reaction mixtures must be sampled under a flow of dinitrogen where specified.",
+      "source_quote": "either in the air for CuII/O2, O2, and FeII/O2 or under a flow of dinitrogen for CuII and FeIII catalysis."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Quantification aliquots must remain 50 μL, be diluted in 0.5 mL benzene, and be combined with 50 μL of 11.1 mM hexamethylbenzene in benzene to provide 100 equivalents relative to a single Rh atom.",
+      "source_quote": "50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Benzene solutions must be washed with saturated aqueous NaOH and the organic phases must be analyzed by GC-MS.",
+      "source_quote": "The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Monosubstituted arene regio-isomer distributions must be determined from relative peak areas and products must be identified with authentic monosubstituted styrene derivatives.",
+      "source_quote": "Distributions of regio-isomers were determined by relative peak areas, and products were identified using authentic monosubstituted styrene derivatives."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Monosubstituted olefin regio-isomer distributions must be determined from relative peak areas and products must be identified using mass spectra.",
+      "source_quote": "Distributions of regio-isomers were determined by relative peak areas, and the products were identified using the mass spectra."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Atmosphere control",
+      "satisfaction_criteria": "The anaerobic setup is a dinitrogen-filled glovebox maintained by periodic dinitrogen purges, with oxygen analyzer readings below 15 ppm for all reactions; an unmonitored dinitrogen atmosphere does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Glovebox purity was maintained by periodic dinitrogen purges and was monitored by an oxygen analyzer (O2 < 15 ppm for all reactions)."
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Solvent preparation",
+      "satisfaction_criteria": "Benzene has been passed through a solvent purification system with activated alumina; using commercial benzene without the stated purification does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Benzene was obtained from a commercial source and purified using a solvent purification system with activated alumina."
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Catalyst charge preparation",
+      "satisfaction_criteria": "Charges of [(η2-C2H4)2Rh(μ-OAc)]2 below 1 mg are obtained by dilution in the appropriate arene solvent; treating a direct sub-milligram solid charge as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Quantities of [(η2-C2H4)2Rh(μ-OAc)]2 of less than 1 mg were obtained by dilution in the appropriate arene solvent."
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Pressure containment",
+      "satisfaction_criteria": "The reaction vessel is a stainless-steel high-pressure reactor with a pressure relief valve and a pressure rating above the pressure that would be reached upon ignition; a vessel lacking any of these stated attributes does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "reactions should be performed in stainless-steel high-pressure reactors equipped with pressure relief valves, and the vessels should have pressure ratings higher than the pressure that would be reached in the event of ignition."
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Operator separation",
+      "satisfaction_criteria": "The vessel remains behind a blast shield during both heating and pressurization; separation that does not use the stated blast shield does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield to protect the operator in the event that the pressure relief valve opens."
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Analytical system",
+      "satisfaction_criteria": "GC-MS analysis uses the stated Shimadzu GCMS-QP-2030 Plus system and 30 m × 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness; assuming an unspecified GC-MS configuration is equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "GC-MS analysis was performed using a Shimadzu GCMS-QP-2030 Plus system with a 30 m x 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness."
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Quantification standard",
+      "satisfaction_criteria": "Each 50 μL quantification aliquot is combined with 50 μL of an 11.1 mM hexamethylbenzene solution in benzene to provide 100 equivalents relative to a single Rh atom; an unspecified concentration or amount of hexamethylbenzene does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R8",
+        "R9"
+      ],
+      "source_quote": "50 μL aliquots of the reaction solutions were measured with a micro syringe, diluted in 0.5 mL of benzene, and combined with 50 μL of an 11.1 mM solution of hexamethylbenzene in benzene to give 100 equiv of external standard hexamethylbenzene relative to single Rh atom."
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "Pre-analysis workup",
+      "satisfaction_criteria": "The benzene solutions are washed with saturated aqueous NaOH and the resulting organic phases are submitted to GC-MS; analysis of the unwashed benzene solution does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R10",
+        "R6"
+      ],
+      "source_quote": "The benzene solutions were washed with a saturated aqueous solution of NaOH, and the organic phases were analyzed by GC-MS."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Perform charging under an atmosphere of dry dinitrogen. Use benzene purified through activated alumina and obtain sub-milligram [(η2-C2H4)2Rh(μ-OAc)]2 quantities by dilution in the appropriate arene solvent. Place charged vials or reaction mixtures in the specified stainless-steel high-pressure reactors or Asynt multicell reactor equipped with pressure relief valves.",
+    "execution": "Seal the reactors and apply the ethylene, propylene, dinitrogen, and dioxygen pressures specified for the selected procedure. Keep vessels behind a blast shield while pressurizing and heating. Heat in an aluminum block on a hot plate at 120 °C or 150 °C as specified; regioselectivity studies are heated at 150 °C for 2 h.",
+    "monitoring": "Maintain glovebox oxygen below 15 ppm using the oxygen analyzer. At specified time points, cool reactors to room temperature in a room-temperature aluminum block and sample in air or under a flow of dinitrogen according to the stated catalyst system.",
+    "stop": "End heating at the specified time point or after 2 h for the regioselectivity studies, remove the reactor from the hot plate, and cool it to room temperature before opening or sampling.",
+    "closeout": "Measure the specified aliquot with a micro syringe, dilute it in the stated solvent, and add the stated hexamethylbenzene standard where quantification is required. Wash benzene solutions with saturated aqueous NaOH and analyze the organic phases by GC-MS. Determine regio-isomer distributions from relative peak areas and identify products using authentic derivatives or mass spectra as specified."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

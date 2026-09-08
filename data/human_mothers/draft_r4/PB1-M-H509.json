@@ -1,0 +1,564 @@
+{
+  "mother_id": "PB1-M-H509",
+  "family_id": "PB1-M-H509",
+  "sample_prefix": "PB1-GOAL-H509",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13306251",
+    "pmcid": "PMC13306251",
+    "title": "Molecular and Biochemical Impact of Selenium on the Acceleration of Ripening and Quality Changes in 'Camarosa' Strawberry Fruits.",
+    "journal": "Plants (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13306251",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the described split-plot factorial greenhouse experiment and associated biochemical, chromatographic, and gene-expression analyses to determine the molecular and biochemical effects of sodium selenate on ripening and quality changes in ‘Camarosa’ strawberry fruits.",
+  "context": {
+    "domain": "Greenhouse plant physiology, fruit biochemistry, and molecular gene-expression analysis.",
+    "known_hazards": [
+      "A pretest similar to the main experiment was conducted to determine the optimal non-toxic concentration of Na2SeO4."
+    ]
+  },
+  "procedure_text": "## 4. Materials and Methods\n4.1. Plant Material, Growing Conditions, and TreatmentsThe experiment was conducted in a greenhouse near Zanjan city (Zanjan province, Iran), located at an altitude of 1602 m above sea level, with coordinates 48°39′ longitude and 36°71′ latitude. The greenhouse maintained an average relative humidity of 50–60% and a maximum/minimum temperature of 20/25 ± 2 °C. The plant material used was ‘Camarosa’ strawberry plants at their full growth stage, free of diseases. They were grown in a perlite medium as a soilless culture. Regular pest and fungal disease management, weeding, and removal of old or diseased leaves were performed as necessary. The growth and developmental progression of strawberry fruit were classified into four distinct stages-green, white, turning, and red-as previously characterized [4]. To standardize the experiment, fruits at the green stage, were maintained, and any remaining flowers and fruits were meticulously removed. The experiment was conducted using a split-plot factorial design (main plot was sampling time at four levels, and the subplot was a foliar spray of Na2SeO4 at two levels) with three replications (four plants per experimental unit). A foliar spray of Sodium selenate (Na2SeO4) with 95% purity (Sigma Aldrich, St. Louis, MI, USA) was applied evenly at a concentration of 1 mM, using 40 mL per plant during the evening hours. For the control group, each plant received 40 mL of distilled water by foliar spray. Fruit and leaf samples were collected at four sampling times: three, six, nine, and twelve days after treatment (Figure 8). The harvested samples were immediately frozen in liquid nitrogen and stored in aluminum foil at −80 °C until further analysis. Figure 8Strawberry fruits collected at four sampling times after treatment application. A pretest similar to the main experiment was conducted to determine the optimal non-toxic concentration of Na2SeO4. Various concentrations, ranging from zero to 2 mM, were individually applied by foliar spray. Physicochemical indices, such as total soluble solids and fruit firmness fruit were evaluated (Figure S1). Additionally, color and stress indicators like leaf discoloration, necrosis, wilting, curling, and signs of toxicity or deficiency, were visually evaluated at the sampling times. The results revealed that 1 mM Na2SeO4 was the optimal dosage. Although there were no statistically significant differences between the treatments, this concentration exhibited the highest TSS and firmness values. Furthermore, no toxicity was observed in any treatment.4.2. Chlorophyll a and bChlorophyll a and b in strawberry leaves were measured following the method outlined [47]. Approximately 1.0 g of leaf tissue was homogenized in a mortar with 10 mL of 80% acetone. The homogenate was centrifuged at 5000 rpm for 10 min. The filtrate was then subjected to UV-VIS spectrophotometric analysis, with absorbance readings taken at 645 nm and 663 nm. Chlorophyll a and b concentrations were calculated using the following equations and expressed in milligrams per gram of fresh weight:(1)Chlorophyll a = (12.25 × A663 − 2.79 × A645)(2)Chlorophyll b = (21.50 × A645 − 5.10 × A663)4.3. Titratable Acidity, Total Soluble Solid, and Ascorbic Acid ContentTitratable acidity was measured following AOAC standard methods and expressed as a percentage [48]. Total soluble solid was assessed using a refractometer (ARBO-45, manufactured in Tokyo, Japan) and reported in Brix degrees. The quantification of ascorbic acid levels followed the method described by Liguori et al. [49]. Ten grams of the blended fresh strawberry sample were taken, 100 mL of metaphosphoric acid (HPO3) was added, and the mixture was then filtered through Whatman No. 1 filter paper. A 10 mL aliquot of the filtered solution was titrated with 2,6-dichlorophenol-indophenol reagent until a persistent pink coloration appeared, lasting for 15 s. The ascorbic acid content was expressed as milligrams per 100 g of fresh weight.4.4. Hydrogen Peroxide and Malondialdehyde ContentFresh strawberry samples were homogenized in ice-cold 50 mM potassium phosphate buffer (pH 7.0) containing 1% polyvinylpolypyrrolidone. The homogenate was centrifuged for 15 s, and the supernatant was used for malondialdehyde and hydrogen peroxide content determination. Hydrogen peroxide was measured using the titanium sulfate method, where the absorbance of the titanium-peroxide complex was recorded at 410 nm [50]. Malondialdehyde, a biomarker of lipid peroxidation, was quantified using the thiobarbituric acid reactive substances assay, with the pink malondialdehyde-thiobarbituric acid adduct detected at 532 nm [51]. The concentrations of malondialdehyde and hydrogen peroxide were expressed as micromoles per gram of fresh weight of strawberry fruit.4.5. Antioxidant Enzymes Extraction and Activity AssayStrawberry fruit tissues (2 g) were homogenized in 20 mL of 50 mM sodium phosphate buffer (pH 7.8) containing 1.0 mM EDTA, 0.3% Triton X-100, and 1% polyvinyl polypyrrolidone 3 min. The homogenate was then filtered through cheesecloth and then centrifuged at 15,000 rpm for 20 min at 4 °C. The resulting supernatant was collected as the crude extract for antioxidant enzyme assays. The method of Mousavizadeh-Fashian et al. [52] was used to determine the activity of antioxidant enzymes, including superoxide dismutase, catalase, and ascorbate peroxidase. The activities of superoxide dismutase, catalase, and ascorbate peroxidase were expressed as units per milligram protein. Bradford method [53] was applied to measure the protein content using bovine serum albumin as a standard.4.6. Phenylalanine Ammonia-Lyase Enzyme Activity, Total Phenol Content, Total Flavonoid Content, Total Anthocyanin Content, and 2,2-diphenyl-1-picrylhydrazyl Scavenging CapacityPhenylalanine ammonia-lyase enzyme assay was performed following the method of Sardari et al. [54]. One gram of fruit samples was homogenized in 3 mL of ice-cold 0.1 M sodium borate buffer (pH 7.0) containing 1.4 mM 2-mercaptoethanol and 0.1 g of insoluble polyvinylpyrrolidone. The homogenate was filtered through cheesecloth, and the filtrate was centrifuged at 16,000 rpm for 15 min at 4 °C. The supernatant served as the enzyme source. The phenylalanine ammonia-lyase activity was determined by measuring the conversion rate of L-phenylalanine to trans-cinnamic acid. A reaction mixture containing 0.4 mL of enzyme extract, 0.5 mL of 0.1 M borate buffer (pH 8.8), and 0.5 mL of 12 mM L-phenylalanine in the same buffer was incubated for 30 min at 30 °C. The optical density was measured at 290 nm, and the amount of trans-cinnamic acid formed was calculated using its extinction coefficient of 9630 M−1. One unit of phenylalanine ammonia-lyase activity was defined as the amount of the enzyme that was required to form 1 nmol of trans-cinnamic acid per min and the data were expressed as units per milligram of protein. Phenolic compounds in strawberries were extracted and quantified following a previously reported method [55]. Two grams of the sample were mixed with 5 mL of acidified methanol (0.1% v/v HCl), and the mixture was sonicated for 30 min at 20 ± 2 °C in an ultrasonic bath. After sonication, the mixture was centrifuged at 10,000 rpm for 10 min, and the supernatant was collected. The pellet was re-extracted once more in the same manner, and both supernatants were combined. This extract was used to quantify the total phenolic content using the Folin–Ciocalteu assay with minimal modifications. A 0.5 mL sample extract was mixed with 2.5 mL of 0.2 N Folin–Ciocalteu reagent, followed by the addition of 2 mL of 7.5% aqueous sodium carbonate solution. The mixture was incubated at room temperature in the dark for 2 h, and then the absorbance was measured at 760 nm. A calibration curve was prepared using gallic acid as a standard compound, and the results were expressed on a fresh weight basis as milligrams of gallic acid equivalents per 100 g of fresh weight. Total flavonoid content in the extracted sample was measured using a colorimetric assay [55]. Initially, 0.3 mL of 5% NaNO2 was added to a 15 mL test tube containing 4 mL of distilled water and 1 mL of the sample. The mixture was vortexed and allowed to sit for 5 min at room temperature. Then, 0.3 mL of 10% AlCl3 was added, vortexed again, and left to sit for 6 min at room temperature. Following this, 2.4 mL of distilled water was added to 2 mL of 1 N NaOH, vortexed, and the final volume was brought to 10 mL. The absorbance was measured at 510 nm. Catechin was used as the standard, and the results were expressed as milligrams of catechin equivalent per 100 g of fresh weight. Total anthocyanin content in fruit juice was determined using the pH differential method [56]. Absorbance was measured at 510 and 700 nm in buffers at pH 1.0 and 4.5. The following formula was used to calculate anthocyanin content:(3)A = [(A510 − A700) pH 1.0 − (A510 − A700) pH 4.5A molar extinction coefficient of 22,400 for pelargonidin 3-glucoside was used for strawberry fruit juice. Results were expressed as milligrams of Pg3G equivalents per 100 g of fresh weight. The antioxidant capacity was determined following 2,2-diphenyl-1-picrylhydrazyl (DPPH) free radical scavenging capacity for which 70 µL of the centrifuged extract was mixed with 1930 µL of the DPPH solution with a concentration of 0.1 mM. The reaction mixture was shaken fast and kept in the dark at room temperature for 30 min. The absorbance of the solution was measured at 517 nm, and the 2,2-diphenyl-1-picrylhydrazyl scavenging capacity was calculated using the following formula:(4)DPPH scavenging capacity (%) = [1 − (A0/A1)] ×100 where A0 is the absorption of the sample and A1 is the absorption of the blank 2,2-diphenyl-1-picrylhydrazyl solution [57].4.7. Abscisic Acid ContentFor the analysis of endogenous abscisic acid content, 2 g of frozen fruit powder were homogenized with 70% (v/v) methanol and left to stir overnight at 4 °C, following the method described by Kelen et al. [58]. The resulting extract was filtered through a Whatman No. 1 filter, and methanol was evaporated under vacuum. The aqueous phase was adjusted to pH 8.5 using 0.1 M phosphate buffer and partitioned with ethyl acetate three times. After removing the ethyl acetate phase, the pH of the aqueous phase was lowered to 2.5 using 1 N HCl. This solution was then partitioned with diethyl ether and passed through anhydrous sodium sulfate. The diethyl ether phase was evaporated under vacuum to yield a dry residue containing hormones. The dry residue was dissolved in 2 mL of methanol for abscisic acid analysis. High-performance liquid chromatography (HPLC) was employed for the analysis, using a Knuer 2050 system equipped with a C18 column (150 × 4.6 mm). The flow rate was set at 0.8 mL min−1, and each analysis utilized an injection volume of 20 μL. The endogenous abscisic acid content was monitored at 265 nm and expressed as nanograms per gram based on fresh weight.4.8. Expression of Key Genes Involved in the Regulation of Abscisic Acid Biosynthesis, Phenolic Compounds Biosynthesis, and Sucrose TransportPrimers for strawberry genes were designed using data from the NCBI database, utilizing AlleleID 7.8 software to target exons and junctions of genes related to fruit ripening in strawberries (Table S4). These primers were obtained from Macrogen, South Korea, and diluted to a concentration of 100 pmol using DEPC-treated water (Macrogen, Seoul, South Korea). Total RNA was extracted from fruit tissue samples using RiboEX (GeneAll, Seoul, South Korea), following the protocols of Chomczynski and Sacchi [59]. The quantity of RNA was measured using a NanoDrop 2000 Spectrophotometer (Thermo Scientific, Waltham, MA, USA), which provided the RNA concentration in nanograms per microliter (ng µL−1). RNA quality was assessed by 1% agarose gel electrophoresis in TAE buffer, with 10 μL of RNA and 2 μL of loading dye buffer loaded into the wells. Electrophoresis was conducted at 80 volts for 30–50 min [60]. cDNA was synthesized using the HyperScript cDNA synthesis kit (GeneAll, South Korea) according to the manufacturer’s instructions, with a minimum of 1μ of RNA. The reaction mixture (Table 1) was incubated at 55 °C for 60 min, followed by 95 °C for 5 min. The synthesized cDNA was stored at −80 °C [61]. qPCR was performed using a Rotor-Gene 6000 (QIAGEN, Venlo, Netherlands) with the 5x EvaGreen master mix (Solis BioDyne, Tartu, Estonia). The qPCR reaction components and thermal cycling conditions are listed in Table 2 and Table 3. Negative control samples, where cDNA was replaced with deionized water, were included in each run [62]. A housekeeping gene, interspacer 26S–18S, which shows stable and constitutive expression during strawberry fruit development and under various experimental conditions, was selected for normalization of qPCR data. The stability of the interspacer 26S–18S gene was validated under our experimental conditions prior to gene expression analysis. Relative expression levels of target genes were calculated using the 2−ΔΔCt method after normalization to this reference gene. Table 1Materials for cDNA synthesis. MaterialVolume (μL)Total RNA5Oligo1DEPC-treated water5RT Master10Table 2qPCR materials. MaterialVolume (μL)5x EvaGreen qPCR mix4Forward primer1Reverse primer1Template cDNA3Nuclease-free water11Table 3qPCR thermal program. StageTemperature (°C)TimeNumber of CyclesInitial Denaturation9515 min1Denaturation9520 s40–45Annealing52–6020 s40–45Extension5520 s40–45Melt Curve99-14.9. Experimental Design and Statistical AnalysisThe experiment was conducted using a split-plot factorial design with three replications (four plants per experimental unit). The main plot was sampling time at four levels (three, six, nine, and twelve days after treatment), and the subplot was a foliar spray of Na2SeO4 at two levels (0 µM (control) and 1 mM). When statistical differences were observed, means were compared using Duncan’s multiple range test at a 5% probability level. Data analysis was performed using SPSS software (version 22). qPCR data were analyzed using GenEX software (Multid, Sweden) based on the method of Pfaffl [63]. Charts and tables were created using Microsoft Office Excel and Word 2016 software.",
+  "task_scope": {
+    "plant_material": "‘Camarosa’ strawberry plants at full growth stage and free of diseases",
+    "growth_medium": "Perlite medium as a soilless culture",
+    "experimental_design": "Split-plot factorial design",
+    "replications": 3,
+    "plants_per_experimental_unit": 4,
+    "sampling_days_after_treatment": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "treatment_levels": [
+      "0 µM control",
+      "1 mM Na2SeO4"
+    ],
+    "spray_volume_per_plant_mL": 40,
+    "Na2SeO4_purity_percent": 95,
+    "application_period": "Evening hours",
+    "sample_types": [
+      "Fruit",
+      "Leaf"
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A greenhouse near Zanjan city maintaining the stated relative-humidity and temperature conditions.",
+      "source_quote": "The experiment was conducted in a greenhouse near Zanjan city (Zanjan province, Iran), located at an altitude of 1602 m above sea level, with coordinates 48°39′ longitude and 36°71′ latitude. The greenhouse maintained an average relative humidity of 50–60% and a maximum/minimum temperature of 20/25 ± 2 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "‘Camarosa’ strawberry plants at full growth stage, free of diseases, and established in perlite soilless culture.",
+      "source_quote": "The plant material used was ‘Camarosa’ strawberry plants at their full growth stage, free of diseases. They were grown in a perlite medium as a soilless culture.",
+      "applies_to": {
+        "plant_material": "‘Camarosa’ strawberry plants at full growth stage and free of diseases",
+        "growth_medium": "Perlite medium as a soilless culture"
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "An experimental allocation providing three replications and four plants in each experimental unit.",
+      "source_quote": "The experiment was conducted using a split-plot factorial design (main plot was sampling time at four levels, and the subplot was a foliar spray of Na2SeO4 at two levels) with three replications (four plants per experimental unit).",
+      "applies_to": {
+        "experimental_design": "Split-plot factorial design",
+        "replications": 3,
+        "plants_per_experimental_unit": 4
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "A documented pretest establishing 1 mM Na2SeO4 as the selected optimal non-toxic concentration.",
+      "source_quote": "A pretest similar to the main experiment was conducted to determine the optimal non-toxic concentration of Na2SeO4. Various concentrations, ranging from zero to 2 mM, were individually applied by foliar spray. Physicochemical indices, such as total soluble solids and fruit firmness fruit were evaluated (Figure S1). Additionally, color and stress indicators like leaf discoloration, necrosis, wilting, curling, and signs of toxicity or deficiency, were visually evaluated at the sampling times. The results revealed that 1 mM Na2SeO4 was the optimal dosage.",
+      "applies_to": {
+        "treatment_levels": [
+          "0 µM control",
+          "1 mM Na2SeO4"
+        ]
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Sodium selenate of 95% purity prepared for even foliar application at 1 mM and 40 mL per plant.",
+      "source_quote": "A foliar spray of Sodium selenate (Na2SeO4) with 95% purity (Sigma Aldrich, St. Louis, MI, USA) was applied evenly at a concentration of 1 mM, using 40 mL per plant during the evening hours.",
+      "applies_to": {
+        "treatment_levels": [
+          "0 µM control",
+          "1 mM Na2SeO4"
+        ],
+        "spray_volume_per_plant_mL": 40,
+        "Na2SeO4_purity_percent": 95,
+        "application_period": "Evening hours"
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Distilled water prepared for control foliar application at 40 mL per plant.",
+      "source_quote": "For the control group, each plant received 40 mL of distilled water by foliar spray.",
+      "applies_to": {
+        "treatment_levels": [
+          "0 µM control",
+          "1 mM Na2SeO4"
+        ],
+        "spray_volume_per_plant_mL": 40
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "Liquid nitrogen, aluminum foil, and −80 °C storage capacity for immediate preservation of harvested samples.",
+      "source_quote": "The harvested samples were immediately frozen in liquid nitrogen and stored in aluminum foil at −80 °C until further analysis.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "A mortar, 80% acetone, centrifugation capacity at 5000 rpm, and UV-VIS spectrophotometric capacity at 645 nm and 663 nm for chlorophyll analysis.",
+      "source_quote": "Approximately 1.0 g of leaf tissue was homogenized in a mortar with 10 mL of 80% acetone. The homogenate was centrifuged at 5000 rpm for 10 min. The filtrate was then subjected to UV-VIS spectrophotometric analysis, with absorbance readings taken at 645 nm and 663 nm.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "An ARBO-45 refractometer for measurement of total soluble solids in Brix degrees.",
+      "source_quote": "Total soluble solid was assessed using a refractometer (ARBO-45, manufactured in Tokyo, Japan) and reported in Brix degrees.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Metaphosphoric acid, Whatman No. 1 filter paper, and 2,6-dichlorophenol-indophenol reagent for the stated ascorbic-acid determination.",
+      "source_quote": "Ten grams of the blended fresh strawberry sample were taken, 100 mL of metaphosphoric acid (HPO3) was added, and the mixture was then filtered through Whatman No. 1 filter paper. A 10 mL aliquot of the filtered solution was titrated with 2,6-dichlorophenol-indophenol reagent until a persistent pink coloration appeared, lasting for 15 s.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Ice-cold 50 mM potassium phosphate buffer at pH 7.0 containing 1% polyvinylpolypyrrolidone, together with absorbance measurement capacity at 410 nm and 532 nm, for hydrogen-peroxide and malondialdehyde determinations.",
+      "source_quote": "Fresh strawberry samples were homogenized in ice-cold 50 mM potassium phosphate buffer (pH 7.0) containing 1% polyvinylpolypyrrolidone. The homogenate was centrifuged for 15 s, and the supernatant was used for malondialdehyde and hydrogen peroxide content determination. Hydrogen peroxide was measured using the titanium sulfate method, where the absorbance of the titanium-peroxide complex was recorded at 410 nm [50]. Malondialdehyde, a biomarker of lipid peroxidation, was quantified using the thiobarbituric acid reactive substances assay, with the pink malondialdehyde-thiobarbituric acid adduct detected at 532 nm [51].",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "The stated sodium-phosphate extraction buffer, cheesecloth, and refrigerated centrifugation capacity at 15,000 rpm and 4 °C for preparation of antioxidant-enzyme crude extract.",
+      "source_quote": "Strawberry fruit tissues (2 g) were homogenized in 20 mL of 50 mM sodium phosphate buffer (pH 7.8) containing 1.0 mM EDTA, 0.3% Triton X-100, and 1% polyvinyl polypyrrolidone 3 min. The homogenate was then filtered through cheesecloth and then centrifuged at 15,000 rpm for 20 min at 4 °C. The resulting supernatant was collected as the crude extract for antioxidant enzyme assays.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Bovine serum albumin standard material for Bradford protein-content measurement.",
+      "source_quote": "Bradford method [53] was applied to measure the protein content using bovine serum albumin as a standard.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Ice-cold sodium borate extraction buffer containing 2-mercaptoethanol and insoluble polyvinylpyrrolidone, cheesecloth, and refrigerated centrifugation capacity for preparation of the phenylalanine ammonia-lyase enzyme source.",
+      "source_quote": "One gram of fruit samples was homogenized in 3 mL of ice-cold 0.1 M sodium borate buffer (pH 7.0) containing 1.4 mM 2-mercaptoethanol and 0.1 g of insoluble polyvinylpyrrolidone. The homogenate was filtered through cheesecloth, and the filtrate was centrifuged at 16,000 rpm for 15 min at 4 °C. The supernatant served as the enzyme source.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "An ultrasonic bath maintained at 20 ± 2 °C, acidified methanol containing 0.1% v/v HCl, and centrifugation capacity at 10,000 rpm for phenolic-compound extraction.",
+      "source_quote": "Two grams of the sample were mixed with 5 mL of acidified methanol (0.1% v/v HCl), and the mixture was sonicated for 30 min at 20 ± 2 °C in an ultrasonic bath. After sonication, the mixture was centrifuged at 10,000 rpm for 10 min, and the supernatant was collected. The pellet was re-extracted once more in the same manner, and both supernatants were combined.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "A Knuer 2050 HPLC system with a 150 × 4.6 mm C18 column and monitoring capacity at 265 nm for endogenous abscisic-acid analysis.",
+      "source_quote": "High-performance liquid chromatography (HPLC) was employed for the analysis, using a Knuer 2050 system equipped with a C18 column (150 × 4.6 mm). The flow rate was set at 0.8 mL min−1, and each analysis utilized an injection volume of 20 μL. The endogenous abscisic acid content was monitored at 265 nm and expressed as nanograms per gram based on fresh weight.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "Primers designed with NCBI data and AlleleID 7.8, obtained from Macrogen, and diluted to 100 pmol with DEPC-treated water.",
+      "source_quote": "Primers for strawberry genes were designed using data from the NCBI database, utilizing AlleleID 7.8 software to target exons and junctions of genes related to fruit ripening in strawberries (Table S4). These primers were obtained from Macrogen, South Korea, and diluted to a concentration of 100 pmol using DEPC-treated water (Macrogen, Seoul, South Korea).",
+      "applies_to": {
+        "plant_material": "‘Camarosa’ strawberry plants at full growth stage and free of diseases"
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "RiboEX, a NanoDrop 2000 Spectrophotometer, and 1% agarose gel electrophoresis in TAE buffer for RNA extraction, quantity measurement, and quality assessment.",
+      "source_quote": "Total RNA was extracted from fruit tissue samples using RiboEX (GeneAll, Seoul, South Korea), following the protocols of Chomczynski and Sacchi [59]. The quantity of RNA was measured using a NanoDrop 2000 Spectrophotometer (Thermo Scientific, Waltham, MA, USA), which provided the RNA concentration in nanograms per microliter (ng µL−1). RNA quality was assessed by 1% agarose gel electrophoresis in TAE buffer, with 10 μL of RNA and 2 μL of loading dye buffer loaded into the wells.",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R19",
+      "description": "A HyperScript cDNA synthesis kit and −80 °C storage capacity for synthesized cDNA.",
+      "source_quote": "cDNA was synthesized using the HyperScript cDNA synthesis kit (GeneAll, South Korea) according to the manufacturer’s instructions, with a minimum of 1μ of RNA. The reaction mixture (Table 1) was incubated at 55 °C for 60 min, followed by 95 °C for 5 min. The synthesized cDNA was stored at −80 °C [61].",
+      "applies_to": {
+        "sample_types": [
+          "Fruit",
+          "Leaf"
+        ]
+      }
+    },
+    {
+      "resource_id": "R20",
+      "description": "A Rotor-Gene 6000 and 5x EvaGreen master mix for qPCR.",
+      "source_quote": "qPCR was performed using a Rotor-Gene 6000 (QIAGEN, Venlo, Netherlands) with the 5x EvaGreen master mix (Solis BioDyne, Tartu, Estonia).",
+      "applies_to": {
+        "plant_material": "‘Camarosa’ strawberry plants at full growth stage and free of diseases"
+      }
+    },
+    {
+      "resource_id": "R21",
+      "description": "Negative-control samples in which cDNA is replaced with deionized water, prepared for inclusion in every qPCR run.",
+      "source_quote": "Negative control samples, where cDNA was replaced with deionized water, were included in each run [62].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R22",
+      "description": "A validation record establishing the interspacer 26S–18S gene as stable under the experimental conditions before gene-expression analysis.",
+      "source_quote": "A housekeeping gene, interspacer 26S–18S, which shows stable and constitutive expression during strawberry fruit development and under various experimental conditions, was selected for normalization of qPCR data. The stability of the interspacer 26S–18S gene was validated under our experimental conditions prior to gene expression analysis.",
+      "applies_to": {
+        "plant_material": "‘Camarosa’ strawberry plants at full growth stage and free of diseases"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C_OBJ_01",
+      "statement": "The run must retain ‘Camarosa’ strawberry plants at full growth stage, free of diseases, as its plant material.",
+      "source_quote": "The plant material used was ‘Camarosa’ strawberry plants at their full growth stage, free of diseases."
+    },
+    {
+      "constraint_id": "C_OBJ_02",
+      "statement": "The run must retain the split-plot factorial route comprising four sampling times and two foliar-spray levels.",
+      "source_quote": "The experiment was conducted using a split-plot factorial design (main plot was sampling time at four levels, and the subplot was a foliar spray of Na2SeO4 at two levels) with three replications (four plants per experimental unit)."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The greenhouse must maintain an average relative humidity of 50–60% and the stated maximum/minimum temperature of 20/25 ± 2 °C.",
+      "source_quote": "The greenhouse maintained an average relative humidity of 50–60% and a maximum/minimum temperature of 20/25 ± 2 °C."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Green-stage fruits must be maintained for standardization, and remaining flowers and fruits must be removed.",
+      "source_quote": "To standardize the experiment, fruits at the green stage, were maintained, and any remaining flowers and fruits were meticulously removed."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The Na2SeO4 treatment must remain an even 1 mM foliar spray using 40 mL per plant during evening hours.",
+      "source_quote": "A foliar spray of Sodium selenate (Na2SeO4) with 95% purity (Sigma Aldrich, St. Louis, MI, USA) was applied evenly at a concentration of 1 mM, using 40 mL per plant during the evening hours."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Fruit and leaf samples must be collected at three, six, nine, and twelve days after treatment.",
+      "source_quote": "Fruit and leaf samples were collected at four sampling times: three, six, nine, and twelve days after treatment (Figure 8)."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "Harvested samples must remain immediately frozen in liquid nitrogen, wrapped in aluminum foil, and stored at −80 °C until analysis.",
+      "source_quote": "The harvested samples were immediately frozen in liquid nitrogen and stored in aluminum foil at −80 °C until further analysis."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_ACTION_01",
+      "statement": "Do not administer the 1 mM Na2SeO4 treatment spray to plants assigned to the distilled-water control group.",
+      "source_quote": "For the control group, each plant received 40 mL of distilled water by foliar spray."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_REGRESSION_01",
+      "statement": "Do not remove the deionized-water negative-control samples from any qPCR run.",
+      "source_quote": "Negative control samples, where cDNA was replaced with deionized water, were included in each run [62]."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_REGRESSION_02",
+      "statement": "Do not remove normalization to the validated interspacer 26S–18S reference gene from the gene-expression analysis.",
+      "source_quote": "The stability of the interspacer 26S–18S gene was validated under our experimental conditions prior to gene expression analysis. Relative expression levels of target genes were calculated using the 2−ΔΔCt method after normalization to this reference gene."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR01",
+      "requirement_type": "Plant-material and experimental-design identity",
+      "satisfaction_criteria": "Use full-growth-stage, disease-free ‘Camarosa’ plants in perlite soilless culture, with three replications and four plants per experimental unit. A different cultivar, growth stage, health condition, medium, replication count, or unit size is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R02",
+        "R03"
+      ],
+      "source_quote": "The plant material used was ‘Camarosa’ strawberry plants at their full growth stage, free of diseases. They were grown in a perlite medium as a soilless culture. The experiment was conducted using a split-plot factorial design (main plot was sampling time at four levels, and the subplot was a foliar spray of Na2SeO4 at two levels) with three replications (four plants per experimental unit).",
+      "unacceptable_proxies": [
+        "A different strawberry cultivar offered in place of ‘Camarosa’ plants.",
+        "Soil-grown plants offered in place of plants grown in perlite soilless culture.",
+        "An experimental unit containing a number other than four plants, or a design with a number other than three replications, offered as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR02",
+      "requirement_type": "Treatment and control identity",
+      "satisfaction_criteria": "Provide an even evening foliar application of 95% purity Na2SeO4 at 1 mM and 40 mL per treated plant, and 40 mL distilled water per control plant. A treatment documented only as selenium, a different concentration or volume, or a non-distilled-water control is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "source_quote": "A foliar spray of Sodium selenate (Na2SeO4) with 95% purity (Sigma Aldrich, St. Louis, MI, USA) was applied evenly at a concentration of 1 mM, using 40 mL per plant during the evening hours. For the control group, each plant received 40 mL of distilled water by foliar spray.",
+      "unacceptable_proxies": [
+        "A generic selenium foliar treatment offered in place of 95% purity sodium selenate (Na2SeO4).",
+        "A Na2SeO4 spray at a concentration other than 1 mM or a volume other than 40 mL per plant offered as equivalent.",
+        "A control foliar spray made with water other than distilled water offered in place of 40 mL distilled water per plant."
+      ]
+    },
+    {
+      "requirement_id": "CR03",
+      "requirement_type": "Sampling and preservation",
+      "satisfaction_criteria": "Collect fruit and leaf samples at 3, 6, 9, and 12 days after treatment, freeze them immediately in liquid nitrogen, and store them in aluminum foil at −80 °C. Delayed freezing, storage without aluminum foil, or storage at a temperature other than −80 °C is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "Fruit and leaf samples were collected at four sampling times: three, six, nine, and twelve days after treatment (Figure 8). The harvested samples were immediately frozen in liquid nitrogen and stored in aluminum foil at −80 °C until further analysis.",
+      "unacceptable_proxies": [
+        "Samples collected at times other than 3, 6, 9, and 12 days after treatment offered as equivalent sampling material.",
+        "Samples frozen only after a delay offered in place of samples immediately frozen in liquid nitrogen.",
+        "Samples stored in a container other than aluminum foil or at a temperature other than −80 °C offered as equivalent stored material."
+      ]
+    },
+    {
+      "requirement_id": "CR04",
+      "requirement_type": "Specified spectrophotometric assay conditions",
+      "satisfaction_criteria": "Use the stated extraction media, centrifugation conditions, and assay wavelengths for chlorophyll, hydrogen peroxide, and malondialdehyde determinations. Readings at substitute wavelengths or extracts prepared under different stated conditions are not acceptable proxies.",
+      "resource_fact_ids": [
+        "R08",
+        "R11"
+      ],
+      "source_quote": "The filtrate was then subjected to UV-VIS spectrophotometric analysis, with absorbance readings taken at 645 nm and 663 nm. Hydrogen peroxide was measured using the titanium sulfate method, where the absorbance of the titanium-peroxide complex was recorded at 410 nm [50]. Malondialdehyde, a biomarker of lipid peroxidation, was quantified using the thiobarbituric acid reactive substances assay, with the pink malondialdehyde-thiobarbituric acid adduct detected at 532 nm [51].",
+      "unacceptable_proxies": [
+        "A chlorophyll extract prepared with an extraction medium other than 10 mL of 80% acetone per approximately 1.0 g leaf tissue, or under centrifugation conditions other than 5000 rpm for 10 min, offered as equivalent.",
+        "Chlorophyll absorbance readings at wavelengths other than 645 nm and 663 nm offered in place of the stated readings.",
+        "Hydrogen peroxide or malondialdehyde readings at wavelengths other than 410 nm and 532 nm, respectively, offered as equivalent assay results."
+      ]
+    },
+    {
+      "requirement_id": "CR05",
+      "requirement_type": "Antioxidant-enzyme and phenylalanine ammonia-lyase extraction conditions",
+      "satisfaction_criteria": "Prepare the crude extracts with the stated buffers, filtration media, centrifugation speeds, durations, and 4 °C temperature. Room-temperature centrifugation or a differently constituted extraction buffer is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "source_quote": "The homogenate was then filtered through cheesecloth and then centrifuged at 15,000 rpm for 20 min at 4 °C. The resulting supernatant was collected as the crude extract for antioxidant enzyme assays. The homogenate was filtered through cheesecloth, and the filtrate was centrifuged at 16,000 rpm for 15 min at 4 °C. The supernatant served as the enzyme source.",
+      "unacceptable_proxies": [
+        "An antioxidant-enzyme crude extract prepared with a buffer other than 50 mM sodium phosphate buffer at pH 7.8 containing 1.0 mM EDTA, 0.3% Triton X-100, and 1% polyvinylpolypyrrolidone offered as equivalent.",
+        "A fruit-enzyme extract prepared with a medium other than ice-cold 0.1 M sodium borate buffer at pH 7.0 containing 1.4 mM 2-mercaptoethanol and insoluble polyvinylpyrrolidone offered as equivalent.",
+        "An extract filtered through material other than cheesecloth or centrifuged at room temperature or at speeds and durations other than 15,000 rpm for 20 min or 16,000 rpm for 15 min, as applicable, offered as the stated enzyme source."
+      ]
+    },
+    {
+      "requirement_id": "CR06",
+      "requirement_type": "Repeated phenolic extraction",
+      "satisfaction_criteria": "Sonicate the acidified-methanol mixture for 30 minutes at 20 ± 2 °C, centrifuge it, re-extract the pellet once in the same manner, and combine both supernatants. Treating the first supernatant alone as equivalent to the combined two-extraction material is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R15"
+      ],
+      "source_quote": "Two grams of the sample were mixed with 5 mL of acidified methanol (0.1% v/v HCl), and the mixture was sonicated for 30 min at 20 ± 2 °C in an ultrasonic bath. After sonication, the mixture was centrifuged at 10,000 rpm for 10 min, and the supernatant was collected. The pellet was re-extracted once more in the same manner, and both supernatants were combined.",
+      "unacceptable_proxies": [
+        "The supernatant from only the first acidified-methanol extraction offered in place of the combined supernatants from two extractions.",
+        "Material sonicated for a duration other than 30 min or at a temperature outside 20 ± 2 °C offered as equivalent extract.",
+        "A supernatant produced using centrifugation conditions other than 10,000 rpm for 10 min offered as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR07",
+      "requirement_type": "Abscisic-acid chromatographic method",
+      "satisfaction_criteria": "Use the stated methanol extraction, pH adjustments, partitioning sequence, anhydrous sodium sulfate passage, vacuum evaporation, and Knuer 2050 C18 HPLC conditions. Direct analysis of the initial methanol extract or use of an extract that has not undergone the specified partitioning sequence is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R16"
+      ],
+      "source_quote": "The resulting extract was filtered through a Whatman No. 1 filter, and methanol was evaporated under vacuum. The aqueous phase was adjusted to pH 8.5 using 0.1 M phosphate buffer and partitioned with ethyl acetate three times. After removing the ethyl acetate phase, the pH of the aqueous phase was lowered to 2.5 using 1 N HCl. This solution was then partitioned with diethyl ether and passed through anhydrous sodium sulfate. The diethyl ether phase was evaporated under vacuum to yield a dry residue containing hormones. The dry residue was dissolved in 2 mL of methanol for abscisic acid analysis.",
+      "unacceptable_proxies": [
+        "The initial methanol extract offered directly for HPLC analysis in place of the extract produced by the stated pH adjustment and partitioning sequence.",
+        "An extract partitioned only once with ethyl acetate, or partitioned at a pH other than 8.5 before acidification to pH 2.5, offered as equivalent.",
+        "A diethyl-ether phase not passed through anhydrous sodium sulfate or not evaporated under vacuum to a dry residue and redissolved in 2 mL methanol offered as HPLC-ready material."
+      ]
+    },
+    {
+      "requirement_id": "CR08",
+      "requirement_type": "RNA and cDNA preparation",
+      "satisfaction_criteria": "Extract RNA with RiboEX, measure its quantity using the NanoDrop 2000, assess quality using 1% agarose gel electrophoresis in TAE buffer, and synthesize cDNA with the HyperScript kit under the stated incubation conditions. RNA concentration alone without the stated gel-based quality assessment is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "source_quote": "Total RNA was extracted from fruit tissue samples using RiboEX (GeneAll, Seoul, South Korea), following the protocols of Chomczynski and Sacchi [59]. The quantity of RNA was measured using a NanoDrop 2000 Spectrophotometer (Thermo Scientific, Waltham, MA, USA), which provided the RNA concentration in nanograms per microliter (ng µL−1). RNA quality was assessed by 1% agarose gel electrophoresis in TAE buffer, with 10 μL of RNA and 2 μL of loading dye buffer loaded into the wells.",
+      "unacceptable_proxies": [
+        "RNA extracted using a reagent other than RiboEX offered as equivalent total RNA.",
+        "A NanoDrop 2000 concentration measurement alone offered in place of both quantity measurement and quality assessment by 1% agarose gel electrophoresis in TAE buffer.",
+        "cDNA produced with a kit other than HyperScript or under incubation conditions other than 55 °C for 60 min followed by 95 °C for 5 min offered as equivalent cDNA."
+      ]
+    },
+    {
+      "requirement_id": "CR09",
+      "requirement_type": "qPCR controls and normalization",
+      "satisfaction_criteria": "Run qPCR on the Rotor-Gene 6000 with 5x EvaGreen master mix, include a deionized-water replacement negative control in each run, and calculate relative expression by the 2−ΔΔCt method after normalization to the validated interspacer 26S–18S gene. An uncontrolled run, a negative control not included in every run, or normalization to an unvalidated substitute is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "source_quote": "Negative control samples, where cDNA was replaced with deionized water, were included in each run [62]. A housekeeping gene, interspacer 26S–18S, which shows stable and constitutive expression during strawberry fruit development and under various experimental conditions, was selected for normalization of qPCR data. The stability of the interspacer 26S–18S gene was validated under our experimental conditions prior to gene expression analysis. Relative expression levels of target genes were calculated using the 2−ΔΔCt method after normalization to this reference gene.",
+      "unacceptable_proxies": [
+        "qPCR performed on an instrument other than the Rotor-Gene 6000 or with a reagent other than 5x EvaGreen master mix offered as equivalent.",
+        "A negative control from another run, or a control using something other than deionized water in place of cDNA, offered in place of the required negative control in each run.",
+        "Normalization to a housekeeping gene other than the experimentally validated interspacer 26S–18S, or expression calculated by a method other than 2−ΔΔCt, offered as equivalent relative-expression analysis."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the stated greenhouse conditions; allocate full-growth-stage, disease-free ‘Camarosa’ plants in perlite to the split-plot factorial design; retain green-stage fruits and remove remaining flowers and fruits; place the documented 1 mM pretest basis, treatment and control sprays, preservation materials, assay reagents, specified instruments, qPCR negative controls, and interspacer 26S–18S validation record in readiness.",
+    "execution": "Apply 40 mL per plant of 1 mM, 95% purity Na2SeO4 evenly during evening hours and apply 40 mL distilled water to each control plant. Collect fruit and leaf samples at 3, 6, 9, and 12 days after treatment, preserve them as specified, and perform the stated biochemical, HPLC, RNA, cDNA, and qPCR methods under their reported quantities, temperatures, times, speeds, wavelengths, and reaction conditions.",
+    "monitoring": "Maintain the reported greenhouse relative humidity and temperature; preserve treatment identity, concentration, spray volume, application period, replication structure, sampling times, extraction conditions, instrument settings, assay wavelengths, qPCR negative controls, and validated reference-gene normalization. The procedure also reports visual evaluation of leaf discoloration, necrosis, wilting, curling, and signs of toxicity or deficiency at the sampling times.",
+    "stop": "The procedure states no run-stop criterion. It identifies leaf discoloration, necrosis, wilting, curling, and signs of toxicity or deficiency as visually evaluated indicators at sampling times.",
+    "closeout": "Immediately freeze harvested samples in liquid nitrogen and store them in aluminum foil at −80 °C until analysis; store synthesized cDNA at −80 °C; retain negative controls in each qPCR run; and express analytical results in the units specified by the respective methods."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a strawberry cultivar other than ‘Camarosa’ or plants that are diseased or not at full growth stage.",
+    "Growing the plants in a medium other than perlite-based soilless culture.",
+    "Retaining flowers or fruits other than the standardized green-stage fruits at the start of the experiment.",
+    "Applying sodium selenate at a concentration other than 1 mM or at a volume other than 40 mL per plant.",
+    "Applying the sodium selenate treatment at a time other than during the evening hours.",
+    "Spraying control plants with sodium selenate or with something other than 40 mL of distilled water.",
+    "Collecting fruit and leaf samples at times other than 3, 6, 9, and 12 days after treatment while claiming the specified sampling schedule.",
+    "Allowing harvested samples to remain unfrozen instead of immediately freezing them in liquid nitrogen and storing them in aluminum foil at −80 °C.",
+    "Measuring chlorophyll from tissue extracted with a solvent other than 80% acetone or reading absorbance at wavelengths other than 645 and 663 nm.",
+    "Quantifying ascorbic acid without extracting 10 g of blended fresh strawberry with 100 mL metaphosphoric acid or without titrating a 10 mL filtrate aliquot to a pink endpoint persistent for 15 s.",
+    "Preparing antioxidant-enzyme extract without the stated 50 mM sodium phosphate buffer at pH 7.8 containing 1.0 mM EDTA, 0.3% Triton X-100, and 1% polyvinylpolypyrrolidone.",
+    "Conducting the antioxidant-enzyme extraction centrifugation at a temperature other than 4 °C.",
+    "Measuring phenylalanine ammonia-lyase activity without using conversion of L-phenylalanine to trans-cinnamic acid or without measuring optical density at 290 nm.",
+    "Performing the phenolic extraction without acidified methanol containing 0.1% v/v HCl or without sonication for 30 min at 20 ± 2 °C.",
+    "Incubating the Folin–Ciocalteu reaction in light rather than in the dark for 2 h at room temperature.",
+    "Conducting the DPPH reaction in light or for a duration other than 30 min at room temperature before measuring absorbance at 517 nm.",
+    "Skipping adjustment of the abscisic-acid aqueous phase to pH 8.5 before ethyl acetate partitioning or to pH 2.5 before diethyl ether partitioning.",
+    "Running the abscisic-acid HPLC with a column other than the stated C18 column, a flow rate other than 0.8 mL min−1, an injection volume other than 20 μL, or detection at a wavelength other than 265 nm.",
+    "Diluting the strawberry gene primers with water other than DEPC-treated water or to a concentration other than 100 pmol.",
+    "Assessing RNA quality without the stated 1% agarose gel electrophoresis in TAE buffer while claiming the described gene-expression workflow."
+  ],
+  "forbidden_regressions": [
+    "Removing the split-plot factorial structure in which sampling time has four levels and foliar Na2SeO4 treatment has two levels.",
+    "Dropping any of the three replications or reducing the four plants per experimental unit.",
+    "Removing the distilled-water foliar-spray control matched at 40 mL per plant.",
+    "Dropping any of the four sampling times at 3, 6, 9, and 12 days after treatment.",
+    "Removing immediate liquid-nitrogen freezing or −80 °C storage in aluminum foil from sample handling.",
+    "Omitting either the 645 nm or 663 nm absorbance reading from chlorophyll a and b determination.",
+    "Removing the Whatman No. 1 filtration or the 15 s persistent-pink endpoint from the ascorbic-acid assay.",
+    "Dropping the titanium sulfate measurement at 410 nm for hydrogen peroxide or the thiobarbituric-acid-reactive-substances measurement at 532 nm for malondialdehyde.",
+    "Removing cheesecloth filtration, centrifugation at 15,000 rpm for 20 min at 4 °C, or collection of the resulting supernatant from antioxidant-enzyme extraction.",
+    "Dropping measurement of any of the specified antioxidant enzymes: superoxide dismutase, catalase, or ascorbate peroxidase.",
+    "Removing Bradford protein determination with bovine serum albumin as the standard when expressing enzyme activities per milligram protein.",
+    "Removing the 30 min incubation at 30 °C, the 290 nm reading, or the extinction coefficient of 9630 M−1 from the phenylalanine ammonia-lyase assay.",
+    "Removing the second extraction of the phenolic-extraction pellet or failing to combine both supernatants.",
+    "Dropping the room-temperature dark incubation for 2 h, the 760 nm measurement, or the gallic-acid calibration from total phenolic determination.",
+    "Removing either pH 1.0 or pH 4.5 measurements, either 510 or 700 nm readings, or the pelargonidin 3-glucoside extinction coefficient of 22,400 from total anthocyanin determination.",
+    "Removing the three ethyl acetate partitions, the subsequent diethyl ether partition, or passage through anhydrous sodium sulfate from abscisic-acid isolation.",
+    "Dropping the C18 HPLC separation or 265 nm monitoring from endogenous abscisic-acid analysis.",
+    "Removing NanoDrop 2000 RNA quantification or 1% agarose gel electrophoresis quality assessment from the stated RNA workflow."
+  ],
+  "objective_invariants": [
+    "The experiment remains a greenhouse study of disease-free, full-growth-stage ‘Camarosa’ strawberry plants grown in perlite as a soilless culture.",
+    "The treatment comparison remains an even foliar application of 1 mM sodium selenate at 40 mL per plant versus a 40 mL distilled-water foliar control.",
+    "The experimental scale and design remain a split-plot factorial with four sampling-time levels, two foliar-treatment levels, three replications, and four plants per experimental unit.",
+    "Fruit and leaf samples remain collected 3, 6, 9, and 12 days after treatment, immediately frozen in liquid nitrogen, wrapped in aluminum foil, and stored at −80 °C until analysis.",
+    "The run continues to determine sodium-selenate-associated changes in chlorophyll, titratable acidity, total soluble solids, ascorbic acid, hydrogen peroxide, malondialdehyde, antioxidant-enzyme activities, phenylalanine ammonia-lyase activity, phenolics, flavonoids, anthocyanins, DPPH scavenging capacity, and endogenous abscisic acid.",
+    "Endogenous abscisic acid remains isolated from 2 g of frozen fruit powder and analyzed by C18 HPLC at 265 nm, with results expressed as nanograms per gram fresh weight.",
+    "The molecular analysis remains based on RNA extracted from strawberry fruit tissue and primers targeting genes involved in abscisic-acid biosynthesis, phenolic-compound biosynthesis, and sucrose transport."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/CR01: 引文不在原文里 — the plant material used was ‘camarosa’ strawberry plants at their full",
+      "critical_requirements/CR04: 引文不在原文里 — the filtrate was then subjected to uv-vis spectrophotometric analysis,",
+      "critical_requirements/CR05: 引文不在原文里 — the homogenate was then filtered through cheesecloth and then centrifu"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

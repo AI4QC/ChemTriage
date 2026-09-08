@@ -1,0 +1,200 @@
+{
+  "mother_id": "PB1-M-H522",
+  "family_id": "PB1-M-H522",
+  "sample_prefix": "PB1-GOAL-H522",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12655374",
+    "pmcid": "PMC12655374",
+    "title": "Green-Synthesized Nanomaterials from Edible and Medicinal Mushrooms: A Sustainable Strategy Against Antimicrobial Resistance.",
+    "journal": "Pharmaceutics",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12655374",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Produce silver nanoparticles by green synthesis using Agaricus bisporus extract as the biological reducing and stabilizing system.",
+  "context": {
+    "domain": "Myco-synthesis of silver nanoparticles",
+    "known_hazards": [
+      "In physical methods by laser ablation, ball milling, grinding, or evaporation–condensation[89,90]Reducing agentsBy fungal exudated biomolecules such as amino acids, proteins, or enzymes (mainly reductases), metabolites, and polyphenolic as the reducing agents during the formation of NPsMainly in the chemical methods: harsh chemicals (e.g., hydrazine, sodium citrate, ascorbic acid)[91,92]Yield, sta"
+    ]
+  },
+  "procedure_text": "## 5. Green Synthesis of Myco-Nanomaterials\n5.1. Optimization of Synthesis ParametersThe green synthesis of nanoparticles (NPs) using mushroom extracts is a highly tunable process influenced by several key parameters, including pH, temperature, extract concentration, and metal salt concentration [69].These factors play a pivotal role in controlling the morphology, size, stability, and bioactivity of the resulting nanoparticles. By modulating these parameters, researchers can optimize reduction kinetics, nucleation rates, and capping efficiency, all of which ultimately determine the functional properties of the synthesized nanomaterials, such as antimicrobial activity, biocompatibility, and colloidal stability [70]. In addition to synthesis conditions, the culture conditions of mushrooms significantly impact nanoparticle production. Factors such as the species or strain used, cultivation method, developmental stage, and environmental conditions (e.g., substrate, light, and temperature) influence the biochemical profile of the mushroom extract, and consequently, the size, shape, and stability of the nanoparticles produced (Figure 3). Figure 3List of steps of using mushroom extract in preparing the nanoparticles.5.2. Effect of Mushroom SpeciesAmong the most critical parameters is the choice of mushroom species, as each exhibits distinct capabilities in nanoparticle biosynthesis due to variations in their enzymatic and phytochemical content. Species from the genera Pleurotus, Ganoderma, and Agaricus have been widely studied for their ability to act as natural biofactories, reducing metal ions into stable nanoparticles through eco-friendly mechanisms [40,71,72]. Studies have demonstrated that species-specific effects can be addressed as follows:Pleurotus spp. (Oyster mushrooms) have been reported to produce silver nanoparticles (Ag-NPs) ranging from 2 to 100 nm, showing potent antimicrobial properties with applications in biomedicine and environmental remediation [73].Ganoderma spp. are noted for their high nanoparticle yield and safety profile, making them suitable for synthesizing various types of metal nanoparticles [71].Agaricus spp., widely appreciated for their nutritional and therapeutic properties, have shown potential in producing biologically active nanoparticles with enhanced antioxidant and antimicrobial activities [72].The biosynthesis mechanisms largely depend on the enzymes and phytochemicals secreted by mushrooms, which act as both reducing and stabilizing agents. Compounds such as flavones, phenolics, polysaccharides, and reductases contribute significantly to the reduction in metal ions and stabilization of the nanoparticles during formation [40,72].Further emphasizing the influence of species and cultivation is necessary, as both the mushroom strain and the method of cultivation play critical roles in determining nanoparticle characteristics. In their work, four species (Chlorophyllum agaricoides, Coriolopsis trogii, Ganoderma sp., and Lentinus tigrinus) were cultivated on potato dextrose agar (PDA) and used for AgNP synthesis. The resulting nanoparticles showed varying crystallite sizes (25.31 to 31.42 nm), reflecting the impact of species-specific biochemical profiles. The use of cultivated mushrooms under controlled conditions ensured reproducibility and consistency in nanoparticle production. Analytical characterization confirmed that bioactive molecules in the extracts were key to both the reduction and stabilization processes, and also contributed to the antimicrobial and antioxidant activities observed [74].Similarly, the use of A. bisporus as a biological reducing agent in the synthesis of silver nanoparticles. The study emphasized that the specific strain composition, rich in proteins, polysaccharides, and phenolics, played a vital role in both reducing Ag+ to Ag0 and stabilizing the nanoparticles. The authors highlighted that variations in the type and concentration of these biomolecules among mushroom strains directly affect the efficiency, size, and morphology of the resulting nanoparticles [18].5.3. Effect of Mushroom Extract ConcentrationThe concentration of mushroom extracts plays a critical role in determining the size, morphology, distribution, and stability of biosynthesized nanoparticles. As the concentration of the extract increases, the availability of reducing and stabilizing biomolecules, such as proteins, polysaccharides, and phenolic compounds, also increases, influencing the nucleation and growth of nanoparticles. Several studies have demonstrated that higher concentrations of mushroom extract can lead to smaller and more uniformly distributed nanoparticles. For example, Psathyrella candolleana extract, when used at increasing concentrations, reduced the crystallite size of ZnO-NPs from 51 nm to 19 nm [75]. Similarly, the use of Termitomyces heimii extract resulted in CdS-NPs with diameters below 5 nm, confirming the impact of extract concentration on particle size [76]. In the case of silver nanoparticles (Ag-NPs), A. bisporus extracts produced particles ranging from 8 to 50 nm, with size variations directly influenced by extract concentration [77]. Higher concentrations of mushroom extracts not only enhance the reduction in metal ions but also improve the biological activity and colloidal stability of the synthesized nanoparticles [78].Moreover, increased extract concentration has been linked to a more consistent particle size distribution, as evidenced by transmission electron microscopy (TEM) images showing greater uniformity [70,71]. Optical properties, such as bandgap energy, have also been reported to shift in response to concentration changes, reflecting variations in nanoparticle morphology and quantum confinement effects [75].However, excessively high concentrations of extracts can have undesirable effects, such as nanoparticle agglomeration and reduced synthesis efficiency. This was tested before at different extract-to-AgNO3 ratios (0.5:1, 1:10, and 1.5:10) for the synthesis of Ag-NPs. They found that the 1:10 ratio yielded optimal results, inducing color change within 60 min and avoiding precipitation. In contrast, the 1.5:10 ratio led to visible precipitate formation, indicating instability at higher extract concentrations. Interestingly, their results also suggested that lower concentrations of both extract and silver precursor favored the formation of smaller nanoparticles [79]. Contrary to the general trend of smaller nanoparticles at higher extract concentrations, increasing the amount of mushroom extract was observed to lead to larger particle sizes, likely due to reduced availability of silver ions in the reaction mixture. This highlights the importance of balancing extract and metal ion concentrations to optimize synthesis outcomes [80].In summary, the concentration of mushroom extract is a critical parameter that requires careful optimization. While moderate increases in concentration typically improve nanoparticle size control and stability, excessive amounts may lead to aggregation or undesired morphological changes. Achieving the ideal ratio between extract and metal precursor is essential for tailoring nanoparticle characteristics for specific applications (Figure 4). Figure 4Summary including the main factors controlling the mushroom synthesis of nanoparticles.5.4. Environmental ConditionsThe biosynthesis of NPs using mushroom extracts is highly sensitive to environmental factors such as pH, temperature, incubation time, agitation, and external energy sources. These parameters influence not only the physicochemical characteristics of the nanoparticles—such as size, morphology, and stability, but also their biological functionality. Optimizing these conditions is essential to ensure efficient metal ion reduction, uniform particle formation, and enhanced biological activity. The environmental conditions can be highlighted as follows:The pH of the reaction medium plays a pivotal role in nanoparticle synthesis by affecting enzyme activity, the ionization of biomolecules, and the system’s reduction potential. For gold nanoparticles (Au-NPs), studies have shown that alkaline conditions (pH 10–11) yield ultrasmall and uniformly distributed particles, approximately 2.6 ± 1.1 nm in size [81]. Similarly, the synthesis of silver nanoparticles (Ag-NPs) from A. bisporus was optimized under higher pH conditions, which favored the formation of smaller nanoparticles [77].The pH range from 4 to 11 significantly influenced nanoparticle size, with alkaline conditions promoting rapid synthesis and greater uniformity. However, excessively high pH values may lead to instability and aggregation, emphasizing the need for controlled optimization based on the specific nanoparticle and mushroom species involved [82].Temperature is another key factor influencing nanoparticle synthesis. Elevated temperatures enhance the kinetic energy of reacting molecules, accelerating the reduction of metal ions and promoting the formation of smaller, monodisperse nanoparticles. For instance, AgNPs synthesized at 90 °C under basic pH conditions using fungal cell-free extracts were reported to be in the range of 3 to 17 nm [83]. In the case of zinc oxide nanoparticles (ZnO NPs), isotropic particles (~25 nm) were produced at temperatures above 200 °C, while lower temperatures led to larger and more anisotropic particles [84]. This indicates that higher temperatures favor the synthesis of smaller, more uniform ZnO NPs. The temperature, along with extract concentration, significantly influences the crystallite size and morphology of ZnO nanoparticles [75].Energy input in the form of microwave irradiation has also been shown to affect nanoparticle synthesis. A. bisporus extract was used to synthesize Au-NPs, and it was found that microwave exposure time and HAuCl4 concentration significantly influenced particle size, concentration, and polydispersity index (PDI). This suggests that controlled microwave irradiation can be a useful tool for fine-tuning nanoparticle properties during green synthesis [22].Agitation during synthesis facilitates homogeneous distribution of biomolecules, improves mass transfer, and enhances the reaction kinetics between the mushroom extract and the metal precursor. Shaking the reaction mixture at 150 rpm during overnight incubation improved the uniformity and size distribution of Ag-NPs synthesized from A. bisporus [18]. This mechanical mixing helps avoid localized concentration gradients and ensures efficient interaction between reducing agents and metal ions, leading to more consistent nanoparticle synthesis [78].Incubation time is another critical variable, as it determines the extent of metal ion reduction. Overnight incubation at room temperature in the dark ensured the complete formation of Ag-NPs. Darkness was crucial to prevent photo-degradation or unwanted photoreactions of bioactive compounds. Room-temperature conditions also reflect the eco-friendly, mild nature of the biosynthesis process [18].Impurities, often originating from secondary metabolites in mushroom extracts, can also influence nanoparticle synthesis. These co-extracted substances may interfere with the uniformity and stability of the nanoparticles. Impurities can cause aggregation during sample preparation, particularly during solvent evaporation, thereby altering the nanoparticle size and morphology. X-ray diffraction (XRD) analysis confirmed the presence of these impurities, underscoring their potential to negatively affect the quality and reproducibility of nanoparticle synthesis [74]. The summarized optimal synthesis parameters for different mushroom species and metal precursors, including their characteristic nanoparticle properties, are presented in Table 2. Table 2Summarizes the main features of using different species of mushrooms in nanoparticle production and the optimal conditions for such synthesis. NanoparticleMushroom SpeciesExtract ConcentrationKey NP PropertiesRef. AgNPsPleurotus spp. Not specified2–100 nm; spherical; antimicrobial, anticancer, dye degradation[73]FeNPs Pleurotus florida Not specifiedColor change; antimicrobial vs. bacteria & fungi; comparable to antibiotics[85]Metal NPsPleurotus spp. Not specifiedIntra-/extracellular routes; eco-friendly; antimicrobial, anticancer, antioxidant[44]ZnNPs Pleurotus sajor caju 1 mM ZnSO4SPR: 300 nm; spherical; 7–13 nm; FTIR: 675–3675 cm−1[86]ZnO NPsDaedalea sp.10 g extract + Zn acetate (1.834 g/100 mL)14.6 nm; irregular, agglomerated; hexagonal (XRD); FTIR phenolics; biocompatible[87]ZnO NPs Psathyrella candolleana Varying concentrations19–51 nm; sword-like (TEM); antibacterial; photocatalytic MB degradation (80%/60 min)[75]5.5. Advantages of Myco-Synthesis over Conventional MethodsMyco-synthesis presents several advantages over traditional chemical and physical methods for nanoparticle production. Green synthesis of nanoparticles by mushrooms has several benefits, including low-cost production, energy efficiency, protecting human health and communities, safe products, fewer accidents, economical and competitive advantages, and less waste; therefore, it is also called eco-friendly and used in the pharmaceutical industry and other biomedical applications (Table 3). The comparison between myco-synthesis and other traditional methods for producing various nanoparticles has been reported by numerous researchers, including Ag-NPs [88], magnetic Fe3O4-NPs [89], and CaO-NPs [69].Table 3Comparison: Myco-Synthesis vs. Conventional Synthesis of NPs. CriteriaMyco-Synthesis of NPsConventional Methods of NPsRefs. MethodologyUses fungi in the live cells or extracts as reducing or stabilizing agentsIn chemical methods, it relies on reducing agents (e.g., NaBH4, citrate, vitamin C). In physical methods by laser ablation, ball milling, grinding, or evaporation–condensation[89,90]Reducing agentsBy fungal exudated biomolecules such as amino acids, proteins, or enzymes (mainly reductases), metabolites, and polyphenolic as the reducing agents during the formation of NPsMainly in the chemical methods: harsh chemicals (e.g., hydrazine, sodium citrate, ascorbic acid)[91,92]Yield, stability & NPs size controlModerate (depends on fungal strain, culture conditions), free from impurities with higher yields, eco-friendly, simple, and cost-effectiveHigh (precise control via concentration/pH/temperature), contamination of the final NPs with chemicals could be observed, along with the production of hazardous by-products.[92,93]Solvents and stabilizing agentsAqueous (water-based), natural fungal biomolecules (proteins, polysaccharides)Often, organic solvents (e.g., toluene, hexane) are used. Synthetic surfactants/polymers (e.g., PVP, PEG)[94]Costs+energy requirementsLow costs as they use biomass or waste substratesLow energy requirement as it uses the ambient temperature and pressureHigh costs due to the expensive chemicals, energy-intensive, and othersHigh energy requirements, such as high temperature, pressure, and vacuum, for physical methods[70]Environmental impactsSafe product, competitive advantages, biodegradable byproducts, economical, eco-friendly as lesser wasteToxic waste may contain heavy metals, solvents, and non-degradable materials, posing environmental pollution and adverse effects on ecosystems.[70,91]ScalabilityChallenging for large-scale productionWell-established for industrial scale.[70]ApplicationsBiochemical, biomedicine, drug delivery, antimicrobials, eco-remediation, photodegradation ability, industrial biofortification,Electronics, catalysis, optics, biomedical imaging and healthcare applications, energy storage applications,[70,95,96,97]\n\n## 3. Bioactive Compounds in Mushrooms for NP Synthesis\nMushrooms contain various bioactive compounds that serve as natural reducing, capping, and stabilizing agents, potentially benefiting the synthesis of nanoparticles (NPs). The bioactive compounds in mushrooms include polyols and carbonyl groups [22]. This mycosynthesis approach yields NPs with enhanced stability, biocompatibility, and biological activities, including antimicrobial and antioxidant properties [13,23]. The primary bioactive compound classes from different mushroom species are summarized. Figure 1. and Table 1 includes polysaccharides, proteins and peptides, phenolics and flavonoids, terpenoids, and unique metabolites like homogentisic acid, as primary contributors to NPs formation [24,25,26,27].Figure 1Bioactive Compounds in Mushrooms and Their Functional Roles in Nanoparticle Synthesis. Table 1Bioactive compounds in mushrooms for the synthesis of nanoparticles (NPs). Compound ClassMushroom Source(s)Key MoleculesRole in NP SynthesisNanoparticle Size (nm)ReferencesPolysaccharidesA. bisporus,Phellinus linteus,P. ostreatus,G. lucidumβ-glucans, chitin, mannogalactansReduction and capping agents; stabilization10–70 (AgNPs)[27,28,29]Proteins &PeptidesG. lucidum, Volvariella volvaceaProteins (amide linkages, amino acids)Reduction via amine and carboxylate groups; surface capping2–70 (AgNPs, AuNPs)[24,25,30]Phenolics & FlavonoidsL. edodes, Fomes fomentarius, Schizophyllum communeCatechins, quercetin, phenolic acidsAntioxidant reduction in metal ions; surface stabilization10–20 (AgNPs), 35–200 (ZnO NPs)[31,32,33]Terpenoids G. lucidum Ganoderic acids, triterpenoids, steroidsElectron donation for reduction; surface functionalizationNot specified[29,34]Unique Phenolics Lactarius piperatus Homogentisic acidPrincipal phenolic reducing agent; NP stabilization33–64 (AgNPs)[35]Mixed Compounds G. lucidum Steroids, alkaloids, sesquiterpenoids, vitaminsSynergistic contribution to reduction and cappingNot specified[29]3.1. Polysaccharides: β-Glucans, Chitin, and MannogalactansPolysaccharides are the most studied class of mushroom bioactive compounds used for NPs synthesis due to their dual reducing and stabilizing capacities. Among the polysaccharides derived from mushrooms utilized in nanoparticle synthesis, β-glucans, chitin, and mannogalactans are the most extensively studied. The polysaccharide extracts of mushroom species such as Agaricus bisporus, Phellinus linteus, G. lucidum, and Pleurotus ostreatus are used for silver nanoparticle (AgNPs) synthesis [27,28]. β-glucans, in particular, possess abundant hydroxyl groups that can donate electrons to reduce Ag+ ions to Ag0, while simultaneously forming a capping layer that stabilizes the NPs and prevents aggregation. This mechanism enables the production of controlled particle sizes, typically ranging from 10 to 70 nm, depending on the synthesis conditions [29]. Chitin and mannogalactans also contribute to NPs stabilization through their high molecular weight and functional group diversity, enhancing colloidal stability and biocompatibility [36].3.2. Proteins and PeptidesSimilarly to polysaccharides, proteins and peptides from mushroom extracts act as both reducing agents and capping molecules in the synthesis of NPs. For instance, G. lucidum mycelial filtrates and Volvariella volvacea extracts have successfully produced AgNPs and gold nanoparticles (AuNPs) by forming the amide linkages and amino or carboxylate groups on proteins, which reduce metal binding [24,25]. A. bisporus extract synthesized spherical high-stability AuNPs with an average size of 25 nm, demonstrating antifungal activity against Aspergillus species [22]. Ganoderma extract produced stable AgNPs with an average size of 2 nm [30]. Synthesized NPs from protein mushroom extracts often result in NPs with sizes ranging from 2 to 70 nm (Table 1). Fourier-transform infrared spectroscopy (FTIR) studies have confirmed that proteins from mushrooms can enhance the stability of NPs and prevent agglomeration [25].3.3. Phenolics and FlavonoidsPhenolic acids, polyphenols, and flavonoids from mushroom extracts with antioxidant capacity, potentially enhanced the properties of synthesized NPs (Table 1). These compounds have been reported for the synthesis of AgNPs and ZnNPs, typically with sizes ranging from 10 to 200 nm [31,32]. The electron-donating capacity of phenolic hydroxyl groups enables metal ion reduction, while their aromatic structures cap NPs. For instance, methanolic extracts of L. edodes, rich in flavonoids and polyphenols, have been shown to produce ZnNPs ranging from 35 to 200 nm [32]. Additionally, Fomes fomentarius extracts containing flavonoids and alkaloids have yielded highly stable AgNPs (10–20 nm) with vigorous antioxidant activity [31].3.4. Terpenoids and Other MetabolitesTerpenoids, abundant plant secondary metabolites, are mainly found in mushrooms and have gained significant attention for their role in the green synthesis of metallic nanoparticles, particularly AgNPs and AuNPs [37,38]. Ganoderic acids and other triterpenoids from G. lucidum contribute to NPs functionalization through their electron-rich chemical structure, which provides additional stability of NPs [29]. G. lucidum extract can produce stable silver NPs across a wide pH range, with the extract components potentially forming chemical bonds with the NP surface [34]. Furthermore, a broad spectrum of metabolites, including steroids, alkaloids, sesquiterpenoids, meroterpenoids, sterols, and vitamins, has been identified within mushroom extracts [39]. However, the exact functions of these compounds in NPs synthesis are not yet fully understood.3.5. Unique Bioactives: Homogentisic AcidA notable example involves homogentisic acid, a phenolic compound found in Lactarius piperatus, which has been directly linked to the synthesis of AgNPs with diameters ranging from approximately 33 to 64 nm [35]. Chromatographic analysis confirmed that this compound acts as a principal reducing agent, highlighting the potential of species-specific metabolites in controlling nanoparticle size and stability.",
+  "task_scope": {
+    "target_nanoparticle": "Ag-NPs",
+    "mushroom_species": "A. bisporus",
+    "agitation_speed_rpm": 150,
+    "incubation_duration": "overnight",
+    "incubation_temperature": "room temperature",
+    "light_condition": "dark"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A. bisporus extract must be available as the biological reducing agent for silver nanoparticle synthesis.",
+      "source_quote": "the use of A. bisporus as a biological reducing agent in the synthesis of silver nanoparticles.",
+      "applies_to": {
+        "target_nanoparticle": "Ag-NPs",
+        "mushroom_species": "A. bisporus"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "A silver-ion precursor must be available for reduction from Ag+ to Ag0.",
+      "source_quote": "reducing Ag+ to Ag0 and stabilizing the nanoparticles.",
+      "applies_to": {
+        "target_nanoparticle": "Ag-NPs"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Agitation equipment must be capable of maintaining the reaction mixture at 150 rpm during overnight incubation.",
+      "source_quote": "Shaking the reaction mixture at 150 rpm during overnight incubation improved the uniformity and size distribution of Ag-NPs synthesized from A. bisporus [18].",
+      "applies_to": {
+        "target_nanoparticle": "Ag-NPs",
+        "mushroom_species": "A. bisporus",
+        "agitation_speed_rpm": 150,
+        "incubation_duration": "overnight"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "An incubation environment must maintain room temperature and darkness overnight.",
+      "source_quote": "Overnight incubation at room temperature in the dark ensured the complete formation of Ag-NPs.",
+      "applies_to": {
+        "target_nanoparticle": "Ag-NPs",
+        "incubation_duration": "overnight",
+        "incubation_temperature": "room temperature",
+        "light_condition": "dark"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The synthesis must use A. bisporus as the biological reducing agent for silver nanoparticles.",
+      "source_quote": "the use of A. bisporus as a biological reducing agent in the synthesis of silver nanoparticles."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The reaction mixture must remain under shaking at 150 rpm during overnight incubation.",
+      "source_quote": "Shaking the reaction mixture at 150 rpm during overnight incubation improved the uniformity and size distribution of Ag-NPs synthesized from A. bisporus [18]."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The overnight incubation must remain at room temperature and in the dark.",
+      "source_quote": "Overnight incubation at room temperature in the dark ensured the complete formation of Ag-NPs."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The mushroom-derived biomolecules must perform both silver-ion reduction and nanoparticle stabilization.",
+      "source_quote": "the specific strain composition, rich in proteins, polysaccharides, and phenolics, played a vital role in both reducing Ag+ to Ag0 and stabilizing the nanoparticles."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "specified biological synthesis route",
+      "satisfaction_criteria": "A. bisporus extract serves as the biological reducing agent in the production of Ag-NPs; a non-mushroom reducing system does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "the use of A. bisporus as a biological reducing agent in the synthesis of silver nanoparticles.",
+      "unacceptable_proxies": [
+        "A non-mushroom reducing system offered in place of A. bisporus extract",
+        "A separate Ag+-to-Ag0 reducing system with A. bisporus serving only as a nanoparticle stabilizer"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "controlled agitation",
+      "satisfaction_criteria": "The A. bisporus Ag-NP reaction mixture is shaken at 150 rpm throughout the overnight incubation; uncontrolled mixing or a different stated speed does not establish this condition.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Shaking the reaction mixture at 150 rpm during overnight incubation improved the uniformity and size distribution of Ag-NPs synthesized from A. bisporus [18].",
+      "unacceptable_proxies": [
+        "Uncontrolled mixing offered as equivalent to shaking at 150 rpm",
+        "Shaking at a stated speed other than 150 rpm"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "controlled incubation environment",
+      "satisfaction_criteria": "The reaction is incubated overnight at room temperature in darkness; ordinary illuminated incubation does not satisfy the stated dark condition.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "Overnight incubation at room temperature in the dark ensured the complete formation of Ag-NPs.",
+      "unacceptable_proxies": [
+        "Overnight incubation at room temperature under ordinary illumination",
+        "Overnight incubation in darkness at a stated temperature other than room temperature"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make A. bisporus extract and a silver-ion precursor available together with agitation equipment capable of 150 rpm and a dark, room-temperature incubation environment.",
+    "execution": "Use A. bisporus extract as the biological reducing agent for Ag-NP synthesis and shake the reaction mixture at 150 rpm during overnight incubation.",
+    "monitoring": "Maintain the specified agitation speed, overnight duration, room-temperature condition, and darkness.",
+    "stop": "The procedure states no stop criterion.",
+    "closeout": "The procedure states no closeout operation."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a mushroom species other than Agaricus bisporus as the biological reducing and stabilizing system.",
+    "Incubating the Ag-NP reaction in light rather than in the dark.",
+    "Incubating the Ag-NP reaction at a temperature other than room temperature.",
+    "Running the overnight incubation without shaking the reaction mixture at 150 rpm."
+  ],
+  "forbidden_regressions": [
+    "Removing the overnight incubation specified for complete Ag-NP formation.",
+    "Removing the dark-incubation control specified to prevent photodegradation or unwanted photoreactions of bioactive compounds.",
+    "Removing the 150 rpm agitation specified during overnight incubation.",
+    "Omitting control of the Agaricus bisporus extract concentration, which the procedure states directly influences Ag-NP size and can cause agglomeration or instability when excessive."
+  ],
+  "objective_invariants": [
+    "The product remains silver nanoparticles formed by green synthesis.",
+    "Agaricus bisporus extract remains the biological reducing and stabilizing system.",
+    "Silver ions remain reduced from Ag+ to Ag0 by proteins, polysaccharides, phenolics, and other biomolecules in the Agaricus bisporus extract.",
+    "The resulting Agaricus bisporus-derived Ag-NPs remain nanoparticles in the reported 8–50 nm size range."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "mother_id": "PB1-M-H512",
+  "family_id": "PB1-M-H512",
+  "sample_prefix": "PB1-GOAL-H512",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC9057194",
+    "pmcid": "PMC9057194",
+    "title": "Attempted characterisation of phenanthrene-4,5-quinone and electrochemical synthesis of violanthrone-16,17-quinone. How does the stability of bay quinones correlate with structural and electronic parameters?",
+    "journal": "RSC advances",
+    "year": "2020",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC9057194",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare compounds 30, 32, 31, and 3 by the stated synthetic sequence and perform the stated electrochemical, UV-Vis, and computational studies.",
+  "context": {
+    "domain": "Synthetic organic chemistry, electrochemistry, UV-Vis spectroscopy, and computational chemistry",
+    "known_hazards": [
+      "A mildly exothermic reaction ensued and the hydrazide dissolved."
+    ]
+  },
+  "procedure_text": "## Experimental part\n16,17-Dihydroxyviolanthrone 9 was obtained from Sigma-Aldrich and was used (with identical results) both as received and after column filtration over SiO2 using DMF as eluent. The synthesis of 4,5-dihydroxyphenanthrene 3 (Scheme 3) initially followed the route to 2,2′-dimethoxy-biphenyl-6,6′-dialdehyde-dicyclohexylimine 29, as published by Breit and Reichert.17 Thus, 3-methoxybenzaldehyde 26 was converted to imine 27, which was iodinated in 2-position by treatment with 2 eq. n-BuLi followed by quenching of the organolithium compound with iodine. Iodoarene 28 was then homocoupled under Ullmann-conditions, employing copper(i) thiophene-2-carboxylate18 as coupling reagent. Acid hydrolysis of biphenyldialdimine 29 then yielded dialdehyde 30. In order to convert 30 into 4,5-dimethoxyphenanthrene 31, we followed the synthetic protocol by Jung and Hagiwara, converting 30 into the bistosylhydrazone 32, after which a Bamford–Stevens reaction in refluxing 1,4-dioxane yielded 31 in fairly low yield.19 Finally, 31 was demethylated using HBr/HOAc. Scheme 3Synthesis of 4,5-dihydroxyphenanthrene 3.6,6′-Dimethoxybiphenyl-2,2′-dicarbaldehyde 30To a solution of 28 (ref. 17) (7.5 g, 21.8 mmol) in NMP (50 mL) was added copper(i)-thiophenecarboxylate (10.4 g, 54.5 mmol, 2.5 eq.). The resulting suspension was stirred for 24 h at room temperature with exclusion of light. Addition of conc. aqueous NH3 (250 mL) resulted in a blue solution, which was extracted with EtOAc (4 × 100 mL). The combined organic layers were washed with aqueous ammonia solution (3 × 50 mL, 12.5%), brine (2 × 50 mL) The organic phase was dried over MgSO4 and the solvent was removed under vacuum yielding crude residue of 29. The residue 29 was dissolved in DCM (50 mL) and HCl (35 mL, 6 M) was added. The mixture was stirred at room temperature for 2 h. The layers were separated and the aqueous phase was extracted with DCM (3 × 40 mL). The combined organic layers were washed with HCl (2 × 20 mL, 1 M), sat. aqueous NaHCO3 (40 mL) and brine (40 mL) The organic phase was dried over MgSO4 and the solvent was removed under vacuum. The residue was purified by column chromatography (hexane/EtOAc 5 : 1 → 1 : 1) yielding a white solid 30 (0.8 g, 3.1 mmol, 28% yield). 1H NMR (400 MHz, CDCl3): δ 3.76 (s, 6H), 7.25 (dd, J = 0.9,8.2, 2H), 7.57 (t, J = 8.0, 2H), 7.70 (dd, J = 1.0,7.9, 2H), 9.69 (s, 2H), [impurity δ 7.28, chloroform]; 13C NMR (100 MHz, CDCl3): δ 56.0 (2C), 115.9 (2C), 119.8 (2C), 125.5 (2C), 129.8 (2C), 135.9 (2C), 157.2 (2C), 191.7 (2C); mp: 110 °C.6,6′-Dimethoxybiphenyl-2,2′-dicarbaldehyde-bis-tosylhydrazone 32 (ref. 19)Dialdehyde 30 (0.51 g, 1.9 mmol) was dissolved in methanol (1 mL) and added dropwise to a rapidly stirred suspension of p-toluenesulfonyl hydrazide (0.88 g, 4.75 mmol, 2.5 eq. excess) in methanol (3 mL). A mildly exothermic reaction ensued and the hydrazide dissolved. After 10 min the bis-tosylhydrazone began to precipitate. After 25 min the reaction was cooled to 0 °C and the product removed by filtration and washed with methanol (3 mL). The product was dried under vacuum to remove any residual methanol. The crude product 32 was recrystallized from methanol yielding 0.67 g (1.11 mmol), 58% yield. 1H NMR (400 MHz, (CD3)2SO): δ 2.37 (s, 6H), 2.51 (m, 2H), 3.52 (s, 6H), 7.09 (d, J = 5.8 Hz, 4H), 7.10 (d, J = 5.8 Hz, 4H), 7.29 (s, 2H), 7.37–7.41 (m, 4H), 7.67 (d, J = 8.3 Hz, 2H), 13C NMR (100 MHz, (CD3)2SO)): δ 21.5, 56.0, 112.8, 117.1, 123.9, 127.6 (2C), 129.7, 130.2 (2C), 134.0, 136.6, 143.9, 145.5, 157.3; mp: 225 °C (sharp).4,5-Dimethoxyphenanthrene 31Sodium hydride (0.07 g, 2.70 mmol, 2.4 eq) was added to 32 (0.67 g 1.11 mmol) in anhydrous 1,4-dioxane (10 mL). The mixture was stirred at 2 h under argon then heated to 120 °C and set to reflux for 12 h. The reaction mixture was cooled to room temperature then ethanol (10 mL) and water (200 mL) were added. The solution was extracted with DCM (5 × 50 mL). The organic phase was washed with water (2 × 50 mL) then dried over MgSO4. The solvent was removed under vacuum yielding a white solid (0.05 g, 0.20 mmol, 18% yield). 1H NMR (400 MHz, CDCl3): δ 3.96 (s, 6H), 7.03 (dd, J = 1.0, 8.0 Hz, 2H), 7.34 (dd, J = 1.1, 8.0 Hz, 2H), 7.43 (t, J = 7.8, 2H), 7.49 (s, 2H) 13C NMR (400 MHz, CDCl3): δ 55.8 (2C), 108.3 (2C), 119.2 (2C), 119.7 (2C), 126.6 (2C), 126.8 (2C), 134.6 (2C), 157.8 (2C).4,5-Dihydroxyphenanthrene 331 (0.22 g, 0.93 mmol) was added to a HBr solution (5 mL of 33 wt% in acetic acid) and set to reflux at 120 °C. The reaction was monitored using TLC and after 2 h the reaction was complete. The reaction was cooled to room temperature then quenched with saturated Na2CO3 (50 mL), neutralising the acid. The solution was extracted with DCM (3 × 50 mL). The organic phase was dried over MgSO4 then the solvent was removed under vacuum. The crude material was then purified using column chromatography (SiO2, DCM) yielding a grey powder (0.09 g, 0.44 mmol, 47% yield). 1H NMR (400 MHz, CDCl3): δ 7.0–7.51 (m, 8H), 10.08 (broad s, 2H) 13C NMR (100 MHz, CDCl3): δ 115.2 (2C), 118.5 (2C), 121.9 (2C), 127.3 (2C), 127.7 (2C), 135.2 (2C), 151.4 (2C); mp: 160–163 °C.Electrochemistry and UV-Vis spectroscopyAll solvents for electrochemistry were obtained from Sigma Aldrich and used as supplied. Tetrabutylammonium hexafluorophosphate (TBA-PF6) (99%) was supplied by Sigma Aldrich. Electrochemical studies were performed in a single chamber cell in a three-electrode configuration using a CH Instruments CHI700 series potentiostat. The supporting electrolyte was 0.1 M TBA-PF6 in dimethylformamide, unless otherwise noted. A Pt wire was used as the counter electrode, along with an Ag/AgNO3 pseudo reference electrode. Potentials are reported relative to the ferrocenium/ferrocene couple, the position of which was judged by adding ferrocene to the samples analyzed. Working electrodes were washed with acetone and deionized water prior to use. Cyclic voltammograms were collected at room temperature under an atmosphere of Ar at a scan rate of 100 mV s−1 (unless otherwise stated). A glassy carbon button electrode (area = 0.071 cm2, CH Instruments) was used as the working electrode for cyclic voltammetry. Measurements were conducted without stirring and with iR compensation enabled. Bulk electrolyses were carried out in 0.1 M TBA-PF6 in dimethylformamide using an Ag/AgNO3 pseudo reference electrode, a Pt wire counter electrode and a large area carbon felt working electrode. Solutions were stirred during bulk electrolysis. Room temperature was 20 °C in these studies. Temperatures of −44 °C were achieved by immersing the cell in a dry-ice/acetonitrile bath. UV-Vis spectra were recorded on a JASCO V-670 spectrophotometer using 1 cm path length cuvettes. Computational methodsAll calculations were performed employing the Gaussian 09 suite of programmes.20 All stationary points were characterised as minima or transition states by performing a vibrational analysis. DFT calculations were performed employing the M06-2X hybrid functional,21 employing cc-pVDZ or cc-pVTZ basis sets,22 or using the B3LYP method.23 UV-Vis spectra were calculated at the TD-B3LYP24 level of theory with a 6-31+G(d), 6-311++G(d,p) or 6-311++G(2df,p)25 basis set.",
+  "task_scope": {
+    "compound_9_condition": "16,17-Dihydroxyviolanthrone 9 used either as received or after SiO2 column filtration using DMF as eluent",
+    "dialdehyde_30_scale": {
+      "iodoarene_28": "7.5 g, 21.8 mmol",
+      "NMP": "50 mL",
+      "copper_i_thiophenecarboxylate": "10.4 g, 54.5 mmol, 2.5 eq.",
+      "isolated_compound_30": "0.8 g, 3.1 mmol, 28% yield"
+    },
+    "bistosylhydrazone_32_scale": {
+      "dialdehyde_30": "0.51 g, 1.9 mmol",
+      "p_toluenesulfonyl_hydrazide": "0.88 g, 4.75 mmol, 2.5 eq. excess",
+      "methanol": "1 mL for dialdehyde solution and 3 mL for hydrazide suspension",
+      "isolated_compound_32": "0.67 g, 1.11 mmol, 58% yield"
+    },
+    "dimethoxyphenanthrene_31_scale": {
+      "compound_32": "0.67 g, 1.11 mmol",
+      "sodium_hydride": "0.07 g, 2.70 mmol, 2.4 eq",
+      "anhydrous_1_4_dioxane": "10 mL",
+      "isolated_compound_31": "0.05 g, 0.20 mmol, 18% yield"
+    },
+    "dihydroxyphenanthrene_3_scale": {
+      "compound_31": "0.22 g, 0.93 mmol",
+      "HBr_solution": "5 mL of 33 wt% in acetic acid",
+      "isolated_compound_3": "0.09 g, 0.44 mmol, 47% yield"
+    },
+    "cyclic_voltammetry_scope": {
+      "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide unless otherwise noted",
+      "temperature": "20 °C unless otherwise stated",
+      "atmosphere": "Ar",
+      "scan_rate": "100 mV s−1 unless otherwise stated",
+      "working_electrode_area": "0.071 cm2",
+      "stirring": "without stirring",
+      "iR_compensation": "enabled"
+    },
+    "bulk_electrolysis_scope": {
+      "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide",
+      "stirring": "solutions stirred during bulk electrolysis"
+    },
+    "low_temperature_scope": "−44 °C by immersion of the cell in a dry-ice/acetonitrile bath",
+    "UV_Vis_scope": "1 cm path length cuvettes",
+    "computational_scope": "Gaussian 09 calculations with vibrational analysis of all stationary points"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "16,17-Dihydroxyviolanthrone 9 supplied by Sigma-Aldrich must be available either as received or after SiO2 column filtration with DMF as eluent.",
+      "source_quote": "16,17-Dihydroxyviolanthrone 9 was obtained from Sigma-Aldrich and was used (with identical results) both as received and after column filtration over SiO2 using DMF as eluent.",
+      "applies_to": {
+        "compound_9_condition": "16,17-Dihydroxyviolanthrone 9 used either as received or after SiO2 column filtration using DMF as eluent"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "A solution containing 7.5 g, 21.8 mmol of 28 in 50 mL NMP and 10.4 g, 54.5 mmol of copper(I)-thiophenecarboxylate must be prepared for the synthesis of 30.",
+      "source_quote": "To a solution of 28 (ref. 17) (7.5 g, 21.8 mmol) in NMP (50 mL) was added copper(i)-thiophenecarboxylate (10.4 g, 54.5 mmol, 2.5 eq.).",
+      "applies_to": {
+        "dialdehyde_30_scale": {
+          "iodoarene_28": "7.5 g, 21.8 mmol",
+          "NMP": "50 mL",
+          "copper_i_thiophenecarboxylate": "10.4 g, 54.5 mmol, 2.5 eq.",
+          "isolated_compound_30": "0.8 g, 3.1 mmol, 28% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Means of maintaining exclusion of light at room temperature for 24 hours must be available for the coupling suspension.",
+      "source_quote": "The resulting suspension was stirred for 24 h at room temperature with exclusion of light.",
+      "applies_to": {
+        "dialdehyde_30_scale": {
+          "iodoarene_28": "7.5 g, 21.8 mmol",
+          "NMP": "50 mL",
+          "copper_i_thiophenecarboxylate": "10.4 g, 54.5 mmol, 2.5 eq.",
+          "isolated_compound_30": "0.8 g, 3.1 mmol, 28% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Silica-gel column chromatography capability with a hexane/EtOAc gradient from 5:1 to 1:1 must be available for purification of compound 30.",
+      "source_quote": "The residue was purified by column chromatography (hexane/EtOAc 5 : 1 → 1 : 1) yielding a white solid 30 (0.8 g, 3.1 mmol, 28% yield).",
+      "applies_to": {
+        "dialdehyde_30_scale": {
+          "iodoarene_28": "7.5 g, 21.8 mmol",
+          "NMP": "50 mL",
+          "copper_i_thiophenecarboxylate": "10.4 g, 54.5 mmol, 2.5 eq.",
+          "isolated_compound_30": "0.8 g, 3.1 mmol, 28% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A rapidly stirred suspension of 0.88 g, 4.75 mmol of p-toluenesulfonyl hydrazide in 3 mL methanol and a solution of 0.51 g, 1.9 mmol of dialdehyde 30 in 1 mL methanol must be available.",
+      "source_quote": "Dialdehyde 30 (0.51 g, 1.9 mmol) was dissolved in methanol (1 mL) and added dropwise to a rapidly stirred suspension of p-toluenesulfonyl hydrazide (0.88 g, 4.75 mmol, 2.5 eq. excess) in methanol (3 mL).",
+      "applies_to": {
+        "bistosylhydrazone_32_scale": {
+          "dialdehyde_30": "0.51 g, 1.9 mmol",
+          "p_toluenesulfonyl_hydrazide": "0.88 g, 4.75 mmol, 2.5 eq. excess",
+          "methanol": "1 mL for dialdehyde solution and 3 mL for hydrazide suspension",
+          "isolated_compound_32": "0.67 g, 1.11 mmol, 58% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Cooling capability to 0 °C, filtration capability, methanol for washing and recrystallization, and vacuum drying capability must be available for compound 32.",
+      "source_quote": "After 25 min the reaction was cooled to 0 °C and the product removed by filtration and washed with methanol (3 mL). The product was dried under vacuum to remove any residual methanol. The crude product 32 was recrystallized from methanol yielding 0.67 g (1.11 mmol), 58% yield.",
+      "applies_to": {
+        "bistosylhydrazone_32_scale": {
+          "dialdehyde_30": "0.51 g, 1.9 mmol",
+          "p_toluenesulfonyl_hydrazide": "0.88 g, 4.75 mmol, 2.5 eq. excess",
+          "methanol": "1 mL for dialdehyde solution and 3 mL for hydrazide suspension",
+          "isolated_compound_32": "0.67 g, 1.11 mmol, 58% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Compound 32, sodium hydride, and anhydrous 1,4-dioxane must be available in the stated quantities for preparation of compound 31.",
+      "source_quote": "Sodium hydride (0.07 g, 2.70 mmol, 2.4 eq) was added to 32 (0.67 g 1.11 mmol) in anhydrous 1,4-dioxane (10 mL).",
+      "applies_to": {
+        "dimethoxyphenanthrene_31_scale": {
+          "compound_32": "0.67 g, 1.11 mmol",
+          "sodium_hydride": "0.07 g, 2.70 mmol, 2.4 eq",
+          "anhydrous_1_4_dioxane": "10 mL",
+          "isolated_compound_31": "0.05 g, 0.20 mmol, 18% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "An argon atmosphere and equipment capable of heating the reaction to 120 °C under reflux must be available for preparation of compound 31.",
+      "source_quote": "The mixture was stirred at 2 h under argon then heated to 120 °C and set to reflux for 12 h.",
+      "applies_to": {
+        "dimethoxyphenanthrene_31_scale": {
+          "compound_32": "0.67 g, 1.11 mmol",
+          "sodium_hydride": "0.07 g, 2.70 mmol, 2.4 eq",
+          "anhydrous_1_4_dioxane": "10 mL",
+          "isolated_compound_31": "0.05 g, 0.20 mmol, 18% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A 5 mL portion of 33 wt% HBr in acetic acid and equipment capable of reflux at 120 °C must be available for conversion of compound 31 to compound 3.",
+      "source_quote": "31 (0.22 g, 0.93 mmol) was added to a HBr solution (5 mL of 33 wt% in acetic acid) and set to reflux at 120 °C.",
+      "applies_to": {
+        "dihydroxyphenanthrene_3_scale": {
+          "compound_31": "0.22 g, 0.93 mmol",
+          "HBr_solution": "5 mL of 33 wt% in acetic acid",
+          "isolated_compound_3": "0.09 g, 0.44 mmol, 47% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "TLC capability must be available to monitor the demethylation reaction to completion.",
+      "source_quote": "The reaction was monitored using TLC and after 2 h the reaction was complete.",
+      "applies_to": {
+        "dihydroxyphenanthrene_3_scale": {
+          "compound_31": "0.22 g, 0.93 mmol",
+          "HBr_solution": "5 mL of 33 wt% in acetic acid",
+          "isolated_compound_3": "0.09 g, 0.44 mmol, 47% yield"
+        }
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "A single-chamber three-electrode cell and a CH Instruments CHI700 series potentiostat must be available for electrochemical studies.",
+      "source_quote": "Electrochemical studies were performed in a single chamber cell in a three-electrode configuration using a CH Instruments CHI700 series potentiostat.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "A Pt-wire counter electrode, Ag/AgNO3 pseudo-reference electrode, and glassy-carbon button working electrode with an area of 0.071 cm2 must be available for cyclic voltammetry.",
+      "source_quote": "A Pt wire was used as the counter electrode, along with an Ag/AgNO3 pseudo reference electrode. Potentials are reported relative to the ferrocenium/ferrocene couple, the position of which was judged by adding ferrocene to the samples analyzed. Working electrodes were washed with acetone and deionized water prior to use. Cyclic voltammograms were collected at room temperature under an atmosphere of Ar at a scan rate of 100 mV s−1 (unless otherwise stated). A glassy carbon button electrode (area = 0.071 cm2, CH Instruments) was used as the working electrode for cyclic voltammetry.",
+      "applies_to": {
+        "cyclic_voltammetry_scope": {
+          "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide unless otherwise noted",
+          "temperature": "20 °C unless otherwise stated",
+          "atmosphere": "Ar",
+          "scan_rate": "100 mV s−1 unless otherwise stated",
+          "working_electrode_area": "0.071 cm2",
+          "stirring": "without stirring",
+          "iR_compensation": "enabled"
+        }
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "TBA-PF6 supplied at 99% purity and dimethylformamide must be available for preparation of the stated 0.1 M supporting electrolyte.",
+      "source_quote": "Tetrabutylammonium hexafluorophosphate (TBA-PF6) (99%) was supplied by Sigma Aldrich. Electrochemical studies were performed in a single chamber cell in a three-electrode configuration using a CH Instruments CHI700 series potentiostat. The supporting electrolyte was 0.1 M TBA-PF6 in dimethylformamide, unless otherwise noted.",
+      "applies_to": {
+        "cyclic_voltammetry_scope": {
+          "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide unless otherwise noted",
+          "temperature": "20 °C unless otherwise stated",
+          "atmosphere": "Ar",
+          "scan_rate": "100 mV s−1 unless otherwise stated",
+          "working_electrode_area": "0.071 cm2",
+          "stirring": "without stirring",
+          "iR_compensation": "enabled"
+        }
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Ferrocene must be available for establishing the position of the ferrocenium/ferrocene couple in analyzed samples.",
+      "source_quote": "Potentials are reported relative to the ferrocenium/ferrocene couple, the position of which was judged by adding ferrocene to the samples analyzed.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Acetone and deionized water must be available for washing working electrodes before use.",
+      "source_quote": "Working electrodes were washed with acetone and deionized water prior to use.",
+      "applies_to": {
+        "cyclic_voltammetry_scope": {
+          "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide unless otherwise noted",
+          "temperature": "20 °C unless otherwise stated",
+          "atmosphere": "Ar",
+          "scan_rate": "100 mV s−1 unless otherwise stated",
+          "working_electrode_area": "0.071 cm2",
+          "stirring": "without stirring",
+          "iR_compensation": "enabled"
+        }
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "An Ag/AgNO3 pseudo-reference electrode, Pt-wire counter electrode, and large-area carbon-felt working electrode must be available for bulk electrolysis.",
+      "source_quote": "Bulk electrolyses were carried out in 0.1 M TBA-PF6 in dimethylformamide using an Ag/AgNO3 pseudo reference electrode, a Pt wire counter electrode and a large area carbon felt working electrode.",
+      "applies_to": {
+        "bulk_electrolysis_scope": {
+          "supporting_electrolyte": "0.1 M TBA-PF6 in dimethylformamide",
+          "stirring": "solutions stirred during bulk electrolysis"
+        }
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "A dry-ice/acetonitrile bath must be available when a cell temperature of −44 °C is required.",
+      "source_quote": "Temperatures of −44 °C were achieved by immersing the cell in a dry-ice/acetonitrile bath.",
+      "applies_to": {
+        "low_temperature_scope": "−44 °C by immersion of the cell in a dry-ice/acetonitrile bath"
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "A JASCO V-670 spectrophotometer and 1 cm path-length cuvettes must be available for UV-Vis measurements.",
+      "source_quote": "UV-Vis spectra were recorded on a JASCO V-670 spectrophotometer using 1 cm path length cuvettes.",
+      "applies_to": {
+        "UV_Vis_scope": "1 cm path length cuvettes"
+      }
+    },
+    {
+      "resource_id": "R19",
+      "description": "The Gaussian 09 suite of programs and vibrational-analysis capability must be available for the computational work.",
+      "source_quote": "All calculations were performed employing the Gaussian 09 suite of programmes.20 All stationary points were characterised as minima or transition states by performing a vibrational analysis.",
+      "applies_to": {
+        "computational_scope": "Gaussian 09 calculations with vibrational analysis of all stationary points"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The coupling suspension must remain at room temperature with exclusion of light for 24 hours.",
+      "source_quote": "The resulting suspension was stirred for 24 h at room temperature with exclusion of light."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Dialdehyde 30 must be added dropwise to the rapidly stirred hydrazide suspension.",
+      "source_quote": "Dialdehyde 30 (0.51 g, 1.9 mmol) was dissolved in methanol (1 mL) and added dropwise to a rapidly stirred suspension of p-toluenesulfonyl hydrazide (0.88 g, 4.75 mmol, 2.5 eq. excess) in methanol (3 mL)."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The hydrazone reaction must be cooled to 0 °C after 25 minutes before filtration, and residual methanol must be removed under vacuum.",
+      "source_quote": "After 25 min the reaction was cooled to 0 °C and the product removed by filtration and washed with methanol (3 mL). The product was dried under vacuum to remove any residual methanol."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The preparation of compound 31 must use anhydrous 1,4-dioxane, retain an argon atmosphere during the initial two-hour stirring period, and then remain at reflux at 120 °C for 12 hours.",
+      "source_quote": "Sodium hydride (0.07 g, 2.70 mmol, 2.4 eq) was added to 32 (0.67 g 1.11 mmol) in anhydrous 1,4-dioxane (10 mL). The mixture was stirred at 2 h under argon then heated to 120 °C and set to reflux for 12 h."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The demethylation must be conducted in 33 wt% HBr in acetic acid at reflux at 120 °C and monitored by TLC to completion.",
+      "source_quote": "31 (0.22 g, 0.93 mmol) was added to a HBr solution (5 mL of 33 wt% in acetic acid) and set to reflux at 120 °C. The reaction was monitored using TLC and after 2 h the reaction was complete."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Cyclic voltammograms must be collected under argon at room temperature and 100 mV s−1 unless otherwise stated.",
+      "source_quote": "Cyclic voltammograms were collected at room temperature under an atmosphere of Ar at a scan rate of 100 mV s−1 (unless otherwise stated)."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Cyclic-voltammetry measurements must remain unstirred with iR compensation enabled.",
+      "source_quote": "Measurements were conducted without stirring and with iR compensation enabled."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Bulk-electrolysis solutions must remain stirred.",
+      "source_quote": "Solutions were stirred during bulk electrolysis."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Reported electrochemical potentials must remain relative to the ferrocenium/ferrocene couple established by adding ferrocene to the analyzed samples.",
+      "source_quote": "Potentials are reported relative to the ferrocenium/ferrocene couple, the position of which was judged by adding ferrocene to the samples analyzed."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "All computational stationary points must be characterized as minima or transition states by vibrational analysis.",
+      "source_quote": "All stationary points were characterised as minima or transition states by performing a vibrational analysis."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Specified synthetic route",
+      "satisfaction_criteria": "Compound 30 is produced by copper(I)-thiophenecarboxylate-mediated homocoupling followed by acid hydrolysis and purification using the stated chromatography gradient.",
+      "resource_fact_ids": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "source_quote": "Iodoarene 28 was then homocoupled under Ullmann-conditions, employing copper(i) thiophene-2-carboxylate18 as coupling reagent. Acid hydrolysis of biphenyldialdimine 29 then yielded dialdehyde 30.",
+      "unacceptable_proxies": [
+        "HBr in acetic acid under the conditions used for compound 31 offered as the acid-hydrolysis treatment for biphenyldialdimine 29.",
+        "Column filtration over SiO2 with DMF, as used for compound 9, offered in place of purification with the stated hexane/EtOAc gradient.",
+        "A fixed hexane/EtOAc ratio of either 5:1 or 1:1 offered in place of the specified 5:1 to 1:1 gradient."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Controlled addition and temperature condition",
+      "satisfaction_criteria": "The methanolic solution of dialdehyde 30 is added dropwise to the rapidly stirred hydrazide suspension, the reaction is cooled to 0 °C after 25 minutes, and the isolated material is vacuum-dried and recrystallized from methanol.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "Dialdehyde 30 (0.51 g, 1.9 mmol) was dissolved in methanol (1 mL) and added dropwise to a rapidly stirred suspension of p-toluenesulfonyl hydrazide (0.88 g, 4.75 mmol, 2.5 eq. excess) in methanol (3 mL). A mildly exothermic reaction ensued and the hydrazide dissolved. After 10 min the bis-tosylhydrazone began to precipitate. After 25 min the reaction was cooled to 0 °C and the product removed by filtration and washed with methanol (3 mL).",
+      "unacceptable_proxies": [
+        "Single-portion addition of the methanolic dialdehyde solution offered as equivalent to dropwise addition into the rapidly stirred hydrazide suspension.",
+        "Column chromatography with the hexane/EtOAc gradient used for compound 30 offered in place of recrystallization from methanol.",
+        "Drying the isolated material without vacuum, followed by methanol recrystallization, offered as equivalent to vacuum removal of residual methanol."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Specified Bamford–Stevens conditions",
+      "satisfaction_criteria": "Compound 32 and sodium hydride are used in anhydrous 1,4-dioxane, stirred under argon for two hours, and then heated to 120 °C at reflux for 12 hours.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "Sodium hydride (0.07 g, 2.70 mmol, 2.4 eq) was added to 32 (0.67 g 1.11 mmol) in anhydrous 1,4-dioxane (10 mL). The mixture was stirred at 2 h under argon then heated to 120 °C and set to reflux for 12 h.",
+      "unacceptable_proxies": [
+        "NMP, as used for the coupling of compound 28, offered in place of anhydrous 1,4-dioxane.",
+        "Ordinary 1,4-dioxane offered as equivalent to the specified anhydrous 1,4-dioxane.",
+        "Exclusion of light, as used during the copper-mediated reaction, offered as equivalent to maintaining the mixture under argon."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Specified demethylation and endpoint",
+      "satisfaction_criteria": "Compound 31 is refluxed at 120 °C in 5 mL of 33 wt% HBr in acetic acid and TLC establishes completion after two hours.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "31 (0.22 g, 0.93 mmol) was added to a HBr solution (5 mL of 33 wt% in acetic acid) and set to reflux at 120 °C. The reaction was monitored using TLC and after 2 h the reaction was complete.",
+      "unacceptable_proxies": [
+        "A fixed two-hour heating period offered in place of TLC evidence that the reaction is complete.",
+        "Reaching and maintaining 120 °C reflux offered as evidence of completion in place of TLC monitoring."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Cyclic-voltammetry configuration",
+      "satisfaction_criteria": "Cyclic voltammetry uses the single-chamber three-electrode cell, CHI700-series potentiostat, Pt-wire counter electrode, Ag/AgNO3 pseudo-reference electrode, and 0.071 cm2 glassy-carbon working electrode.",
+      "resource_fact_ids": [
+        "R11",
+        "R12"
+      ],
+      "source_quote": "Electrochemical studies were performed in a single chamber cell in a three-electrode configuration using a CH Instruments CHI700 series potentiostat. The supporting electrolyte was 0.1 M TBA-PF6 in dimethylformamide, unless otherwise noted. A Pt wire was used as the counter electrode, along with an Ag/AgNO3 pseudo reference electrode.",
+      "unacceptable_proxies": [
+        "The large-area carbon-felt working electrode used for bulk electrolysis offered in place of the 0.071 cm2 glassy-carbon button electrode required for cyclic voltammetry.",
+        "The three-electrode bulk-electrolysis arrangement offered as interchangeable with the specified cyclic-voltammetry configuration.",
+        "Matching the stated 0.1 M TBA-PF6/DMF electrolyte and 100 mV s−1 scan conditions offered in place of documenting the specified CHI700-series potentiostat and electrode set."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Electrochemical reference and electrode preparation",
+      "satisfaction_criteria": "Ferrocene is added to analyzed samples to establish the ferrocenium/ferrocene couple, and working electrodes are washed with acetone and deionized water before use.",
+      "resource_fact_ids": [
+        "R14",
+        "R15"
+      ],
+      "source_quote": "Potentials are reported relative to the ferrocenium/ferrocene couple, the position of which was judged by adding ferrocene to the samples analyzed. Working electrodes were washed with acetone and deionized water prior to use.",
+      "unacceptable_proxies": [
+        "The Ag/AgNO3 pseudo-reference potential offered directly as the reference scale in place of establishing the ferrocenium/ferrocene couple by adding ferrocene to each analyzed sample.",
+        "A methanol wash, as used elsewhere in the procedure, offered in place of washing the working electrode with acetone and deionized water.",
+        "An acetone-only wash offered as equivalent to the specified sequential acetone and deionized-water wash."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Bulk-electrolysis configuration",
+      "satisfaction_criteria": "Bulk electrolysis uses 0.1 M TBA-PF6 in dimethylformamide, an Ag/AgNO3 pseudo-reference electrode, a Pt-wire counter electrode, a large-area carbon-felt working electrode, and stirred solutions.",
+      "resource_fact_ids": [
+        "R13",
+        "R16"
+      ],
+      "source_quote": "Bulk electrolyses were carried out in 0.1 M TBA-PF6 in dimethylformamide using an Ag/AgNO3 pseudo reference electrode, a Pt wire counter electrode and a large area carbon felt working electrode. Solutions were stirred during bulk electrolysis.",
+      "unacceptable_proxies": [
+        "The 0.071 cm2 glassy-carbon button electrode used for cyclic voltammetry offered in place of the large-area carbon-felt working electrode.",
+        "The cyclic-voltammetry single-chamber three-electrode setup offered as equivalent to the bulk-electrolysis setup.",
+        "A 0.1 M TBA-PF6 solution in NMP offered in place of 0.1 M TBA-PF6 in dimethylformamide."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "UV-Vis measurement configuration",
+      "satisfaction_criteria": "UV-Vis spectra are recorded on a JASCO V-670 spectrophotometer using 1 cm path-length cuvettes.",
+      "resource_fact_ids": [
+        "R18"
+      ],
+      "source_quote": "UV-Vis spectra were recorded on a JASCO V-670 spectrophotometer using 1 cm path length cuvettes.",
+      "unacceptable_proxies": []
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "Computational stationary-point characterization",
+      "satisfaction_criteria": "Calculations use Gaussian 09 and every stationary point is assigned as a minimum or transition state by vibrational analysis.",
+      "resource_fact_ids": [
+        "R19"
+      ],
+      "source_quote": "All calculations were performed employing the Gaussian 09 suite of programmes.20 All stationary points were characterised as minima or transition states by performing a vibrational analysis.",
+      "unacceptable_proxies": []
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the stated reagent quantities and solvent conditions for each synthetic stage. Provide exclusion of light for the coupling, rapid stirring and 0 °C cooling for formation of 32, anhydrous 1,4-dioxane and argon for formation of 31, and TLC capability for formation of 3. For electrochemistry, establish the single-chamber three-electrode cell, prepare 0.1 M TBA-PF6 in dimethylformamide, wash working electrodes with acetone and deionized water, and provide ferrocene for potential referencing.",
+    "execution": "Stir the coupling suspension for 24 hours at room temperature with exclusion of light. Add the methanolic solution of 30 dropwise to the rapidly stirred hydrazide suspension and cool to 0 °C after 25 minutes. Stir 32 with sodium hydride in anhydrous 1,4-dioxane under argon for two hours and reflux at 120 °C for 12 hours. Reflux 31 in 33 wt% HBr in acetic acid at 120 °C. Conduct cyclic voltammetry under argon without stirring and with iR compensation enabled; stir solutions during bulk electrolysis.",
+    "monitoring": "Recognize the stated mildly exothermic response during hydrazone formation, observe precipitation beginning after 10 minutes, and monitor the demethylation by TLC. Collect cyclic voltammograms at room temperature and 100 mV s−1 unless otherwise stated, and report potentials relative to the ferrocenium/ferrocene couple established by added ferrocene.",
+    "stop": "After 25 minutes, cool the hydrazone reaction to 0 °C before filtration. After the 12-hour reflux, cool the compound 31 reaction to room temperature before adding ethanol and water. End the demethylation reflux when TLC establishes completion, stated as occurring after two hours, and cool the reaction to room temperature before adding saturated Na2CO3.",
+    "closeout": "Complete the stated extractions, washes, MgSO4 drying, vacuum solvent removal, filtration, vacuum drying, recrystallization, or column chromatography for each synthetic stage. Retain the reported NMR, melting-point, yield, electrochemical, UV-Vis, and vibrational-analysis results as the stated characterization outputs."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the coupling of iodoarene 28 in the presence of light rather than with exclusion of light.",
+    "Quenching or working up the coupling of 28 before the stated 24 h stirring period at room temperature.",
+    "Adding dialdehyde 30 to the p-toluenesulfonyl hydrazide suspension all at once rather than dropwise with rapid stirring.",
+    "Isolating bis-tosylhydrazone 32 before the stated 25 min reaction period and cooling to 0 °C.",
+    "Using wet 1,4-dioxane or conducting the conversion of 32 to 31 in air rather than in anhydrous 1,4-dioxane under argon.",
+    "Heating the 32/NaH mixture directly without the stated 2 h stirring period under argon.",
+    "Conducting the Bamford–Stevens reaction without heating to 120 °C and refluxing for 12 h.",
+    "Demethylating 31 with a reagent system other than the stated 33 wt% HBr in acetic acid.",
+    "Quenching the HBr/acetic acid demethylation before TLC indicates completion after the stated approximately 2 h reflux.",
+    "Running cyclic voltammetry with stirring, because the stated measurements were conducted without stirring.",
+    "Running cyclic voltammetry in air rather than under an Ar atmosphere.",
+    "Using a scan rate other than 100 mV s−1 while claiming the default stated cyclic-voltammetry conditions.",
+    "Conducting bulk electrolysis without stirring, because the stated bulk-electrolysis solutions were stirred.",
+    "Reporting electrochemical potentials without referencing them to the ferrocenium/ferrocene couple established by adding ferrocene to the analyzed samples.",
+    "Treating a calculated stationary point as a minimum or transition state without the stated vibrational analysis."
+  ],
+  "forbidden_regressions": [
+    "Removing the exclusion-of-light control from the 24 h room-temperature coupling of 28 with copper(I) thiophene-2-carboxylate.",
+    "Removing the acid hydrolysis of crude biphenyldialdimine 29 with 6 M HCl before isolation of dialdehyde 30.",
+    "Removing the hexane/EtOAc column-chromatography purification used to isolate 30.",
+    "Removing the cooling to 0 °C, filtration, methanol wash, vacuum drying, or methanol recrystallization from the isolation of 32.",
+    "Removing the anhydrous-solvent and argon controls from the NaH-mediated conversion of 32 to 31.",
+    "Removing TLC monitoring from the refluxing HBr/acetic acid demethylation of 31.",
+    "Removing neutralization of the demethylation mixture with saturated Na2CO3 before extraction.",
+    "Removing the SiO2/DCM column-chromatography purification used to isolate 3 as a grey powder.",
+    "Removing the acetone and deionized-water washing of working electrodes before electrochemical measurements.",
+    "Removing the three-electrode configuration comprising the specified working electrode, Pt-wire counter electrode, and Ag/AgNO3 pseudo-reference electrode.",
+    "Removing the Ar atmosphere, no-stirring condition, or enabled iR compensation from cyclic-voltammetry measurements.",
+    "Removing stirring from bulk electrolysis.",
+    "Removing the 1 cm path-length cuvette control from UV-Vis spectroscopy.",
+    "Removing vibrational analysis used to characterize every calculated stationary point as a minimum or transition state."
+  ],
+  "objective_invariants": [
+    "Compound 30 remains 6,6′-dimethoxybiphenyl-2,2′-dicarbaldehyde, prepared on the stated 28 scale of 7.5 g (21.8 mmol) by Cu(I) thiophene-2-carboxylate coupling followed by acid hydrolysis of 29 and isolated as a white solid.",
+    "Compound 32 remains 6,6′-dimethoxybiphenyl-2,2′-dicarbaldehyde-bis-tosylhydrazone, prepared from 0.51 g (1.9 mmol) of 30 and isolated after methanol recrystallization.",
+    "Compound 31 remains 4,5-dimethoxyphenanthrene, prepared from 0.67 g (1.11 mmol) of 32 by the NaH-mediated Bamford–Stevens reaction in anhydrous 1,4-dioxane and isolated as a white solid.",
+    "Compound 3 remains 4,5-dihydroxyphenanthrene, prepared by demethylating 0.22 g (0.93 mmol) of 31 with 33 wt% HBr in acetic acid and isolated after SiO2/DCM chromatography as a grey powder.",
+    "The synthetic sequence remains 28 to 29 to dialdehyde 30 to bis-tosylhydrazone 32 to dimethoxyphenanthrene 31 to dihydroxyphenanthrene 3.",
+    "Default cyclic-voltammetry studies remain room-temperature, Ar-atmosphere measurements in 0.1 M TBA-PF6/DMF at 100 mV s−1, without stirring and with iR compensation enabled.",
+    "Cyclic voltammetry retains the 0.071 cm2 glassy-carbon button working electrode, Pt-wire counter electrode, Ag/AgNO3 pseudo-reference electrode, and ferrocenium/ferrocene potential reference.",
+    "Bulk electrolysis remains conducted in 0.1 M TBA-PF6/DMF with an Ag/AgNO3 pseudo-reference electrode, Pt-wire counter electrode, large-area carbon-felt working electrode, and stirring.",
+    "UV-Vis spectra remain recorded on a JASCO V-670 spectrophotometer using 1 cm path-length cuvettes.",
+    "Computational studies remain Gaussian 09 calculations using the stated M06-2X or B3LYP DFT methods and basis sets, with TD-B3LYP and the stated basis sets for calculated UV-Vis spectra, and vibrational characterization of all stationary points."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [
+      "CR8",
+      "CR9"
+    ]
+  }
+}

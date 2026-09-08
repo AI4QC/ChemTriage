@@ -1,0 +1,458 @@
+{
+  "mother_id": "PB1-M-H516",
+  "family_id": "PB1-M-H516",
+  "sample_prefix": "PB1-GOAL-H516",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13204383",
+    "pmcid": "PMC13204383",
+    "title": "Rapid Eukaryotic Impedimetric Biosensing of Naproxen and Isoniazid: A Proof-of-Concept for Acute Toxicity Monitoring.",
+    "journal": "Biosensors",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13204383",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the described electrochemical impedance, growth-curve, and methylene-blue viability measurements of Saccharomyces cerevisiae responses to naproxen and isoniazid.",
+  "context": {
+    "domain": "Electrochemical biosensing and yeast toxicity assessment",
+    "known_hazards": [
+      "Thus, the two methods provide complementary data; EIS offers a rapid diagnostic signal of acute toxicity, while OD600 measurements provide biological validation of the severity and persistence of that toxic effect.",
+      "The 180-s EIS measurement, following a brief 10 min stabilization (OCP measurement), allows for a total “sample-to-signal” time of less than 15 min, making it suitable for early-warning systems in industrial runoff."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. MaterialsBoth the design and configuration of the electrochemical cell were previously tested and optimized by Štukovnik et al. [42]. The biosensor consisted of an electrochemical cell with three identical steel electrodes in a previously optimized RCW side-by-side configuration. The three-electrode electrochemical cell consisted of a working electrode (WE) with Saccharomyces cerevisiae cells as the biorecognition element on its surface, a counter electrode (CE), and a reference electrode (RE). The biosensor is designed to measure the relative difference between the electrode covered with a biological layer (WE) and the one that is not (RE), while CE provides the current flow. The electrodes measuring 20 mm × 5 mm were made from 0.050 mm thick type 316 stainless steel (M-Tech®F, manufacturer Georg Martin GmbH, Dietzenbach, Germany). 8.72 g (wet weight) of yeast cells, Saccharomyces cerevisiae (commercial fresh yeast (Fala fresh yeast, Lesaffre, Ljubljana, Slovenia)), were mixed with 2 mL of 0.9% NaCl to prepare a viscous mixture. A biorecognition element was applied to a 5 mm × 5 mm area on the WE. The fixation side of the electrodes was insulated using vinyl tape, and the system was sealed with glass. Chemicals isoniazid (C6H7N3O, Sigma-Aldrich, (St. Louis, MO, USA) ≥99%, CAS: 54-85-3, M = 137.14 g/mol) and naproxen (CH3OC10H6CH(CH3)CO2H, Sigma-Aldrich, CAS: 22204-53-1, M = 230.26 g/mol) were used to prepare solutions of varying concentrations and served as analytes. A 0.9% NaCl solution (saline) was prepared using Sigma-Aldrich NaCl (≥99.0%, CAS:7647-14-5, M = 58.44 g/mol) and MilliQ water (Merck KGaa, Darmstadt, Germany). A positive control, 10 mM H2O2 (CAS: 7722-84-1, 34.01g/mol was prepared in 0.9% NaCl. A saline solution was then applied to measure blanks and prepare analyte solutions. The 2.5 mM, 5 mM, 7.5 mM, 10 mM, and 20 mM solutions of naproxen (Sigma-Aldrich, CAS: 22204-53-1, M = 230.26 g/mol) and 10 mM, 25 mM, 50 mM, 75 mM, and 100 mM solutions of isoniazid (Sigma-Aldrich, ≥99%, CAS: 54-85-3, M = 137.14 g/mol) were prepared for the measurements. A schematic representation of the biosensor is shown in the Supplementary Materials as Figure S1. The MultiPalmSens4 potentiostat, used to perform EIS measurements of naproxen and isoniazid solutions, was controlled by the program PSTrace for data collection and interpretation. For measuring OD600, a sterile YPD culture medium (Yeast Extract Peptone Dextrose) was prepared, consisting of 5 g Meat peptone (Sigma-Aldrich, CAS: 91079-38-8), 3 g Yeast extract (Sigma-Aldrich, CAS: 8013-01-2), 3 g Malt extract (Sigma-Aldrich, CAS: 8002-48-0), 10 g D(+) glucose (Sigma-Aldrich, CAS: 50-99-7) and 1000 mL MilliQ water, which was then processed in an autoclave for 20 min at 121 °C and 1 bar. The Synergy H1 microplate reader (BioTek Instruments, Inc., Winooski, VT, USA) was utilized to monitor OD600 changes over time, along with BioTek Gen5 for data collection and interpretation.2.2. MethodsWhen evaluating the correlation between short-term impedimetric signals and long-term growth inhibition, it is essential to account for the nature of cellular stress. The 10 min EIS exposure in saline serves as a rapid probe of immediate membrane integrity and cell adhesion to the electrode. These initial biophysical changes are early indicators of toxicity. By contrast, the 32 h growth curve analysis in YPD demonstrates that the physiological stress detected during the initial minutes of exposure has a lasting impact on the yeast’s ability to recover and proliferate (Table 1). The extended lag phases and lower maximum cell densities observed in the growth curves confirm that the immediate impedance drop is not a transient fluctuation but a reliable predictor of long-term biological inhibition. Thus, the two methods provide complementary data; EIS offers a rapid diagnostic signal of acute toxicity, while OD600 measurements provide biological validation of the severity and persistence of that toxic effect. While methylene blue viability staining directly visualized activity at 10 min of exposure, the same time as in EIS measurements (Figure 1). Figure 1Workflow diagram for measurements of pharmaceutical exposure to Saccharomyces cerevisiae.2.2.1. Electrochemical MeasurementsThe procedure for measuring was analogous to that described by Štukovnik et al. [33]. The electrochemical cell, with Saccharomyces cerevisiae as the biorecognition component (Figure 2), was connected to a MultiPalmSens4 potentiostat. Measurements were conducted at the open-circuit potential (OCP), which was monitored for 10 min prior to each session to ensure system equilibrium. The stabilized potential obtained during this time period was subsequently applied as the bias condition for all further Electrochemical Impedance Spectroscopy (EIS) measurements. To maintain experimental consistency, the same sensor was used sequentially for measurements across all analyte concentrations. Each EIS measurement lasted 180 s; this relatively short duration ensured that the biorecognition layer’s stability was not compromised during sensing. Carryover between concentrations was prevented by sequentially injecting increasing concentrations into the established electrochemical cell. The Equivalent Electric Circuit (EEC), depicted in the full electrochemical setup schematic (Figure 3) was applied to model the electrolyte resistance, the yeast adhesion layer, and the electrode surface processes. The fitting procedure and validation were performed transparently using the PSTrace 5.8 software environment, which employed its built-in fitting algorithms to correlate the impedimetric response with the physiological state of Saccharomyces cerevisiae cells. 1 mL of 0.9% NaCl was injected into the system, and the EIS of the blank was measured after 10 min. Following this, 1 mL of naproxen or isoniazid at a specific concentration was injected into the system, and EIS measurements were repeated for each concentration, with a 10 min waiting period after the addition of the pharmacological compound. The EIS technique was applied to obtain information regarding the adhesive layer of Saccharomyces cerevisiae yeast cells on the stainless steel surface of the WE, by tracking the system’s response to a low amplitude sinusoidal signal in a frequency range from 10 kHz to 100 mHz with a current range from 100 pA to 10 mA, 10 points per decade, and a potential amplitude of 40 mV. Each EIS measurement was repeated 3 times, and Nyquist and Bode diagrams were interpreted for each naproxen and isoniazid concentration. The 180-s EIS measurement, following a brief 10 min stabilization (OCP measurement), allows for a total “sample-to-signal” time of less than 15 min, making it suitable for early-warning systems in industrial runoff. Figure 2The biosensor, with an electrochemical cell in an RCW side-by-side configuration, where the analytes are Naproxen and Isoniazid, and the bioreceptor is a layer of Saccharomyces cerevisiae cells. Figure 3Equivalent electrical circuit (EEC).2.2.2. Growth Curve AnalysisGrowth curve analysis was performed through OD600 measurements. The yeast suspension was diluted to an initial OD600 of 0.1 before being added to the microplate. For the negative control, 150 μL of Saccharomyces cerevisiae cells in YPD medium, along with 50 μL of 0.9% NaCl, was measured. Changes in optical density over time were monitored for three low, medium, and high concentrations of naproxen (2.5, 5, and 10 mM), as well as isoniazid (10, 25, and 50 mM). The highest concentrations used in EIS (20 mM naproxen and 100 mM isoniazid) resulted in such severe inhibition that they were not applied in growth curve modeling, since they became less informative. These solutions were mixed with 150 μL of Saccharomyces cerevisiae cells in YPD medium and 50 μL of analytes at four times the desired concentrations to achieve the specified final concentrations. The OD600 of each well was measured over 32 h at 25 °C, with 30 min intervals, using constant orbital mixing at 200 rpm to ensure homogenization and prevent sedimentation.2.2.3. Methylene Blue Viability StainingCell viability determination is the most commonly applied method for assessing the effects of various stressors in toxicity research [27]. A yeast cell suspension was prepared using compressed fresh yeast Fala by dissolving 1 g of the biomass in 10 mL of 0.9% NaCl to form an initial stock. Because the initial stock was highly concentrated, it was homogenized by vortexing at 3000 rpm and subsequently diluted 1:10 to achieve a cell density suitable for counting. Viability was assessed using the methylene blue exclusion method, for which a 0.1% w/v methylene blue solution was prepared by dissolving 0.1 g of methylene blue in 100 mL of distilled water. Cells were treated with various concentrations of naproxen and isoniazid for 10 min before analysis. Equal volumes of the diluted yeast suspension and the methylene blue solution were mixed (1:1) and incubated for 3 to 5 min. The incubation time was strictly monitored to avoid false positives due to exposure exceeding 10 min. The stained samples were examined under an optical microscope at 400× magnification. Colorless cells were classified as viable, and blue cells were classified as non-viable.2.2.4. Statistical AnalysisFollowing EIS measurements, which were performed three times (n = 3) for each concentration of naproxen and isoniazid (with 0.9% NaCl as the blank solution), the mean value (MV), standard deviation (SD), and accuracy of each measurement were calculated. Calibration curves were fitted for both naproxen and isoniazid, and the 3.3-Sigma criteria were used to determine the LOD for each compound. The accuracy values presented in Table 2 and Table 3 represent the signal precision for each analyte. This was calculated by expressing the standard deviation as a percentage of the mean (coefficient of variation) and subtracting that percentage from 100%. The calibration curves for both naproxen and isoniazid were constructed by plotting the logarithm of the mean absolute impedance (|Z|) against the logarithm of the analyte concentration. The specific response variable was obtained from the system’s Bode plots at a low frequency of 10−0.9 Hz. This frequency was selected because it allows for a clear differentiation of impedance changes associated with the yeast adhesion layer and subsequent desorption from the electrode surface. For each analyte concentration, three separate EIS measurements were performed to calculate the mean absolute impedance and the corresponding standard deviation, ensuring the reliability and accuracy of the resulting linear models. Table 2Parameters for naproxen measurements. C [mmol/L]logC [mmol/L]Mean log|Z| [kOhm/cm2]SD [kOhm/cm2]Accuracy [%]0/115.1397.33793.6282.50.4089.3656.54692.67550.7068.1695.81491.4717.50.8855.6323.75893.245101.0047.3033.02193.614201.3040.3372.30494.288Table 3Parameters for isoniazid measurements. C [mmol/L]logC [mmol/L]Mean log|Z| [kOhm/cm2]SD [kOhm/cm2]Accuracy [%]0/116.0454.25396.335101.0078.1045.89291.940251.4044.1054.37190.090501.7037.9253.57390.579751.8832.6132.60892.0031002.0030.5611.46495.210",
+  "task_scope": {
+    "EIS_naproxen_concentrations_mM": [
+      2.5,
+      5,
+      7.5,
+      10,
+      20
+    ],
+    "EIS_isoniazid_concentrations_mM": [
+      10,
+      25,
+      50,
+      75,
+      100
+    ],
+    "EIS_blank": "0.9% NaCl",
+    "EIS_repetitions_per_concentration": 3,
+    "growth_curve_naproxen_concentrations_mM": [
+      2.5,
+      5,
+      10
+    ],
+    "growth_curve_isoniazid_concentrations_mM": [
+      10,
+      25,
+      50
+    ],
+    "growth_curve_duration_h": 32,
+    "growth_curve_temperature_C": 25,
+    "growth_curve_interval_min": 30,
+    "growth_curve_mixing_rpm": 200,
+    "viability_exposure_min": 10,
+    "viability_microscope_magnification": "400×"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A three-electrode electrochemical cell in the previously optimized RCW side-by-side configuration shall be available, with a Saccharomyces cerevisiae-covered working electrode, a counter electrode, and a reference electrode.",
+      "source_quote": "The biosensor consisted of an electrochemical cell with three identical steel electrodes in a previously optimized RCW side-by-side configuration. The three-electrode electrochemical cell consisted of a working electrode (WE) with Saccharomyces cerevisiae cells as the biorecognition element on its surface, a counter electrode (CE), and a reference electrode (RE).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "The cell shall contain three 20 mm × 5 mm electrodes made from 0.050 mm thick type 316 stainless steel.",
+      "source_quote": "The electrodes measuring 20 mm × 5 mm were made from 0.050 mm thick type 316 stainless steel",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "A working-electrode biorecognition mixture shall be prepared from 8.72 g wet-weight Saccharomyces cerevisiae cells and 2 mL of 0.9% NaCl and applied over a 5 mm × 5 mm area.",
+      "source_quote": "8.72 g (wet weight) of yeast cells, Saccharomyces cerevisiae (commercial fresh yeast (Fala fresh yeast, Lesaffre, Ljubljana, Slovenia)), were mixed with 2 mL of 0.9% NaCl to prepare a viscous mixture. A biorecognition element was applied to a 5 mm × 5 mm area on the WE.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "The electrode fixation side shall be insulated with vinyl tape, and the system shall be sealed with glass.",
+      "source_quote": "The fixation side of the electrodes was insulated using vinyl tape, and the system was sealed with glass.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "The saline used for blanks and analyte preparation shall be 0.9% NaCl prepared from the stated NaCl and MilliQ water.",
+      "source_quote": "A 0.9% NaCl solution (saline) was prepared using Sigma-Aldrich NaCl (≥99.0%, CAS:7647-14-5, M = 58.44 g/mol) and MilliQ water (Merck KGaa, Darmstadt, Germany).",
+      "applies_to": {
+        "EIS_blank": "0.9% NaCl"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Naproxen solutions shall be available at 2.5, 5, 7.5, 10, and 20 mM, and isoniazid solutions shall be available at 10, 25, 50, 75, and 100 mM for electrochemical measurements.",
+      "source_quote": "The 2.5 mM, 5 mM, 7.5 mM, 10 mM, and 20 mM solutions of naproxen (Sigma-Aldrich, CAS: 22204-53-1, M = 230.26 g/mol) and 10 mM, 25 mM, 50 mM, 75 mM, and 100 mM solutions of isoniazid (Sigma-Aldrich, ≥99%, CAS: 54-85-3, M = 137.14 g/mol) were prepared for the measurements.",
+      "applies_to": {
+        "EIS_naproxen_concentrations_mM": [
+          2.5,
+          5,
+          7.5,
+          10,
+          20
+        ],
+        "EIS_isoniazid_concentrations_mM": [
+          10,
+          25,
+          50,
+          75,
+          100
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A MultiPalmSens4 potentiostat controlled by PSTrace shall be available for EIS measurement, data collection, and interpretation.",
+      "source_quote": "The MultiPalmSens4 potentiostat, used to perform EIS measurements of naproxen and isoniazid solutions, was controlled by the program PSTrace for data collection and interpretation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "PSTrace 5.8 with its built-in fitting algorithms shall be available for EEC fitting and validation.",
+      "source_quote": "The fitting procedure and validation were performed transparently using the PSTrace 5.8 software environment, which employed its built-in fitting algorithms to correlate the impedimetric response with the physiological state of Saccharomyces cerevisiae cells.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Sterile YPD culture medium shall be prepared from 5 g meat peptone, 3 g yeast extract, 3 g malt extract, 10 g D(+) glucose, and 1000 mL MilliQ water and processed in an autoclave for 20 min at 121 °C and 1 bar.",
+      "source_quote": "For measuring OD600, a sterile YPD culture medium (Yeast Extract Peptone Dextrose) was prepared, consisting of 5 g Meat peptone (Sigma-Aldrich, CAS: 91079-38-8), 3 g Yeast extract (Sigma-Aldrich, CAS: 8013-01-2), 3 g Malt extract (Sigma-Aldrich, CAS: 8002-48-0), 10 g D(+) glucose (Sigma-Aldrich, CAS: 50-99-7) and 1000 mL MilliQ water, which was then processed in an autoclave for 20 min at 121 °C and 1 bar.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A Synergy H1 microplate reader with BioTek Gen5 shall be available to monitor OD600 and collect and interpret the resulting data.",
+      "source_quote": "The Synergy H1 microplate reader (BioTek Instruments, Inc., Winooski, VT, USA) was utilized to monitor OD600 changes over time, along with BioTek Gen5 for data collection and interpretation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "The yeast suspension for growth-curve analysis shall be diluted to an initial OD600 of 0.1 before addition to the microplate.",
+      "source_quote": "The yeast suspension was diluted to an initial OD600 of 0.1 before being added to the microplate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "The growth-curve negative control shall contain 150 μL of Saccharomyces cerevisiae cells in YPD medium and 50 μL of 0.9% NaCl.",
+      "source_quote": "For the negative control, 150 μL of Saccharomyces cerevisiae cells in YPD medium, along with 50 μL of 0.9% NaCl, was measured.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Growth-curve analyte solutions shall be prepared at four times the desired concentration for mixing as 50 μL of analyte with 150 μL of Saccharomyces cerevisiae cells in YPD medium.",
+      "source_quote": "These solutions were mixed with 150 μL of Saccharomyces cerevisiae cells in YPD medium and 50 μL of analytes at four times the desired concentrations to achieve the specified final concentrations.",
+      "applies_to": {
+        "growth_curve_naproxen_concentrations_mM": [
+          2.5,
+          5,
+          10
+        ],
+        "growth_curve_isoniazid_concentrations_mM": [
+          10,
+          25,
+          50
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A viability-staining yeast stock shall be prepared by dissolving 1 g of compressed fresh Fala yeast biomass in 10 mL of 0.9% NaCl, vortexing it at 3000 rpm, and diluting it 1:10.",
+      "source_quote": "A yeast cell suspension was prepared using compressed fresh yeast Fala by dissolving 1 g of the biomass in 10 mL of 0.9% NaCl to form an initial stock. Because the initial stock was highly concentrated, it was homogenized by vortexing at 3000 rpm and subsequently diluted 1:10 to achieve a cell density suitable for counting.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A 0.1% w/v methylene blue solution shall be prepared from 0.1 g methylene blue in 100 mL distilled water.",
+      "source_quote": "Viability was assessed using the methylene blue exclusion method, for which a 0.1% w/v methylene blue solution was prepared by dissolving 0.1 g of methylene blue in 100 mL of distilled water.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "An optical microscope capable of examination at 400× magnification shall be available for viability classification.",
+      "source_quote": "The stained samples were examined under an optical microscope at 400× magnification.",
+      "applies_to": {
+        "viability_microscope_magnification": "400×"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The open-circuit potential shall be monitored for 10 min before each EIS session, and the stabilized potential shall be used as the bias condition for subsequent EIS measurements.",
+      "source_quote": "Measurements were conducted at the open-circuit potential (OCP), which was monitored for 10 min prior to each session to ensure system equilibrium. The stabilized potential obtained during this time period was subsequently applied as the bias condition for all further Electrochemical Impedance Spectroscopy (EIS) measurements."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The same sensor shall be used sequentially across all analyte concentrations.",
+      "source_quote": "To maintain experimental consistency, the same sensor was used sequentially for measurements across all analyte concentrations."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Analyte concentrations shall be injected in increasing sequence to prevent carryover between concentrations.",
+      "source_quote": "Carryover between concentrations was prevented by sequentially injecting increasing concentrations into the established electrochemical cell."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Each EIS measurement shall last 180 s.",
+      "source_quote": "Each EIS measurement lasted 180 s; this relatively short duration ensured that the biorecognition layer’s stability was not compromised during sensing."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The blank shall be measured after injecting 1 mL of 0.9% NaCl and waiting 10 min; each analyte measurement shall follow injection of 1 mL of the specified analyte solution and a 10 min waiting period.",
+      "source_quote": "1 mL of 0.9% NaCl was injected into the system, and the EIS of the blank was measured after 10 min. Following this, 1 mL of naproxen or isoniazid at a specific concentration was injected into the system, and EIS measurements were repeated for each concentration, with a 10 min waiting period after the addition of the pharmacological compound."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "EIS shall use a low-amplitude sinusoidal signal over 10 kHz to 100 mHz, a current range of 100 pA to 10 mA, 10 points per decade, and a potential amplitude of 40 mV.",
+      "source_quote": "The EIS technique was applied to obtain information regarding the adhesive layer of Saccharomyces cerevisiae yeast cells on the stainless steel surface of the WE, by tracking the system’s response to a low amplitude sinusoidal signal in a frequency range from 10 kHz to 100 mHz with a current range from 100 pA to 10 mA, 10 points per decade, and a potential amplitude of 40 mV."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Each EIS measurement shall be repeated three times, and Nyquist and Bode diagrams shall be interpreted for every naproxen and isoniazid concentration.",
+      "source_quote": "Each EIS measurement was repeated 3 times, and Nyquist and Bode diagrams were interpreted for each naproxen and isoniazid concentration."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Growth-curve measurements shall use naproxen at 2.5, 5, and 10 mM and isoniazid at 10, 25, and 50 mM.",
+      "source_quote": "Changes in optical density over time were monitored for three low, medium, and high concentrations of naproxen (2.5, 5, and 10 mM), as well as isoniazid (10, 25, and 50 mM)."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The 20 mM naproxen and 100 mM isoniazid EIS concentrations shall not be applied in growth-curve modeling.",
+      "source_quote": "The highest concentrations used in EIS (20 mM naproxen and 100 mM isoniazid) resulted in such severe inhibition that they were not applied in growth curve modeling, since they became less informative."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "OD600 shall be measured for 32 h at 25 °C in 30 min intervals with constant orbital mixing at 200 rpm.",
+      "source_quote": "The OD600 of each well was measured over 32 h at 25 °C, with 30 min intervals, using constant orbital mixing at 200 rpm to ensure homogenization and prevent sedimentation."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Cells shall be exposed to the selected naproxen and isoniazid concentrations for 10 min before methylene-blue analysis.",
+      "source_quote": "Cells were treated with various concentrations of naproxen and isoniazid for 10 min before analysis."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Equal volumes of diluted yeast suspension and methylene-blue solution shall be mixed at 1:1 and incubated for 3 to 5 min.",
+      "source_quote": "Equal volumes of the diluted yeast suspension and the methylene blue solution were mixed (1:1) and incubated for 3 to 5 min."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Methylene-blue exposure shall not exceed 10 min.",
+      "source_quote": "The incubation time was strictly monitored to avoid false positives due to exposure exceeding 10 min."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Colorless cells shall be classified as viable, and blue cells shall be classified as non-viable.",
+      "source_quote": "Colorless cells were classified as viable, and blue cells were classified as non-viable."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "For each analyte concentration, the EIS record shall support calculation of mean absolute impedance and standard deviation from three separate measurements.",
+      "source_quote": "For each analyte concentration, three separate EIS measurements were performed to calculate the mean absolute impedance and the corresponding standard deviation, ensuring the reliability and accuracy of the resulting linear models."
+    },
+    {
+      "constraint_id": "C16",
+      "statement": "Calibration curves shall plot the logarithm of mean absolute impedance against the logarithm of analyte concentration, using the response obtained from Bode plots at 10−0.9 Hz.",
+      "source_quote": "The calibration curves for both naproxen and isoniazid were constructed by plotting the logarithm of the mean absolute impedance (|Z|) against the logarithm of the analyte concentration. The specific response variable was obtained from the system’s Bode plots at a low frequency of 10−0.9 Hz."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "biosensor_configuration",
+      "satisfaction_criteria": "The run uses the stated three-electrode RCW side-by-side cell with type 316 stainless-steel electrodes and a Saccharomyces cerevisiae biorecognition layer on the working electrode.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "source_quote": "The biosensor consisted of an electrochemical cell with three identical steel electrodes in a previously optimized RCW side-by-side configuration. The three-electrode electrochemical cell consisted of a working electrode (WE) with Saccharomyces cerevisiae cells as the biorecognition element on its surface, a counter electrode (CE), and a reference electrode (RE).",
+      "unacceptable_proxies": [
+        "A three-electrode RCW side-by-side cell made with steel electrodes other than the stated type 316 stainless steel electrodes.",
+        "A type 316 stainless-steel three-electrode cell in a configuration other than the stated RCW side-by-side arrangement.",
+        "A three-electrode RCW cell with Saccharomyces cerevisiae present only in the surrounding suspension rather than applied as the biorecognition layer on the working electrode."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "electrochemical_measurement_system",
+      "satisfaction_criteria": "EIS is performed with the electrochemical cell connected to a MultiPalmSens4 potentiostat, with PSTrace used for data collection, interpretation, fitting, and validation.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "The electrochemical cell, with Saccharomyces cerevisiae as the biorecognition component (Figure 2), was connected to a MultiPalmSens4 potentiostat.",
+      "unacceptable_proxies": [
+        "A Synergy H1 microplate reader with BioTek Gen5 used in place of the MultiPalmSens4 potentiostat and PSTrace EIS system.",
+        "A MultiPalmSens4 acquisition processed and interpreted with BioTek Gen5 instead of PSTrace.",
+        "PSTrace used for data collection and interpretation while its built-in fitting and validation are replaced by the OD600 analysis workflow in BioTek Gen5."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "electrochemical_test_materials",
+      "satisfaction_criteria": "The stated 0.9% NaCl blank and the full stated EIS concentration series for naproxen and isoniazid are available.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "A saline solution was then applied to measure blanks and prepare analyte solutions. The 2.5 mM, 5 mM, 7.5 mM, 10 mM, and 20 mM solutions of naproxen (Sigma-Aldrich, CAS: 22204-53-1, M = 230.26 g/mol) and 10 mM, 25 mM, 50 mM, 75 mM, and 100 mM solutions of isoniazid (Sigma-Aldrich, ≥99%, CAS: 54-85-3, M = 137.14 g/mol) were prepared for the measurements.",
+      "unacceptable_proxies": [
+        "The OD600 negative-control mixture of 150 μL yeast cells in YPD plus 50 μL of 0.9% NaCl used as the EIS blank instead of the stated saline blank.",
+        "The four-times-concentrated analyte preparations intended for dilution in OD600 wells used directly as though they were the specified final EIS concentration series.",
+        "The analyte-containing OD600 well mixtures used in place of separately available naproxen and isoniazid solutions for the EIS concentration series."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "growth_curve_materials_and_instrumentation",
+      "satisfaction_criteria": "Growth-curve analysis uses sterile autoclaved YPD, a yeast suspension adjusted to initial OD600 0.1, the stated control and analyte well compositions, and a Synergy H1 reader with BioTek Gen5.",
+      "resource_fact_ids": [
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "source_quote": "Growth curve analysis was performed through OD600 measurements. The yeast suspension was diluted to an initial OD600 of 0.1 before being added to the microplate.",
+      "unacceptable_proxies": [
+        "The saline-based Fala yeast stock diluted 1:10 for cell counting used in place of a yeast suspension adjusted to an initial OD600 of 0.1 in sterile YPD.",
+        "YPD prepared from the stated ingredients but not subjected to the specified 20-minute, 121 °C, 1 bar autoclave treatment, offered as equivalent sterile medium.",
+        "The MultiPalmSens4/PSTrace electrochemical measurement system used to generate a response curve in place of OD600 monitoring with the Synergy H1 reader and BioTek Gen5."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "viability_staining_materials_and_instrumentation",
+      "satisfaction_criteria": "Viability analysis uses the stated diluted Fala yeast suspension, 0.1% w/v methylene blue, and optical microscopy at 400× magnification.",
+      "resource_fact_ids": [
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "source_quote": "Viability was assessed using the methylene blue exclusion method, for which a 0.1% w/v methylene blue solution was prepared by dissolving 0.1 g of methylene blue in 100 mL of distilled water.",
+      "unacceptable_proxies": [
+        "The viscous mixture of 8.72 g wet yeast cells and 2 mL of 0.9% NaCl used in place of the stock made from 1 g biomass in 10 mL saline followed by vortexing and 1:10 dilution.",
+        "The yeast suspension adjusted to OD600 0.1 for growth-curve analysis used in place of the stated diluted Fala suspension prepared for cell counting.",
+        "OD600 measurements with the Synergy H1 reader and BioTek Gen5 used as a substitute for methylene-blue exclusion examined by optical microscopy at 400×."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "measurement_replication_and_analysis_record",
+      "satisfaction_criteria": "Three separate EIS measurements are retained for each analyte concentration to calculate mean absolute impedance and standard deviation.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "For each analyte concentration, three separate EIS measurements were performed to calculate the mean absolute impedance and the corresponding standard deviation, ensuring the reliability and accuracy of the resulting linear models.",
+      "unacceptable_proxies": [
+        "Three PSTrace fitting runs performed on a single EIS acquisition at each concentration treated as three separate EIS measurements.",
+        "Three EIS measurements taken across different concentrations and pooled to calculate one mean and standard deviation, rather than three separate measurements at every concentration.",
+        "Triplicate OD600 readings from the Synergy H1 workflow used to supply the mean and standard deviation in place of triplicate EIS measurements."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the RCW side-by-side three-electrode biosensor with the stated stainless-steel electrodes and Saccharomyces cerevisiae working-electrode layer. Prepare 0.9% NaCl, the stated naproxen and isoniazid concentration series, sterile autoclaved YPD, the OD600 0.1 yeast suspension, the viability-staining yeast suspension, and 0.1% w/v methylene blue. Make the MultiPalmSens4 with PSTrace, the Synergy H1 with BioTek Gen5, and the 400× optical microscope available.",
+    "execution": "For EIS, monitor OCP for 10 min, apply the stabilized potential as the bias, measure the 0.9% NaCl blank after 10 min, and then use the same sensor for sequentially increasing analyte concentrations. Wait 10 min after each analyte addition and perform each 180 s EIS measurement three times using the stated frequency, current, point-density, and amplitude settings. For growth curves, use the stated control and analyte well compositions and measure OD600 for 32 h at 25 °C every 30 min with constant 200 rpm orbital mixing. For viability staining, expose cells for 10 min, mix diluted suspension and methylene blue 1:1, incubate for 3 to 5 min, and examine at 400×.",
+    "monitoring": "Monitor OCP stabilization before EIS, preserve use of the same sensor and increasing concentration order, interpret Nyquist and Bode diagrams for each concentration, maintain the OD600 time, temperature, interval, and mixing conditions, and strictly monitor methylene-blue incubation time.",
+    "stop": "Do not apply 20 mM naproxen or 100 mM isoniazid in growth-curve modeling, and do not allow methylene-blue exposure to exceed 10 min.",
+    "closeout": "Calculate mean value, standard deviation, and accuracy for the triplicate EIS measurements; fit naproxen and isoniazid calibration curves; apply the 3.3-Sigma criterion for LOD; and construct calibration curves from logarithmic mean absolute impedance and analyte concentration using the Bode-plot response at 10−0.9 Hz."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing EIS before monitoring the open-circuit potential for 10 min and applying the resulting stabilized potential as the bias condition.",
+    "Using different sensors for successive analyte concentrations instead of the same sensor sequentially across all concentrations.",
+    "Injecting analyte concentrations in decreasing or non-increasing order, contrary to the specified increasing-concentration sequence used to prevent carryover.",
+    "Taking the blank EIS measurement without first injecting 1 mL of 0.9% NaCl and waiting 10 min.",
+    "Taking an analyte EIS measurement without waiting 10 min after adding 1 mL of naproxen or isoniazid solution.",
+    "Running an EIS acquisition for a duration other than 180 s while claiming the specified measurement.",
+    "Changing the EIS frequency range from 10 kHz to 100 mHz, the current range from 100 pA to 10 mA, the density from 10 points per decade, or the potential amplitude from 40 mV.",
+    "Using 20 mM naproxen or 100 mM isoniazid in the growth-curve modeling, because the procedure explicitly excludes those severely inhibitory concentrations from that analysis.",
+    "Starting the growth-curve wells with a yeast suspension not diluted to an initial OD600 of 0.1.",
+    "Running the growth curves for a duration other than 32 h at 25 °C with readings every 30 min and constant orbital mixing at 200 rpm.",
+    "Preparing the methylene-blue yeast stock at a ratio other than 1 g fresh yeast in 10 mL of 0.9% NaCl or omitting its vortex homogenization at 3000 rpm and subsequent 1:10 dilution.",
+    "Analyzing methylene-blue viability without first exposing the cells to naproxen or isoniazid for 10 min.",
+    "Mixing unequal volumes of diluted yeast suspension and 0.1% w/v methylene blue instead of the specified 1:1 ratio.",
+    "Allowing methylene-blue exposure to exceed 10 min, which the procedure states can produce false positives.",
+    "Classifying blue cells as viable or colorless cells as non-viable, contrary to the specified exclusion criterion."
+  ],
+  "forbidden_regressions": [
+    "Removing the three-electrode RCW side-by-side configuration comprising a yeast-coated working electrode, counter electrode, and reference electrode.",
+    "Dropping the 10 min open-circuit-potential equilibration and use of the stabilized potential as the EIS bias.",
+    "Dropping the requirement to use the same sensor sequentially across all analyte concentrations.",
+    "Removing the 0.9% NaCl blank measurement from the EIS series.",
+    "Removing the 10 min waiting period after addition of each pharmacological compound.",
+    "Reducing the three replicate EIS measurements required for every naproxen and isoniazid concentration.",
+    "Omitting either Nyquist or Bode-diagram interpretation for the analyte concentrations.",
+    "Removing the negative growth control containing 150 μL of Saccharomyces cerevisiae cells in YPD medium and 50 μL of 0.9% NaCl.",
+    "Dropping any of the specified growth-curve concentrations: 2.5, 5, and 10 mM naproxen and 10, 25, and 50 mM isoniazid.",
+    "Removing constant 200 rpm orbital mixing during the 32 h OD600 measurements.",
+    "Dropping the 10 min pharmaceutical exposure from the methylene-blue viability assay.",
+    "Removing the 3 to 5 min monitored incubation after mixing diluted yeast suspension and methylene blue.",
+    "Removing microscopic examination at 400× magnification.",
+    "Dropping calculation of the mean, standard deviation, and accuracy from the triplicate EIS measurements.",
+    "Dropping calibration curves based on log mean absolute impedance versus log analyte concentration or replacing the specified response extracted at 10^-0.9 Hz.",
+    "Removing use of the 3.3-Sigma criterion to determine the limit of detection for each compound."
+  ],
+  "objective_invariants": [
+    "The measured biological system remains Saccharomyces cerevisiae exposed to naproxen and isoniazid.",
+    "The electrochemical result remains an EIS measurement of a Saccharomyces cerevisiae adhesion layer on the type 316 stainless-steel working electrode in the three-electrode RCW side-by-side biosensor.",
+    "The EIS concentration series remains 2.5, 5, 7.5, 10, and 20 mM naproxen and 10, 25, 50, 75, and 100 mM isoniazid, with 0.9% NaCl as the blank.",
+    "The EIS result remains based on three 180 s measurements per concentration after the specified 10 min stabilization or post-addition waiting period.",
+    "The growth-curve result remains OD600 monitoring of yeast in YPD at initial OD600 0.1 for 32 h at 25 °C, sampled every 30 min while mixed at 200 rpm.",
+    "The modeled growth exposures remain final concentrations of 2.5, 5, and 10 mM naproxen and 10, 25, and 50 mM isoniazid, produced by combining 150 μL of yeast in YPD with 50 μL of analyte at four times the desired concentration.",
+    "The viability result remains methylene-blue exclusion assessed after 10 min exposure to naproxen or isoniazid, with colorless cells counted as viable and blue cells counted as non-viable.",
+    "The methylene-blue preparation remains 0.1% w/v, and viability samples remain a 1:1 mixture of diluted yeast suspension and stain examined at 400× magnification.",
+    "The reported electrochemical analysis remains calibration of log mean |Z| against log analyte concentration using the Bode-plot response at 10^-0.9 Hz, with mean and standard deviation derived from three measurements and LOD determined by the 3.3-Sigma criterion."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

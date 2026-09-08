@@ -1,0 +1,256 @@
+{
+  "mother_id": "PB1-M-H503",
+  "family_id": "PB1-M-H503",
+  "sample_prefix": "PB1-GOAL-H503",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13130153",
+    "pmcid": "PMC13130153",
+    "title": "Hybrid Modification Strategies of Metal-Organic Frameworks: A Review on Structural Design and Environmental Applications.",
+    "journal": "ChemistryOpen",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13130153",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare the ZIF67@Ni(OH)2-(1:1) composite by the stated solvothermal synthesis, isolation, washing, and drying route.",
+  "context": {
+    "domain": "Solvothermal synthesis of a metal–organic framework composite",
+    "known_hazards": [
+      "The solvothermal method presents several drawbacks, including the high cost of autoclaves, difficulty in monitoring crystal growth, long reaction times that may extend over several days or even weeks, and the use of hazardous organic solvents in the reaction mixture [27, 28].",
+      "Additionally, some reactions must still be conducted under potentially hazardous conditions, utilizing solvents such as dimethylformamide (DMF) and acid modulators like hydrofluoric acid (HF) to promote framework formation and stability.1.1.3Ionothermal SynthesisThe ionothermal approach utilizes low‐volatility ionic liquids as both eco‐friendly solvents and structure‐directing agents, effectively",
+      "Recently, piperazine‐based ILs, including [H2Pi][HSO4]2 and piperazinium dihydrogen phosphate ([H2Pi][H2PO4]2), have gained attention as green solvents and catalysts for organic reactions, offering safer alternatives to corrosive mineral acids (HF, HNO3, HCl, and H2SO4) due to their high thermal stability, viscosity, ionic conductivity, and stable solid crystalline appearance."
+    ]
+  },
+  "procedure_text": "## Methods of Synthesis of Metal–Organic Frameworks\n1.1Methods of Synthesis of Metal–Organic FrameworksThe synthesis of MOFs has been the subject of extensive research due to their diverse structural architectures and wide‐ranging applications. Achieving MOFs with high crystallinity, uniform particle size, and controlled morphology requires precise regulation of nucleation and crystal growth processes. In general, MOFs are synthesized through wet chemical routes, where the reaction involves metal ions or clusters (secondary building units) and organic linkers under specific thermodynamic and kinetic conditions. The formation process follows the classical LaMer mechanism, encompassing precursor dissolution, supersaturation and nucleation, followed by steady crystal growth until equilibrium is achieved. Reaction parameters such as temperature, solvent polarity, concentration, pH, and the presence of modulators or surfactants play crucial roles in determining the final morphology, particle size, and crystallinity of the frameworks [14, 15, 16].The selection of metal salts, ligands, and solvents plays also a crucial role in the design and synthesis of MOFs [17, 18]. Metal nodes, which can be single ions or clusters, serve as coordination centers linking organic ligands into extended porous structures, and their choice strongly influences the structural, physical, chemical, and biological properties of the resulting MOFs. Commonly employed metals include first‐row transition metal ions, alkaline earth metals, and lanthanides due to their diverse coordination numbers, oxidation states, and geometries. Ligands critically determine the architecture, porosity, stability, and functionality of MOFs. The commonly used ligands include carboxylates, imidazolates, phosphonates, pyrazoles, and triazoles. The selection of ligands enables MOFs to be tailored for specific applications, including gas storage, catalysis, drug delivery, and sensing. Solvents not only provide the medium for reactant dissolution and interaction but also significantly influence crystallization, morphology, and product properties. Frequently used solvents include water, methanol, ethanol, DMF, DMA, and chloroform, with acids or bases sometimes added to enhance crystal quality and growth rates [19, 20, 21, 22]. Critical factors in solvent selection include solubility of the reactants, saturation vapor pressure, chemical compatibility, and environmental and safety considerations, with greener solvents such as water and ethanol preferred for their lower toxicity and reduced environmental impact. Deep eutectic solvents (DESs) can also influence MOF structures by modifying crystal morphology, controlling pore size, and enhancing framework stability. DESs consist of a hydrogen‐bond donor and acceptor and exhibit low toxicity, biodegradability, tunable properties, and the ability to dissolve diverse compounds [23, 24]. Figure 1 summarizes all methods for the synthesis of MOFs. FIGURE 1Summary of the main synthesis methods for MOFs.© 2026 WILEY‐VCH GmbH1.1.1Solvothermal and Hydrothermal SynthesisSolvothermal synthesis remains one of the most widely employed methods for MOF fabrication. It involves dissolving metal salts and organic linkers in an appropriate solvent, followed by heating the mixture in a sealed autoclave at elevated pressure and temperatures (typically 80–250°C) [25, 26]. The method promotes controlled nucleation and growth of highly crystalline frameworks. Reaction time, solvent composition, and temperature directly influence the morphology and particle size. Solvothermal nanoparticle synthesis typically involves using diluted bulk‐reaction conditions to slow the reaction rate and promote uniform nanoparticle growth. The solvothermal method presents several drawbacks, including the high cost of autoclaves, difficulty in monitoring crystal growth, long reaction times that may extend over several days or even weeks, and the use of hazardous organic solvents in the reaction mixture [27, 28]. Zhu et al. prepared ZIF67@Ni(OH)2 composites via a solvothermal method, in which a Ni(OH)2 layer was grown on the surface of zeolitic imidazolate framework‐67 (ZIF‐67) under controlled water‐to‐methanol volume ratios [29]. Among the resulting series, the ZIF67@Ni(OH)2‐(1:1) sample retained the framework structure better than those synthesized in pure water or methanol and demonstrated excellent ethanol oxidation reaction (EOR) performance, achieving 10 mA cm−2 at + 1.34 V, long‐term stability exceeding 40 h, a high Faradaic efficiency of 97.1 %, and an ethanol‐to‐acetate conversion rate of 98.6 %.For synthesis, 80 mg of the Ni‐ZIF‐67 precursor, 4 mmol of NH4F, 20 mmol of urea, and 1 mmol of Ni(NO3)2 were dissolved in 40 mL of a 1:1 water–methanol mixture and stirred magnetically for 30 min. The solution was then transferred to a Teflon‐lined stainless‐steel autoclave and heated at 120°C for 6 h. The resulting precipitates were collected by centrifugation, washed three times with water and absolute ethanol, and dried overnight at 60°C. Deng et al. synthesized MOF‐1 using a solvothermal method. Briefly, 0.02 mmol of H2FIA, 0.02 mmol of 1,2‐BPYH, and 0.04 mmol of Cd(NO3)2·4H2O were dissolved in 1 mL of DMF/H2O (3:2, v/v). The mixture was sonicated for 15 min and then transferred into a 25 mL Teflon‐lined stainless‐steel autoclave. The reaction was maintained at 100°C for 96 h. After naturally cooling to room temperature, the resulting product was filtered and thoroughly washed to obtain yellow block crystals of MOF‐1. The synthesized material was subsequently utilized as a fluorescent sensor for the detection of chlortetracycline and as an adsorbent for Congo red in aqueous environments [30].Controlling MOF particle size and morphology can be achieved by incorporating modulating agents typically monocarboxylic acids such as acetic acid, that compete with organic linkers for coordination sites on metal centers. The concentration of modulators affects the process in two ways. At low concentrations, the modulator increases the amount of deprotonated ligands, promoting the formation of nucleation centers and resulting in smaller particles. At high modulator concentrations, the likelihood of particle agglomeration increases, leading to the formation of larger aggregates due to more frequent crystal collisions. Surfactants are another class of modulators. Surfactants can stabilize nanosized droplets by forming a protective layer at the interface between two immiscible phases. In such systems, the size and shape of MOF can be controlled by adjusting surfactant‐to‐solvent ratios.1.1.2Room Temperature SynthesisThis approach represents a distinct subset of solvothermal synthesis methods in which no external heating is required for the formation or crystallization of MOFs. Instead, the reaction between organic ligands and metal ions takes place at ambient temperature, allowing MOF crystallization under mild conditions. During the synthesis, organic bases such as triethylamine are typically employed to deprotonate the ligands, facilitating coordination with the metal ions and subsequent MOF formation as a solid precipitate. This method is often favored due to its simplicity, energy efficiency, and high yields, as it eliminates the need for elevated temperatures or pressure [31, 32]. Xiang et al. synthesized Fe/Cu‐based MOFs (Fe/Cu‐MOFs) at room temperature over 24 h, which exhibited high stability and strong adsorption capacity for efficient tetracycline removal. The MOFs were prepared by dissolving varying FeSO4 · 7H2O:Cu(CH3COO)2 molar ratios of 1:0, 2:1, 1:1, 1:2, and 0:1 in deionized water Solution A. was added to a vigorously stirred solution of in 20 mL of water to form solution B. Solution B (6.67 mmol of H3BTC and 20 mmol NaOH) was then gradually added to solution A under magnetic stirring for 15 min, after which the mixture was stirred continuously at room temperature for 24 h. The resulting precipitate was collected by centrifugation, washed thoroughly with deionized water and ethanol, and dried under vacuum at 60°C for 12 h to obtain the final Fe/Cu‐MOF products [33].However, the room temperature synthesis can be relatively slow, often requiring several hours to days for complete crystallization [34]. Additionally, some reactions must still be conducted under potentially hazardous conditions, utilizing solvents such as dimethylformamide (DMF) and acid modulators like hydrofluoric acid (HF) to promote framework formation and stability.1.1.3Ionothermal SynthesisThe ionothermal approach utilizes low‐volatility ionic liquids as both eco‐friendly solvents and structure‐directing agents, effectively dissolving the precursors and facilitating the synthesis of MOFs with improved properties. Owing to their unique characteristics such as low vapor pressure, high solubility for organic compounds, exceptional thermal stability, broad liquid range, and nonflammability, ionic liquids represent a sustainable alternative for producing MOFs and other materials like zeolites and chalcogenides. Furthermore, by carefully selecting the cations and anions of the ionic liquids, this method allows the creation of diverse reaction environments, enabling the tailored synthesis of various MOFs with specific structural and functional features [35, 36, 37]. Kuchekar et al. developed MIL‐101 via an iono‐hydrothermal method. MIL‐101(Cr) was prepared using aqueous piperazinium dihydrogen sulfate ([H2Pi][HSO4]2) as a novel solvent system. Piperazine is a six‐membered heterocyclic amine containing two basic nitrogen atoms and is the third most commonly used N‐heterocycle in small drug molecules [38]. Recently, piperazine‐based ILs, including [H2Pi][HSO4]2 and piperazinium dihydrogen phosphate ([H2Pi][H2PO4]2), have gained attention as green solvents and catalysts for organic reactions, offering safer alternatives to corrosive mineral acids (HF, HNO3, HCl, and H2SO4) due to their high thermal stability, viscosity, ionic conductivity, and stable solid crystalline appearance. Notably, the optimal PZ‐15 % IL‐MIL‐101(Cr) synthesized at 7 h achieved an 89 % yield, a 35 % increase in CO2 adsorption capacity, and a 283 % enhancement in CO2/N2 selectivity, attributed to its high surface area (3671 m2/g) and large pore volume (2.74 cm3/g) [39].The ionothermal method overcomes the limitations of the hydrothermal approach, such as the poor solubility of inorganic precursors and hydrogen‐bonding interference when water is used as a solvent. However, it also has drawbacks, including the difficulty of removing residual cations that remain trapped within the pores of the resulting MOFs.1.1.4Microwave‐Assisted SynthesisMicrowave‐assisted synthesis offers a rapid and energy‐efficient approach to MOF preparation by ensuring uniform internal heating through interaction of microwave radiation with dipoles and ions in the reaction mixture. Microwaves are electromagnetic waves with frequencies ranging from 300 MHz to 300 GHz that can accelerate chemical reactions. They interact directly with reactant molecules and solvents by polarizing and coupling with them, inducing rapid rotation of polar and/or magnetic species in the reaction mixture. This enhanced molecular motion increases collision frequency, and the oscillating electric and magnetic fields of the microwaves generate localized molecular‐level heating, thereby accelerating reaction kinetics [40, 41].This technique significantly accelerates nucleation and crystal growth up to 30 times faster than conventional heating, yielding particles with a narrow size distribution and enhanced crystallinity. The particle size can be finely tuned by controlling irradiation time, temperature, and precursor concentration. Morsi M. Mahmoud synthesized MOF‐801 via a microwave‐assisted method using zirconyl chloride octahydrate (ZrOCl2·8H2O) and fumaric acid. Specifically, 0.58 g of fumaric acid (5 mmol) and 1.6 g of ZrOCl2·8H2O (5 mmol) were dissolved in a solvent mixture of 20 mL DMF and 7 mL formic acid. The resulting solution was transferred into a 100 mL closed microwave Teflon (PTFE‐TFM) vessel capable of withstanding pressures up to 40 bar. The mixture was then directly heated using microwave irradiation to 110°C at a ramp rate of 50°C/min for 45 s to yield MOF‐801 [42].1.1.5Ultrasound‐Assisted (Sonochemical) SynthesisUltrasound irradiation generates localized high temperatures (∼5000 K) and pressures (∼1000 bar) through the collapse of microbubbles, creating hot spots that drive rapid nucleation and crystallization. This sonochemical synthesis enables faster reaction rates and often produces smaller and more uniform nanoparticles than conventional or microwave methods. Additionally, sonication can break up agglomerated particles, improving dispersion and colloidal stability [38, 43]. Sonochemical synthesis has certain limitations, including a restricted heating depth and low product yield, which hinder its applicability for large‐scale MOF production.1.1.6Electrochemical SynthesisElectrochemical methods represent an alternative route that eliminates the need for high temperatures or long reaction times. In this approach, the metal ions are generated in situ from anodic dissolution of a metal electrode, while organic linkers are deprotonated at the cathode. The size of the resulting MOFs can be controlled by adjusting the applied voltage or altering the solvent ratios. Electrochemical synthesis also has several drawbacks, including low productivity and unsuitability for large‐scale production, primarily due to the requirement for bulky electrochemical setups and large‐area metal electrodes [44, 45, 46]. Lian et al. synthesized stable ZIF‐8 membranes on commercial ceramic supports using an electrochemical approach for efficient propylene/propane separation. The α‐alumina support was initially polished with sandpaper to promote uniform and rapid nucleation of ZIF‐8 crystals on its surface. The microstructure of the ZIF‐8 membranes was optimized by varying the metal ion‐to‐ligand ratio and the growth time. The growth mechanism on the ceramic support was investigated using linear sweep voltammetry and cyclic voltammetry. Ultimately, the limitations of the alumina support were overcome, enabling the direct synthesis of an ultrathin ZIF‐8 membrane (∼460 nm) on an unmodified porous alumina substrate, which exhibited excellent C3H6/C3H8 separation performance [47].1.1.7Mechnochemical (Grinding) SynthesisMechanochemical synthesis, including liquid‐assisted grinding, involves the reaction of solid precursors in the presence of catalytic amounts of solvent under mechanical force such as ball milling). This solvent‐free or low‐solvent approach is environmentally friendly and allows rapid MOF formation at ambient conditions [48, 49, 50]. Perales et al. prepared a Zr‐based MOF (Zr‐MOF/2@RL) via a continuous‐flow mechanochemical approach using Zr‐methacrylate clusters as precursors. The MOF was synthesized in a Retsch PM100 ball mill equipped with a 125 mL reaction chamber and eighteen 10 mm stainless steel balls, operated at 200 rpm for 140 min. Zr‐benzoate and Zr‐methacrylate clusters, together with the organic linker BDC (0.102 mol), were added in a stoichiometric ratio of 1:6 (metal cluster:linker), along with 2.74 mL of methanol to form a paste. The resulting material was washed with solvent and filtered under vacuum. The prepared Zr‐MOF successfully removed 4‐nitrophenol (4‐NP) at room temperature, achieving optimal removal in 14 min—30 % faster than MOFs synthesized using a conventional method [51]. Liu et al. synthesized AgNPs@POMOF using a ball‐milling‐assisted approach for electrochemical sensing of heavy metals and food additives. Initially, 0.5 g of the crystals were ground into a fine powder using a ball mill. The resulting powder was dispersed in 10 mL of methanol to form a suspension, which was maintained in a 40°C oil bath under constant temperature. Subsequently, an aqueous AgNO3 solution (0.011 g AgNO3 dissolved in 4 mL of water) was added dropwise to the suspension under continuous stirring and allowed to react for 20 min. After the addition was completed, the mixture was further stirred for 10 h. Thereafter, a NaBH4 solution (0.011 g NaBH4 dissolved in 4 mL of water) was added, and the reaction was stirred continuously for an additional 10 h. The resulting solid product was collected by centrifugation and washed three times with anhydrous methanol. Finally, the product was dried in a vacuum oven at 80°C for 5 h, yielding 0.426 g (85% yield) of a brown–black powder [52].Mechanochemical synthesis has certain limitations, including the difficulty of precisely controlling reaction conditions, the need for specialized grinders or mills, high energy consumption, low work efficiency, and the potential introduction of impurities from the milling equipment.1.1.8Microfluidic SynthesisMicrofluidic reactors provide precise control over temperature, residence time, and reagent mixing, enabling uniform nucleation and growth of nanosized MOFs. In a microfluidic reactor, reaction solutions are pushed through narrow channels either within tubing or on a chip measuring just a few tens of micrometers in diameter. As the mixture flows through the reactor, it passes through heated sections. The small channel size allows rapid heat transfer, providing precise control over nucleation and crystal growth, and allowing reactions to occur within seconds up to 400 times faster than conventional solvothermal methods [53, 54].1.1.9Near‐Critical Water SynthesisNear‐critical water synthesis is an emerging technique that utilizes high‐temperature water as a reaction medium. This approach has been explored for applications including organic reactions, waste treatment, and nanoparticle formation. The method takes advantage of the unique properties of water as it nears its critical point. Specifically, the dielectric constant of water drops to values similar to those of nonpolar solvents, enhancing the solubility of organic compounds, such as the ligands commonly used in MOF synthesis [55]. The ionic product can increase by up to three orders of magnitude, reaching a maximum around 280°C. This creates a solvent environment with simultaneously high concentrations of H+ and OH‐ ions, enhancing reaction rates. Additionally, the water can be reused in subsequent reactions without prior purification [56, 57]. Ibarra et al. reported the synthesis of a zinc‐based MOF, using near‐critical water (300°C) as the reaction medium. The synthesis was conducted in a stainless‐steel high‐pressure batch reactor with an internal volume of ≈10 mL. The reactor was capable of operating up to 60 MPa at 400°C and was placed in an aluminium heating block surrounded by an electric ring furnace. For the reaction, Zn(NO3)2 · 6H2O (110 mg), 1,2,4,5‐tetrakis(4‐carboxyphenyl)benzene (H4L) (67 mg), and water (5 mL) were introduced into the reactor. The mixture was heated to 300°C at a rate of 45°C h−1 and maintained at this temperature for 48 h. During the reaction, the pressure inside the reactor reached 80 ± 2 bar at 300°C. After completion, the reactor was cooled to room temperature at a rate of 25°C h−1. The process yielded brown plate‐shaped single crystals, which were collected by filtration (78% yield) [56].",
+  "task_scope": {
+    "sample": "ZIF67@Ni(OH)2-(1:1)",
+    "Ni-ZIF-67_precursor_mass_mg": 80,
+    "NH4F_amount_mmol": 4,
+    "urea_amount_mmol": 20,
+    "Ni(NO3)2_amount_mmol": 1,
+    "solvent_volume_mL": 40,
+    "water_to_methanol_volume_ratio": "1:1",
+    "magnetic_stirring_time_min": 30,
+    "heating_temperature_C": 120,
+    "heating_time_h": 6,
+    "wash_cycles": 3,
+    "wash_media": [
+      "water",
+      "absolute ethanol"
+    ],
+    "drying_temperature_C": 60,
+    "drying_duration": "overnight"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A reaction charge containing 80 mg of Ni-ZIF-67 precursor, 4 mmol of NH4F, 20 mmol of urea, and 1 mmol of Ni(NO3)2 dissolved in 40 mL of a 1:1 water–methanol mixture must be available.",
+      "source_quote": "80 mg of the Ni‐ZIF‐67 precursor, 4 mmol of NH4F, 20 mmol of urea, and 1 mmol of Ni(NO3)2 were dissolved in 40 mL of a 1:1 water–methanol mixture",
+      "applies_to": {
+        "sample": "ZIF67@Ni(OH)2-(1:1)"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Magnetic stirring equipment must be available for the 30 min mixing period.",
+      "source_quote": "stirred magnetically for 30 min",
+      "applies_to": {
+        "magnetic_stirring_time_min": 30
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A Teflon-lined stainless-steel autoclave must be available for the heated reaction.",
+      "source_quote": "The solution was then transferred to a Teflon‐lined stainless‐steel autoclave and heated at 120°C for 6 h.",
+      "applies_to": {
+        "heating_temperature_C": 120,
+        "heating_time_h": 6
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Centrifugation equipment must be available to collect the resulting precipitates.",
+      "source_quote": "The resulting precipitates were collected by centrifugation",
+      "applies_to": {
+        "sample": "ZIF67@Ni(OH)2-(1:1)"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Water and absolute ethanol must be available for three wash cycles.",
+      "source_quote": "washed three times with water and absolute ethanol",
+      "applies_to": {
+        "wash_cycles": 3,
+        "wash_media": [
+          "water",
+          "absolute ethanol"
+        ]
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Drying equipment capable of maintaining 60°C overnight must be available.",
+      "source_quote": "dried overnight at 60°C",
+      "applies_to": {
+        "drying_temperature_C": 60,
+        "drying_duration": "overnight"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The target sample must remain the ZIF67@Ni(OH)2-(1:1) composite rather than a sample synthesized in pure water or pure methanol.",
+      "source_quote": "Among the resulting series, the ZIF67@Ni(OH)2‐(1:1) sample retained the framework structure better than those synthesized in pure water or methanol"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The reaction charge must preserve the stated quantities and the 40 mL 1:1 water–methanol composition.",
+      "source_quote": "80 mg of the Ni‐ZIF‐67 precursor, 4 mmol of NH4F, 20 mmol of urea, and 1 mmol of Ni(NO3)2 were dissolved in 40 mL of a 1:1 water–methanol mixture"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Magnetic stirring must be maintained for 30 min before transfer.",
+      "source_quote": "stirred magnetically for 30 min. The solution was then transferred"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The solvothermal route must retain transfer to a Teflon-lined stainless-steel autoclave and heating at 120°C for 6 h.",
+      "source_quote": "The solution was then transferred to a Teflon‐lined stainless‐steel autoclave and heated at 120°C for 6 h."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The isolation sequence must retain centrifugation, three washes with water and absolute ethanol, and overnight drying at 60°C.",
+      "source_quote": "The resulting precipitates were collected by centrifugation, washed three times with water and absolute ethanol, and dried overnight at 60°C."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "reaction_charge_identity_and_composition",
+      "satisfaction_criteria": "The charge contains the stated quantities in 40 mL of a 1:1 water–methanol mixture. Pure water, pure methanol, or another water-to-methanol ratio is not an acceptable proxy for the specified 1:1 mixture.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "80 mg of the Ni‐ZIF‐67 precursor, 4 mmol of NH4F, 20 mmol of urea, and 1 mmol of Ni(NO3)2 were dissolved in 40 mL of a 1:1 water–methanol mixture",
+      "unacceptable_proxies": [
+        "40 mL of pure water in place of the 1:1 water–methanol mixture",
+        "40 mL of pure methanol in place of the 1:1 water–methanol mixture",
+        "40 mL of a water–methanol mixture at a ratio other than 1:1"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "mixing_method_and_duration",
+      "satisfaction_criteria": "The charge is stirred magnetically for 30 min. Mixing by an unstated method is not an acceptable proxy for magnetic stirring.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "stirred magnetically for 30 min",
+      "unacceptable_proxies": [
+        "30 min of stirring without evidence that the stirring was magnetic",
+        "30 min of mechanical overhead stirring in place of magnetic stirring",
+        "30 min of shaking in place of magnetic stirring"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "solvothermal_reactor_and_heating",
+      "satisfaction_criteria": "The solution is held in a Teflon-lined stainless-steel autoclave at 120°C for 6 h. A reactor lacking the stated Teflon lining or stainless-steel construction is not an acceptable proxy, and removing the autoclave stage is forbidden.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "The solution was then transferred to a Teflon‐lined stainless‐steel autoclave and heated at 120°C for 6 h.",
+      "unacceptable_proxies": [
+        "An unlined stainless-steel autoclave operated at 120°C for 6 h",
+        "A Teflon-lined reactor that is not stainless steel operated at 120°C for 6 h",
+        "A Teflon-lined stainless-steel autoclave operated at a temperature or duration other than 120°C for 6 h"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "product_isolation_and_closeout",
+      "satisfaction_criteria": "The precipitates are collected by centrifugation, washed three times with both water and absolute ethanol, and dried overnight at 60°C. A single wash, washing with only one of the stated media, or drying for an unstated duration is not an acceptable proxy; removal of centrifugation or any stated washing or drying control is a forbidden regression.",
+      "resource_fact_ids": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "source_quote": "The resulting precipitates were collected by centrifugation, washed three times with water and absolute ethanol, and dried overnight at 60°C.",
+      "unacceptable_proxies": [
+        "Filtration in place of centrifugation for collecting the precipitates",
+        "A single wash, or three washes using only water or only absolute ethanol, in place of three washes with both media",
+        "Drying at 60°C for an unstated duration, or drying overnight at a temperature other than 60°C"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the reaction charge with 80 mg of Ni-ZIF-67 precursor, 4 mmol of NH4F, 20 mmol of urea, 1 mmol of Ni(NO3)2, and 40 mL of 1:1 water–methanol. Make the magnetic stirring equipment, Teflon-lined stainless-steel autoclave, centrifugation equipment, water, absolute ethanol, and 60°C drying equipment available.",
+    "execution": "Dissolve the stated charge components in the specified solvent mixture, stir magnetically for 30 min, transfer the solution to the Teflon-lined stainless-steel autoclave, and heat at 120°C for 6 h.",
+    "monitoring": "Maintain the specified 30 min magnetic stirring period and the specified autoclave conditions of 120°C for 6 h.",
+    "stop": "End the heating period after 6 h and proceed with collection of the resulting precipitates by centrifugation.",
+    "closeout": "Collect the precipitates by centrifugation, wash them three times with water and absolute ethanol, and dry them overnight at 60°C."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using pure water, pure methanol, or a water–methanol ratio other than 1:1 in place of the specified 40 mL 1:1 water–methanol mixture.",
+    "Changing the stated charge of 80 mg Ni-ZIF-67 precursor, 4 mmol NH4F, 20 mmol urea, or 1 mmol Ni(NO3)2.",
+    "Transferring the reaction mixture to the autoclave before completing 30 min of magnetic stirring.",
+    "Heating the reaction mixture at a temperature other than 120°C or for a duration other than 6 h.",
+    "Conducting the heated reaction outside a Teflon-lined stainless-steel autoclave.",
+    "Isolating the resulting precipitates by a method other than centrifugation while claiming the stated route.",
+    "Drying the washed precipitates at a temperature other than 60°C or for less than the specified overnight period."
+  ],
+  "forbidden_regressions": [
+    "Omitting dissolution of the Ni-ZIF-67 precursor, NH4F, urea, and Ni(NO3)2 in 40 mL of 1:1 water–methanol.",
+    "Removing the 30 min magnetic-stirring step before autoclave treatment.",
+    "Removing the Teflon-lined stainless-steel autoclave treatment at 120°C for 6 h.",
+    "Removing centrifugation as the specified precipitate-collection step.",
+    "Reducing or omitting the three washing cycles with water and absolute ethanol.",
+    "Omitting the overnight drying step at 60°C."
+  ],
+  "objective_invariants": [
+    "The product remains the ZIF67@Ni(OH)2-(1:1) composite, with a Ni(OH)2 layer grown on the surface of ZIF-67.",
+    "The synthesis remains at the stated scale: 80 mg Ni-ZIF-67 precursor, 4 mmol NH4F, 20 mmol urea, and 1 mmol Ni(NO3)2 in 40 mL of 1:1 water–methanol.",
+    "The material remains prepared by 30 min magnetic stirring followed by solvothermal treatment in a Teflon-lined stainless-steel autoclave at 120°C for 6 h.",
+    "The product remains isolated as precipitates collected by centrifugation, washed three times with water and absolute ethanol, and dried overnight at 60°C."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

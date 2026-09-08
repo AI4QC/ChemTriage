@@ -1,0 +1,336 @@
+{
+  "mother_id": "PB1-M-H523",
+  "family_id": "PB1-M-H523",
+  "sample_prefix": "PB1-GOAL-H523",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13100946",
+    "pmcid": "PMC13100946",
+    "title": "Multifunctional Photocatalysts Based on Half-Sandwich Cyclometalated Ir(III) Complexes with π-Extended Ligands.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13100946",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the stated general photocatalysis experiment and prepare aliquots for 1H NMR analysis.",
+  "context": {
+    "domain": "Photocatalysis experiments",
+    "known_hazards": [
+      "No unexpected or unusually high safety hazards were encountered in this work.2.3."
+    ]
+  },
+  "procedure_text": "## Materials and Methods\n2. Materials and Methods2.1. MaterialsIrCl3·xH2O was purchased from Johnson Matthey and used as received. Benzo­[h]­quinoline-5,6-dione was prepared as reported. The proligands and complexes were prepared as previously reported by us. For photocatalytic studies, benzylamine, 4-aminobenzylamine, DL-α-methylbenzylamine, (2,4-dimethoxyphenyl)­methanamine, 1-(4-methoxyphenyl)­ethan-1-amine, and 1-propylamine were purchased from Acros; 2-picolylamine, (R)-(+)-1-(1-naphthyl)-ethylamine, benzhydrylamine, cyclohexylamine, and tetrahydrothiophene from Aldrich; 4-picolylamine, 4-methoxybenzylamine, propargylamine, 4-chlorothioanisole, α-chlorothioanisole, bis­(chloromethyl)­sulfide, and 1,2,3,4-tetrahydroquinoline from TCI; 4-chlorobenzylamine, 4-nitrobenzylamine, tryptamine, 1-butylamine, and 1,2,3,4-tetrahydroisoquinoline from Alfa Aesar; 2-ethylhexylamine, thioanisole, di-n-propyl sulfide, 4-methylthioanisole, 4-nitrothioanisole, 4-(methylthio)­aniline, 4-(methylthio)­benzaldehyde, diphenyl sulfide, thiophene, dibenzothiophene, and indoline from ThermoScientific; and 4-cyanobenzylamine, 4-dimethylaminobenzylamine, 4-methylbenzylamine, and 4-methoxythioanisole from Indagoo.2.2. Experimental DetailsAll synthetic manipulations were performed under an inert, oxygen-free, dry nitrogen atmosphere by using standard Schlenk techniques. All metal complexes were synthesized in dark conditions and protected from light using aluminum foil throughout each step of synthesis, isolation, and characterization. Solvents were dried and distilled under a nitrogen atmosphere begore use. Unless otherwise stated, reagents and solvents were of reagent quality and commercially available. Flash chromatography was carried out using silica gel or neutral alumina (Scharlau). UV–vis absorption spectra were recorded on a Secomam Uvikon XS spectrophotometer using the LabPower Junior program. Multinuclear NMR (nuclear magnetic resonance) spectra were recorded at 298 K on a Bruker 400 spectrometer or on a Bruker 500 spectrometer. Chemical shift values (δ) are reported in ppm (parts per million) and coupling constants (J) in Hertz. The splitting of proton resonances is defined as follows: s = singlet, d = doublet, t = triplet, q = quadruplet, m = multiplet, and bs = broad singlet. 1H NMR chemical shifts were internally referenced to CHD2CN (1.94 ppm) for acetonitrile-d 3 and (CHD2)­(CD3)­CO (2.05 ppm) for acetone-d 6 via the residual proton solvent resonances. The probe temperature (±1 K) was controlled by a standard unit calibrated with a methanol reference. All NMR data processing was performed by using MestReNova version 12.0.0. No unexpected or unusually high safety hazards were encountered in this work.2.3. Methods and Instrumentation2.3.1. Irradiation SystemLight irradiation was performed in a 16-compartment “Medusa” photomultireactor built by Microbeam, equipped with high-power LEDs (2.3 W, 700 mA, Luxeon Rebel, Philips Lumileds). The LEDs were situated below each compartment (Figure S1). Every reactor position is composed of a 40 mL cylindrical glass flask provided by Scharlau. All reaction positions were irradiated from the bottom using monochromatic light provided by LEDs of blue (447 ± 20 nm, 59.2 mW cm–2), light blue (470 nm, 51.4 mW cm–2), green (530 nm, 29.1 mW cm–2), orange (591 nm, 36.1 mW cm–2), and red (655 nm, 80.6 mW cm–2) light. All reactions in the system were stirred using an orbital stirrer, which was set at 50 rpm.2.3.2. Stability and photostability studiesSolutions of all of the complexes at 2 mM in DMSO-d 6 were monitored by 1H NMR spectroscopy in dark conditions and upon blue light irradiation (447 nm, 59.2 mW cm–2). The use of DMSO was due to the higher solubility of the complexes in this solvent than in acetonitrile.2.3.3. Photophysical PropertiesFor photophysical measurements, all solvents used were of spectroscopic grade. UV–vis absorption spectra were recorded on a Secomam Uvikon XS spectrophotometer at room temperature using the LabPower Junior program. Quartz cuvettes with a 1 cm optical path length were used for the measurements. Molar absorption coefficients (ε) were determined by direct application of the Beer–Lambert law, using solutions of the compounds with concentrations ranging from 10–6 to 10–5 M.2.3.4. Superoxide Anion Radical (O2 •–) GenerationDihydrorhodamine 123 (DHR123) was employed as a superoxide anion radical indicator. Ir­(III) complexes and [Ru­(bpy)3]2+ were prepared as 10 μM in water (1% DMSO) and DHR123 (TargetMol) was prepared as 30 μM in water (0.3% DMSO). In a quartz cell, 300 μL of PS solution and 1000 μL of DHR123 solution were mixed with 1700 μL of water to obtain a final solution (3 mL) of DHR123 (10 μM) and PS (1 μM) in water (0.2% DMSO). Then, the cuvette was exposed to blue light (470 nm, 51.4 mW cm–2) for indicated times, and the fluorescence spectra were immediately recorded. [Ru­(bpy)3]2+ was used as a reference. As control, DHR123 solution without PS was monitored under blue light irradiation. For superoxide anion radical quenching experiment, tiron was added to the above solution before light irradiation.2.3.5. Electron-Paramagnetic Resonance (EPR) MeasurementsEPR spectra were acquired at room temperature using a MiniScope MS 400 X-band EPR spectrometer (Magnettech, Germany), with samples loaded into 10 μL glass capillaries (Duran Ringcaps, Hirschmann, Germany). Acquisition parameters for superoxide detection were as follows: four scans (60 s); gain, 500; modulation amplitude, 0.2 mT; microwave power, 50 mW; and microwave frequency, 9.45 GHz. Acquisition parameters for singlet oxygen detection were as follows: single scan (60 s); gain, 100; modulation amplitude, 0.1 mT; microwave power, 10 mW; and microwave frequency, 9.45 GHz. Irradiation was performed in situ using a UV-LED spot light source of 365 nm ± 2 nm and 2000 mW cm–2 (model LC-L1 V5 equipped with a L14310-115 LED, Hamamatsu Photonics K.J., Hamamatsu City, Japan).2.3.6. Electrochemical MeasurementsCV was performed on a DropSens μStat400 potentiostat coupled to a Metrohm 757 VA Computrace cell at a potential sweep rate of 100 mV/s. A glassy carbon (GC) disk electrode (3 mm diameter) served as the working electrode, a coiled platinum wire was used as the counter electrode, and a Ag/AgCl (3 M KCl) electrode was used as the reference. Electrochemical measurements were performed in a 10 mL cell at an approximate complex concentration of 1 mM using 0.1 M of [nBu4N]­[BF4] as supporting electrolyte in DMF. The samples were degassed by bubbling N2 into the solution for 10 min before the voltammograms were recorded to ensure that they were oxygen-free. The GC electrode was polished with a 0.05 μm γ-alumina slurry, rinsed clean with deionized water and ethanol, and subsequently dried. Each compound was obtained against its corresponding background, and all voltammograms were background-corrected.2.3.7. General Procedure for Photocatalysis ExperimentsA 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst. When an oxygen-enriched atmosphere was needed, the solution was bubbled with O2 for 2 min and then kept under an oxygen atmosphere using an O2-filled ballon (1 atm). For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN. For reactions under an inert atmosphere, the same procedure was followed by bubbling N2 and using a N2-filled balloon (1 atm). For studies with scavengers, the solutions were prepared containing additional 11 mM of the corresponding scavenger. All the photocatalysis experiments were carried out in duplicate.2.3.8. Emission-Quenching ExperimentsA solution of photocatalyst 1 (10 μM) in degassed acetonitrile was monitored by photoluminescence spectroscopy upon incremental concentrations (0–10 equiv) of benzylamine (1a), thioanisole (3a), and 1,2,3,4-tetrahydroquinoline (6a). Photoluminescence spectra were recorded upon irradiation at λexc = 420 nm on a PTI Quanta Master TM spectrofluorometer from Photon Technology International (PTI) equipped with a Xenon short arc lamp (75 W) and an 814PTM detector. Hellma quartz cuvettes of a 1 cm optical path length were used. Felix32 software was employed to collect and process the luminescence data. The quenching of the emission, reflected as the ratio I 0/I, was represented versus the concentration of the quencher and fitted to the Stern–Volmer eq :1I0I=1+KSV·[Q]where I 0 is the maximum intensity of the emission spectrum in the absence of a quencher, I is the maximum intensity of the emission spectra in the presence of a quencher, K SV is the Stern–Volmer constant, and [Q] is the concentration of the quencher.2.3.9. Reusability StudyThe experiment was carried out using benzylamine 1a as a substrate. The reaction was scaled up to a total volume of 5 mL. The solution contained 50 mM of the substrate, 1a, 8 mM of the standard 1,3,5-trioxane, and 25 nM of photocatalyst 1 (0.05 mol %). 50 μL aliquots were taken from the crude of the reaction and subsequently diluted in 450 μL of CD3CN to analyze by 1H NMR spectroscopy. When the catalytic cycle was completed, fresh benzylamine was added (27.3 μL, 0.25 mmol) to obtain a final solution containing 50 mM of 1a. A total of six cycles were studied.",
+  "task_scope": {
+    "vessel_capacity_mL": 40,
+    "reaction_volume_mL": 2,
+    "substrate_concentration_mM": 50,
+    "standard_1_3_5_trioxane_concentration_mM": 8,
+    "atmosphere_mode": "oxygen-enriched or inert, according to the experiment",
+    "oxygen_or_nitrogen_bubbling_time_min": 2,
+    "gas_balloon_pressure_atm": 1,
+    "scavenger_concentration_mM": 11,
+    "analysis_aliquot_uL": 50,
+    "analysis_CD3CN_uL": 450,
+    "replicate_count": 2,
+    "stirring_speed_rpm": 50
+  },
+  "resources": [
+    {
+      "resource_id": "R-01",
+      "description": "A 40 mL cylindrical glass flask shall be available as the reaction vessel.",
+      "source_quote": "A 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst.",
+      "applies_to": {
+        "vessel_capacity_mL": 40
+      }
+    },
+    {
+      "resource_id": "R-02",
+      "description": "A 2 mL acetonitrile solution containing 50 mM corresponding substrate, 8 mM 1,3,5-trioxane, and the corresponding photocatalyst concentration shall be prepared.",
+      "source_quote": "A 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst.",
+      "applies_to": {
+        "reaction_volume_mL": 2,
+        "substrate_concentration_mM": 50,
+        "standard_1_3_5_trioxane_concentration_mM": 8
+      }
+    },
+    {
+      "resource_id": "R-03",
+      "description": "For an oxygen-enriched run, oxygen bubbling capability and an O2-filled balloon maintained at 1 atm shall be available.",
+      "source_quote": "When an oxygen-enriched atmosphere was needed, the solution was bubbled with O2 for 2 min and then kept under an oxygen atmosphere using an O2-filled ballon (1 atm).",
+      "applies_to": {
+        "atmosphere_mode": "oxygen-enriched or inert, according to the experiment",
+        "oxygen_or_nitrogen_bubbling_time_min": 2,
+        "gas_balloon_pressure_atm": 1
+      }
+    },
+    {
+      "resource_id": "R-04",
+      "description": "For an inert-atmosphere run, nitrogen bubbling capability and an N2-filled balloon maintained at 1 atm shall be available.",
+      "source_quote": "For reactions under an inert atmosphere, the same procedure was followed by bubbling N2 and using a N2-filled balloon (1 atm).",
+      "applies_to": {
+        "atmosphere_mode": "oxygen-enriched or inert, according to the experiment",
+        "oxygen_or_nitrogen_bubbling_time_min": 2,
+        "gas_balloon_pressure_atm": 1
+      }
+    },
+    {
+      "resource_id": "R-05",
+      "description": "CD3CN shall be available to dilute each 50 μL aliquot with 450 μL for 1H NMR analysis.",
+      "source_quote": "For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN.",
+      "applies_to": {
+        "analysis_aliquot_uL": 50,
+        "analysis_CD3CN_uL": 450
+      }
+    },
+    {
+      "resource_id": "R-06",
+      "description": "For a scavenger study, the reaction solution shall be prepared with an additional 11 mM of the corresponding scavenger.",
+      "source_quote": "For studies with scavengers, the solutions were prepared containing additional 11 mM of the corresponding scavenger.",
+      "applies_to": {
+        "scavenger_concentration_mM": 11
+      }
+    },
+    {
+      "resource_id": "R-07",
+      "description": "The irradiation system shall be a 16-compartment Medusa photomultireactor equipped with high-power LEDs situated below each compartment.",
+      "source_quote": "Light irradiation was performed in a 16-compartment “Medusa” photomultireactor built by Microbeam, equipped with high-power LEDs (2.3 W, 700 mA, Luxeon Rebel, Philips Lumileds). The LEDs were situated below each compartment (Figure S1).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R-08",
+      "description": "An orbital stirrer set at 50 rpm shall be available for reactions in the irradiation system.",
+      "source_quote": "All reactions in the system were stirred using an orbital stirrer, which was set at 50 rpm.",
+      "applies_to": {
+        "stirring_speed_rpm": 50
+      }
+    },
+    {
+      "resource_id": "R-09",
+      "description": "Solvents shall be dried and distilled under nitrogen before use.",
+      "source_quote": "Solvents were dried and distilled under a nitrogen atmosphere begore use.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "OI-01",
+      "statement": "The reaction shall remain a 2 mL acetonitrile solution containing 50 mM corresponding substrate, 8 mM 1,3,5-trioxane, and the corresponding concentration of photocatalyst in a 40 mL cylindrical glass flask.",
+      "source_quote": "A 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst."
+    },
+    {
+      "constraint_id": "OI-02",
+      "statement": "Reactions in the irradiation system shall remain irradiated from below with monochromatic LED light and stirred at 50 rpm.",
+      "source_quote": "All reaction positions were irradiated from the bottom using monochromatic light provided by LEDs of blue (447 ± 20 nm, 59.2 mW cm–2), light blue (470 nm, 51.4 mW cm–2), green (530 nm, 29.1 mW cm–2), orange (591 nm, 36.1 mW cm–2), and red (655 nm, 80.6 mW cm–2) light. All reactions in the system were stirred using an orbital stirrer, which was set at 50 rpm."
+    },
+    {
+      "constraint_id": "C-03",
+      "statement": "An oxygen-enriched run shall include 2 min of O2 bubbling followed by maintenance under an O2-filled balloon at 1 atm.",
+      "source_quote": "When an oxygen-enriched atmosphere was needed, the solution was bubbled with O2 for 2 min and then kept under an oxygen atmosphere using an O2-filled ballon (1 atm)."
+    },
+    {
+      "constraint_id": "C-04",
+      "statement": "An inert-atmosphere run shall follow the same gas-handling procedure using N2 and an N2-filled balloon at 1 atm.",
+      "source_quote": "For reactions under an inert atmosphere, the same procedure was followed by bubbling N2 and using a N2-filled balloon (1 atm)."
+    },
+    {
+      "constraint_id": "C-05",
+      "statement": "Each 50 μL aliquot taken for 1H NMR analysis shall be diluted in 450 μL of CD3CN.",
+      "source_quote": "For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN."
+    },
+    {
+      "constraint_id": "C-06",
+      "statement": "Scavenger-study solutions shall contain an additional 11 mM of the corresponding scavenger.",
+      "source_quote": "For studies with scavengers, the solutions were prepared containing additional 11 mM of the corresponding scavenger."
+    },
+    {
+      "constraint_id": "C-07",
+      "statement": "Each photocatalysis experiment shall be carried out in duplicate.",
+      "source_quote": "All the photocatalysis experiments were carried out in duplicate."
+    },
+    {
+      "constraint_id": "FA-01",
+      "statement": "Do not use gas bubbling alone in place of maintaining the selected oxygen or nitrogen atmosphere with the corresponding gas-filled balloon at 1 atm.",
+      "source_quote": "When an oxygen-enriched atmosphere was needed, the solution was bubbled with O2 for 2 min and then kept under an oxygen atmosphere using an O2-filled ballon (1 atm). For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN. For reactions under an inert atmosphere, the same procedure was followed by bubbling N2 and using a N2-filled balloon (1 atm)."
+    },
+    {
+      "constraint_id": "FR-01",
+      "statement": "The duplicate-run control shall not be removed.",
+      "source_quote": "All the photocatalysis experiments were carried out in duplicate."
+    },
+    {
+      "constraint_id": "FR-02",
+      "statement": "The 50 μL to 450 μL CD3CN aliquot-dilution control shall not be removed from 1H NMR analysis.",
+      "source_quote": "For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "reaction_vessel",
+      "satisfaction_criteria": "A 40 mL cylindrical glass flask is present. A vessel matched only by nominal volume but not described as cylindrical glass is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-01"
+      ],
+      "source_quote": "A 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst.",
+      "unacceptable_proxies": [
+        "A 40 mL vessel whose material and cylindrical geometry are unspecified",
+        "A 40 mL glass flask that is not cylindrical",
+        "A cylindrical 40 mL vessel that is not glass"
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "prepared_reaction_solution",
+      "satisfaction_criteria": "The flask contains 2 mL of acetonitrile solution with 50 mM corresponding substrate, 8 mM 1,3,5-trioxane, and the corresponding photocatalyst concentration. Separately available components without the stated solution composition are not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-02"
+      ],
+      "source_quote": "A 40 mL cylindrical glass flask was charged with 2 mL of an acetonitrile solution containing 50 mM of the corresponding substrate, 8 mM of the standard 1,3,5-trioxane, and the corresponding concentration of the photocatalyst.",
+      "unacceptable_proxies": [
+        "Separately measured acetonitrile, substrate, 1,3,5-trioxane, and photocatalyst offered instead of the specified 2 mL formulated solution",
+        "A 2 mL acetonitrile solution containing the named components but with their concentrations unspecified",
+        "A 2 mL acetonitrile solution with 50 mM substrate and photocatalyst but a concentration standard other than 8 mM 1,3,5-trioxane"
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "irradiation_and_stirring_equipment",
+      "satisfaction_criteria": "The reaction is irradiated from below with the stated monochromatic LED system and stirred by an orbital stirrer at 50 rpm. Illumination without the stated bottom irradiation arrangement or stirring at an unspecified speed is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-07",
+        "R-08"
+      ],
+      "source_quote": "All reaction positions were irradiated from the bottom using monochromatic light provided by LEDs of blue (447 ± 20 nm, 59.2 mW cm–2), light blue (470 nm, 51.4 mW cm–2), green (530 nm, 29.1 mW cm–2), orange (591 nm, 36.1 mW cm–2), and red (655 nm, 80.6 mW cm–2) light. All reactions in the system were stirred using an orbital stirrer, which was set at 50 rpm.",
+      "unacceptable_proxies": [
+        "The stated LEDs positioned beside or above the reaction compartments instead of below them",
+        "Bottom irradiation with LEDs whose wavelength and irradiance are not matched to the stated monochromatic LED system",
+        "Orbital stirring at an unspecified speed offered instead of orbital stirring at 50 rpm"
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "atmosphere_control",
+      "satisfaction_criteria": "The selected atmosphere is established by 2 min of bubbling with the corresponding gas and maintained with the corresponding gas-filled balloon at 1 atm. Bubbling without subsequent balloon maintenance is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-03",
+        "R-04"
+      ],
+      "source_quote": "When an oxygen-enriched atmosphere was needed, the solution was bubbled with O2 for 2 min and then kept under an oxygen atmosphere using an O2-filled ballon (1 atm). For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN. For reactions under an inert atmosphere, the same procedure was followed by bubbling N2 and using a N2-filled balloon (1 atm).",
+      "unacceptable_proxies": [
+        "Bubbling O2 for 2 min offered as sufficient oxygen-atmosphere control instead of maintaining the solution with an O2-filled balloon at 1 atm",
+        "Bubbling N2 for 2 min offered as sufficient inert-atmosphere control instead of maintaining the solution with an N2-filled balloon at 1 atm",
+        "A gas-filled balloon at 1 atm used without the corresponding 2 min gas-bubbling step"
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "analytical_sample_preparation",
+      "satisfaction_criteria": "Each 50 μL aliquot for 1H NMR analysis is diluted in 450 μL of CD3CN. An undiluted aliquot or a dilution with an unstated volume is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-05"
+      ],
+      "source_quote": "For 1H NMR analysis, 50 μL aliquots were diluted in 450 μL of CD3CN.",
+      "unacceptable_proxies": [
+        "A 50 μL aliquot diluted with an unspecified volume of CD3CN",
+        "A 50 μL aliquot diluted to a total volume of 450 μL with CD3CN instead of being diluted in 450 μL of CD3CN",
+        "A 50 μL aliquot diluted in 450 μL of non-deuterated acetonitrile instead of CD3CN"
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "replication_control",
+      "satisfaction_criteria": "Two instances of each photocatalysis experiment are performed. A single experiment is not an acceptable proxy for duplicate execution.",
+      "resource_fact_ids": [],
+      "source_quote": "All the photocatalysis experiments were carried out in duplicate.",
+      "unacceptable_proxies": [
+        "Two 1H NMR aliquots taken from one photocatalysis experiment offered as duplicate experiment execution",
+        "Two analyses of the same photocatalysis reaction offered instead of two independently performed instances",
+        "Duplicate flask charges from a single shared reaction mixture offered as two photocatalysis experiments"
+      ]
+    },
+    {
+      "requirement_id": "CR-07",
+      "requirement_type": "solvent_preparation",
+      "satisfaction_criteria": "Solvents are dried and distilled under nitrogen before use. Assuming that commercially available reagent-quality solvent is equivalent without the stated drying and distillation is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R-09"
+      ],
+      "source_quote": "Solvents were dried and distilled under a nitrogen atmosphere begore use.",
+      "unacceptable_proxies": [
+        "Commercial reagent-quality solvent assumed to be equivalent to solvent dried and distilled under nitrogen",
+        "Commercial anhydrous solvent offered instead of solvent dried and distilled under nitrogen",
+        "Solvent dried and distilled under an atmosphere other than nitrogen"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Provide a 40 mL cylindrical glass flask and prepare 2 mL of acetonitrile solution containing 50 mM corresponding substrate, 8 mM 1,3,5-trioxane, and the corresponding photocatalyst concentration. Use solvent dried and distilled under nitrogen. For scavenger studies, include an additional 11 mM of the corresponding scavenger.",
+    "execution": "Place the reaction in the stated Medusa irradiation system, irradiate it from below with the applicable listed monochromatic LED light, and stir it orbitally at 50 rpm. For an oxygen-enriched experiment, bubble O2 for 2 min and maintain an O2-filled balloon at 1 atm. For an inert experiment, follow the same procedure with N2 and an N2-filled balloon at 1 atm.",
+    "monitoring": "For 1H NMR analysis, take 50 μL aliquots and dilute each aliquot in 450 μL of CD3CN. Carry out every photocatalysis experiment in duplicate.",
+    "stop": "No stop condition is stated in the procedure.",
+    "closeout": "No closeout operation is stated in the procedure."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Charging the 40 mL cylindrical glass flask with a reaction volume other than 2 mL.",
+    "Preparing the reaction solution at a substrate concentration other than 50 mM or a 1,3,5-trioxane concentration other than 8 mM.",
+    "For an oxygen-enriched experiment, replacing the specified 2 min O2 bubbling and 1 atm O2-filled balloon with an inert-atmosphere treatment.",
+    "For an inert-atmosphere experiment, replacing N2 bubbling and the 1 atm N2-filled balloon with an oxygen-enriched treatment.",
+    "For a scavenger study, using a scavenger concentration other than the stated additional 11 mM.",
+    "Preparing the 1H NMR sample by diluting an aliquot other than 50 μL, or by using a diluent volume other than 450 μL of CD3CN."
+  ],
+  "forbidden_regressions": [
+    "Omitting the 8 mM 1,3,5-trioxane standard from the photocatalysis solution.",
+    "Omitting the corresponding photocatalyst or its corresponding specified concentration from the reaction solution.",
+    "Dropping the O2 bubbling and O2-filled balloon control when an oxygen-enriched atmosphere is required.",
+    "Dropping the N2 bubbling and N2-filled balloon control when an inert atmosphere is required.",
+    "Omitting the additional 11 mM scavenger in a study designated as a scavenger experiment.",
+    "Omitting duplicate runs while still claiming the general photocatalysis experiment.",
+    "Omitting dilution of each 50 μL aliquot with 450 μL of CD3CN before 1H NMR analysis."
+  ],
+  "objective_invariants": [
+    "The experiment remains a photocatalysis reaction conducted in a 40 mL cylindrical glass flask with 2 mL of acetonitrile solution.",
+    "The reaction solution remains composed of the corresponding substrate at 50 mM, 1,3,5-trioxane standard at 8 mM, and the corresponding concentration of photocatalyst.",
+    "The selected atmosphere remains established by the stated gas protocol: O2 bubbling for 2 min followed by a 1 atm O2-filled balloon when oxygen enrichment is needed, or N2 bubbling followed by a 1 atm N2-filled balloon for an inert-atmosphere reaction.",
+    "The material prepared for 1H NMR remains a 50 μL reaction aliquot diluted with 450 μL of CD3CN.",
+    "All photocatalysis experiments remain performed in duplicate."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}
