@@ -30,6 +30,24 @@ def test_bailian_provider_uses_dashscope_compatible_base_url():
     assert config.arbiter_model == "deepseek-v4-pro"
 
 
+def test_config_reads_explicit_max_output_tokens():
+    with (
+        patch("chemtriage.config.load_dotenv", return_value=True),
+        patch.dict(
+            "os.environ",
+            {
+                "LLM_PROVIDER": "openai-compatible",
+                "LLM_API_KEY": "test-key",
+                "LLM_MAX_OUTPUT_TOKENS": "12288",
+            },
+            clear=True,
+        ),
+    ):
+        config = Config.from_env()
+
+    assert config.llm_max_output_tokens == 12288
+
+
 def test_bailian_provider_reuses_openai_adapter():
     config = MagicMock()
     config.provider = LLMProvider.BAILIAN

@@ -91,6 +91,7 @@ class LLMClient:
         base_url: str | None = None,
         api_key: str | None = None,
         request_timeout: float = 60.0,
+        max_tokens: int | None = None,
     ) -> str:
         """Route a single LLM call through the LiteLLM HA gateway with Adapter fallback."""
         # A frozen benchmark condition must measure the model it declares. Under
@@ -102,6 +103,7 @@ class LLMClient:
         # engage when something set it deliberately.
         strict_binding = getattr(self.config, "strict_model_binding", False) is True
         started = time.perf_counter()
+        gateway_error: Exception | None = None
         try:
             import litellm
             from chemtriage.telemetry import get_tracer
@@ -150,6 +152,8 @@ class LLMClient:
                 sampling_kwargs: dict[str, Any] = {}
                 if top_p is not None and top_p != 1.0:
                     sampling_kwargs["top_p"] = top_p
+                if max_tokens is not None:
+                    sampling_kwargs["max_tokens"] = max_tokens
 
                 response = await litellm.acompletion(
                     model=litellm_model,
@@ -165,6 +169,13 @@ class LLMClient:
                 )
 
                 result = response.choices[0].message.content or ""
+                finish_reason = str(
+                    getattr(response.choices[0], "finish_reason", "") or ""
+                ).casefold()
+                if finish_reason == "error":
+                    raise RuntimeError(
+                        "Provider returned finish_reason=error with empty content"
+                    )
                 
                 # Update usage metrics
                 pt = response.usage.prompt_tokens if hasattr(response, "usage") else 0
@@ -209,6 +220,7 @@ class LLMClient:
             # around: falling through to an adapter would hide the substitution.
             raise
         except (ImportError, Exception) as exc:
+            gateway_error = exc
             self._record_call(
                 requested_model=model,
                 actual_model=None,
@@ -257,6 +269,7 @@ class LLMClient:
                 base_url=base_url,
                 max_retries=max_retries,
                 request_timeout=request_timeout,
+                max_tokens=max_tokens,
             )
 
         self._log(f"Calling {model} via native {provider.value} adapter...")
@@ -294,6 +307,13 @@ class LLMClient:
                 elapsed_s=time.perf_counter() - started,
                 error=f"{type(exc).__name__}: {exc}",
             )
+            if gateway_error is not None:
+                raise LLMClientError(
+                    "LiteLLM gateway failed before native fallback: "
+                    f"{type(gateway_error).__name__}: {gateway_error}; "
+                    "native fallback then failed: "
+                    f"{type(exc).__name__}: {exc}"
+                ) from exc
             raise
 
         self._update_usage(model, resp_data["prompt_tokens"], resp_data["completion_tokens"], resp_data["cost_usd"])

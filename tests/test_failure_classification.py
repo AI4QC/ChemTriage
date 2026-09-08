@@ -47,10 +47,39 @@ def test_an_unpaid_account_stops_the_batch() -> None:
     assert klass == "provider_fatal"
 
 
+def test_an_unaffordable_provider_max_token_reservation_is_fatal() -> None:
+    text = (
+        "This request requires more credits, or fewer max_tokens. You requested "
+        "up to 65536 tokens, but can only afford 51315."
+    )
+    assert runner_module._provider_class_of_text(text) == "provider_fatal"
+
+
+def test_provider_finish_reason_error_is_transient() -> None:
+    text = "Provider returned finish_reason=error with empty content"
+    assert runner_module._provider_class_of_text(text) == "provider_transient"
+
+
 def test_a_rate_limit_is_a_gap_not_a_stop() -> None:
     payload = {"error": "RateLimitError: too many requests"}
 
     assert _classify_failure(payload)[0] == "provider_transient"
+
+
+def test_openrouter_inflight_budget_is_one_shared_provider_cooldown() -> None:
+    text = (
+        "APIStatusError: Error code: 402 - {'error': {'message': 'This request "
+        "would exceed your available credits given your current in-flight "
+        "requests. Retry after in-flight requests settle', 'metadata': "
+        "{'reason': 'in_flight_budget_exhausted', 'limit_source': "
+        "'openrouter_in_flight_budget'}}}"
+    )
+    payload = {"metadata": {"internal_execution_error": text}}
+
+    assert _classify_failure(payload)[0] == "provider_transient"
+    assert runner_module._provider_class_of_text(text) == "provider_transient"
+    assert runner_module._provider_cooldown_message(payload)
+    assert runner_module._provider_failure_message(payload)
 
 
 def test_a_real_workflow_failure_still_belongs_to_us() -> None:

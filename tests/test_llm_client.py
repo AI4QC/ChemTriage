@@ -48,13 +48,14 @@ class TestLiteLLMGateway:
             result = await client.acall(
                 system_prompt="sys", user_message="user",
                 model="gpt-4o", provider=LLMProvider.OPENAI,
-                temperature=0.0, max_retries=1,
+                temperature=0.0, max_retries=1, max_tokens=12288,
             )
 
         assert result == "Hello world"
         assert client.total_prompt_tokens == 10
         assert client.total_completion_tokens == 5
         assert client.api_calls == 1
+        assert litellm_mock.acompletion.await_args.kwargs["max_tokens"] == 12288
 
     @pytest.mark.asyncio
     async def test_litellm_import_error_falls_to_native(self):
@@ -88,11 +89,12 @@ class TestLiteLLMGateway:
                 result = await client.acall(
                     system_prompt="sys", user_message="user",
                     model="gpt-4o", provider=LLMProvider.OPENAI,
-                    temperature=0.0, max_retries=1,
+                    temperature=0.0, max_retries=1, max_tokens=12288,
                 )
 
         assert result == "Native response"
         assert client.api_calls == 1
+        assert mock_adapter.await_args.kwargs["max_tokens"] == 12288
 
     @pytest.mark.asyncio
     async def test_litellm_exception_falls_to_native(self):
@@ -120,6 +122,39 @@ class TestLiteLLMGateway:
                 )
 
         assert result == "Fallback response"
+
+    @pytest.mark.asyncio
+    async def test_gateway_error_is_preserved_when_native_fallback_also_fails(self):
+        config = _make_config()
+        client = LLMClient(config)
+
+        with patch.dict("sys.modules", {"litellm": MagicMock()}):
+            import sys
+            litellm_mock = sys.modules["litellm"]
+            litellm_mock.acompletion = AsyncMock(
+                side_effect=Exception("This request requires more credits")
+            )
+            litellm_mock.telemetry = True
+            with patch.object(
+                client.adapters[LLMProvider.OPENAI],
+                "acall",
+                new_callable=AsyncMock,
+                side_effect=TypeError("NoneType response"),
+            ):
+                with pytest.raises(LLMClientError) as raised:
+                    await client.acall(
+                        system_prompt="sys",
+                        user_message="user",
+                        model="gpt-4o",
+                        provider=LLMProvider.OPENAI,
+                        temperature=0.0,
+                        max_retries=1,
+                        max_tokens=12288,
+                    )
+
+        message = str(raised.value)
+        assert "This request requires more credits" in message
+        assert "NoneType response" in message
 
 
 class TestAnthropicFallback:

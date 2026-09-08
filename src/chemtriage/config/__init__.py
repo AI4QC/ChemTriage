@@ -145,6 +145,11 @@ class Config:
     # and paid for the retry. Sized to trip only on a connection that is never
     # coming back.
     llm_request_timeout: float = 600.0
+    # Optional per-call generation ceiling. ``None`` preserves provider
+    # defaults for ordinary application use; benchmark conditions set and
+    # record an explicit value so a provider does not reserve its entire model
+    # output window when only a small structured JSON response is expected.
+    llm_max_output_tokens: int | None = None
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -369,6 +374,10 @@ class Config:
             plan_format_retries=int(os.getenv("PLAN_FORMAT_RETRIES", "2")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
             llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "600.0")),
+            llm_max_output_tokens=(
+                int(os.environ["LLM_MAX_OUTPUT_TOKENS"])
+                if os.getenv("LLM_MAX_OUTPUT_TOKENS") else None
+            ),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemtriage"),
             strict_model_binding=os.getenv("STRICT_MODEL_BINDING", "false").lower() == "true",
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
