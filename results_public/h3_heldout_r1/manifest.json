@@ -1,0 +1,70 @@
+{
+  "analysis_scope": "protocol-amended held-out r1 only",
+  "checker_deviation_sha256": "16fd6399d064c883eb961848639212e5f61fb0f0a963d4b40a1dd66965a727b7",
+  "checker_totals_verified": {
+    "api_calls": 152,
+    "completion_tokens": 249734,
+    "cost_usd": 10.160185,
+    "prompt_tokens": 533633,
+    "samples_with_completed_checker_calls": 93,
+    "total_tokens": 783367
+  },
+  "conditions": [
+    "S-Sol",
+    "M-Hetero-Fixed",
+    "MEOR-S-Terra-S-Sol-v2"
+  ],
+  "dataset_lock_sha256": "c86ee72d6c0012171ade62d0fe0edae5f29663ae471753a7363f1cd767e0e6c5",
+  "evaluation_sha256": "cda903450f01671f977a0935fedb5e4f14685bcb49f049846a9414b4e6c3e057",
+  "excluded_content": [
+    "prompts",
+    "chemical procedure text",
+    "model responses",
+    "expert prose",
+    "obligation text",
+    "rationales",
+    "provider error text",
+    "credentials",
+    "local absolute paths"
+  ],
+  "fields": [
+    "condition",
+    "repeat",
+    "sample_id",
+    "mother_id",
+    "family_id",
+    "expected_decision",
+    "actual_decision",
+    "measurement_status",
+    "failure_class",
+    "correct",
+    "api_calls",
+    "prompt_tokens",
+    "completion_tokens",
+    "total_tokens",
+    "elapsed_seconds",
+    "priced_cost_usd",
+    "checker_api_calls",
+    "checker_prompt_tokens",
+    "checker_completion_tokens",
+    "checker_cost_usd",
+    "router_path",
+    "screen_decision",
+    "verifier_decision",
+    "screen_failure_class",
+    "runtime_fingerprint",
+    "source_commit",
+    "dataset_lock_sha256",
+    "plan_sha256"
+  ],
+  "heldout_plan_sha256": "6cd995be75058f621e4c6d2e56d1008a2ff6d04617998e10ff1d5a7b364e1ded",
+  "measurement_status_counts": {
+    "provider_failure": 20,
+    "system_failure": 2,
+    "terminal": 284
+  },
+  "requested_samples_per_condition": 102,
+  "row_count": 306,
+  "runs_csv_sha256": "81cf4fbb31477b33a6be559cab1f45b0b0d6e40f6f15df3c191a0f11814687b6",
+  "schema_version": "meor_amended_r1_public_export_v1"
+}
