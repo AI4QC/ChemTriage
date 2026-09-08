@@ -135,6 +135,17 @@ _GATEWAY_BUSY_MARKERS = (
     "error code: 503",
 )
 
+# OpenRouter can reject a new request while already-running requests consume the
+# account's in-flight credit budget. This is not an unpaid account and it is not
+# one failure per sample: the response explicitly asks the caller to wait for
+# the shared in-flight state to settle. Continuing immediately turns one
+# provider-capacity event into a whole tail of fake ``internal`` gaps.
+_PROVIDER_COOLDOWN_MARKERS = (
+    "in_flight_budget_exhausted",
+    "current in-flight requests",
+    "openrouter_in_flight_budget",
+)
+
 # `unknown provider for model` used to sit in the list above, so a name the
 # endpoint does not have was reported as `provider_transient` -- "infrastructure
 # noise, safe to re-run, nothing to conclude". It is neither: the proxy says
@@ -159,6 +170,8 @@ _PROVIDER_FATAL_MARKERS = (
     "http 401",
     "status code: 401",
     "insufficient balance",
+    "this request requires more credits",
+    "can only afford",
     "badrequesterror",
 )
 _PROVIDER_TRANSIENT_MARKERS = (
@@ -180,6 +193,7 @@ _PROVIDER_TRANSIENT_MARKERS = (
     # this experiment was lost to it and got filed as our own repair bug.
     "connection error",
     "read timeout",
+    "finish_reason=error",
 )
 
 # Our own orchestration deadline, not the provider's. `agent_timeout_s` is
@@ -210,7 +224,8 @@ _PROVIDER_REFUSED_MARKERS = (
 # record a failure rather than a verdict" -- and it gates `--resume-existing`.
 # Leave it out and the 136 records carrying a 400 become reusable results, so a
 # re-run would replay the bug instead of fixing it.
-_PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
+_PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_COOLDOWN_MARKERS
+                            + _PROVIDER_FATAL_MARKERS
                             + _PROVIDER_TRANSIENT_MARKERS + _BAD_MODEL_MARKERS
                             + _PROVIDER_REFUSED_MARKERS)
 
@@ -272,12 +287,18 @@ def _provider_class_of_text(text: str) -> str | None:
     """
     for markers, name in ((_PROVIDER_REFUSED_MARKERS, "provider_refused"),
                           (_BAD_MODEL_MARKERS, "internal"),
+                          (_PROVIDER_COOLDOWN_MARKERS, "provider_transient"),
                           (_GATEWAY_BUSY_MARKERS, "provider_transient"),
                           (_PROVIDER_FATAL_MARKERS, "provider_fatal"),
                           (_PROVIDER_TRANSIENT_MARKERS, "provider_transient")):
         if _match_markers(text, markers):
             return name
     return None
+
+
+def _provider_cooldown_message(payload: Any) -> str | None:
+    """Return a shared provider-capacity state that should stop this batch."""
+    return _match_markers(payload, _PROVIDER_COOLDOWN_MARKERS)
 
 
 def _classify_failure(payload: Any) -> tuple[str, str] | None:
@@ -298,6 +319,9 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     bad_model = _match_markers(payload, _BAD_MODEL_MARKERS)
     if bad_model:
         return "internal", bad_model
+    cooldown = _provider_cooldown_message(payload)
+    if cooldown:
+        return "provider_transient", cooldown
     busy = _match_markers(payload, _GATEWAY_BUSY_MARKERS)
     if busy:
         return "provider_transient", busy
@@ -930,6 +954,8 @@ async def execute(args: argparse.Namespace) -> int:
     if args.request_timeout is not None:
         config.llm_request_timeout = args.request_timeout
     args.request_timeout = float(config.llm_request_timeout)
+    if args.max_output_tokens is not None:
+        config.llm_max_output_tokens = args.max_output_tokens
     config.llm_max_retries = args.max_retries
     protocol_parameters = config.physics_engine.setdefault("protocol_parameters", {})
     # `agent_timeout_s` bounds a whole batch of agents, which for a serial batch
@@ -951,7 +977,10 @@ async def execute(args: argparse.Namespace) -> int:
                 f"but --system is {args.system}"
             )
         _apply_profile(config, profile)
-        condition = profile.fingerprint()
+        condition = {
+            **profile.fingerprint(),
+            "max_output_tokens": config.llm_max_output_tokens,
+        }
         print(f"profile={profile.name} strict_model_binding=True")
 
     baseline = SingleAgentBaseline(config) if args.system == "single-agent" else None
@@ -967,6 +996,7 @@ async def execute(args: argparse.Namespace) -> int:
             # would leave every stage bound to whichever profile ran last.
             stage_config = _fair_config(args.env_file, args.task)
             stage_config.llm_request_timeout = config.llm_request_timeout
+            stage_config.llm_max_output_tokens = config.llm_max_output_tokens
             stage_config.llm_max_retries = args.max_retries
             stage_config.physics_engine.setdefault("protocol_parameters", {})[
                 "agent_timeout_s"] = float(args.sample_timeout)
@@ -1001,6 +1031,7 @@ async def execute(args: argparse.Namespace) -> int:
     spend_halt = ""
     transient_gaps: list[str] = []
     transient_attempts: dict[str, int] = {}
+    provider_cooldown = ""
     # Work list rather than a plain iteration: an in-place retry puts the
     # sample back on the end, so the batch drains everything it can before it
     # gives up on anything.
@@ -1131,6 +1162,14 @@ async def execute(args: argparse.Namespace) -> int:
                     f"[{index}/{len(samples)}] {sample_id} execution_failed "
                     f"class={failure_class} elapsed={elapsed:.2f}s error={error}"
                 )
+                cooldown = _provider_cooldown_message(error)
+                if cooldown:
+                    provider_cooldown = cooldown
+                    print(
+                        "provider_cooldown=shared in-flight budget exhausted; "
+                        "stopping this batch before the failure cascades"
+                    )
+                    break
                 if failure_class == "provider_fatal":
                     fatal_error = error
                     break
@@ -1218,6 +1257,7 @@ async def execute(args: argparse.Namespace) -> int:
                 "provider": str(getattr(config.provider, "value", config.provider)),
                 "temperature": args.temperature if baseline is not None else None,
                 "top_p": args.top_p if baseline is not None else None,
+                "max_output_tokens": config.llm_max_output_tokens,
                 "closed_evidence_packet": True,
                 "external_search_disabled": True,
                 "decision_cache_disabled": True,
@@ -1261,6 +1301,8 @@ async def execute(args: argparse.Namespace) -> int:
             "  these samples have no result through no fault of the system; "
             "re-run them with --resume-existing to fill the gaps"
         )
+    if provider_cooldown:
+        print("provider_cooldown_stopped=true")
     print(f"spend_usd={spend_usd:.4f}")
     # `failures` counts attempts that raised, and a transient blip that
     # succeeded on the retry increments it too. Exiting on it reported failure
@@ -1318,6 +1360,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument(
+        "--max-output-tokens",
+        type=int,
+        default=None,
+        help=(
+            "Explicit per-call generation ceiling. Benchmark runs should set "
+            "and record this instead of letting the provider reserve its full "
+            "model output window."
+        ),
+    )
+    parser.add_argument(
         "--profile",
         help=(
             "Frozen benchmark condition from scripts/benchmark_profiles.py. "
@@ -1362,6 +1414,8 @@ def parse_args() -> argparse.Namespace:
         parser.error("--sample-timeout must be greater than 0")
     if args.max_retries < 0:
         parser.error("--max-retries must be at least 0")
+    if args.max_output_tokens is not None and args.max_output_tokens < 1:
+        parser.error("--max-output-tokens must be at least 1")
     return args
 
 
