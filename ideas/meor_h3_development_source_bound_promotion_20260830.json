@@ -1,0 +1,11 @@
+{
+  "allowed_change": "review provenance and quality status only",
+  "auditor": "author plus Codex audit",
+  "human_validation_claim": false,
+  "input_runtime_sha256": "ced1fec7c1c59ce9696c34a5e68699f5ec7e061d006547e2bdd410c488695a89",
+  "input_truth_sha256": "3cea741a2e90d73decdde74211c03a1b1645fc2ac9bfab0894af611c26546b67",
+  "output_runtime_sha256": "019811746a20b0869f3e349b25e5117c6f96d9a65dfe9cfc8cfdea83fb047e48",
+  "output_truth_sha256": "85ea4235a1023fbafce870e1117ef24f309f934b08aebf723f0cd264774a19c4",
+  "sample_count": 30,
+  "schema_version": "source_bound_cohort_promotion_v1"
+}
