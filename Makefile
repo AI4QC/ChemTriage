@@ -1,4 +1,4 @@
-.PHONY: paper check-refs check-numbers help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: paper check-refs check-numbers help setup pull-models start stop logs test clean triage-platform supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
 
@@ -47,6 +47,9 @@ stop: ## 停止所有服务
 restart: ## 重启所有服务
 	$(MAKE) stop
 	$(MAKE) start
+
+triage-platform: ## 启动三态单模型/委员会/H3 对比平台
+	uv run --extra ui --extra llm streamlit run apps/triage/app.py
 
 # ─── 运维 ──────────────────────────────────────────────────
 
