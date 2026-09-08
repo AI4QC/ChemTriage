@@ -24,14 +24,13 @@ release identifiers and accountable author declarations are still unconfirmed.
 ## Rebuild from the repository root
 
 ```bash
-python3 scripts/build_jcim_v1_artifacts.py
-python3 scripts/plot_jcim_v1_figures.py
-latexmk -cd -pdf -interaction=nonstopmode -halt-on-error \
-  -outdir=build paper/jcim_v1/main.tex
+make paper-jcim-v1
 ```
 
-If `latexmk` is run from `paper/jcim_v1/` instead, use
-`latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex`.
+The target uses the locked project environment plus the `paper` extra for
+Matplotlib, regenerates every numeric/table/figure artifact, compiles with
+`latexmk`, and runs the manuscript audit. A TeX installation providing
+`latexmk` and `pdflatex` is required.
 
 ## Audit
 

@@ -789,6 +789,9 @@ ml = [
     { name = "torch" },
     { name = "transformers" },
 ]
+paper = [
+    { name = "matplotlib" },
+]
 physics = [
     { name = "ase" },
     { name = "xtb" },
@@ -829,6 +832,7 @@ requires-dist = [
     { name = "json-repair", specifier = ">=0.30.0" },
     { name = "langgraph", specifier = ">=0.0.26" },
     { name = "litellm", specifier = "==1.82.6" },
+    { name = "matplotlib", marker = "extra == 'paper'", specifier = ">=3.8,<4" },
     { name = "mcp", marker = "extra == 'ui'", specifier = ">=1.0.0" },
     { name = "numpy", specifier = "<2" },
     { name = "openai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
@@ -860,7 +864,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'ml'", specifier = ">=4.30.0" },
     { name = "xtb", marker = "extra == 'physics'", specifier = ">=22.1" },
 ]
-provides-extras = ["llm", "ui", "rag", "ml", "physics", "chemistry", "lab", "offline", "dev", "full"]
+provides-extras = ["llm", "ui", "rag", "ml", "physics", "chemistry", "lab", "offline", "dev", "paper", "full"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "hypothesis", specifier = ">=6.151.9" }]
