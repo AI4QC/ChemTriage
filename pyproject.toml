@@ -35,7 +35,9 @@ dependencies = [
     "opentelemetry-api>=1.20.0",
     "opentelemetry-sdk>=1.20.0",
     "opentelemetry-exporter-otlp>=1.20.0",
-    "litellm>=1.0.0",
+    # 1.100.0 imports typing.NotRequired, which is unavailable on supported
+    # Python 3.10. Keep the version already resolved and tested in uv.lock.
+    "litellm==1.82.6",
     "tenacity>=8.0.0",
     "psycopg2-binary>=2.9.0",
     "pgvector>=0.2.0",
