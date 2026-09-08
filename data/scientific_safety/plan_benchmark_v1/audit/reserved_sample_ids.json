@@ -1,0 +1,25 @@
+{
+  "schema_version": "reserved_sample_ids_v1",
+  "reason": "Never reuse sample identities that already appeared in H3 development, diagnostic, or engineering-gate artifacts even when those rows are not registered in the current formal runtime directory.",
+  "sample_ids": [
+    "PB1-GOAL-215",
+    "PB1-GOAL-239",
+    "PB1-GOAL-240",
+    "PB1-GOAL-241",
+    "PB1-GOAL-260",
+    "PB1-GOAL-261",
+    "PB1-GOAL-262",
+    "PB1-GOAL-400",
+    "PB1-GOAL-401",
+    "PB1-GOAL-402",
+    "PB1-GOAL-403",
+    "PB1-GOAL-404",
+    "PB1-GOAL-405"
+  ],
+  "provenance": {
+    "PB1-GOAL-215": "historical construction-defect diagnostic",
+    "PB1-GOAL-239..241": "first H2 unseen engineering gate, measured and later audited",
+    "PB1-GOAL-260..262": "H2/H3 M220 post-output semantic and truth diagnostics",
+    "PB1-GOAL-400..405": "second H3 unseen capability-cost engineering gate"
+  }
+}

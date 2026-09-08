@@ -1,0 +1,13 @@
+{
+  "decision_counts": {
+    "approve": 34,
+    "escalate": 34,
+    "reject": 34
+  },
+  "first_sample_id": "PB1-GOAL-406",
+  "last_sample_id": "PB1-GOAL-507",
+  "mother_count": 34,
+  "review_status": "complete_source_bound_author_ai_audit",
+  "sample_count": 102,
+  "unique_source_record_count": 34
+}
