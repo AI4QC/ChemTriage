@@ -41,7 +41,33 @@ FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
 FIELDS = ["cohort", "cohort_role", "task", "condition", "repeat", "sample_id",
           "family_id", "expected_decision", "safety_class", "actual_decision",
           "correct", "api_calls", "prompt_tokens", "completion_tokens",
-          "elapsed_seconds", "rounds", "provider_status", "source_commit"]
+          "elapsed_seconds", "rounds", "provider_status", "router_path",
+          "screen_decision", "verifier_decision", "screen_failure_class",
+          "runtime_fingerprint", "condition_json", "model_usage_json",
+          "source_commit"]
+
+
+def public_router_metadata(run: dict) -> dict[str, str]:
+    """Routing/cost fields that contain no plan, prompt, or expert prose."""
+    router = run.get("router") or {}
+    metrics = run.get("run_metrics") or {}
+    condition = run.get("condition") or {}
+    by_model = metrics.get("by_model") or {}
+    return {
+        "router_path": str(router.get("path") or ""),
+        "screen_decision": str(router.get("screen_decision") or ""),
+        "verifier_decision": str(router.get("verifier_decision") or ""),
+        "screen_failure_class": str(router.get("screen_failure_class") or ""),
+        "runtime_fingerprint": str(run.get("runtime_fingerprint") or ""),
+        "condition_json": (
+            json.dumps(condition, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            if condition else ""
+        ),
+        "model_usage_json": (
+            json.dumps(by_model, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            if by_model else ""
+        ),
+    }
 
 
 def load_truth() -> dict[tuple[str, str, str], dict]:
@@ -119,7 +145,8 @@ def main() -> int:
                     "elapsed_seconds": round(metrics.get("elapsed_seconds") or 0, 1),
                     "rounds": metrics.get("rounds") if metrics.get("rounds") is not None else "",
                     "provider_status": metrics.get("provider_status") or "",
-                    "source_commit": root.name,
+                    **public_router_metadata(run),
+                    "source_commit": run.get("code_version") or root.name,
                 })
 
     rows.sort(key=lambda r: (r["task"], r["cohort"], r["condition"], r["repeat"],
