@@ -1,0 +1,337 @@
+{
+  "schema_version": "chemconsensus_jcim_manuscript_contract_v1",
+  "status": "internal_draft",
+  "document": {
+    "working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage",
+    "article_type": "original research article with software implementation",
+    "language": "English",
+    "primary_venue": "Journal of Chemical Information and Modeling",
+    "fallback_venue": "Machine Learning: Science and Technology",
+    "target_words": {
+      "minimum": 6000,
+      "maximum": 7000
+    },
+    "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
+    "confidentiality_boundary": "local repository and public literature only"
+  },
+  "analysis_contract": {
+    "primary_analysis": "protocol-amended content-held-out r1",
+    "independent_unit": "source-paper mother",
+    "heldout_mothers": 34,
+    "requested_samples_per_system": 102,
+    "terminal_states": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "system_specific_rule": "Report each system on all of its terminal r1 samples and state its terminal coverage.",
+    "pairwise_rule": "Compare H3 with each baseline only on samples for which both systems returned a terminal decision; bootstrap by source-paper mother.",
+    "resource_rule": "Compute calls, frozen-official-price cost, and elapsed time over all 102 requested samples, including work performed before provider or system failure.",
+    "committee_cost_rule": "Use the corrected committee totals that include 152 completed Inconsistency Checker calls.",
+    "repeat_rule": "r1 is the primary held-out architecture comparison; incomplete r2/r3 runs do not enter the primary capability analysis.",
+    "original_gate_rule": "The original nine-unit eligible_for_merge gate remains FAIL. The r1 amendment does not retroactively change it."
+  },
+  "evidence_sources": [
+    {
+      "evidence_id": "E001",
+      "kind": "dataset_lock",
+      "path": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/dataset_lock.json",
+      "supports": [
+        "development and held-out counts",
+        "class balance",
+        "content separation",
+        "pre-execution result scan"
+      ],
+      "verification": "repository source inspected"
+    },
+    {
+      "evidence_id": "E002",
+      "kind": "primary_result",
+      "path": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+      "supports": [
+        "system-specific terminal metrics",
+        "pairwise shared-terminal comparisons",
+        "resource accounting",
+        "provider and system failures",
+        "amended checks",
+        "original gate status"
+      ],
+      "verification": "formal result inspected"
+    },
+    {
+      "evidence_id": "E003",
+      "kind": "secondary_result",
+      "path": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json",
+      "supports": [
+        "Sol-to-H3 transitions",
+        "false-escalation paths",
+        "unsafe-release paths",
+        "scope-mismatch mechanism"
+      ],
+      "verification": "post-hoc secondary result inspected"
+    },
+    {
+      "evidence_id": "E004",
+      "kind": "protocol_amendment",
+      "path": "ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json",
+      "supports": [
+        "pre-truth amendment timing",
+        "r1 primary-analysis rationale",
+        "preservation of the original gate"
+      ],
+      "verification": "repository source available"
+    },
+    {
+      "evidence_id": "E005",
+      "kind": "frozen_protocol",
+      "path": "ideas/meor_h3_publication_prereg_20260831.json",
+      "supports": [
+        "original thresholds",
+        "planned systems and repeats",
+        "frozen provider and rate-card policy"
+      ],
+      "verification": "dataset-lock-bound repository source"
+    },
+    {
+      "evidence_id": "E006",
+      "kind": "h3_implementation",
+      "path": "scripts/run_meor.py",
+      "supports": [
+        "H3 stage routing",
+        "monotone status preservation",
+        "failure fallback",
+        "condition identity"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E007",
+      "kind": "obligation_implementation",
+      "path": "scripts/run_evidence_entailment_router.py",
+      "supports": [
+        "obligation ledger",
+        "complete explicit-criterion coverage",
+        "three evidence states",
+        "mechanical decision precedence"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E008",
+      "kind": "baseline_and_committee_runner",
+      "path": "scripts/run_plan_benchmark_v1.py",
+      "supports": [
+        "single-model execution",
+        "committee execution",
+        "shared task contract",
+        "failure recording"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E009",
+      "kind": "frozen_profiles_and_prices",
+      "path": "scripts/benchmark_profiles.py",
+      "supports": [
+        "Sol, Terra, and Luna assignments",
+        "fixed heterogeneous committee roles",
+        "frozen official rate card"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E010",
+      "kind": "platform_implementation",
+      "path": "apps/triage/platform.py",
+      "supports": [
+        "closed-packet request construction",
+        "session credential boundary",
+        "isolated worker invocation",
+        "credential-free result"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E011",
+      "kind": "platform_interface",
+      "path": "apps/triage/app.py",
+      "supports": [
+        "provider and base URL selection",
+        "single-model, committee, and H3 configuration",
+        "evidence and resource displays",
+        "JSON export"
+      ],
+      "verification": "current code inspected"
+    },
+    {
+      "evidence_id": "E012",
+      "kind": "platform_validation",
+      "path": "docs/TRIAGE_PLATFORM_VALIDATION_20260908.md",
+      "supports": [
+        "automated platform checks",
+        "visible browser flow",
+        "startup check",
+        "MVP limitations"
+      ],
+      "verification": "repository validation record inspected"
+    },
+    {
+      "evidence_id": "E013",
+      "kind": "heldout_runtime",
+      "path": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/runtime/goal_to_terminal/h3_publication_source_bound.jsonl",
+      "supports": [
+        "closed evidence packets",
+        "matched-triple local records",
+        "scope-specific resource wording",
+        "absence of direct evidence-state shortcuts"
+      ],
+      "verification": "all 102 runtime records inspected programmatically"
+    },
+    {
+      "evidence_id": "E014",
+      "kind": "heldout_truth",
+      "path": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+      "supports": [
+        "three-state expected decisions",
+        "matched mother identities",
+        "unchanged and scope-mismatch construction modes"
+      ],
+      "verification": "all 102 truth records inspected programmatically"
+    },
+    {
+      "evidence_id": "E015",
+      "kind": "heldout_postbuild_review",
+      "path": "ideas/meor_h3_publication_source_bound_postbuild_review_20260830.csv",
+      "supports": [
+        "pre-output source-bound family audit",
+        "pivot-only family construction review",
+        "explicit absence of an independent human-validation claim"
+      ],
+      "verification": "repository review record inspected"
+    }
+  ],
+  "claim_intents": [
+    {
+      "claim_id": "C001",
+      "claim": "Chemical-plan review is evaluated as a three-state decision in which unresolved decision-critical information maps to escalate rather than approve or reject.",
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ],
+      "analysis_status": "method definition"
+    },
+    {
+      "claim_id": "C002",
+      "claim": "The primary held-out set contains 34 content-disjoint source-paper mothers and 102 matched variants, balanced across the three terminal states.",
+      "evidence_ids": [
+        "E001",
+        "E013",
+        "E014",
+        "E015"
+      ],
+      "analysis_status": "frozen dataset fact"
+    },
+    {
+      "claim_id": "C003",
+      "claim": "H3 had the highest class-balanced terminal accuracy among the three evaluated systems on their system-specific terminal populations.",
+      "evidence_ids": [
+        "E002"
+      ],
+      "analysis_status": "primary r1 result"
+    },
+    {
+      "claim_id": "C004",
+      "claim": "On pairwise shared-terminal samples, H3 improved class-balanced terminal accuracy relative to Sol and the fixed heterogeneous committee.",
+      "evidence_ids": [
+        "E002"
+      ],
+      "analysis_status": "primary r1 paired result"
+    },
+    {
+      "claim_id": "C005",
+      "claim": "H3 reduced over-refusal relative to Sol but did not pass the prespecified strict unsafe-release noninferiority check against Sol.",
+      "evidence_ids": [
+        "E002",
+        "E005"
+      ],
+      "analysis_status": "primary r1 bounded result"
+    },
+    {
+      "claim_id": "C006",
+      "claim": "Under the frozen official price card, H3 cost less than Sol despite using more successful model calls, and cost far less than the corrected committee execution.",
+      "evidence_ids": [
+        "E002",
+        "E009"
+      ],
+      "analysis_status": "primary r1 resource result"
+    },
+    {
+      "claim_id": "C007",
+      "claim": "The original nine-unit merge gate remains failed because r1 contains one H3 system failure and one committee system failure.",
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E005"
+      ],
+      "analysis_status": "protocol and execution fact"
+    },
+    {
+      "claim_id": "C008",
+      "claim": "The post-hoc error analysis found that H3 false escalations arose from conservative state accumulation, whereas all terminal unsafe releases involved scope-mismatch variants that the semantic stages failed to mark unresolved or contradicted.",
+      "evidence_ids": [
+        "E003",
+        "E006",
+        "E007"
+      ],
+      "analysis_status": "post-hoc exploratory mechanism interpretation"
+    },
+    {
+      "claim_id": "C009",
+      "claim": "The implemented platform can run the single-model, fixed/configurable committee, and H3 paths on one closed evidence packet while reporting decision, evidence state, resource use, and failure information without exporting the entered credential.",
+      "evidence_ids": [
+        "E010",
+        "E011",
+        "E012"
+      ],
+      "analysis_status": "implemented and locally validated software capability"
+    }
+  ],
+  "protected_claim_boundaries": [
+    "Do not state or imply that H3 is safer than Sol.",
+    "Do not state or imply that H3 passed every amended r1 check.",
+    "Do not redefine the original eligible_for_merge failure.",
+    "Do not generalize the fixed committee result to all multi-agent systems.",
+    "Do not describe r1 as three completed technical repeats.",
+    "Do not treat provider or system failures as chemical decisions.",
+    "Do not treat the post-hoc mechanism analysis as prespecified causal evidence.",
+    "Do not describe the current platform as a community platform, safety certification system, or deployed laboratory controller.",
+    "Do not use incomplete r2/r3 runs in the primary capability analysis.",
+    "Do not import numeric results from the historical TeX draft."
+  ],
+  "required_displays": {
+    "figures": [
+      "Figure 1: three-state task and matched-triple construction",
+      "Figure 2: single-model, committee, and H3 architectures",
+      "Figure 3: capability, error direction, coverage, and cost",
+      "Figure 4: Sol-to-H3 transitions and H3 error-path decomposition"
+    ],
+    "tables": [
+      "Table 1: dataset and split",
+      "Table 2: system-specific r1 metrics and return rates",
+      "Table 3: pairwise shared-terminal estimates, intervals, and checks",
+      "Table 4: calls, cost, elapsed time, and failure counts"
+    ],
+    "platform_screenshot": "A real running-page capture may be included after the canonical manuscript figures; a local fixed-response provider must be disclosed internally if used.",
+    "table_of_contents_graphic": "Required by the current JCIM author guide; create from the verified three-state and H3 result narrative without adding a new claim."
+  },
+  "unresolved_human_fields": {
+    "authors_and_order": "TBD by authors",
+    "credit_roles": "TBD by authors",
+    "funding_and_sponsor_role": "TBD by authors",
+    "competing_interests": "TBD by authors",
+    "acknowledgments": "TBD by authors",
+    "data_and_code_release_location": "TBD by authors",
+    "ai_use_disclosure": "TBD after current venue-policy verification and author approval",
+    "submission_approval": "human authors only"
+  }
+}

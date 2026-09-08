@@ -1,0 +1,30 @@
+{
+  "schema_version": "chemconsensus_platform_screenshot_record_v1",
+  "captured_on": "2026-09-08",
+  "screenshot": "paper/jcim_v1/figures/figure5_platform.png",
+  "application": "apps/triage/app.py",
+  "platform_validation": "docs/TRIAGE_PLATFORM_VALIDATION_20260908.md",
+  "platform_head_before_manuscript_changes": "3356a3c",
+  "browser": "Playwright CLI",
+  "viewport_css_pixels": {
+    "width": 1200,
+    "height": 734
+  },
+  "capture_target": "browser viewport after clearing the token field",
+  "provider": {
+    "type": "temporary local OpenAI-compatible fixed-response server",
+    "internet_model_call": false,
+    "real_model_credential_used": false,
+    "response_role": "interface structure and wiring demonstration only"
+  },
+  "visible_example": {
+    "system": "H3 evidence-preserving router",
+    "terminal_decision": "escalate",
+    "requirement_states": [
+      "unresolved",
+      "established"
+    ]
+  },
+  "credential_handling": "A local placeholder token was used for the worker call, cleared from the Streamlit field before capture, and absent from the screenshot and exported result.",
+  "claim_boundary": "The screenshot verifies the current interface layout and displayed result path. It is not evidence of a new chemical judgment, real-provider run, usability improvement, multi-user deployment, or laboratory authorization."
+}

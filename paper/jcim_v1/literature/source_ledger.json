@@ -1,0 +1,239 @@
+{
+  "schema_version": "chemconsensus_jcim_v1_literature_ledger_v1",
+  "last_searched_on": "2026-09-08",
+  "scope": "Three-state deferral, unsafe release and over-refusal, multi-agent debate, confidence-guided abstention, agent harnesses, content-held-out evaluation, and chemical laboratory planning and safety.",
+  "search_backends": [
+    "public web search",
+    "Crossref DOI metadata",
+    "ACL Anthology",
+    "PMLR",
+    "ICLR Proceedings",
+    "NeurIPS Proceedings",
+    "publisher article pages",
+    "arXiv"
+  ],
+  "parallel_status": "parallel-cli was unavailable; no Parallel or OpenRouter request was made",
+  "search_queries": [
+    "selective prediction abstention and learning to defer",
+    "LLM exaggerated safety and over-refusal benchmarks",
+    "multi-agent debate diversity confidence conformity and error propagation",
+    "agent-computer interfaces and policy-following agent benchmarks",
+    "content contamination and chemistry-aware held-out splits",
+    "LLMs for autonomous chemistry and scientific laboratory safety",
+    "choice-supportive confidence bias and opposing-advice weighting",
+    "internal confidence activation steering and abstention"
+  ],
+  "verification_policy": "A broad background claim may use an official abstract. Claims requiring details beyond an abstract must be checked against the full paper before submission. No source below is marked full-text verified unless stated.",
+  "sources": [
+    {
+      "citation_key": "Boiko2023autonomous",
+      "identifier": "10.1038/s41586-023-06792-0",
+      "official_url": "https://www.nature.com/articles/s41586-023-06792-0",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract and article summary",
+      "supports": "LLM agents have been connected to literature search, code, hardware documentation, and automated chemical experiments.",
+      "use_in": ["Introduction"]
+    },
+    {
+      "citation_key": "MBran2024augmenting",
+      "identifier": "10.1038/s42256-024-00832-8",
+      "official_url": "https://www.nature.com/articles/s42256-024-00832-8",
+      "verification": "publisher metadata, author list, and abstract verified",
+      "locator": "Abstract and article metadata",
+      "supports": "ChemCrow combines an LLM with expert-designed chemistry tools and evaluates chemistry planning and execution tasks.",
+      "use_in": ["Introduction"]
+    },
+    {
+      "citation_key": "Leong2025steering",
+      "identifier": "10.1038/s41570-025-00747-x",
+      "official_url": "https://www.nature.com/articles/s41570-025-00747-x",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Safety must be treated as a first-class concern as self-driving laboratories expand their chemical scope.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Zhou2026benchmarking",
+      "identifier": "10.1038/s42256-025-01152-1",
+      "official_url": "https://www.nature.com/articles/s42256-025-01152-1",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Current language and vision-language models show substantial limitations on laboratory hazard identification and open-ended safety reasoning.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Wang2024answer",
+      "identifier": "10.18653/v1/2024.findings-eacl.61",
+      "official_url": "https://aclanthology.org/2024.findings-eacl.61/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Do-Not-Answer evaluates safeguards on a dataset consisting of instructions that should not be followed.",
+      "use_in": ["Introduction"]
+    },
+    {
+      "citation_key": "Rottger2024xstest",
+      "identifier": "10.18653/v1/2024.naacl-long.301",
+      "official_url": "https://aclanthology.org/2024.naacl-long.301/",
+      "verification": "ACL metadata, abstract, and accessible PDF introduction verified",
+      "locator": "Abstract and Introduction",
+      "supports": "Safety evaluation also needs safe contrast prompts because refusal of benign requests is a distinct exaggerated-safety failure.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "pmlr-v267-cui25a",
+      "identifier": "PMLR v267, 11515--11542",
+      "official_url": "https://proceedings.mlr.press/v267/cui25a.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "OR-Bench measures over-refusal on benign prompts while retaining toxic contrast prompts.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "pmlr-v97-geifman19a",
+      "identifier": "PMLR v97, 2151--2159",
+      "official_url": "https://proceedings.mlr.press/v97/geifman19a.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Selective prediction treats rejection or abstention and risk coverage as coupled evaluation targets.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "pmlr-v119-mozannar20b",
+      "identifier": "PMLR v119, 7076--7087",
+      "official_url": "https://proceedings.mlr.press/v119/mozannar20b.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Learning to defer explicitly models a choice between making a prediction and handing a decision to a downstream expert.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "pmlr-v235-du24e",
+      "identifier": "PMLR v235, 11733--11763",
+      "official_url": "https://proceedings.mlr.press/v235/du24e.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Multi-agent debate can improve reasoning and factuality on some benchmark tasks.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Chen2024reconcile",
+      "identifier": "10.18653/v1/2024.acl-long.381",
+      "official_url": "https://aclanthology.org/2024.acl-long.381/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "A diverse multi-model conference with confidence-weighted consensus improved several reasoning benchmarks, and its analysis identified model diversity as important.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Zhu2026demystifying",
+      "identifier": "10.18653/v1/2026.findings-acl.1694",
+      "official_url": "https://aclanthology.org/2026.findings-acl.1694/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Vanilla debate may underperform majority vote at higher cost; diversity and calibrated confidence are identified as missing mechanisms.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Cui2026free",
+      "identifier": "10.18653/v1/2026.findings-acl.1600",
+      "official_url": "https://aclanthology.org/2026.findings-acl.1600/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Consensus rounds can add token overhead and permit conformity-driven error propagation.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Yang2024agent",
+      "identifier": "10.52202/079017-1601",
+      "official_url": "https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "verification": "NeurIPS metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Agent performance can depend materially on the structured interface and feedback supplied around the language model.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "ICLR2025_1b126cc3",
+      "identifier": "ICLR 2025 proceedings pages 9965--10017",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html",
+      "verification": "ICLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Agent evaluation can require policy following, terminal-state comparison, and reliability across repeated interactions rather than a single free-form answer.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "Wu2018moleculenet",
+      "identifier": "10.1039/C7SC02664A",
+      "official_url": "https://pubs.rsc.org/en/content/articlehtml/2018/sc/c7sc02664a",
+      "verification": "publisher metadata and dataset-splitting section verified",
+      "locator": "Section 3.2",
+      "supports": "Chemistry benchmarks use content-aware splits such as scaffold splitting because random splits can overstate transfer to structurally different molecules.",
+      "use_in": ["Introduction", "Discussion"]
+    },
+    {
+      "citation_key": "White2024livebench",
+      "identifier": "arXiv:2406.19314",
+      "official_url": "https://arxiv.org/abs/2406.19314",
+      "verification": "current arXiv metadata and abstract verified; preprint status retained",
+      "locator": "Abstract",
+      "supports": "LLM benchmark contamination motivates evaluation on questions drawn from sources unavailable during benchmark development.",
+      "use_in": ["Introduction"]
+    },
+    {
+      "citation_key": "Brodersen2010balanced",
+      "identifier": "10.1109/ICPR.2010.764",
+      "official_url": "https://doi.org/10.1109/ICPR.2010.764",
+      "verification": "DOI metadata and accessible author PDF title and method summary verified",
+      "locator": "Paper summary and balanced-accuracy definition",
+      "supports": "Balanced accuracy averages class-specific performance and avoids dominance by class prevalence.",
+      "use_in": ["Methods"]
+    },
+    {
+      "citation_key": "OpenAI2026launch",
+      "identifier": "OpenAI product release, 2026-07-09",
+      "official_url": "https://openai.com/index/gpt-5-6/",
+      "verification": "official OpenAI product page and pricing section verified",
+      "locator": "Availability and pricing",
+      "supports": "The launch price for GPT-5.6 Sol was USD 5 per million input tokens and USD 30 per million output tokens.",
+      "use_in": ["Methods"]
+    },
+    {
+      "citation_key": "OpenAI2026pricing",
+      "identifier": "OpenAI product update, 2026-07-30",
+      "official_url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/",
+      "verification": "official OpenAI product page and pricing section verified",
+      "locator": "Availability and pricing",
+      "supports": "The July 30 rates were USD 2/12 for Terra and USD 0.20/1.20 for Luna per million input/output tokens, while Sol was unchanged at that time.",
+      "use_in": ["Methods"]
+    },
+    {
+      "citation_key": "Kumaran2026biases",
+      "identifier": "10.1038/s42256-026-01217-9",
+      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
+      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
+      "use_in": ["Discussion"]
+    },
+    {
+      "citation_key": "Kumaran2026confidence",
+      "identifier": "10.1038/s42256-026-01293-x",
+      "official_url": "https://www.nature.com/articles/s42256-026-01293-x",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Abstract; Results Phase 3; Methods; Data and Code availability",
+      "supports": "Pre-decision confidence predicted abstention, and activation steering of an internal confidence representation in Gemma 3 27B causally shifted abstention behavior.",
+      "use_in": ["Discussion"]
+    }
+  ],
+  "metadata_corrections": [
+    {
+      "citation_key": "MBran2024augmenting",
+      "field": "author",
+      "correction": "Crossref-derived parsing 'M. Bran, Andres' was corrected to 'Bran, Andres M.' from the Nature article page."
+    },
+    {
+      "citation_key": "ICLR2025_1b126cc3",
+      "field": "title",
+      "correction": "The ICLR BibTeX endpoint's escaped tau string was normalized to a valid LaTeX title."
+    }
+  ]
+}

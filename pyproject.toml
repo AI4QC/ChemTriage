@@ -94,6 +94,10 @@ dev = [
     "respx>=0.21.0",
     "hypothesis>=6.151.9",
 ]
+# Reproducible manuscript tables and vector/raster figures.
+paper = [
+    "matplotlib>=3.8,<4",
+]
 # Full install: everything
 full = [
     "chemtriage[llm,ui,rag,ml,physics,chemistry]",

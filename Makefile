@@ -1,4 +1,4 @@
-.PHONY: paper check-refs check-numbers help setup pull-models start stop logs test clean triage-platform supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: paper paper-jcim-v1 check-refs check-numbers help setup pull-models start stop logs test clean triage-platform supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
 
@@ -111,6 +111,14 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 	@echo "== 编译 =="
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null
 	@echo "paper/main.pdf"
+
+paper-jcim-v1: ## 从正式 held-out r1 结果重建 JCIM v1 表、图和 PDF
+	uv run --locked --extra paper python scripts/build_jcim_v1_artifacts.py
+	uv run --locked --extra paper python scripts/plot_jcim_v1_figures.py
+	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/jcim_v1/main.tex
+	uv run --locked --extra paper python scripts/check_jcim_v1_manuscript.py
+	uv run --locked --extra paper python scripts/check_jcim_v1_manuscript.py --check
+	@echo "paper/jcim_v1/build/main.pdf"
 
 check-numbers: ## 核对论文里写的数和 tables/ 里重算出来的一致
 	$(PY) scripts/check_paper_numbers.py

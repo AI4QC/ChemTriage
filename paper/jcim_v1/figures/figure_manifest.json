@@ -1,0 +1,78 @@
+{
+  "analysis_scope": "protocol-amended held-out r1 only",
+  "figures": {
+    "figure1_task_dataset": {
+      "alt_text": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local fact. The third separates 10 development mothers from 34 content-held-out mothers.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/figure1_task_dataset.pdf",
+        "paper/jcim_v1/figures/figure1_task_dataset.svg",
+        "paper/jcim_v1/figures/figure1_task_dataset.png"
+      ],
+      "source_scope": "dataset lock and task contract",
+      "uncertainty": "not applicable"
+    },
+    "figure2_architectures": {
+      "alt_text": "Three-row schematic comparing a one-call Sol reviewer, an always-on heterogeneous expert committee, and H3. H3 uses a Terra requirement ledger, preserves non-approve states, sends candidate approvals to Sol, and applies deterministic complete-coverage and monotone-merge rules.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/figure2_architectures.pdf",
+        "paper/jcim_v1/figures/figure2_architectures.svg",
+        "paper/jcim_v1/figures/figure2_architectures.png"
+      ],
+      "source_scope": "current implementation",
+      "uncertainty": "not applicable"
+    },
+    "figure3_main_results": {
+      "alt_text": "Four panels compare system-specific BTA and coverage, pairwise BTA differences with mother-clustered intervals, unsafe release against over-refusal, and official-price cost against BTA. H3 has the highest terminal BTA and lowest cost, while Sol has the lowest unsafe-release rate and the committee has the lowest over-refusal rate.",
+      "missingness": "terminal coverage is shown separately; capability points use each system's terminal population",
+      "outputs": [
+        "paper/jcim_v1/figures/figure3_main_results.pdf",
+        "paper/jcim_v1/figures/figure3_main_results.svg",
+        "paper/jcim_v1/figures/figure3_main_results.png"
+      ],
+      "source_scope": "formal held-out-r1 result",
+      "uncertainty": "pairwise BTA intervals use 10,000 mother-clustered bootstrap draws"
+    },
+    "figure4_error_mechanisms": {
+      "alt_text": "Three panels show that H3 corrected 20 Sol errors and introduced 9, that 17 of 21 false escalations began at the Terra screen, and that all 6 unsafe releases were scope-mismatch variants, with 5 approved by both models and 1 following a screen failure.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/figure4_error_mechanisms.pdf",
+        "paper/jcim_v1/figures/figure4_error_mechanisms.svg",
+        "paper/jcim_v1/figures/figure4_error_mechanisms.png"
+      ],
+      "source_scope": "post-hoc secondary error analysis",
+      "uncertainty": "not applicable"
+    },
+    "toc_graphic": {
+      "alt_text": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out papers and 102 matched plans.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/toc_graphic.pdf",
+        "paper/jcim_v1/figures/toc_graphic.svg",
+        "paper/jcim_v1/figures/toc_graphic.png"
+      ],
+      "source_scope": "dataset lock and current H3 implementation",
+      "uncertainty": "not applicable"
+    }
+  },
+  "generator": "scripts/plot_jcim_v1_figures.py",
+  "schema_version": "chemconsensus_jcim_v1_figure_manifest_v1",
+  "source_data": "paper/jcim_v1/generated/manuscript_numbers.json",
+  "style": {
+    "background": "opaque white",
+    "color_redundancy": "system identity also uses marker shape or direct labels",
+    "font_size_roles_pt": [
+      8,
+      7,
+      6
+    ],
+    "formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "png_dpi": 300
+  }
+}
