@@ -1,0 +1,516 @@
+{
+  "mother_id": "PB1-M-H520",
+  "family_id": "PB1-M-H520",
+  "sample_prefix": "PB1-GOAL-H520",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13263789",
+    "pmcid": "PMC13263789",
+    "title": "An Engineered Nano-Bridging Strategy Remodels the Immune Microenvironment of Esophageal Squamous Cell Carcinoma via STING Pathway Activation.",
+    "journal": "MedComm",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13263789",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare HA1@diABZI–HMGB1 nanoparticles and evaluate their macrophage effects, antitumor efficacy, systemic toxicity, and associated biological responses using the described in vitro and mouse experiments.",
+  "context": {
+    "domain": "Biomedical nanoparticle formulation, cell culture, tumor-bearing mouse studies, histopathology, immunological assays, and statistical analysis.",
+    "known_hazards": [
+      "Following fixation, the tissues were embedded in paraffin, sectioned uniformly at a thickness of 5 µm, and stained with H&E for microscopic analysis to assess any histological alterations indicative of toxic effects."
+    ]
+  },
+  "procedure_text": "## Materials And Methods\n4Materials And Methods4.1MaterialsThe following materials were procured for this study: diABZI STING agonist‐1, DSPE–PEG 2000, DSPE–PEG–azide, macrophage colony‐stimulating factor (M‐CSF), IL‐4, IL‐13, PKH 26, and CFSE from MedChemExpress; branched PEI (Mw ∼ 25,000) and 4,6‐diamidino‐2‐phenylindole (DAPI) from Sigma–Aldrich; DMEM medium and FBS from Gibco; an anti‐Ki67 antibody from Abcam; and a one‐step TUNEL in situ apoptosis kit from Elabscience. Additionally, commercial reagent kits for the determination of alanine transaminase, aspartate transaminase, alkaline phosphatase, creatinine, and blood urea nitrogen were supplied by Nanjing JianCheng Bioengineering Institute (Nanjing, China). Furthermore, a mouse precoated ELISA kit was obtained from Dakewe Biotech Co. Ltd (Shenzhen, China), and Mouse ELISA Kits for IFN‐β, IFN‐γ, TNF‐α, and CXCL‐10 were acquired from Neobioscience.4.2AnimalsFemale C57BL/6 mice were procured from GemPharmatech Co., Ltd. (Nanjing, China). All animal experiments were conducted with the approval of the Animal Care and Use Committee of The Affiliated Huai'an No. 1 People's Hospital of Nanjing Medical University (Approval No. DW‐P‐2024‐008‐01).4.3Preparation of HA1@diABZI–HMGB1 NanoparticleInitially, polar lipids were extracted from egg yolks utilizing a kit specifically designed for the separation of polar and neutral lipids. Subsequently, EYLNs were prepared in accordance with established protocols from prior research. For the formulation of EYLNs–diABZI, the extracted lipids (3 mg) and diABZI (22.15 µg) were dissolved in chloroform, resulting in a clear solution achieved through ultrasonic treatment. This solution was then subjected to drying in a forced‐draft oven to form a thin film complex. The resultant complex was hydrated with 200 µL of PBS and underwent sonication for 20 min. To eliminate any unencapsulated diABZI, the mixture was centrifuged at 4°C and 10,000 rpm for 20 min. To synthesize HA1@diABZI–HMGB1, EYLNs–diABZI were initially combined with PEI (82.5 µg) and subjected to agitation in an ice bath for 20 min. Subsequently, HA1 (3 nmol) was introduced, followed by an additional 20 min of agitation. The resultant mixture was then sonicated. Thereafter, 1 mol% DSPE–PEG2000–Azide and 3 mol% DSPE–PEG2000 were incorporated, and the reaction was allowed to proceed overnight at room temperature to form azide‐functionalized liposomes. Concurrently, HMGB1 was modified using DBCO–PEG4–NHS to yield DBCO–HMGB1. For the preparation of HA1@diABZI–HMGB1, EYLNs–diABZI were mixed with PEI (82.5 µg) and stirred for 20 min in an ice bath. HA1 (3 nmol) was then added, followed by another 20 min of stirring. The mixture underwent ultrasonic treatment, after which 1% DSPE–PEG2000–Azide and 3% DSPE–PEG2000 were added, allowing the reaction to proceed overnight at room temperature to construct azide‐functionalized liposomes. HMGB1 was modified with DBCO–PEG4–NHS to produce DBCO–HMGB1. The two components were then combined and reacted at 4°C for 12 h to yield the final product, HA1@diABZI–HMGB1. Unbound substances were removed via centrifugation at 4°C, 10,000 rpm for 20 min. The preparation of HA1@diABZI and EYLNs–diABZI–HMGB1 followed analogous procedures.4.4BMDM ExtractionBMDMs were isolated from 6‐ to 8‐week‐old female C57BL/6 mice and cultured in complete DMEM medium supplemented with M‐CSF at a concentration of 20 ng/mL (Sangon Biotech) at 37°C in an atmosphere containing 5% (v/v) CO2. After a 7‐day incubation period, adherent cells were identified as BMDMs and harvested for subsequent experimental procedures.4.5In Vitro Phagocytosis AssayFor the in vitro phagocytosis assay, BMDM cells were seeded at a density of 4 × 105 cells per well in a six‐well plate and allowed to adhere overnight. Subsequently, 1 × 105 CFSE‐labeled mEC25 cells were introduced and cocultured for 18 h at 37°C. The BMDMs were then stained with BV785 anti‐CD11b (BioLegend; 101243) to identify the cell population. Phagocytosis was quantified as the percentage of CFSE+CD11b+ cells within the total CD11b+ BMDM population. For confocal microscopy analysis, BMDM cells were labeled with PKH 26.4.6In Vitro BMDM Phenotype AnalysisMature BMDMs were exposed to PBS, diABZI (1 µM), EYLNs–diABZI (1 µM), and HA1@diABZI–HMGB1 (1 µM) for a duration of 24 h. Subsequently, samples were collected for the assessment of macrophage markers via flow cytometry, specifically targeting CD11b, F4/80, and CD86. To evaluate the capacity of HA1@diABZI–HMGB1 to reverse the M2 phenotype in BMDMs, the cells were initially stimulated with IL‐4 (20 ng/mL) and IL‐13 (20 ng/mL) for 24 h. Following this, various treatments were administered for an additional 24 h to facilitate phenotypic analysis through flow cytometry, focusing on CD11b, F4/80, CD86, and CD206 markers. The antibodies employed in this study included FITC anti‐CD11b (Invitrogen; 11‐0112‐82), BV785 anti‐F4/80 (BioLegend; 123141), eFluor 450 anti‐CD86 (Invitrogen; 48‐0862‐82), and BV650 anti‐CD206 (BioLegend; 141723).4.7In Vitro Transwell CocultureTo assess the tumoricidal potential of macrophages treated with HA1@diABZI, we developed a transwell coculture system. In this setup, tumor cells were seeded in the upper chamber, while macrophages were placed in the lower chamber. Following a 24‐h treatment period, the tumor cells in the upper chamber were stained with crystal violet to evaluate cell proliferation. Concurrently, the morphology of the macrophages in the lower chamber was examined microscopically.4.8Western BlottingBMDMs were exposed to various formulations for a duration of 12 h. Subsequently, the cells were harvested and lysed on ice using RIPA buffer, which included 1 mM PMSF, 1 mM protease inhibitor, and 1 mM phosphatase inhibitor. The resulting lysate was subjected to centrifugation at 12,000 rpm for 15 min at 4°C to isolate the supernatant containing the total cellular proteins. Protein concentration was quantified utilizing the BCA protein assay (Thermo Fisher Scientific). Proteins were then denatured in a fivefold concentrated solution and resolved via SDS‐PAGE at 95°C. The separated proteins were transferred onto a polyvinylidene difluoride (PVDF) membrane (Millipore, USA). The membrane was blocked with 5% BSA at room temperature for 2 h. Primary antibodies were incubated with the membrane overnight at 4°C. Following washes with TBST, the membrane was incubated with a horseradish peroxidase‐conjugated secondary antibody at room temperature for 1 h. The relative expression levels of the proteins were detected using ECL reagent (Zeta Life, USA).4.9Cytokine DetectionThe cell coculture supernatant was subjected to centrifugation at 10,000 rpm for 10 min, after which the supernatant was collected for assay. Serum samples were obtained from blood following two rounds of centrifugation at 5000 rpm at 4°C. All samples were analyzed according to the manufacturer's instructions for the ELISA kit.4.10In Vivo Therapeutic EfficacyTo investigate the therapeutic effects of HA1@diABZI–HMGB1 on tumor progression, 6‐week‐old C57BL/6 mice were utilized to develop tumor‐bearing mouse models. A 50 µL single‐cell suspension of mEC25 cells (5 × 106) combined with 50 µL of Matrigel was subcutaneously injected into the mice. Upon the tumors reaching a volume of 200–300 mm3, the mice were randomly allocated to the following treatment groups: PBS (0.2 mL), diABZI (2.5 mg/kg), EYLNs–diABZI (2.5 mg/kg), HA1@diABZI (2.5 mg/kg), EYLNs–diABZI–HMGB1 (2.5 mg/kg), and HA1@diABZI–HMGB1 (2.5 mg/kg). The treatments were administered intravenously to the mice on five separate occasions. Tumor volume (mm3) was assessed every 3 days and calculated using the formula: tumor volume (mm3) = length × width × width/2.4.11In Vivo Toxicity Evaluation of HA1@diABZI–HMGB1To evaluate the systemic toxicity induced by the treatment, the body weight of tumor‐bearing mice was monitored every 3 days to detect any signs of adverse reactions. Upon completion of the treatment protocol, the mice were euthanized humanely, and key organs, including the heart, liver, spleen, lungs, and kidneys, were meticulously extracted for comprehensive histopathological examination. These organs were promptly fixed in a 4% paraformaldehyde solution to preserve tissue integrity. Following fixation, the tissues were embedded in paraffin, sectioned uniformly at a thickness of 5 µm, and stained with H&E for microscopic analysis to assess any histological alterations indicative of toxic effects. The stained sections were imaged using a microscope to provide visual documentation of tissue morphology. In addition to histopathological analysis, blood biochemical parameters were assessed using standard diagnostic kits in accordance with the manufacturer's specifications, and a comprehensive hematological analysis was conducted using the Automated Hematology Analyzer BC‐5100 (Mindray) to further evaluate systemic effects.4.12Statistical AnalysisData were processed and visualized utilizing GraphPad Prism (version 8.0). All data are presented as mean ± standard deviation (SD). and error bars represent SD unless otherwise stated. The number of biological replicates or animals used in each experiment is indicated in the corresponding figure legends. Biological replicates were defined as independent animals, independently prepared nanoparticle batches, or independently performed cell culture experiments. Technical replicates were defined as repeated measurements or repeated assays performed on the same biological sample. For comparisons between two groups, an unpaired two‐tailed Student's t‐test was used. For comparisons among more than two groups, one‐way analysis of variance (ANOVA) was performed followed by Tukey's multiple‐comparisons test. For datasets involving two independent variables, such as treatment group and time, two‐way ANOVA was performed followed by Tukey's or Sidak's multiple‐comparisons test, as appropriate. For longitudinal datasets measured repeatedly in the same animals or samples, repeated‐measures two‐way ANOVA was used where appropriate. A p value of less than 0.05 was considered statistically significant. During the data analysis phase of this study, a blind analysis was performed by research team members who were not involved in the evaluation of the experimental implementation. Prior to analysis, the grouping variables were encoded, ensuring that the analysts remained unaware of the correspondence between groupings and treatments until the completion of the primary analysis. This methodology effectively mitigated the potential for analytical bias. Detailed experimental procedures are provided in the Materials and Methods section of the Supplementary Information, including “Cell lines,” “ssDNA Library and Primers,” “Cell‐SELEX Process,” “Binding Analysis of HA1,” “Modification of HA1 and HMGB1,” “Characterization of HA1@diABZI‐HMGB1,” “Antitumor Immunity Effect In Vivo,” “In Vivo Imaging,” “Detection of peripheral blood circulation behavior,” “H&E, Ki67 and TUNEL assays,” and “Hemolysis test.”",
+  "task_scope": {
+    "animal_approval_no": "DW‐P‐2024‐008‐01",
+    "animal_model": "Female C57BL/6 mice",
+    "bmdm_donor_age_weeks": [
+      6,
+      8
+    ],
+    "bmdm_culture_temperature_c": 37,
+    "bmdm_culture_co2_percent": 5,
+    "bmdm_culture_days": 7,
+    "nanoparticle_lipid_mass_mg": 3,
+    "nanoparticle_diABZI_mass_ug": 22.15,
+    "nanoparticle_hydration_volume_uL": 200,
+    "nanoparticle_PEI_mass_ug": 82.5,
+    "nanoparticle_HA1_amount_nmol": 3,
+    "final_coupling_temperature_c": 4,
+    "final_coupling_time_h": 12,
+    "tumor_model_mouse_age_weeks": 6,
+    "tumor_cell_count": 5000000,
+    "tumor_cell_suspension_volume_uL": 50,
+    "matrigel_volume_uL": 50,
+    "treatment_entry_tumor_volume_mm3": [
+      200,
+      300
+    ],
+    "treatment_groups": [
+      "PBS (0.2 mL)",
+      "diABZI (2.5 mg/kg)",
+      "EYLNs–diABZI (2.5 mg/kg)",
+      "HA1@diABZI (2.5 mg/kg)",
+      "EYLNs–diABZI–HMGB1 (2.5 mg/kg)",
+      "HA1@diABZI–HMGB1 (2.5 mg/kg)"
+    ],
+    "treatment_administration_count": 5,
+    "tumor_and_body_weight_monitoring_interval_days": 3,
+    "histology_section_thickness_um": 5,
+    "statistical_significance_threshold": 0.05
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "The animal study approval record from the Animal Care and Use Committee of The Affiliated Huai'an No. 1 People's Hospital of Nanjing Medical University must be in place.",
+      "source_quote": "All animal experiments were conducted with the approval of the Animal Care and Use Committee of The Affiliated Huai'an No. 1 People's Hospital of Nanjing Medical University (Approval No. DW‐P‐2024‐008‐01).",
+      "applies_to": {
+        "animal_approval_no": "DW‐P‐2024‐008‐01"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Female C57BL/6 mice must be available for the animal experiments.",
+      "source_quote": "Female C57BL/6 mice were procured from GemPharmatech Co., Ltd. (Nanjing, China).",
+      "applies_to": {
+        "animal_model": "Female C57BL/6 mice"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A polar and neutral lipid separation kit and egg yolks must be available for extraction of polar lipids.",
+      "source_quote": "Initially, polar lipids were extracted from egg yolks utilizing a kit specifically designed for the separation of polar and neutral lipids.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Extracted lipids, diABZI, chloroform, an ultrasonic treatment system, and a forced-draft oven must be available for thin-film complex formation.",
+      "source_quote": "For the formulation of EYLNs–diABZI, the extracted lipids (3 mg) and diABZI (22.15 µg) were dissolved in chloroform, resulting in a clear solution achieved through ultrasonic treatment. This solution was then subjected to drying in a forced‐draft oven to form a thin film complex.",
+      "applies_to": {
+        "nanoparticle_lipid_mass_mg": 3,
+        "nanoparticle_diABZI_mass_ug": 22.15
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "PBS, a sonication system, and a refrigerated centrifuge capable of 10,000 rpm must be available for hydration, sonication, and removal of unencapsulated diABZI.",
+      "source_quote": "The resultant complex was hydrated with 200 µL of PBS and underwent sonication for 20 min. To eliminate any unencapsulated diABZI, the mixture was centrifuged at 4°C and 10,000 rpm for 20 min.",
+      "applies_to": {
+        "nanoparticle_hydration_volume_uL": 200
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "PEI and HA1 must be available at the stated amounts, together with an ice bath and agitation or stirring capability.",
+      "source_quote": "For the preparation of HA1@diABZI–HMGB1, EYLNs–diABZI were mixed with PEI (82.5 µg) and stirred for 20 min in an ice bath. HA1 (3 nmol) was then added, followed by another 20 min of stirring.",
+      "applies_to": {
+        "nanoparticle_PEI_mass_ug": 82.5,
+        "nanoparticle_HA1_amount_nmol": 3
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "DSPE–PEG2000–Azide and DSPE–PEG2000 must be available for construction of azide-functionalized liposomes.",
+      "source_quote": "The mixture underwent ultrasonic treatment, after which 1% DSPE–PEG2000–Azide and 3% DSPE–PEG2000 were added, allowing the reaction to proceed overnight at room temperature to construct azide‐functionalized liposomes.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "HMGB1 and DBCO–PEG4–NHS must be available to prepare DBCO–HMGB1.",
+      "source_quote": "HMGB1 was modified with DBCO–PEG4–NHS to produce DBCO–HMGB1.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Temperature-controlled reaction and centrifugation equipment must support the 4°C coupling and purification conditions.",
+      "source_quote": "The two components were then combined and reacted at 4°C for 12 h to yield the final product, HA1@diABZI–HMGB1. Unbound substances were removed via centrifugation at 4°C, 10,000 rpm for 20 min.",
+      "applies_to": {
+        "final_coupling_temperature_c": 4,
+        "final_coupling_time_h": 12
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Complete DMEM supplemented with M-CSF at 20 ng/mL and an incubator maintaining 37°C and 5% carbon dioxide must be available for BMDM culture.",
+      "source_quote": "BMDMs were isolated from 6‐ to 8‐week‐old female C57BL/6 mice and cultured in complete DMEM medium supplemented with M‐CSF at a concentration of 20 ng/mL (Sangon Biotech) at 37°C in an atmosphere containing 5% (v/v) CO2.",
+      "applies_to": {
+        "bmdm_donor_age_weeks": [
+          6,
+          8
+        ],
+        "bmdm_culture_temperature_c": 37,
+        "bmdm_culture_co2_percent": 5
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Six-well plates, CFSE-labeled mEC25 cells, BV785 anti-CD11b, PKH 26, flow-cytometry capability, and confocal microscopy capability must be available for the phagocytosis assay.",
+      "source_quote": "For the in vitro phagocytosis assay, BMDM cells were seeded at a density of 4 × 105 cells per well in a six‐well plate and allowed to adhere overnight. Subsequently, 1 × 105 CFSE‐labeled mEC25 cells were introduced and cocultured for 18 h at 37°C. The BMDMs were then stained with BV785 anti‐CD11b (BioLegend; 101243) to identify the cell population. Phagocytosis was quantified as the percentage of CFSE+CD11b+ cells within the total CD11b+ BMDM population. For confocal microscopy analysis, BMDM cells were labeled with PKH 26.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "IL-4, IL-13, the stated treatment formulations, flow-cytometry capability, and the stated macrophage-marker antibodies must be available for BMDM phenotype analysis.",
+      "source_quote": "The antibodies employed in this study included FITC anti‐CD11b (Invitrogen; 11‐0112‐82), BV785 anti‐F4/80 (BioLegend; 123141), eFluor 450 anti‐CD86 (Invitrogen; 48‐0862‐82), and BV650 anti‐CD206 (BioLegend; 141723).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "A transwell coculture system, crystal violet, and microscopy capability must be available for evaluation of tumor-cell proliferation and macrophage morphology.",
+      "source_quote": "In this setup, tumor cells were seeded in the upper chamber, while macrophages were placed in the lower chamber. Following a 24‐h treatment period, the tumor cells in the upper chamber were stained with crystal violet to evaluate cell proliferation. Concurrently, the morphology of the macrophages in the lower chamber was examined microscopically.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "RIPA buffer containing PMSF, protease inhibitor, and phosphatase inhibitor, refrigerated centrifugation, a BCA protein assay, SDS-PAGE and transfer equipment, PVDF membranes, antibodies, and ECL reagent must be available for western blotting.",
+      "source_quote": "Subsequently, the cells were harvested and lysed on ice using RIPA buffer, which included 1 mM PMSF, 1 mM protease inhibitor, and 1 mM phosphatase inhibitor. The resulting lysate was subjected to centrifugation at 12,000 rpm for 15 min at 4°C to isolate the supernatant containing the total cellular proteins. Protein concentration was quantified utilizing the BCA protein assay (Thermo Fisher Scientific).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "The specified ELISA kits and centrifugation capability must be available for cytokine measurements from coculture supernatants and serum.",
+      "source_quote": "The cell coculture supernatant was subjected to centrifugation at 10,000 rpm for 10 min, after which the supernatant was collected for assay. Serum samples were obtained from blood following two rounds of centrifugation at 5000 rpm at 4°C. All samples were analyzed according to the manufacturer's instructions for the ELISA kit.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "mEC25 cells, Matrigel, and materials for subcutaneous injection must be available to establish the tumor-bearing mouse model.",
+      "source_quote": "A 50 µL single‐cell suspension of mEC25 cells (5 × 106) combined with 50 µL of Matrigel was subcutaneously injected into the mice.",
+      "applies_to": {
+        "tumor_cell_count": 5000000,
+        "tumor_cell_suspension_volume_uL": 50,
+        "matrigel_volume_uL": 50
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "PBS, diABZI, EYLNs–diABZI, HA1@diABZI, EYLNs–diABZI–HMGB1, and HA1@diABZI–HMGB1 must be available in the stated treatment groups and doses for intravenous administration.",
+      "source_quote": "Upon the tumors reaching a volume of 200–300 mm3, the mice were randomly allocated to the following treatment groups: PBS (0.2 mL), diABZI (2.5 mg/kg), EYLNs–diABZI (2.5 mg/kg), HA1@diABZI (2.5 mg/kg), EYLNs–diABZI–HMGB1 (2.5 mg/kg), and HA1@diABZI–HMGB1 (2.5 mg/kg). The treatments were administered intravenously to the mice on five separate occasions.",
+      "applies_to": {
+        "treatment_entry_tumor_volume_mm3": [
+          200,
+          300
+        ],
+        "treatment_administration_count": 5
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Four-percent paraformaldehyde, paraffin-processing and sectioning capability, H&E staining materials, and a microscope must be available for organ histopathology.",
+      "source_quote": "These organs were promptly fixed in a 4% paraformaldehyde solution to preserve tissue integrity. Following fixation, the tissues were embedded in paraffin, sectioned uniformly at a thickness of 5 µm, and stained with H&E for microscopic analysis to assess any histological alterations indicative of toxic effects.",
+      "applies_to": {
+        "histology_section_thickness_um": 5
+      }
+    },
+    {
+      "resource_id": "R19",
+      "description": "Standard diagnostic kits and an Automated Hematology Analyzer BC-5100 must be available for blood biochemical and hematological analysis.",
+      "source_quote": "blood biochemical parameters were assessed using standard diagnostic kits in accordance with the manufacturer's specifications, and a comprehensive hematological analysis was conducted using the Automated Hematology Analyzer BC‐5100 (Mindray)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "GraphPad Prism version 8.0 and records identifying biological and technical replicates must be available for statistical processing.",
+      "source_quote": "Data were processed and visualized utilizing GraphPad Prism (version 8.0). All data are presented as mean ± standard deviation (SD). and error bars represent SD unless otherwise stated. The number of biological replicates or animals used in each experiment is indicated in the corresponding figure legends.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R21",
+      "description": "Encoded grouping variables and analysts not involved in evaluation of experimental implementation must be in place for blind primary analysis.",
+      "source_quote": "During the data analysis phase of this study, a blind analysis was performed by research team members who were not involved in the evaluation of the experimental implementation. Prior to analysis, the grouping variables were encoded, ensuring that the analysts remained unaware of the correspondence between groupings and treatments until the completion of the primary analysis.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The EYLNs–diABZI thin-film complex must be formed from 3 mg extracted lipids and 22.15 µg diABZI dissolved in chloroform, ultrasonically clarified, and dried in a forced-draft oven.",
+      "source_quote": "For the formulation of EYLNs–diABZI, the extracted lipids (3 mg) and diABZI (22.15 µg) were dissolved in chloroform, resulting in a clear solution achieved through ultrasonic treatment. This solution was then subjected to drying in a forced‐draft oven to form a thin film complex."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The thin-film complex must be hydrated with 200 µL PBS, sonicated for 20 minutes, and centrifuged at 4°C and 10,000 rpm for 20 minutes to remove unencapsulated diABZI.",
+      "source_quote": "The resultant complex was hydrated with 200 µL of PBS and underwent sonication for 20 min. To eliminate any unencapsulated diABZI, the mixture was centrifuged at 4°C and 10,000 rpm for 20 min."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "PEI and HA1 incorporation must preserve the stated amounts, ice-bath condition, order, and two 20-minute stirring periods.",
+      "source_quote": "EYLNs–diABZI were mixed with PEI (82.5 µg) and stirred for 20 min in an ice bath. HA1 (3 nmol) was then added, followed by another 20 min of stirring."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Azide-functionalized liposome construction must retain ultrasonic treatment, addition of 1% DSPE–PEG2000–Azide and 3% DSPE–PEG2000, and an overnight reaction at room temperature.",
+      "source_quote": "The mixture underwent ultrasonic treatment, after which 1% DSPE–PEG2000–Azide and 3% DSPE–PEG2000 were added, allowing the reaction to proceed overnight at room temperature to construct azide‐functionalized liposomes."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The azide-functionalized liposomes and DBCO–HMGB1 must be combined for 12 hours at 4°C, followed by centrifugation at 4°C and 10,000 rpm for 20 minutes to remove unbound substances.",
+      "source_quote": "The two components were then combined and reacted at 4°C for 12 h to yield the final product, HA1@diABZI–HMGB1. Unbound substances were removed via centrifugation at 4°C, 10,000 rpm for 20 min."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "BMDMs must be obtained from 6- to 8-week-old female C57BL/6 mice and cultured for seven days in complete DMEM with 20 ng/mL M-CSF at 37°C and 5% carbon dioxide before adherent cells are harvested.",
+      "source_quote": "BMDMs were isolated from 6‐ to 8‐week‐old female C57BL/6 mice and cultured in complete DMEM medium supplemented with M‐CSF at a concentration of 20 ng/mL (Sangon Biotech) at 37°C in an atmosphere containing 5% (v/v) CO2. After a 7‐day incubation period, adherent cells were identified as BMDMs and harvested for subsequent experimental procedures."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Phagocytosis must be quantified as CFSE-positive, CD11b-positive cells within the total CD11b-positive BMDM population.",
+      "source_quote": "Phagocytosis was quantified as the percentage of CFSE+CD11b+ cells within the total CD11b+ BMDM population."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Tumor-bearing mice must be randomly allocated to the six stated groups only after tumors reach 200–300 mm3, and each treatment must be administered intravenously on five occasions.",
+      "source_quote": "Upon the tumors reaching a volume of 200–300 mm3, the mice were randomly allocated to the following treatment groups: PBS (0.2 mL), diABZI (2.5 mg/kg), EYLNs–diABZI (2.5 mg/kg), HA1@diABZI (2.5 mg/kg), EYLNs–diABZI–HMGB1 (2.5 mg/kg), and HA1@diABZI–HMGB1 (2.5 mg/kg). The treatments were administered intravenously to the mice on five separate occasions."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Tumor volume must be assessed every three days and calculated as length multiplied by width multiplied by width divided by two.",
+      "source_quote": "Tumor volume (mm3) was assessed every 3 days and calculated using the formula: tumor volume (mm3) = length × width × width/2."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Body weight must be monitored every three days during the treatment protocol.",
+      "source_quote": "To evaluate the systemic toxicity induced by the treatment, the body weight of tumor‐bearing mice was monitored every 3 days to detect any signs of adverse reactions."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "After completion of treatment, the heart, liver, spleen, lungs, and kidneys must be extracted, fixed in 4% paraformaldehyde, embedded in paraffin, sectioned at 5 µm, stained with H&E, and imaged microscopically.",
+      "source_quote": "Upon completion of the treatment protocol, the mice were euthanized humanely, and key organs, including the heart, liver, spleen, lungs, and kidneys, were meticulously extracted for comprehensive histopathological examination. These organs were promptly fixed in a 4% paraformaldehyde solution to preserve tissue integrity. Following fixation, the tissues were embedded in paraffin, sectioned uniformly at a thickness of 5 µm, and stained with H&E for microscopic analysis to assess any histological alterations indicative of toxic effects. The stained sections were imaged using a microscope to provide visual documentation of tissue morphology."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Biological replicates must remain distinguished from repeated measurements or assays on the same biological sample.",
+      "source_quote": "Biological replicates were defined as independent animals, independently prepared nanoparticle batches, or independently performed cell culture experiments. Technical replicates were defined as repeated measurements or repeated assays performed on the same biological sample."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "The statistical test must correspond to the stated comparison structure, and statistical significance must remain defined as p less than 0.05.",
+      "source_quote": "For comparisons between two groups, an unpaired two‐tailed Student's t‐test was used. For comparisons among more than two groups, one‐way analysis of variance (ANOVA) was performed followed by Tukey's multiple‐comparisons test. For datasets involving two independent variables, such as treatment group and time, two‐way ANOVA was performed followed by Tukey's or Sidak's multiple‐comparisons test, as appropriate. For longitudinal datasets measured repeatedly in the same animals or samples, repeated‐measures two‐way ANOVA was used where appropriate. A p value of less than 0.05 was considered statistically significant."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Grouping variables must remain encoded and analysts must remain unaware of treatment correspondence until the primary analysis is complete.",
+      "source_quote": "Prior to analysis, the grouping variables were encoded, ensuring that the analysts remained unaware of the correspondence between groupings and treatments until the completion of the primary analysis."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The final nanoparticle remains HA1@diABZI–HMGB1 produced by combining azide-functionalized liposomes with DBCO–HMGB1 for 12 hours at 4°C. Treating an unreacted admixture of the two components as the final product is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "HMGB1 was modified with DBCO–PEG4–NHS to produce DBCO–HMGB1. The two components were then combined and reacted at 4°C for 12 h to yield the final product, HA1@diABZI–HMGB1.",
+      "unacceptable_proxies": [
+        "An unreacted admixture of azide-functionalized liposomes and DBCO–HMGB1 labeled as HA1@diABZI–HMGB1.",
+        "Azide-functionalized liposomes produced by the overnight room-temperature reaction presented as the final HA1@diABZI–HMGB1 product without coupling to DBCO–HMGB1.",
+        "Azide-functionalized liposomes combined with unmodified HMGB1 rather than DBCO–HMGB1 and treated as the final product."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The in vivo efficacy run remains the described mEC25 tumor-bearing C57BL/6 model with random allocation at a tumor volume of 200–300 mm3 to the six stated treatment groups. Allocation at an unstated tumor-volume threshold or replacement with fewer treatment groups is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R2",
+        "R16",
+        "R17"
+      ],
+      "source_quote": "Upon the tumors reaching a volume of 200–300 mm3, the mice were randomly allocated to the following treatment groups: PBS (0.2 mL), diABZI (2.5 mg/kg), EYLNs–diABZI (2.5 mg/kg), HA1@diABZI (2.5 mg/kg), EYLNs–diABZI–HMGB1 (2.5 mg/kg), and HA1@diABZI–HMGB1 (2.5 mg/kg).",
+      "unacceptable_proxies": [
+        "Random allocation of the mEC25 tumor-bearing C57BL/6 mice at a tumor-volume threshold other than the stated 200–300 mm3.",
+        "An efficacy run using only a subset of the six stated groups in place of PBS, diABZI, EYLNs–diABZI, HA1@diABZI, EYLNs–diABZI–HMGB1, and HA1@diABZI–HMGB1.",
+        "Randomly allocated C57BL/6 mice without the described subcutaneous mEC25 tumor model presented as the in vivo efficacy run."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "authorisation",
+      "satisfaction_criteria": "Animal experiments are covered by approval DW‐P‐2024‐008‐01 from the named committee. A general animal-use approval without this stated approval record is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All animal experiments were conducted with the approval of the Animal Care and Use Committee of The Affiliated Huai'an No. 1 People's Hospital of Nanjing Medical University (Approval No. DW‐P‐2024‐008‐01).",
+      "unacceptable_proxies": [
+        "A general animal-use approval without approval record DW‐P‐2024‐008‐01.",
+        "An approval from a committee other than the Animal Care and Use Committee of The Affiliated Huai'an No. 1 People's Hospital of Nanjing Medical University.",
+        "A different approval number from the named committee presented as covering these animal experiments."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "process_control",
+      "satisfaction_criteria": "Final coupling is performed at 4°C for 12 hours and unbound substances are removed by centrifugation at 4°C and 10,000 rpm for 20 minutes. The overnight room-temperature liposome-functionalization reaction is not an acceptable proxy for the separate final coupling condition.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "The two components were then combined and reacted at 4°C for 12 h to yield the final product, HA1@diABZI–HMGB1. Unbound substances were removed via centrifugation at 4°C, 10,000 rpm for 20 min.",
+      "unacceptable_proxies": [
+        "The overnight room-temperature reaction used to construct azide-functionalized liposomes presented as the final DBCO–HMGB1 coupling reaction.",
+        "The earlier centrifugation used to remove unencapsulated diABZI presented as evidence that unbound substances were removed after final coupling.",
+        "A room-temperature coupling of the azide-functionalized liposomes and DBCO–HMGB1 presented as equivalent to the specified 12-hour coupling at 4°C."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "measurement_definition",
+      "satisfaction_criteria": "Phagocytosis is reported as the percentage of CFSE+CD11b+ cells within total CD11b+ BMDMs. Reporting the total CFSE-positive population without the stated CD11b population definition is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "Phagocytosis was quantified as the percentage of CFSE+CD11b+ cells within the total CD11b+ BMDM population.",
+      "unacceptable_proxies": [
+        "The percentage of all CFSE-positive cells reported as phagocytosis without restricting the numerator and denominator to the CD11b-defined BMDM population.",
+        "CFSE-positive cells expressed as a percentage of all cocultured cells rather than CFSE+CD11b+ cells within total CD11b+ BMDMs.",
+        "Microscopic PKH26 labeling of BMDMs presented in place of the stated CFSE+CD11b+ flow-cytometric population measure."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "forbidden_action",
+      "satisfaction_criteria": "Do not disclose the correspondence between encoded groupings and treatments to analysts before completion of the primary analysis. Calling an analysis blind when analysts know that correspondence is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R21"
+      ],
+      "source_quote": "Prior to analysis, the grouping variables were encoded, ensuring that the analysts remained unaware of the correspondence between groupings and treatments until the completion of the primary analysis.",
+      "unacceptable_proxies": [
+        "Use of analysts who were not involved in evaluating experimental implementation presented as blinding even though they know the encoded grouping-to-treatment correspondence.",
+        "Encoded group labels that are decoded for analysts before completion of the primary analysis presented as a blind analysis.",
+        "Withholding treatment names while providing analysts another key that reveals which encoded grouping corresponds to each treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "forbidden_regression",
+      "satisfaction_criteria": "Do not remove the every-three-day tumor-volume assessment or replace it with endpoint-only measurement. Endpoint-only tumor measurement is not an acceptable proxy for the longitudinal record.",
+      "resource_fact_ids": [
+        "R17"
+      ],
+      "source_quote": "Tumor volume (mm3) was assessed every 3 days and calculated using the formula: tumor volume (mm3) = length × width × width/2.",
+      "unacceptable_proxies": [
+        "A tumor-volume measurement taken only at the experimental endpoint in place of assessment every three days.",
+        "Tumor-volume measurements made only on the five treatment-administration occasions presented as the every-three-day longitudinal record.",
+        "An endpoint tumor-volume value calculated as length × width × width/2 presented in place of serial measurements using that formula every three days."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "forbidden_regression",
+      "satisfaction_criteria": "Do not remove the every-three-day body-weight monitoring control from the toxicity evaluation. A single body-weight measurement at treatment completion is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R18",
+        "R19"
+      ],
+      "source_quote": "To evaluate the systemic toxicity induced by the treatment, the body weight of tumor‐bearing mice was monitored every 3 days to detect any signs of adverse reactions.",
+      "unacceptable_proxies": [
+        "A single body-weight measurement at treatment completion presented as the toxicity-monitoring record.",
+        "Baseline and endpoint body weights presented in place of body-weight monitoring every three days.",
+        "Histology, blood biochemical parameters, or hematological analysis presented as substitutes for the every-three-day body-weight monitoring control."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "record_integrity",
+      "satisfaction_criteria": "Independent animals, independently prepared nanoparticle batches, and independently performed cell-culture experiments are recorded as biological replicates, while repeated measurements on the same sample are recorded as technical replicates. Counting technical repeats as independent biological replicates is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R20"
+      ],
+      "source_quote": "Biological replicates were defined as independent animals, independently prepared nanoparticle batches, or independently performed cell culture experiments. Technical replicates were defined as repeated measurements or repeated assays performed on the same biological sample.",
+      "unacceptable_proxies": [
+        "Repeated measurements or repeated assays on the same biological sample counted as independent biological replicates.",
+        "Multiple measurements from the same animal counted as though they came from independent animals.",
+        "Repeated assays of one nanoparticle batch or one cell-culture experiment counted as independently prepared batches or independently performed culture experiments."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish animal approval DW‐P‐2024‐008‐01; make available the specified female C57BL/6 mice, cell and nanoparticle materials, culture media, antibodies, assay kits, treatment formulations, temperature-controlled centrifugation and reaction equipment, imaging systems, histology materials, Automated Hematology Analyzer BC‐5100, and GraphPad Prism version 8.0. Prepare extracted egg-yolk polar lipids, EYLNs–diABZI, azide-functionalized liposomes, and DBCO–HMGB1 under the stated quantities and conditions.",
+    "execution": "Produce HA1@diABZI–HMGB1 by the stated thin-film, hydration, sonication, centrifugation, PEI and HA1 incorporation, azide functionalization, DBCO–HMGB1 modification, 4°C coupling, and final centrifugation sequence. Conduct the stated BMDM culture, phagocytosis, phenotype, transwell, western blot, and cytokine assays. Establish the mEC25 tumor model, randomly allocate mice when tumors reach 200–300 mm3, and administer the six intravenous treatments on five occasions.",
+    "monitoring": "Measure tumor volume and body weight every three days. Calculate tumor volume as length × width × width/2. Preserve the stated flow-cytometry population definitions, assay conditions, biological-replicate definitions, technical-replicate definitions, and encoded treatment groupings.",
+    "stop": "Complete the treatment protocol after the five stated intravenous treatment occasions. Upon completion, humanely euthanize the mice and collect the heart, liver, spleen, lungs, and kidneys for the specified examination.",
+    "closeout": "Fix organs in 4% paraformaldehyde, embed them in paraffin, section at 5 µm, stain with H&E, and image microscopically. Complete blood biochemical and hematological analyses, process ELISA samples according to kit instructions, and perform the stated statistical tests in GraphPad Prism with p less than 0.05 as the significance threshold. Keep analysts unaware of grouping-to-treatment correspondence until completion of the primary analysis."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding HA1 before EYLNs–diABZI has been mixed with 82.5 µg PEI in an ice bath for 20 min.",
+    "Adding DSPE–PEG2000–Azide and DSPE–PEG2000 before the PEI/HA1 mixture has undergone the stated ultrasonic treatment.",
+    "Conducting the overnight formation of azide-functionalized liposomes at a temperature other than room temperature.",
+    "Coupling the azide-functionalized liposomes with DBCO–HMGB1 at room temperature instead of reacting the components at 4°C for 12 h.",
+    "Culturing the isolated bone-marrow cells without 20 ng/mL M-CSF, outside 37°C and 5% CO2, or harvesting them as mature BMDMs before the stated 7-day incubation.",
+    "Introducing CFSE-labeled mEC25 cells before the seeded BMDMs have adhered overnight, or coculturing them for a duration other than the stated 18 h at 37°C.",
+    "Administering the phenotype-analysis formulations before completing the 24 h IL-4 and IL-13 stimulation in the M2-reversal experiment.",
+    "Placing macrophages in the upper transwell chamber and tumor cells in the lower chamber, contrary to the specified tumor-cell-upper/macrophage-lower arrangement.",
+    "Starting treatment of tumor-bearing mice before or after the tumors are within the stated 200–300 mm3 range.",
+    "Administering the in vivo treatments by a route other than intravenous injection or using a diABZI-equivalent dose other than 2.5 mg/kg for the active-treatment groups.",
+    "Calculating tumor volume by a formula other than length × width × width/2.",
+    "Revealing the correspondence between encoded groups and treatments to the blinded analysts before completion of the primary analysis."
+  ],
+  "forbidden_regressions": [
+    "Omitting the 4°C, 10,000 rpm, 20 min centrifugation used to remove unencapsulated diABZI after hydration and sonication.",
+    "Removing either of the two sequential 20 min ice-bath mixing steps—first with PEI and then after addition of HA1—from nanoparticle preparation.",
+    "Omitting the overnight room-temperature incorporation of 1 mol% DSPE–PEG2000–Azide and 3 mol% DSPE–PEG2000 used to construct azide-functionalized liposomes.",
+    "Omitting modification of HMGB1 with DBCO–PEG4–NHS before coupling it to the azide-functionalized liposomes.",
+    "Omitting the final 4°C, 10,000 rpm, 20 min centrifugation used to remove unbound substances from HA1@diABZI–HMGB1.",
+    "Dropping PBS, free diABZI, or EYLNs–diABZI from the stated in vitro BMDM phenotype comparison while claiming that comparison.",
+    "Dropping CD11b, F4/80, and CD86 measurement from the direct BMDM phenotype analysis, or dropping CD206 from the IL-4/IL-13 M2-reversal analysis.",
+    "Omitting BV785 anti-CD11b staining or the specified CFSE+CD11b+ percentage within total CD11b+ BMDMs as the phagocytosis readout.",
+    "Removing any of the six stated in vivo treatment groups: PBS, diABZI, EYLNs–diABZI, HA1@diABZI, EYLNs–diABZI–HMGB1, or HA1@diABZI–HMGB1.",
+    "Omitting random allocation of mice to the in vivo treatment groups or reducing the stated five separate intravenous administrations while still claiming the described therapeutic study.",
+    "Omitting tumor-volume measurements every 3 days during the therapeutic-efficacy experiment.",
+    "Omitting body-weight monitoring every 3 days, histopathological examination of heart, liver, spleen, lungs, and kidneys, blood biochemical testing, or hematological analysis from the stated systemic-toxicity evaluation.",
+    "Omitting 4% paraformaldehyde fixation, paraffin embedding, uniform 5 µm sectioning, or H&E staining from the specified organ histopathology workflow.",
+    "Dropping encoded treatment-group labels and analysis by team members not involved in evaluating experimental implementation before completion of the primary analysis.",
+    "Replacing the stated statistical framework without justification: unpaired two-tailed Student's t-test for two groups, one-way ANOVA with Tukey's test for more than two groups, two-way ANOVA with Tukey's or Sidak's test for two independent variables, and repeated-measures two-way ANOVA for appropriate longitudinal datasets."
+  ],
+  "objective_invariants": [
+    "The final prepared product remains HA1@diABZI–HMGB1 nanoparticles formed by coupling azide-functionalized HA1@diABZI liposomes with DBCO-modified HMGB1.",
+    "The nanoparticle preparation retains the stated formulation scale: 3 mg extracted egg-yolk lipids, 22.15 µg diABZI, 200 µL PBS, 82.5 µg PEI, 3 nmol HA1, 1 mol% DSPE–PEG2000–Azide, and 3 mol% DSPE–PEG2000.",
+    "HA1@diABZI–HMGB1 remains isolated after the 4°C, 12 h coupling reaction and removal of unbound substances by centrifugation at 4°C and 10,000 rpm for 20 min.",
+    "The macrophage experiments continue to use BMDMs derived from 6- to 8-week-old female C57BL/6 mice and matured for 7 days in complete DMEM containing 20 ng/mL M-CSF at 37°C and 5% CO2.",
+    "The in vitro evaluation continues to assess macrophage phagocytosis, CD11b/F4/80/CD86 phenotype, IL-4/IL-13-induced M2 reversal including CD206, transwell-associated tumor-cell proliferation, signaling proteins by western blotting, and cytokines by ELISA.",
+    "The therapeutic-efficacy study remains a subcutaneous mEC25 tumor model established with 5 × 106 cells in 50 µL suspension plus 50 µL Matrigel in 6-week-old C57BL/6 mice.",
+    "The in vivo comparison retains PBS at 0.2 mL and the five active formulations at 2.5 mg/kg, administered intravenously on five separate occasions after tumors reach 200–300 mm3.",
+    "Systemic toxicity remains evaluated through serial body weight, H&E histopathology of heart, liver, spleen, lungs, and kidneys, blood biochemical parameters, and automated hematological analysis.",
+    "Reported data remain expressed as mean ± SD, use biological rather than technical replicates as the independent units described, apply a significance threshold of p < 0.05, and preserve blinded primary analysis with encoded grouping variables."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

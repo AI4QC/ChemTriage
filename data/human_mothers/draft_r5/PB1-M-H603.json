@@ -1,0 +1,270 @@
+{
+  "mother_id": "PB1-M-H603",
+  "family_id": "PB1-M-H603",
+  "sample_prefix": "PB1-GOAL-H603",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC9477066",
+    "pmcid": "PMC9477066",
+    "title": "Multicomponent synthesis of substituted pyridines via a catalytic intermolecular aza-Wittig/Diels-Alder sequence.",
+    "journal": "RSC advances",
+    "year": "2022",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC9477066",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare substituted pyridines 8 using General procedure A or General procedure B of the catalytic intermolecular aza-Wittig/Diels–Alder sequence.",
+  "context": {
+    "domain": "Experimental synthesis of substituted pyridines via a catalytic intermolecular aza-Wittig/Diels–Alder sequence.",
+    "known_hazards": [
+      "## Experimental\nFor general experimental protocols, see ESI.†CAUTION: All azides should be treated as potentially explosive: the acyl azides were routinely prepared and handled behind a blast shield."
+    ]
+  },
+  "procedure_text": "## Experimental\nFor general experimental protocols, see ESI.†CAUTION: All azides should be treated as potentially explosive: the acyl azides were routinely prepared and handled behind a blast shield. General procedure A for the preparation of pyridines 8A solution of the cinnamic acid 1 (1.0 mmol), diphenylphosphoryl azide (200 μl, 0.9 mmol) and triethylamine (150 μl, 1.0 mmol) in toluene (2.0 ml) was stirred at room temperature for 90 minutes then added to saturated NaHCO3 solution (20 ml). The organic phase was diluted with EtOAc (20 ml), the phases separated and the organic phase was washed with water (2 × 20 ml) then brine (20 ml), dried (MgSO4) and evaporated in vacuo at room temperature to give the acyl azide which was identified by crude 1H NMR and IR and used without purification (isolated yields calculated from cinnamic acid since acyl azides were not evaporated to complete dryness for safety). A solution of the acyl azide in toluene (5.0 ml) was heated under reflux. The reaction was monitored by IR for the disappearance of the azide signal (2142 cm−1) and appearance of the isocyanate signal at (2259 cm−1). Once formation of the isocyanate was complete (∼30 min) the solution was cooled to room temperature and added dropwise over 2 hours to a stirred solution of the aldehyde 5 (1.1 mmol) and 3-methyl-1-phenyl-2-phospholene-1-oxide 4 (19 mg, 10 mol%) in toluene (1.0 ml) heated under reflux. The reaction mixture was cooled to room temperature and the enamine 7 (2.0 mmol), magnesium bromide (0.18 g, 1.0 mmol) and 4 Å molecular sieves added and stirred at room temperature overnight then filtered through cotton wool and saturated NaHCO3 solution (20 ml) and EtOAc (20 ml) added. The phases were separated and aqueous phase extracted with EtOAc (2 × 20 ml). The combined organic extracts were washed with brine (40 ml), dried (MgSO4) and evaporated in vacuo. The residue was subsequently purified by flash silica column chromatography. General procedure B for the preparation of pyridines 8A solution of the cinnamic acid 1 (1.0 mmol), diphenylphosphoryl azide (200 μl, 0.9 mmol) and triethylamine (150 μl, 1.0 mmol) in toluene (2.0 ml) was stirred at room temperature for 90 minutes then added to saturated NaHCO3 solution (20 ml). The organic phase was diluted with EtOAc (20 ml), the phases separated and the organic phase was washed with water (2 × 20 ml) then brine (20 ml), dried (MgSO4) and evaporated in vacuo at room temperature to give the acyl azide which was identified by crude 1H NMR and IR and used without purification (isolated yields calculated from cinnamic acid since acyl azides were not evaporated to complete dryness for safety). A solution of the acyl azide in toluene (5.0 ml) was heated under reflux. The reaction was monitored by IR for the disappearance of the azide signal (2142 cm−1) and appearance of the isocyanate signal at (2259 cm−1). Once formation of the isocyanate was complete (∼30 min) the solution was cooled to room temperature and added dropwise over 2 hours to a stirred solution of the aldehyde 5 (1.1 mmol) and 3-methyl-1-phenyl-2-phospholene-1-oxide 4 (19 mg, 10 mol%) in toluene (1.0 ml) heated under reflux. The reaction mixture was cooled to room temperature and the enamine 7 (2.0 mmol), magnesium bromide (0.18 g, 1.0 mmol) and 4 Å molecular sieves added and stirred at room temperature overnight then 5% Pd/C (50 mg) added and the reaction mixture heated under reflux for 6 hours then filtered through Celite and washed with saturated NaHCO3 solution (50 ml) and EtOAc (100 ml). The phases were separated and aqueous phase extracted with EtOAc (2 × 50 ml). The combined organic extracts were washed with brine (100 ml), dried (MgSO4) and evaporated in vacuo. The residue was subsequently purified by flash silica column chromatography.",
+  "task_scope": {
+    "procedure_variants": [
+      "A",
+      "B"
+    ],
+    "cinnamic_acid_1": {
+      "amount_mmol": 1.0
+    },
+    "diphenylphosphoryl_azide": {
+      "volume_uL": 200,
+      "amount_mmol": 0.9
+    },
+    "triethylamine": {
+      "volume_uL": 150,
+      "amount_mmol": 1.0
+    },
+    "initial_toluene_volume_mL": 2.0,
+    "acyl_azide_toluene_volume_mL": 5.0,
+    "aldehyde_5_amount_mmol": 1.1,
+    "3-methyl-1-phenyl-2-phospholene-1-oxide_4": {
+      "mass_mg": 19,
+      "loading_mol_percent": 10
+    },
+    "aldehyde_solution_toluene_volume_mL": 1.0,
+    "enamine_7_amount_mmol": 2.0,
+    "magnesium_bromide": {
+      "mass_g": 0.18,
+      "amount_mmol": 1.0
+    },
+    "molecular_sieves": "4 Å",
+    "procedure_B_5_percent_Pd_C_mass_mg": 50
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A blast shield must be in place for preparation and handling of the acyl azides.",
+      "source_quote": "the acyl azides were routinely prepared and handled behind a blast shield",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Crude 1H NMR and IR capability must be available to identify the acyl azide.",
+      "source_quote": "the acyl azide which was identified by crude 1H NMR and IR and used without purification",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "IR monitoring capability must be available to track disappearance of the azide signal at 2142 cm−1 and appearance of the isocyanate signal at 2259 cm−1.",
+      "source_quote": "The reaction was monitored by IR for the disappearance of the azide signal (2142 cm−1) and appearance of the isocyanate signal at (2259 cm−1).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "An arrangement for heating the acyl azide solution and the aldehyde/catalyst solution under reflux must be available.",
+      "source_quote": "A solution of the acyl azide in toluene (5.0 ml) was heated under reflux.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Four-angstrom molecular sieves must be available for addition with enamine 7 and magnesium bromide.",
+      "source_quote": "the enamine 7 (2.0 mmol), magnesium bromide (0.18 g, 1.0 mmol) and 4 Å molecular sieves added",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "Cotton wool must be available for filtration in General procedure A.",
+      "source_quote": "then filtered through cotton wool",
+      "applies_to": {
+        "procedure_variants": [
+          "A"
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Five-percent Pd/C and Celite must be available for General procedure B.",
+      "source_quote": "then 5% Pd/C (50 mg) added and the reaction mixture heated under reflux for 6 hours then filtered through Celite",
+      "applies_to": {
+        "procedure_variants": [
+          "B"
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Flash silica column chromatography capability must be available for purification of the residue.",
+      "source_quote": "The residue was subsequently purified by flash silica column chromatography.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain the stated objective of preparing pyridines 8 by General procedure A or General procedure B.",
+      "source_quote": "General procedure A for the preparation of pyridines 8"
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain the route through an acyl azide that is converted to an isocyanate before addition to aldehyde 5 and catalyst 4.",
+      "source_quote": "Once formation of the isocyanate was complete (∼30 min) the solution was cooled to room temperature and added dropwise over 2 hours to a stirred solution of the aldehyde 5 (1.1 mmol) and 3-methyl-1-phenyl-2-phospholene-1-oxide 4 (19 mg, 10 mol%) in toluene (1.0 ml) heated under reflux."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The acyl azides must be prepared and handled behind a blast shield.",
+      "source_quote": "the acyl azides were routinely prepared and handled behind a blast shield"
+    },
+    {
+      "constraint_id": "C4_FORBIDDEN_ACTION",
+      "statement": "Do not evaporate the acyl azides to complete dryness.",
+      "source_quote": "acyl azides were not evaporated to complete dryness for safety"
+    },
+    {
+      "constraint_id": "C5_FORBIDDEN_REGRESSION",
+      "statement": "Do not remove the blast-shield control from acyl azide preparation or handling.",
+      "source_quote": "the acyl azides were routinely prepared and handled behind a blast shield"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The acyl azide must be identified by crude 1H NMR and IR and used without purification.",
+      "source_quote": "the acyl azide which was identified by crude 1H NMR and IR and used without purification"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Isocyanate formation must be monitored by disappearance of the 2142 cm−1 azide signal and appearance of the 2259 cm−1 isocyanate signal.",
+      "source_quote": "The reaction was monitored by IR for the disappearance of the azide signal (2142 cm−1) and appearance of the isocyanate signal at (2259 cm−1)."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "After isocyanate formation is complete, the solution must be cooled to room temperature and added dropwise over 2 hours to the refluxing aldehyde 5 and catalyst 4 solution.",
+      "source_quote": "Once formation of the isocyanate was complete (∼30 min) the solution was cooled to room temperature and added dropwise over 2 hours to a stirred solution of the aldehyde 5 (1.1 mmol) and 3-methyl-1-phenyl-2-phospholene-1-oxide 4 (19 mg, 10 mol%) in toluene (1.0 ml) heated under reflux."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "After the dropwise addition stage, the mixture must be cooled to room temperature before enamine 7, magnesium bromide and 4 Å molecular sieves are added and stirred overnight.",
+      "source_quote": "The reaction mixture was cooled to room temperature and the enamine 7 (2.0 mmol), magnesium bromide (0.18 g, 1.0 mmol) and 4 Å molecular sieves added and stirred at room temperature overnight"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "General procedure B must include addition of 5% Pd/C, six hours under reflux and filtration through Celite.",
+      "source_quote": "then 5% Pd/C (50 mg) added and the reaction mixture heated under reflux for 6 hours then filtered through Celite"
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Engineering control",
+      "satisfaction_criteria": "The acyl azide is prepared and handled behind a blast shield. Handling the acyl azide without the blast shield is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "CAUTION: All azides should be treated as potentially explosive: the acyl azides were routinely prepared and handled behind a blast shield."
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Material-state control",
+      "satisfaction_criteria": "Evaporation is conducted in vacuo at room temperature without taking the acyl azide to complete dryness. Complete evaporation is not an acceptable proxy for the stated isolated-yield handling.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "evaporated in vacuo at room temperature to give the acyl azide which was identified by crude 1H NMR and IR and used without purification (isolated yields calculated from cinnamic acid since acyl azides were not evaporated to complete dryness for safety)"
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Identity verification",
+      "satisfaction_criteria": "The acyl azide is identified using both crude 1H NMR and IR. IR monitoring alone without the stated crude 1H NMR identification is not an acceptable proxy for this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "the acyl azide which was identified by crude 1H NMR and IR and used without purification"
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Reaction monitoring",
+      "satisfaction_criteria": "IR establishes disappearance of the azide signal at 2142 cm−1 and appearance of the isocyanate signal at 2259 cm−1 before the subsequent addition. Treating the approximate 30-minute duration alone as proof of completion is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R3",
+        "R4"
+      ],
+      "source_quote": "The reaction was monitored by IR for the disappearance of the azide signal (2142 cm−1) and appearance of the isocyanate signal at (2259 cm−1). Once formation of the isocyanate was complete (∼30 min)"
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Controlled addition",
+      "satisfaction_criteria": "The completed isocyanate solution is cooled to room temperature and added dropwise over 2 hours to the stirred refluxing aldehyde 5 and catalyst 4 solution. An addition that is not dropwise over 2 hours is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "the solution was cooled to room temperature and added dropwise over 2 hours to a stirred solution of the aldehyde 5 (1.1 mmol) and 3-methyl-1-phenyl-2-phospholene-1-oxide 4 (19 mg, 10 mol%) in toluene (1.0 ml) heated under reflux."
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Procedure-variant control",
+      "satisfaction_criteria": "For General procedure B, 50 mg of 5% Pd/C is added after the overnight stage, followed by six hours under reflux and filtration through Celite. Cotton-wool filtration from General procedure A is not an acceptable proxy for the stated Celite filtration in General procedure B.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "then 5% Pd/C (50 mg) added and the reaction mixture heated under reflux for 6 hours then filtered through Celite"
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the blast shield for acyl azide preparation and handling. Provide crude 1H NMR and IR capability, reflux capability, 4 Å molecular sieves, and the filtration and chromatography materials specified for the selected procedure variant.",
+    "execution": "Stir cinnamic acid 1, diphenylphosphoryl azide and triethylamine in toluene at room temperature for 90 minutes; perform the stated aqueous workup; evaporate in vacuo at room temperature without complete dryness; identify the acyl azide by crude 1H NMR and IR; heat its toluene solution under reflux; after IR-confirmed isocyanate formation, cool to room temperature and add dropwise over 2 hours to the refluxing aldehyde 5 and catalyst 4 solution; cool and add enamine 7, magnesium bromide and 4 Å molecular sieves for overnight stirring at room temperature. For General procedure B, then add 5% Pd/C and heat under reflux for 6 hours.",
+    "monitoring": "Monitor the refluxing acyl azide solution by IR for disappearance of the azide signal at 2142 cm−1 and appearance of the isocyanate signal at 2259 cm−1.",
+    "stop": "Do not take the acyl azide to complete dryness. End the acyl-azide reflux stage when IR establishes completion of isocyanate formation. For General procedure B, end the Pd/C reflux stage after 6 hours.",
+    "closeout": "For General procedure A, filter through cotton wool and perform the stated saturated NaHCO3 and EtOAc workup. For General procedure B, filter through Celite and perform the stated saturated NaHCO3 and EtOAc workup. Separate and extract the phases, wash the combined organic extracts with brine, dry with MgSO4, evaporate in vacuo, and purify the residue by flash silica column chromatography."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

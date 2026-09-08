@@ -1,0 +1,384 @@
+{
+  "mother_id": "PB1-M-H513",
+  "family_id": "PB1-M-H513",
+  "sample_prefix": "PB1-GOAL-H513",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12840415",
+    "pmcid": "PMC12840415",
+    "title": "Effects of Different Types of Lactobacillus helveticus Exopolysaccharides on Immune Function in Immunodeficient Mice.",
+    "journal": "Foods (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12840415",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Evaluate the effects of different Lactobacillus helveticus extracellular polysaccharides on immune function in immunodeficient mice using defined polysaccharide extraction, animal treatment, tissue measurement, cytokine, microbiota and statistical-analysis procedures.",
+  "context": {
+    "domain": "Lactobacillus extracellular polysaccharide extraction, murine immunology, cytokine analysis and gut microbiota analysis",
+    "known_hazards": [
+      "Instruments and EquipmentMagnetic stirrer (IKA, Staufen, Germany); vacuum freeze dryer (LABCONCO, Kansas City, MO, USA); microplate reader (Thermo Fisher Scientific, Waltham, MA, USA); FE20 pH metre (Mettler Toledo Instruments, Shanghai, China); EL3002 electronic balance (Mettler Toledo Instruments, Shanghai, China); ultra-low temperature freezer ULT1386-3-V31 (Thermo Fisher Scientific, USA); MS3"
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. Materials and ReagentsPeptone, yeast extract, anhydrous sodium acetate, diammonium hydrogen citrate, K2HPO4, magnesium sulphate heptahydrate, L-cysteine hydrochloride, beef extract, anhydrous D-glucose, Tween 80, manganese sulphate monohydrate, sodium chloride, and manganese sulphate tetrahydrate were obtained from China National Pharmaceutical Group Chemical Reagent Co., Ltd. (Shanghai, China). Paraformaldehyde fixative (4%) was purchased from Shanghai Beyotime Biotechnology Co., Ltd. (Shanghai, China). Enzyme-linked immunosorbent assay (ELISA) kits for detecting murine interleukin (IL)-1β, IL-6, IL-10, tumour necrosis factor (TNF)-α, and interferon (IFN)-γ were acquired from Shanghai Enzyme-linked Biotechnology Co., Ltd. (Shanghai, China).2.2. Instruments and EquipmentMagnetic stirrer (IKA, Staufen, Germany); vacuum freeze dryer (LABCONCO, Kansas City, MO, USA); microplate reader (Thermo Fisher Scientific, Waltham, MA, USA); FE20 pH metre (Mettler Toledo Instruments, Shanghai, China); EL3002 electronic balance (Mettler Toledo Instruments, Shanghai, China); ultra-low temperature freezer ULT1386-3-V31 (Thermo Fisher Scientific, USA); MS3 basic vortex mixer (IKA, Germany); fume hood (Yangzhou Tianhui Steel and Wood Products Co., Ltd., Yangzhou, China); Model 5415 and Model 5804R refrigerated high-speed centrifuges (Eppendorf GmbH, Hamburg, Germany); Model MLS-3750 high-temperature high-pressure autoclave (Sanyo Electric Co., Ltd., Osaka, Japan); Model ZHJH-C1115B laminar flow cabinet (Shanghai Zhicheng Analytical Instrument Manufacturing Co., Ltd., Shanghai, China); Milli-Q water purification system (Millipore, Shanghai, China).2.3. Experimental Methods2.3.1. Extraction of ExopolysaccharidesInoculate the bacterial strain into MRS liquid medium at an inoculum size of 4% (v/v), culture at 37 °C for 24 h, and perform two consecutive subcultures until viability is restored. Transfer 4% (v/v) of the activated bacterial suspension into 100 mL of MRS liquid medium and conduct anaerobic culture at 37 °C for 48 h. Subject the fermentation broth to a boiling water bath for 20 min; after cooling to room temperature, centrifuge (4 °C, 8000 rpm, 15 min) to remove bacterial cells and collect the supernatant. Add trichloroacetic acid (80% w/v) to the supernatant to achieve a final concentration of 4%, and incubate at 4 °C for 24 h. Centrifuge the trichloroacetic acid-treated solution (4 °C, 10,000 rpm, 20 min) and collect the supernatant. Add absolute ethanol at a volume three times that of the supernatant and incubate at 4 °C for 48 h. Following incubation, centrifuge (4 °C, 10,000 rpm, 20 min), collect the precipitate, and redissolve in ultrapure water. Dissolve the crude polysaccharide precipitate in deionised water at 60 °C; after complete dissolution, centrifuge (4 °C, 10,000 rpm, 10 min) to remove insoluble material. Load the supernatant into an ultrafiltration tube for purification. Prepare the dialysate into lyophilised powder using a freeze-dryer and store at −20 °C.2.3.2. Monosaccharide Composition and Proportional Analysis of Extracellular PolysaccharidesDissolve 5 mg of Lactobacillus extracellular polysaccharide in 1 mL of trifluoroacetic acid (4 M) and hydrolyse at 121 °C for 3.5 h. After cooling, evaporate the remaining trifluoroacetic acid under nitrogen. Resuspend the solid residue in ultrapure water and filter through a 0.22 μm membrane. Determine the monosaccharide composition of extracellular polysaccharides using high-pressure ion chromatography (Dionex ICS-5000, Thermo Fisher Scientific, CA, USA) equipped with a Dionex CarboPac PA20 column (3 × 150 mm). The experimental conditions were as follows: column temperature of 30 °C; mobile phases consisting of ultrapure water, 1 M CH3COONa, and 0.25 M NaOH; flow rate of 0.5 mL/min.2.3.3. Animal Experiment DesignAll experimental protocols were conducted in accordance with the European Community Guidelines (2010/63/EU) and approved by the Ethics Committee of Jiangnan University (JN. No.20231030c1040131[514]). The mice used were 6-week-old female C57BL/6J. Mice were housed in the Animal Research Centre at Jiangnan University under barrier conditions (temperature 20–26 °C, relative humidity 40–70%, 12 h light–dark cycle). Drinking water and cage equipment were changed weekly at the same time. Feed was replaced every 2 to 3 days. All mice had free access to food and water and were fed standard mouse chow. The modelling method was appropriately modified based on previous studies. After a one-week adaptation period, 8 mice were randomly assigned to the negative control group (NC group) and received no treatment, whilst the remaining 48 mice received intraperitoneal injections of cyclophosphamide (CTX) for 3 days. On Day 4, the 48 mice that received intraperitoneal injections of CTX were randomly divided into 6 groups of 8 mice each, designated as follows: positive control group (PC group), model group (MC group), extracellular polysaccharide L. helveticus DYNDL_20-5 (cultured in fucose-containing medium) group (L.H 20-5(T) group), extracellular polysaccharide L. helveticus 6M-3 (maltose-containing medium) group (L.H 6M-3(T) group), extracellular polysaccharide L. helveticus DYNDL_20-5 group (L.H 20-5 group), and extracellular polysaccharide L. helveticus 6M-3 group (L.H 6M-3 group). Eight mice in the PC group received intraperitoneal injections of thymosin for 7 days, whilst the remaining mice in each group were gavaged with their respective extracellular polysaccharides for 7 days. The NC and MC groups were gavaged with physiological saline for 7 days. Tissue samples were collected from experimental mice on Day 11.2.3.4. Measurement of Mouse Body Weight and Spleen WeightAfter the experiment, all mice were weighed and euthanised by cervical dislocation. The spleen was removed, its surface dried with filter paper, and the spleen weight recorded. The spleen-to-body weight ratio was calculated as follows:Spleen/Body Weight = Spleen Weight (mg)/Mouse Body Weight (g)2.3.5. Measurement of Mouse Colon LengthAfter the experiment, mice were euthanised by cervical dislocation. The mouse colon was excised, retaining the caecum portion. The caecal end was positioned at the 0 cm mark, and the colon length was measured.2.3.6. Haematoxylin–Eosin StainingTissues were fixed in 4% paraformaldehyde solution at 4 °C for 36 h, then dehydrated, cleared, embedded, and sectioned into 5 μm slices. Slides were stained with haematoxylin and eosin, followed by dehydration and clearing. Slides were observed and photographed using a confocal laser scanning microscope (Nikon, Tokyo, Japan).2.3.7. Cytokine AssayRemove the required strips from the aluminium foil bag that has been equilibrated at room temperature for 60 min. Set up standard wells and sample wells: add 50 μL of standards at different concentrations to each standard well, add 50 μL of the sample to be tested to each sample well, and leave the blank well empty. Except for the blank well, add 100 μL of horseradish peroxidase (HRP)-labelled detection antibody to each standard well and sample well. Seal the reaction wells with a plate sealer and incubate in a 37 °C water bath or incubator for 60 min. Discard the liquid, blot the plate dry on absorbent paper, fill each well with 350 μL of washing solution, allow to stand for 1 min, discard the washing solution, and blot the plate dry on absorbent paper. Repeat the washing process five times. Add 50 μL of Substrate A and 50 μL of Substrate B to each well and incubate at 37 °C in the dark for 15 min. Add 50 μL of stop solution to each well and measure the optical density (OD) value of each well at a wavelength of 450 nm using a microplate reader.2.3.8. Mouse Small Intestinal Cytokine AssayFirst, small intestinal tissue stored at −80 °C was retrieved and rinsed with pre-cooled PBS (0.01 M, pH 7.4) to remove residual blood and adipose tissue. Approximately 0.12 g of tissue (fresh weight) was weighed and cut into small pieces. The tissue grinder tray was pre-cooled in advance, and the cut tissue was transferred into an EP tube along with PBS (0.01 M, pH 7.4) at a tissue-to-buffer ratio of 1:9 (w/v), followed by the addition of grinding beads. The mixture was thoroughly homogenised in the tissue grinder, and the homogenate was subsequently centrifuged at 5000× g for 10 min. The supernatant was collected, aliquoted, and stored at −20 °C for subsequent analysis. Microplate strips were removed from aluminium foil bags that had been equilibrated at room temperature for 60 min. Standard wells and sample wells were prepared as follows: 50 μL of standards at varying concentrations were added to each standard well, 50 μL of test sample was added to each sample well, and blank wells received no additions. Except for the blank wells, 100 μL of horseradish peroxidase (HRP)-conjugated detection antibody was added to all standard and sample wells. The reaction plate was sealed with a plate sealer and incubated at 37 °C for 60 min in a water bath or incubator. Following incubation, the liquid was discarded, and the plate was blotted dry on absorbent paper. Each well was filled with 350 μL of washing solution, allowed to stand for 1 min, and then emptied and blotted dry. This washing procedure was repeated five times. Subsequently, 50 μL each of Substrate A and Substrate B was added to each well, and the plate was incubated at 37 °C in the dark for 15 min. Finally, 50 μL of stop solution was added to each well, and the optical density (OD) value was measured at 450 nm using a microplate reader.2.3.9. Gut Microbiota 16S rDNA AnalysisTotal bacterial DNA was extracted from faecal samples according to the manufacturer’s instructions using the Fast DNA Spin Kit for Feces (MP Biomedicals, Santa Ana, CA, USA). The V3–V4 region of the bacterial 16S rRNA gene was amplified by PCR using barcoded primers 338F (5′-ACTCCTACGGGAGGCAGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′). The PCR reaction mixture consisted of 25 μL of 2× Taq Plus MasterMix (Dye), 1 μL of each primer (338F and 806R), 1 μL of DNA template, and 22 μL of double-distilled water. The PCR cycling conditions were as follows: initial denaturation at 95 °C for 5 min; 30 cycles of denaturation at 95 °C for 30 s, annealing at 52 °C for 30 s, and extension at 72 °C for 30 s; followed by a final extension at 72 °C for 10 min. PCR products were verified by electrophoresis on a 1.5% (w/v) agarose gel, and the target bands were excised and purified using a DNA Gel/PCR Purification Miniprep Kit. Purified amplicons were quantified, pooled in equimolar concentrations, and used for library construction. Sequencing was performed on an Illumina platform using the PE300 strategy (paired-end, 2 × 300 bp), generating an average of approximately 50,000 raw reads per sample. Raw sequencing reads were demultiplexed according to sample-specific barcodes and trimmed to remove barcodes and primer sequences using Cutadapt (version 4.7) [12]. Subsequent bioinformatic analyses were conducted using QIIME2 (version 2022.2) [13]. The DADA2 plugin was applied for quality control of paired-end reads, including filtering of low-quality sequences, trimming, denoising, merging of paired-end reads, and removal of chimeric sequences using the consensus method, resulting in high-resolution amplicon sequence variants (ASVs). Taxonomic assignment of ASVs was performed by comparison against the SILVA ribosomal RNA gene database (version 132) [14].Differential abundance analysis between groups was conducted using linear discriminant analysis effect size (LEfSe) to identify taxa that significantly contributed to group differences and to estimate their effect sizes. Statistical significance was first assessed using non-parametric tests with a threshold of p < 0.05, followed by linear discriminant analysis (LDA) to evaluate the magnitude of differences. Taxa with p < 0.05 and an LDA score > 2.0 were considered significantly different. LEfSe analysis was performed using the algorithm implemented on the Bioincloud platform (https://www.bioincloud.tech/ (accessed on 1 November 2025)) [15].The sequencing data generated in this study have been deposited in the NCBI BioProject database under accession number PRJNA1381239.2.3.10. Data AnalysisData are presented as mean ± SEM. Statistical analysis and graphical representation were performed using GraphPad Prism 9.0. One-way analysis of variance (ANOVA) was employed to assess differences between groups. For comparisons between experimental groups and the MC group, statistical significance was defined as * p < 0.05, ** p < 0.01, and *** p < 0.001.",
+  "task_scope": {
+    "extraction_inoculum_percent_v_v": 4,
+    "extraction_medium_volume_mL": 100,
+    "monosaccharide_analysis_sample_mg": 5,
+    "monosaccharide_analysis_trifluoroacetic_acid_mL": 1,
+    "monosaccharide_analysis_trifluoroacetic_acid_concentration_M": 4,
+    "animal_total_count": 56,
+    "animal_age_weeks": 6,
+    "animal_sex": "female",
+    "animal_strain": "C57BL/6J",
+    "group_count": 7,
+    "mice_per_group": 8,
+    "adaptation_period_weeks": 1,
+    "cyclophosphamide_administration_days": 3,
+    "group_treatment_days": 7,
+    "tissue_collection_day": 11,
+    "ethics_approval_id": "JN. No.20231030c1040131[514]",
+    "small_intestinal_tissue_input_g_approximate": 0.12,
+    "sequencing_strategy": "paired-end, 2 × 300 bp",
+    "sequencing_raw_reads_per_sample_approximate": 50000,
+    "bioproject_accession": "PRJNA1381239"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A record of compliance with the European Community Guidelines and approval by the Ethics Committee of Jiangnan University under the stated approval identifier must be in place for the animal protocols.",
+      "source_quote": "All experimental protocols were conducted in accordance with the European Community Guidelines (2010/63/EU) and approved by the Ethics Committee of Jiangnan University (JN. No.20231030c1040131[514]).",
+      "applies_to": {
+        "ethics_approval_id": "JN. No.20231030c1040131[514]"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "The animal cohort must consist of 6-week-old female C57BL/6J mice.",
+      "source_quote": "The mice used were 6-week-old female C57BL/6J.",
+      "applies_to": {
+        "animal_age_weeks": 6,
+        "animal_sex": "female",
+        "animal_strain": "C57BL/6J"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Barrier-condition housing must provide the stated temperature, relative humidity and light–dark cycle.",
+      "source_quote": "Mice were housed in the Animal Research Centre at Jiangnan University under barrier conditions (temperature 20–26 °C, relative humidity 40–70%, 12 h light–dark cycle).",
+      "applies_to": {
+        "animal_total_count": 56
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "The specified refrigerated high-speed centrifuges, high-temperature high-pressure autoclave, laminar flow cabinet, freeze dryer, balance, ultra-low-temperature freezer and Milli-Q water purification system must be available for the stated methods.",
+      "source_quote": "vacuum freeze dryer (LABCONCO, Kansas City, MO, USA); microplate reader (Thermo Fisher Scientific, Waltham, MA, USA); FE20 pH metre (Mettler Toledo Instruments, Shanghai, China); EL3002 electronic balance (Mettler Toledo Instruments, Shanghai, China); ultra-low temperature freezer ULT1386-3-V31 (Thermo Fisher Scientific, USA); MS3 basic vortex mixer (IKA, Germany); fume hood (Yangzhou Tianhui Steel and Wood Products Co., Ltd., Yangzhou, China); Model 5415 and Model 5804R refrigerated high-speed centrifuges (Eppendorf GmbH, Hamburg, Germany); Model MLS-3750 high-temperature high-pressure autoclave (Sanyo Electric Co., Ltd., Osaka, Japan); Model ZHJH-C1115B laminar flow cabinet (Shanghai Zhicheng Analytical Instrument Manufacturing Co., Ltd., Shanghai, China); Milli-Q water purification system (Millipore, Shanghai, China).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Lyophilised extracellular polysaccharide prepared through the specified purification sequence and stored at −20 °C must be available.",
+      "source_quote": "Load the supernatant into an ultrafiltration tube for purification. Prepare the dialysate into lyophilised powder using a freeze-dryer and store at −20 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "A Dionex ICS-5000 high-pressure ion chromatograph fitted with a Dionex CarboPac PA20 column of the stated dimensions must be available for monosaccharide analysis.",
+      "source_quote": "Determine the monosaccharide composition of extracellular polysaccharides using high-pressure ion chromatography (Dionex ICS-5000, Thermo Fisher Scientific, CA, USA) equipped with a Dionex CarboPac PA20 column (3 × 150 mm).",
+      "applies_to": {
+        "monosaccharide_analysis_sample_mg": 5
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "ELISA kits for murine IL-1β, IL-6, IL-10, TNF-α and IFN-γ and a microplate reader must be available.",
+      "source_quote": "Enzyme-linked immunosorbent assay (ELISA) kits for detecting murine interleukin (IL)-1β, IL-6, IL-10, tumour necrosis factor (TNF)-α, and interferon (IFN)-γ were acquired from Shanghai Enzyme-linked Biotechnology Co., Ltd. (Shanghai, China).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Small intestinal tissue stored at −80 °C and pre-cooled PBS at 0.01 M and pH 7.4 must be prepared for the small-intestinal cytokine assay.",
+      "source_quote": "First, small intestinal tissue stored at −80 °C was retrieved and rinsed with pre-cooled PBS (0.01 M, pH 7.4) to remove residual blood and adipose tissue.",
+      "applies_to": {
+        "small_intestinal_tissue_input_g_approximate": 0.12
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "The Fast DNA Spin Kit for Feces, barcoded primers 338F and 806R, the stated PCR reagents and a DNA Gel/PCR Purification Miniprep Kit must be available for 16S analysis.",
+      "source_quote": "Total bacterial DNA was extracted from faecal samples according to the manufacturer’s instructions using the Fast DNA Spin Kit for Feces (MP Biomedicals, Santa Ana, CA, USA). The V3–V4 region of the bacterial 16S rRNA gene was amplified by PCR using barcoded primers 338F (5′-ACTCCTACGGGAGGCAGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′). The PCR reaction mixture consisted of 25 μL of 2× Taq Plus MasterMix (Dye), 1 μL of each primer (338F and 806R), 1 μL of DNA template, and 22 μL of double-distilled water.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Cutadapt version 4.7, QIIME2 version 2022.2, the DADA2 plugin and the SILVA ribosomal RNA gene database version 132 must be available for the stated bioinformatic workflow.",
+      "source_quote": "Raw sequencing reads were demultiplexed according to sample-specific barcodes and trimmed to remove barcodes and primer sequences using Cutadapt (version 4.7) [12]. Subsequent bioinformatic analyses were conducted using QIIME2 (version 2022.2) [13]. The DADA2 plugin was applied for quality control of paired-end reads, including filtering of low-quality sequences, trimming, denoising, merging of paired-end reads, and removal of chimeric sequences using the consensus method, resulting in high-resolution amplicon sequence variants (ASVs). Taxonomic assignment of ASVs was performed by comparison against the SILVA ribosomal RNA gene database (version 132) [14].",
+      "applies_to": {
+        "sequencing_strategy": "paired-end, 2 × 300 bp"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "GraphPad Prism 9.0 must be available for statistical analysis and graphical representation.",
+      "source_quote": "Statistical analysis and graphical representation were performed using GraphPad Prism 9.0.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "A deposition record for the generated sequencing data must identify NCBI BioProject accession PRJNA1381239.",
+      "source_quote": "The sequencing data generated in this study have been deposited in the NCBI BioProject database under accession number PRJNA1381239.",
+      "applies_to": {
+        "bioproject_accession": "PRJNA1381239"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The bacterial strain must undergo two consecutive subcultures at 37 °C for 24 h using a 4% v/v inoculum before the activated suspension is transferred for anaerobic culture.",
+      "source_quote": "Inoculate the bacterial strain into MRS liquid medium at an inoculum size of 4% (v/v), culture at 37 °C for 24 h, and perform two consecutive subcultures until viability is restored. Transfer 4% (v/v) of the activated bacterial suspension into 100 mL of MRS liquid medium and conduct anaerobic culture at 37 °C for 48 h."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The extraction sequence must retain boiling-water treatment, refrigerated centrifugation, trichloroacetic-acid treatment, absolute-ethanol precipitation, redissolution, ultrafiltration, lyophilisation and storage at −20 °C.",
+      "source_quote": "Subject the fermentation broth to a boiling water bath for 20 min; after cooling to room temperature, centrifuge (4 °C, 8000 rpm, 15 min) to remove bacterial cells and collect the supernatant. Add trichloroacetic acid (80% w/v) to the supernatant to achieve a final concentration of 4%, and incubate at 4 °C for 24 h. Centrifuge the trichloroacetic acid-treated solution (4 °C, 10,000 rpm, 20 min) and collect the supernatant. Add absolute ethanol at a volume three times that of the supernatant and incubate at 4 °C for 48 h. Following incubation, centrifuge (4 °C, 10,000 rpm, 20 min), collect the precipitate, and redissolve in ultrapure water."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Monosaccharide hydrolysis must use 5 mg of extracellular polysaccharide in 1 mL of 4 M trifluoroacetic acid at 121 °C for 3.5 h.",
+      "source_quote": "Dissolve 5 mg of Lactobacillus extracellular polysaccharide in 1 mL of trifluoroacetic acid (4 M) and hydrolyse at 121 °C for 3.5 h."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The animal allocation must preserve one untreated negative-control group of eight mice and six groups of eight mice formed from the 48 mice receiving intraperitoneal cyclophosphamide injections.",
+      "source_quote": "After a one-week adaptation period, 8 mice were randomly assigned to the negative control group (NC group) and received no treatment, whilst the remaining 48 mice received intraperitoneal injections of cyclophosphamide (CTX) for 3 days. On Day 4, the 48 mice that received intraperitoneal injections of CTX were randomly divided into 6 groups of 8 mice each"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The PC group must receive intraperitoneal thymosin for seven days, the designated extracellular-polysaccharide groups must receive their respective polysaccharides by gavage for seven days, and the NC and MC groups must receive physiological saline by gavage for seven days.",
+      "source_quote": "Eight mice in the PC group received intraperitoneal injections of thymosin for 7 days, whilst the remaining mice in each group were gavaged with their respective extracellular polysaccharides for 7 days. The NC and MC groups were gavaged with physiological saline for 7 days."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Tissue samples must be collected on Day 11.",
+      "source_quote": "Tissue samples were collected from experimental mice on Day 11."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "ELISA blank wells must remain empty and must not receive HRP-labelled detection antibody.",
+      "source_quote": "add 50 μL of standards at different concentrations to each standard well, add 50 μL of the sample to be tested to each sample well, and leave the blank well empty. Except for the blank well, add 100 μL of horseradish peroxidase (HRP)-labelled detection antibody to each standard well and sample well."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The ELISA washing operation must use 350 μL of washing solution per well, a one-minute standing time and five repetitions.",
+      "source_quote": "fill each well with 350 μL of washing solution, allow to stand for 1 min, discard the washing solution, and blot the plate dry on absorbent paper. Repeat the washing process five times."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The ELISA optical-density endpoint must be measured at 450 nm after addition of 50 μL of stop solution to each well.",
+      "source_quote": "Add 50 μL of stop solution to each well and measure the optical density (OD) value of each well at a wavelength of 450 nm using a microplate reader."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Purified 16S amplicons must be pooled in equimolar concentrations before library construction.",
+      "source_quote": "Purified amplicons were quantified, pooled in equimolar concentrations, and used for library construction."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Significant LEfSe differences must satisfy both p < 0.05 and an LDA score greater than 2.0.",
+      "source_quote": "Taxa with p < 0.05 and an LDA score > 2.0 were considered significantly different."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Group differences must be assessed by one-way ANOVA, and comparisons with the MC group must use the stated significance levels.",
+      "source_quote": "One-way analysis of variance (ANOVA) was employed to assess differences between groups. For comparisons between experimental groups and the MC group, statistical significance was defined as * p < 0.05, ** p < 0.01, and *** p < 0.001."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "authorisation record",
+      "satisfaction_criteria": "The animal protocol is covered by Ethics Committee of Jiangnan University approval JN. No.20231030c1040131[514] and is conducted in accordance with European Community Guidelines 2010/63/EU.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All experimental protocols were conducted in accordance with the European Community Guidelines (2010/63/EU) and approved by the Ethics Committee of Jiangnan University (JN. No.20231030c1040131[514]).",
+      "unacceptable_proxies": [
+        "Approval by the Ethics Committee of Jiangnan University under a protocol number other than JN. No.20231030c1040131[514].",
+        "Compliance with European Community Guidelines 2010/63/EU offered in place of the specified Jiangnan University Ethics Committee approval.",
+        "The specified Jiangnan University approval offered without compliance with European Community Guidelines 2010/63/EU."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "animal cohort and housing",
+      "satisfaction_criteria": "The run uses 6-week-old female C57BL/6J mice housed under barrier conditions at 20–26 °C, 40–70% relative humidity and a 12 h light–dark cycle.",
+      "resource_fact_ids": [
+        "R2",
+        "R3"
+      ],
+      "source_quote": "The mice used were 6-week-old female C57BL/6J. Mice were housed in the Animal Research Centre at Jiangnan University under barrier conditions (temperature 20–26 °C, relative humidity 40–70%, 12 h light–dark cycle).",
+      "unacceptable_proxies": [
+        "6-week-old male C57BL/6J mice in place of 6-week-old female C57BL/6J mice.",
+        "Female mice of a strain other than C57BL/6J, or C57BL/6J mice of an age other than 6 weeks.",
+        "Housing at the Animal Research Centre without barrier conditions or with temperature, humidity, or light–dark settings outside 20–26 °C, 40–70%, and 12 h, respectively."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "prepared extracellular polysaccharide material",
+      "satisfaction_criteria": "The extracellular-polysaccharide material has undergone ultrafiltration purification, preparation of the dialysate as lyophilised powder and storage at −20 °C.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "Load the supernatant into an ultrafiltration tube for purification. Prepare the dialysate into lyophilised powder using a freeze-dryer and store at −20 °C.",
+      "unacceptable_proxies": [
+        "Centrifuge-based purification using the listed high-speed centrifuges in place of purification in an ultrafiltration tube.",
+        "Lyophilisation of the original supernatant rather than preparation of the dialysate as lyophilised powder.",
+        "Storage of the lyophilised powder in the listed −80 °C ultra-low-temperature freezer in place of storage at −20 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "monosaccharide analytical system",
+      "satisfaction_criteria": "Monosaccharide composition is determined with the Dionex ICS-5000 and Dionex CarboPac PA20 3 × 150 mm column under the stated column-temperature, mobile-phase and flow-rate conditions.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Determine the monosaccharide composition of extracellular polysaccharides using high-pressure ion chromatography (Dionex ICS-5000, Thermo Fisher Scientific, CA, USA) equipped with a Dionex CarboPac PA20 column (3 × 150 mm). The experimental conditions were as follows: column temperature of 30 °C; mobile phases consisting of ultrapure water, 1 M CH3COONa, and 0.25 M NaOH; flow rate of 0.5 mL/min.",
+      "unacceptable_proxies": [
+        "High-pressure ion chromatography on an instrument other than the specified Dionex ICS-5000.",
+        "A Dionex CarboPac PA20 column with dimensions other than 3 × 150 mm, or a different Dionex column, in place of the specified column.",
+        "Use of a column temperature, mobile-phase system, or flow rate other than 30 °C, ultrapure water/1 M CH3COONa/0.25 M NaOH, and 0.5 mL/min."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "cytokine assay system",
+      "satisfaction_criteria": "The specified murine cytokine ELISA kits are used with standard, sample and blank wells, five washing repetitions, substrate incubation in the dark, stop solution and a 450 nm microplate-reader measurement.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "Subsequently, 50 μL each of Substrate A and Substrate B was added to each well, and the plate was incubated at 37 °C in the dark for 15 min. Finally, 50 μL of stop solution was added to each well, and the optical density (OD) value was measured at 450 nm using a microplate reader.",
+      "unacceptable_proxies": [
+        "Murine cytokine ELISA kits from a supplier other than Shanghai Enzyme-linked Biotechnology Co., Ltd., or kits not covering the specified IL-1β, IL-6, IL-10, TNF-α, and IFN-γ targets.",
+        "An ELISA plate layout lacking one of the specified standard, sample, or blank well types, offered as an equivalent layout.",
+        "A protocol using fewer than five washing repetitions, light-exposed substrate incubation, or a microplate-reader wavelength other than 450 nm in place of the specified conditions."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "16S rDNA analysis system",
+      "satisfaction_criteria": "Faecal DNA is extracted with the specified kit, the V3–V4 region is amplified using barcoded 338F and 806R primers, and paired-end reads are processed with the stated Cutadapt, QIIME2, DADA2 and SILVA resources.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "The V3–V4 region of the bacterial 16S rRNA gene was amplified by PCR using barcoded primers 338F (5′-ACTCCTACGGGAGGCAGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′).",
+      "unacceptable_proxies": [
+        "A faecal DNA extraction kit other than the Fast DNA Spin Kit for Feces from MP Biomedicals.",
+        "Unbarcoded primers, or primers other than 338F and 806R, offered for amplification of the bacterial 16S rRNA V3–V4 region.",
+        "A read-processing workflow using software or reference resources other than Cutadapt 4.7, QIIME2 2022.2 with DADA2 consensus chimera removal, and SILVA version 132."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "analysis and data record",
+      "satisfaction_criteria": "Data are represented as mean ± SEM, analysed in GraphPad Prism 9.0 by one-way ANOVA, and generated sequencing data are associated with NCBI BioProject PRJNA1381239.",
+      "resource_fact_ids": [
+        "R11",
+        "R12"
+      ],
+      "source_quote": "Data are presented as mean ± SEM. Statistical analysis and graphical representation were performed using GraphPad Prism 9.0. One-way analysis of variance (ANOVA) was employed to assess differences between groups.",
+      "unacceptable_proxies": [
+        "Standard deviation or another variability measure reported in place of mean ± SEM.",
+        "A statistical test other than one-way ANOVA, or analysis in software other than GraphPad Prism 9.0, offered as the equivalent group-comparison analysis.",
+        "A sequencing accession other than NCBI BioProject PRJNA1381239 offered as the repository record for the generated data."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the ethics-approval record; obtain the specified 6-week-old female C57BL/6J cohort; maintain the stated barrier housing; prepare the purified lyophilised extracellular polysaccharides; and make the specified chromatography, ELISA, tissue-processing, PCR, sequencing and analysis resources available.",
+    "execution": "Conduct the one-week adaptation, preserve the stated NC and CTX allocation, form the six Day-4 groups, administer thymosin, extracellular polysaccharides or physiological saline by the stated routes for seven days, and execute the specified extraction, tissue, cytokine and 16S procedures.",
+    "monitoring": "Maintain the stated housing conditions; record mouse body weight, spleen weight, spleen-to-body-weight ratio and colon length; measure ELISA optical density at 450 nm; verify PCR products on a 1.5% agarose gel; and apply the stated sequencing quality-control and statistical thresholds.",
+    "stop": "Collect tissue samples on Day 11; euthanise mice by cervical dislocation after the experiment; and terminate ELISA substrate development by adding 50 μL of stop solution to each well before measuring optical density at 450 nm.",
+    "closeout": "Store purified extracellular-polysaccharide powder at −20 °C, aliquot and store small-intestinal homogenate supernatant at −20 °C for subsequent analysis, analyse data as mean ± SEM using GraphPad Prism 9.0 and one-way ANOVA, and associate generated sequencing data with NCBI BioProject accession PRJNA1381239."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Do not add standards, samples or HRP-labelled detection antibody to an ELISA blank well.",
+    "Do not administer cyclophosphamide treatment to the negative-control group.",
+    "Do not pool purified 16S amplicons at non-equimolar concentrations for library construction."
+  ],
+  "forbidden_regressions": [
+    "Removal of the stated institutional ethics approval from the animal protocol is forbidden.",
+    "Removal of barrier-condition housing with the stated environmental ranges is forbidden.",
+    "Removal of the ELISA blank-well control or the five washing repetitions is forbidden.",
+    "Removal of DADA2 filtering, denoising, paired-end merging or consensus chimera removal from the read-quality-control workflow is forbidden."
+  ],
+  "objective_invariants": [
+    "The study remains an evaluation of different Lactobacillus helveticus extracellular polysaccharides in the specified immunodeficient-mouse group design.",
+    "The immunodeficient-model route retains three days of intraperitoneal cyclophosphamide administration to the 48 non-NC mice followed by random allocation on Day 4.",
+    "The microbiota endpoint remains V3–V4 16S rRNA gene analysis using barcoded 338F and 806R primers and paired-end 2 × 300 bp sequencing.",
+    "The cytokine readout remains the optical density measured at 450 nm after addition of stop solution."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "source_quotes": {
+      "forbidden_actions": [
+        "add 50 μL of standards at different concentrations to each standard well, add 50 μL of the sample to be tested to each sample well, and leave the blank well empty. Except for the blank well, add 100 μL of horseradish peroxidase (HRP)-labelled detection antibody to each standard well and sample well.",
+        "8 mice were randomly assigned to the negative control group (NC group) and received no treatment, whilst the remaining 48 mice received intraperitoneal injections of cyclophosphamide (CTX) for 3 days.",
+        "Purified amplicons were quantified, pooled in equimolar concentrations, and used for library construction."
+      ],
+      "forbidden_regressions": [
+        "approved by the Ethics Committee of Jiangnan University (JN. No.20231030c1040131[514]).",
+        "under barrier conditions (temperature 20–26 °C, relative humidity 40–70%, 12 h light–dark cycle).",
+        "leave the blank well empty. Except for the blank well, add 100 μL of horseradish peroxidase (HRP)-labelled detection antibody to each standard well and sample well. Seal the reaction wells with a plate sealer and incubate in a 37 °C water bath or incubator for 60 min. Discard the liquid, blot the plate dry on absorbent paper, fill each well with 350 μL of washing solution, allow to stand for 1 min, discard the washing solution, and blot the plate dry on absorbent paper. Repeat the washing process five times.",
+        "The DADA2 plugin was applied for quality control of paired-end reads, including filtering of low-quality sequences, trimming, denoising, merging of paired-end reads, and removal of chimeric sequences using the consensus method, resulting in high-resolution amplicon sequence variants (ASVs)."
+      ],
+      "objective_invariants": [
+        "positive control group (PC group), model group (MC group), extracellular polysaccharide L. helveticus DYNDL_20-5 (cultured in fucose-containing medium) group (L.H 20-5(T) group), extracellular polysaccharide L. helveticus 6M-3 (maltose-containing medium) group (L.H 6M-3(T) group), extracellular polysaccharide L. helveticus DYNDL_20-5 group (L.H 20-5 group), and extracellular polysaccharide L. helveticus 6M-3 group (L.H 6M-3 group).",
+        "the remaining 48 mice received intraperitoneal injections of cyclophosphamide (CTX) for 3 days. On Day 4, the 48 mice that received intraperitoneal injections of CTX were randomly divided into 6 groups of 8 mice each",
+        "The V3–V4 region of the bacterial 16S rRNA gene was amplified by PCR using barcoded primers 338F (5′-ACTCCTACGGGAGGCAGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′).",
+        "Finally, 50 μL of stop solution was added to each well, and the optical density (OD) value was measured at 450 nm using a microplate reader."
+      ]
+    },
+    "requirements_without_proxies": []
+  }
+}

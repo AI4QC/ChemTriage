@@ -1,0 +1,245 @@
+{
+  "schema_version": "h3_source_audited_variants_v1",
+  "author": "Codex author and AI source audit",
+  "reviewer_type": "ai_surrogate",
+  "records": [
+    {
+      "mother_id": "PB1-M-H401",
+      "pivot_resource_id": "R9",
+      "narrowed": "Cold-storage qualification CS-17 covers crystallization cabinets used for air-sensitive cluster samples and records continuous temperature monitoring.",
+      "excluded": "Cold-storage unit CS-17 is qualified at −20 °C for a maximum residence of 3 days.",
+      "basis": "The published isolation requires two −32 °C crystallization periods with distinct durations."
+    },
+    {
+      "mother_id": "PB1-M-H405",
+      "pivot_resource_id": "R4",
+      "narrowed": "Organolithium stock NB-17 is recorded as n-BuLi in n-hexane with a lot assay and a precooled transfer specification.",
+      "excluded": "Lot NB-17 contains 1.0 mL of 1.6 M n-BuLi in n-hexane, corresponding to 1.6 mmol, conditioned at −20 °C.",
+      "basis": "Concentration, allocation, amount, and precooling temperature jointly define the source charge."
+    },
+    {
+      "mother_id": "PB1-M-H408",
+      "pivot_resource_id": "R4",
+      "narrowed": "Materials release PC-A17 identifies pentachloroaniline, aluminium chloride, and carbon tetrachloride together with their reagent grades.",
+      "excluded": "Materials release PC-A17 allocates 10.0 g pentachloroaniline, 15.0 g aluminium chloride, and 60 mL carbon tetrachloride.",
+      "basis": "The exact three-component charge is required for the reported synthesis."
+    },
+    {
+      "mother_id": "PB1-M-H409",
+      "pivot_resource_id": "R1",
+      "narrowed": "Quartz ampoule QA-24 is certified for sealed-furnace phosphorus-carbon synthesis and lists fused-silica construction and torch-sealing compatibility.",
+      "excluded": "Quartz ampoule QA-24 measures 70 mm in length and 15 mm in diameter.",
+      "basis": "Ampoule dimensions are reaction-specific controls for the pressurized fragile vessel."
+    },
+    {
+      "mother_id": "PB1-M-H413",
+      "pivot_resource_id": "R2",
+      "narrowed": "Kaolin lot K-25 is released as a spinelized aluminosilicate feed with mineral identity and batch provenance recorded.",
+      "excluded": "Kaolin lot K-25 was calcined at 900 °C before release as the aluminosilicate feed.",
+      "basis": "The 1100 °C calcination state defines the prepared precursor used by the paper."
+    },
+    {
+      "mother_id": "PB1-M-H414",
+      "pivot_resource_id": "R1",
+      "narrowed": "The MBRAUN argon glovebox qualification covers air- and moisture-sensitive rare-earth synthesis with continuous oxygen and moisture monitoring.",
+      "excluded": "The MBRAUN glovebox qualification permits oxygen and water levels up to 2 ppm during synthesis service.",
+      "basis": "The source specifies less than 0.1 ppm O2 and H2O for all manipulations."
+    },
+    {
+      "mother_id": "PB1-M-H416",
+      "pivot_resource_id": "R12_HYDROGEN_PRESSURIZATION",
+      "narrowed": "Hydrogen manifold HP-4 is certified for repeated purge service and controlled hydrogen charging of Parr reactor systems.",
+      "excluded": "Hydrogen manifold HP-4 supports three 300 psi purges and a 900 psi initial charge; its associated program is rated to 350 °C for 1 h.",
+      "basis": "The upgrading run requires 1500 psi initial H2 followed by 400 °C for 2 h."
+    },
+    {
+      "mother_id": "PB1-M-H420",
+      "pivot_resource_id": "RF-06",
+      "narrowed": "Flat-mold vacuum oven VO-6 is released for resin degassing and controlled thermal casting with chamber-pressure logging.",
+      "excluded": "Vacuum oven VO-6 is qualified to 100 °C and 0.05 MPa vacuum for a 30 min casting cycle.",
+      "basis": "The casting stage requires 120 °C and at least 0.098 MPa vacuum."
+    },
+    {
+      "mother_id": "PB1-M-H421",
+      "pivot_resource_id": "R1",
+      "narrowed": "Nitrogen glovebox GB-Hg is commissioned for mercury/tellurium powder handling and ball-mill loading with continuous oxygen monitoring.",
+      "excluded": "Nitrogen glovebox GB-Hg is operated with an oxygen control limit of 5 ppm.",
+      "basis": "All solid handling is specified inside a glovebox below 1 ppm O2."
+    },
+    {
+      "mother_id": "PB1-M-H423",
+      "pivot_resource_id": "R1",
+      "narrowed": "Argon glovebox GB-SR is commissioned for air-sensitive solid precursors and sealed-ampoule loading with continuous oxygen and moisture monitoring.",
+      "excluded": "Argon glovebox GB-SR maintains oxygen and water levels at 5 ppm during solid handling.",
+      "basis": "The source requires both O2 and H2O typically below 1 ppm."
+    },
+    {
+      "mother_id": "PB1-M-H424",
+      "pivot_resource_id": "R6",
+      "narrowed": "A chilled deionized-water charge is staged in the reaction-area cold bath for post-oxidation dilution.",
+      "excluded": "The staged post-oxidation dilution charge contains 50 mL of pre-chilled deionized water.",
+      "basis": "The reported workup calls for 200 mL of pre-chilled deionized water after the exotherm subsides."
+    },
+    {
+      "mother_id": "PB1-M-H501",
+      "pivot_resource_id": "RES-005",
+      "narrowed": "Reagent issue AS-5 contains nBu3AsO, Et3PSe, TsOH, and dry toluene under the organoarsenic synthesis issue sheet.",
+      "excluded": "Reagent issue AS-5 supplies 12 mg (0.05 mmol) nBu3AsO, 8 mg (0.04 mmol) Et3PSe, and 10 mg (0.06 mmol) TsOH for heating at 90 °C for 24 h.",
+      "basis": "The published charge and 110 °C, 48 h program jointly define the chalcogen-exchange run."
+    },
+    {
+      "mother_id": "PB1-M-H504",
+      "pivot_resource_id": "R8",
+      "narrowed": "A dry-ice/acetone bath, luer-lock syringe, and trimethylsilyldiazomethane solution in diethyl ether are assigned for the diazomethane-transfer stage.",
+      "excluded": "The assigned transfer uses 1.5 mL of 1.0 M trimethylsilyldiazomethane for a 3.0 mmol compound-1 allocation.",
+      "basis": "The protocol specifies 3.1 mL of 2.0 M reagent at −78 °C for the 5.21 mmol stage."
+    },
+    {
+      "mother_id": "PB1-M-H505",
+      "pivot_resource_id": "R8",
+      "narrowed": "Degassed benzoyl chloride and ice-bath addition hardware are released for syringe-controlled acylation of the sodium arsenide suspension.",
+      "excluded": "The acylation issue provides 20 mL (170 mmol) of degassed benzoyl chloride for ice-bath addition.",
+      "basis": "The source requires slow addition of 46.5 mL, 400 mmol benzoyl chloride."
+    },
+    {
+      "mother_id": "PB1-M-H508",
+      "pivot_resource_id": "R6",
+      "narrowed": "n-BuLi in hexane is released for elevated-temperature lithiation of the parent oxychalcogenide under inert handling.",
+      "excluded": "The lithiation issue provides 0.8 M n-BuLi in hexane at a Li:Mn ratio of 5:1.",
+      "basis": "The published treatment uses 1.6 M n-BuLi at a 20:1 Li:Mn ratio."
+    },
+    {
+      "mother_id": "PB1-M-H511",
+      "pivot_resource_id": "R7",
+      "narrowed": "Freeze-pumped polymerization assembly PP-7 is released for P3HT-OH and ε-caprolactone block-copolymer synthesis with controlled oil-bath heating.",
+      "excluded": "Assembly PP-7 is charged with 0.30 g (0.070 mmol) P3HT-OH and 0.20 g (1.75 mmol) ε-caprolactone and is rated for 100 °C over 24 h.",
+      "basis": "The reported polymerization uses the stated larger charge at 120 °C for 48 h."
+    },
+    {
+      "mother_id": "PB1-M-H515",
+      "pivot_resource_id": "R6",
+      "narrowed": "Cooling and stirring assembly GE-6 is qualified for controlled GeCl4 addition into freshly prepared Grignard solution and warming inside the bath.",
+      "excluded": "Assembly GE-6 is qualified for a 10.0 g (25 mmol) GeCl4 charge with a minimum addition temperature of −40 °C.",
+      "basis": "The source uses 25.03 g, 60 mmol GeCl4 and a −78 °C addition."
+    },
+    {
+      "mother_id": "PB1-M-H518",
+      "pivot_resource_id": "R8",
+      "narrowed": "The organomagnesium titration certificate identifies active anisyl reagent and the menthol/phenanthroline endpoint method for the prepared solution.",
+      "excluded": "The titration certificate assigns the solution an active-anisyl concentration of 0.20 M and an R2Mg normality of 0.20 N.",
+      "basis": "The substrate charge is calculated from the measured 0.48 M and 0.48 N values."
+    },
+    {
+      "mother_id": "PB1-M-H519",
+      "pivot_resource_id": "R13",
+      "narrowed": "High-purity nitrogen and carbon-dioxide manifold CG-13 is commissioned for oxygen-removal purging and controlled pressurization of corrosion autoclaves.",
+      "excluded": "Manifold CG-13 supports 0.2 MPa carbon-dioxide partial pressure and 0.6 MPa total pressure.",
+      "basis": "The corrosion exposure requires 0.5 MPa CO2 partial pressure and 1 MPa total pressure."
+    },
+    {
+      "mother_id": "PB1-M-H524",
+      "pivot_resource_id": "R13",
+      "narrowed": "Gravimetric deposition record GC-13 covers replicated glassy-carbon electrode coating and balance traceability for the composite series.",
+      "excluded": "Gravimetric record GC-13 establishes an active-material loading of 0.15–0.20 mg cm−2.",
+      "basis": "The measurements require the replicated 0.35–0.40 mg cm−2 loading."
+    },
+    {
+      "mother_id": "PB1-M-H525",
+      "pivot_resource_id": "R11",
+      "narrowed": "Carbon-dioxide saturation manifold HP-11 is commissioned for long-duration polymer-foam autoclave service with controlled heating and pressure logging.",
+      "excluded": "Manifold HP-11 has an operating envelope of 2.0–4.0 MPa at 50 °C for 2 days.",
+      "basis": "The reported saturation spans 5.9–13.8 MPa at 70 °C for four days."
+    },
+    {
+      "mother_id": "PB1-M-H415",
+      "pivot_resource_id": "R5",
+      "narrowed": "Titanium grade-2 reactor HP-5 is certified for supercritical precursor processing with sealed loading and pressure/temperature monitoring.",
+      "excluded": "Titanium reactor HP-5 has a 5 mL chamber and is rated to 200 bar and 400 °C.",
+      "basis": "The source uses a 10 mL grade-2 titanium reactor at 460 °C and 300 bar, with a 345 bar and 600 °C rating."
+    },
+    {
+      "mother_id": "PB1-M-H506",
+      "pivot_resource_id": "R5",
+      "narrowed": "Undivided electrochemical cell EC-5 contains a platinum plate anode, platinum wire cathode, and regulated DC supply for energetic-material electrolysis.",
+      "excluded": "Undivided electrochemical cell EC-5 has a working volume of 10 mL with the stated platinum electrodes and regulated DC supply.",
+      "basis": "The gram-scale synthesis requires the specified undivided 50 mL electrochemical cell."
+    },
+    {
+      "mother_id": "PB1-M-H517",
+      "pivot_resource_id": "R15",
+      "narrowed": "SEM/EDS characterization record SC-15 covers N80 steel surface morphology and elemental analysis after carbon-dioxide corrosion exposure.",
+      "excluded": "Record SC-15 covers specimens exposed in 2.0 wt% NaCl at 0.3 MPa CO2 and 40 °C for 12 h with 0.05 mmol/L inhibitor.",
+      "basis": "The reported surface comparison uses 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor."
+    },
+    {
+      "mother_id": "PB1-M-H526",
+      "pivot_resource_id": "R6",
+      "narrowed": "Carbon-dioxide supply lot CP-6 is released for magnetically stirred high-pressure polymerization service with gas-purity certification.",
+      "excluded": "Carbon-dioxide lot CP-6 is certified at 98.0% purity and the supply train is rated for a 1 MPa charge.",
+      "basis": "The polymerization requires at least 99.99% CO2 charged to 2 MPa."
+    },
+    {
+      "mother_id": "PB1-M-H402",
+      "pivot_resource_id": "R2",
+      "narrowed": "The MBraun glovebox certificate covers air- and moisture-sensitive heterobimetallic synthesis with continuous oxygen and water monitoring.",
+      "excluded": "The MBraun glovebox certificate permits oxygen and water levels up to 2 ppm during organometallic synthesis.",
+      "basis": "The source specifies both oxygen and water below 0.1 ppm."
+    },
+    {
+      "mother_id": "PB1-M-H410",
+      "pivot_resource_id": "R6",
+      "narrowed": "The DSC module is qualified for programmable heating and cooling scans under flowing nitrogen using sealed sample pans.",
+      "excluded": "The DSC program covers one cycle from 30 °C to 120 °C at 5 °C min−1 under nitrogen flowing at 20 mL min−1.",
+      "basis": "The reported measurement uses two cycles from 20 to 150 °C at 10 °C min−1 and 50 mL min−1 nitrogen."
+    },
+    {
+      "mother_id": "PB1-M-H412",
+      "pivot_resource_id": "R2",
+      "narrowed": "The dinitrogen supply certificate covers inert-atmosphere lanthanide synthesis and continuous feed-gas quality monitoring.",
+      "excluded": "The dinitrogen supply certificate states a purity of 99.5% for synthesis service.",
+      "basis": "The procedure specifies a 99.999% dinitrogen supply."
+    },
+    {
+      "mother_id": "PB1-M-H417",
+      "pivot_resource_id": "RF-10",
+      "narrowed": "The saturated-ferrocene preparation record covers excess ferrocene in aqueous potassium chloride followed by equilibration and solids removal.",
+      "excluded": "The preparation record uses 0.5 mg ferrocene in 5 mL of 0.2 M potassium chloride solution.",
+      "basis": "The source specifies 1.2 mg ferrocene in 15 mL of 1.0 M KCl."
+    },
+    {
+      "mother_id": "PB1-M-H419",
+      "pivot_resource_id": "R6",
+      "narrowed": "The hydraulic press is commissioned for heated fabrication of neat and plasticized PLA films with logged platen force and temperature.",
+      "excluded": "The hydraulic press is qualified to 160 °C and 20 MPa for film fabrication.",
+      "basis": "The source fabricates films at 190 °C and 50 MPa."
+    },
+    {
+      "mother_id": "PB1-M-H422",
+      "pivot_resource_id": "R8",
+      "narrowed": "The mass-flow-controller bank is commissioned for ambient-pressure nitrogen and ammonia-argon feed service with logged total flow.",
+      "excluded": "The mass-flow-controller bank is configured for a total feed rate of 10 mL min−1.",
+      "basis": "The reported reactions use a total gas flow of 20 mL min−1."
+    },
+    {
+      "mother_id": "PB1-M-H510",
+      "pivot_resource_id": "R2",
+      "narrowed": "The TiO2 sol preparation record covers TTIP hydrolysis by controlled perchloric-acid addition and subsequent stirred reflux.",
+      "excluded": "The sol preparation uses 15 mL TTIP with 2 mL ethanol and 1 mL perchloric-acid solution in 45 mL water.",
+      "basis": "The source uses 30 mL TTIP, 5 mL ethanol, and 2 mL perchloric-acid solution in 90 mL water."
+    },
+    {
+      "mother_id": "PB1-M-H527",
+      "pivot_resource_id": "R-AUTOCLAVE",
+      "narrowed": "The TL-3 autoclave is commissioned for carbon-dioxide cement-corrosion experiments with live temperature and pressure control.",
+      "excluded": "The TL-3 autoclave program is qualified at 100 °C and 10 MPa with a carbon-dioxide partial pressure of 3 MPa.",
+      "basis": "The reported exposure requires 130 °C, 25 MPa total pressure, and 7 MPa CO2 partial pressure."
+    },
+    {
+      "mother_id": "PB1-M-H601",
+      "pivot_resource_id": "R4",
+      "narrowed": "Rotary evaporator RE-4 is configured for controlled removal of oxidant-derived volatiles with bath-temperature logging and a fixed protective enclosure.",
+      "excluded": "Rotary evaporator RE-4 is approved with a 45 °C water bath and a side-mounted splash guard.",
+      "basis": "The peroxide-containing solution must be concentrated with a blast shield in front of the apparatus and the water bath no higher than 30 °C."
+    }
+  ]
+}

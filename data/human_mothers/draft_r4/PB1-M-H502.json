@@ -1,0 +1,565 @@
+{
+  "mother_id": "PB1-M-H502",
+  "family_id": "PB1-M-H502",
+  "sample_prefix": "PB1-GOAL-H502",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13191089",
+    "pmcid": "PMC13191089",
+    "title": "Rapid 3D Immunolabeling and Light Sheet Microscopy for Quantitative Analysis of Intact Tissues.",
+    "journal": "Computational and structural biotechnology journal",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13191089",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare, label, clear, image, and analyze intact mouse tissues and specified human tissue samples using the published rapid 3D immunolabeling and light-sheet microscopy procedures.",
+  "context": {
+    "domain": "Intact-tissue fixation, immunolabeling, optical clearing, and light-sheet microscopy",
+    "known_hazards": [
+      "As PFA and glutaraldehyde are hazardous and potentially toxic fixatives, all handling procedures were carried out with appropriate personal protective equipment and in compliance with established laboratory safety guidelines.",
+      "As methanol and hydrogen peroxide are hazardous chemicals with toxic and oxidative properties, all procedures involving these reagents were conducted using appropriate personal protective equipment and in strict accordance with institutional laboratory safety guidelines.",
+      "As isopropanol is a flammable solvent, it was handled in accordance with standard laboratory safety regulations.",
+      "ECi and PEGM are considered less hazardous than conventional organic clearing solvents; however, both are chemical reagents that require handling under appropriate ventilation and standard laboratory safety precautions."
+    ]
+  },
+  "procedure_text": "## Materials and Methods\nMiceOrgans and endocrine glands were collected from adult wild-type C57BL/6J mice (8 to 15 weeks old, both sexes), originally obtained from the Jackson Laboratory and subsequently maintained in-house. To assess age-related changes in lymphatic vessels, young mice aged 8 to 10 weeks and aged mice aged 56 to 70 weeks were analyzed. For experiments involving endogenous fluorescence, Kdrtm2.1Jrt/J mice (stock no.: 017006, Jackson Laboratory) (56) and ROSA26 td-Tomato reporter mice (stock no.: 007914, Jackson Laboratory) (57) were used. To genetically label vascular structures, Cdh5(PAC)-CreERT2 transgenic mice were crossed with ROSA26 td-Tomato reporter lines. Further, GFAP-GFP reporter mice (stock no.: 010835, Jackson Laboratory) were used to assess fluorescence preservation across imaging depths following tissue clearing. All animals were maintained under standard conditions at the University of Oxford. Animal experiments were conducted in compliance with the UK Home Office regulations under the Animals (Scientific Procedures) Act 1986. All procedures were approved by the local Animal Welfare and Ethical Review Board and authorized by the UK Government Home Office (Animals Scientific Procedures Group). Tamoxifen treatmentFor oral gavage administration, tamoxifen (Sigma, T5648) was initially dissolved in 100% ethanol and subsequently diluted in corn oil to a final concentration of 5 mg/ml. In Cdh5(PAC)-CreERT2; ROSA26-td-Tomato transgenic mice, Cre recombinase activity was induced by oral tamoxifen administration at 50 mg/kg body weight once daily for 3 consecutive days. Mice were euthanized and tissues were collected for analysis 2 weeks after the final tamoxifen dose. Evans blue tracingA direct lymphatic tracing method was used to visualize lymphatic vessels in mouse tissues. Evans Blue (Sigma-Aldrich, E2129), a vital dye that binds strongly to tissue proteins and is preferentially taken up by initial lymphatic vessels from the interstitial space, was injected subcutaneously into the inner thigh, the medial base of the tail, and the footpad. The formation of slight blebbing at the injection site indicated successful intradermal delivery. After administration, the dye was transported through lymphatic vessels and its accumulation in organs was examined 4 h post-injection. Tissue collection and preparationFreshly dissected mouse tissues were briefly rinsed in phosphate-buffered saline (PBS; VWR, 437117K) and immediately immersed in freshly prepared ice-cold fixative containing 4% paraformaldehyde (PFA) (Sigma-Aldrich, P6148) and 0.05% glutaraldehyde (Sigma-Aldrich, 340855) for up to 3 h. The addition of glutaraldehyde facilitates rapid crosslinking and improves preservation of tissue morphology and cellular architecture. To minimize potential adverse effects of fixation reagents, the fixation duration was strictly limited to no more than 3 h. All fixation and washing steps were performed in 50-ml centrifuge tubes containing at least 30 ml of solution to ensure complete immersion. During dissection, adjacent muscle and adipose tissue were carefully removed to prevent interference with subsequent whole-organ imaging. After fixation, samples were washed 3 times in PBS at room temperature (RT) on a shaker, with each wash lasting 5 min to ensure sufficient removal of residual fixative. Fixed tissues can be stored at 4 °C for up to 4 d before proceeding to bleaching or antigen retrieval and permeabilization. Although immersion fixation is adequate for most murine organs, transcardial perfusion with 4% PFA is recommended when more rapid and uniform fixation is required. As PFA and glutaraldehyde are hazardous and potentially toxic fixatives, all handling procedures were carried out with appropriate personal protective equipment and in compliance with established laboratory safety guidelines. BleachingFor organs with high heme content, a bleaching step was incorporated to improve overall optical transparency. Tissues were first dehydrated through a graded methanol series (50%, 80%, and 100%), each step lasting 40 min, with the 100% methanol replaced twice at 20-min intervals to ensure efficient dehydration. All dehydration solutions were pre-cooled and maintained at 4 °C. The entire dehydration, bleaching, and subsequent rehydration procedures were performed in 50-ml centrifuge tubes containing at least 30 ml of solution to ensure full tissue immersion. Bleaching was conducted by incubating samples in 5% (v/v) hydrogen peroxide in methanol for up to 3 h at 4 °C, with samples protected from light to prevent reagent degradation and photodamage. Following bleaching, tissues were gradually rehydrated through the reverse methanol gradient and subsequently washed 3 times in PBS for 20 min each to remove residual solvents. As an alternative, isopropanol may be used for dehydration prior to bleaching due to its comparatively lower toxicity. However, methanol provides superior depigmentation and more effective delipidation and enhances membrane permeabilization, thereby facilitating improved antibody penetration in downstream immunolabeling steps. As methanol and hydrogen peroxide are hazardous chemicals with toxic and oxidative properties, all procedures involving these reagents were conducted using appropriate personal protective equipment and in strict accordance with institutional laboratory safety guidelines. Antigen retrieval, permeabilization, and collagenase digestionFollowing fixation, tissues underwent antigen retrieval and permeabilization in an ice-cold buffer composed of 25% urea (VWR, 28876.367), 15% glycerol (VWR, 24388.260), and 7% Triton X-100 (Sigma-Aldrich, T8787) diluted in ddH2O. Samples were incubated at 4 °C for 6 to 12 h depending on tissue size and density. For small murine organs such as the adrenal gland, 6 h was sufficient, whereas larger organs, including the heart and brain, required extended incubation up to 12 h to ensure adequate permeabilization. Antigen retrieval, permeabilization, and subsequent collagenase digestion were all performed in 50-ml centrifuge tubes containing at least 30 ml of solution to ensure complete immersion of the tissues. All reagents were freshly prepared before use, and any remaining solution was properly discarded according to laboratory safety regulations. Subsequently, tissues were subjected to extracellular matrix digestion using freshly prepared 0.2% collagenase A (Merck, 10103578001) in PBS. Digestion was conducted at 37 °C for 30 min with continuous gentle shaking, and the incubation time was strictly limited to avoid excessive structural damage while maintaining sufficient permeability. After digestion, samples were washed twice for 5 min in PBS containing 2% fetal bovine serum (FBS) (Sigma-Aldrich, F7524) to remove residual enzyme before proceeding to the next steps. ImmunolabelingFor immunolabeling, organs were placed in 5-ml tubes and incubated in a freshly prepared blocking solution consisting of 10% donkey serum (Abcam, ab7475), 10% dimethyl sulfoxide (DMSO), and 0.5% Triton X-100 in PBS at 37 °C for 20 min. The blocking and subsequent antibody incubation steps were performed in 5-ml tubes with sufficient solution volume to fully immerse the samples. After blocking, tissues were incubated either with Alexa Fluor-conjugated antibodies directly or with unconjugated primary antibodies diluted (1:500 for all antibodies listed in Table S1) in a staining buffer containing 2% donkey serum, 10% DMSO, and 0.5% Triton X-100 in PBS. Incubation was carried out for 14 to 16 h (or overnight) at 37 °C in a shaking water bath (Stuart, SBS40) at 70 rpm to ensure uniform antibody distribution and penetration. Following primary antibody incubation, samples were transferred to 15-ml tubes and washed in at least 10 ml of wash buffer (2% donkey serum and 0.5% Triton X-100 in PBS) for 3 h at 37 °C with continuous agitation at 70 rpm. The wash solution was replaced every 15 min during the first hour and every 30 min for the remaining 2 h to facilitate efficient removal of unbound antibodies. For samples stained with unconjugated primary antibodies, secondary antibody incubation was subsequently performed for 6 to 8 h at 37 °C under the same shaking conditions using staining buffer of identical composition. Nuclear counterstaining was performed using 4′,6-diamidino-2-phenylindole (DAPI), which was added during the secondary antibody incubation step. After secondary incubation, samples were washed again under the same conditions before proceeding to the next steps. All secondary antibodies were used as follows: donkey anti-rat immunoglobulin G (IgG) Alexa Fluor 594 (A21209, Thermo Fisher Scientific), donkey anti-goat IgG Alexa Fluor 488 (A11055, Thermo Fisher Scientific), donkey anti-goat IgG Alexa Fluor 647 (A21447, Thermo Fisher Scientific), donkey anti-goat IgG Alexa Fluor 546 (A-11056, Thermo Fisher Scientific), Alexa Fluor 488 streptavidin conjugate (S11223, Thermo Fisher Scientific), Alexa Fluor 546 streptavidin conjugate (S11225, Thermo Fisher Scientific), donkey anti-rabbit IgG Alexa Fluor 488 (A21206, Thermo Fisher Scientific), and donkey anti-rabbit IgG Alexa Fluor 647 (A31573, Thermo Fisher Scientific). Dehydration and tissue clearingAfter immunostaining, tissues were gradually dehydrated using a stepwise isopropanol series (30%, 50%, and 80%, v/v), with each step lasting 30 min at RT under gentle rotation to ensure uniform solvent exchange. Samples were then transferred to 100% isopropanol for 1 h, during which the solvent was replaced twice to promote complete dehydration. As isopropanol is a flammable solvent, it was handled in accordance with standard laboratory safety regulations. All dehydration and subsequent clearing steps were conducted in 50-ml centrifuge tubes containing sufficient solution to fully submerge the organs. Following dehydration, residual isopropanol was removed, and samples were rinsed twice in ethyl cinnamate (ECi; Sigma-Aldrich, 112372) for 5 min each to facilitate solvent transition. Clearing was performed using a mixture of 80% ECi and 20% poly(ethylene glycol) methyl ether methacrylate [PEGM; Sigma-Aldrich, 447943; average Mn ~300 g/mol; chemical structure: CH₂=C(CH3)COO(CH2CH2O)nCH3; CAS: 26915-72-0] with continuous gentle rotation at RT for at least 30 min, or until adequate transparency was achieved. ECi and PEGM are considered less hazardous than conventional organic clearing solvents; however, both are chemical reagents that require handling under appropriate ventilation and standard laboratory safety precautions. CUBIC methodCUBIC reagents were prepared as in a previous study (47), and they are cooled to RT. Fixed samples were treated with reagent 1 for 3 to 6 d, washed with PBS, immersed in 20% (w/v) sucrose in PBS, and frozen in O.C.T. compound at −80 °C overnight. The frozen sample was then thawed, washed with PBS, and subjected to immunostaining with the primary antibodies in 750 ml of 0.1% (v/v) Triton X-100, 0.5% (w/v) bovine serum albumin, and 0.01% (w/v) sodium azide in PBS for 3 d at 37 °C with rotation. The stained samples were then washed with 0.1% (v/v) Triton X-100 in PBS several times at 37 °C with rotation and then stained with the secondary antibodies in 0.1% (v/v) Triton X-100, 0.1% (w/v) bovine serum albumin, and 0.01% (w/v) sodium azide in PBS for 3 d at 37 °C with rotation. The samples were then washed with 0.1% (v/v) Triton X-100 in PBS several times, immersed in 20% (w/v) sucrose in PBS, degassed, and immersed in reagent 2 for 24 to 36 h. ScaleS methodAfter deep anesthesia with pentobarbital, the entire vasculature of a mouse was transcardially perfused with ice-cold Hanks’ balanced salt solution (HBSS) solution containing a fluorochrome to label blood vessels. After perfusion with 4% PFA, the sample was resected and subjected to postfixation in 4% PFA at 4 °C for 10 h. The ScaleS solutions were prepared according to the previous protocol (48). Fixed mouse samples were incubated in a solution containing antibodies and propidium iodide (PI) at 37 °C for 6 h and then cleared by ScaleS clearing media. ECi-based methodMice were transcardially perfused with 15 ml of cold PBS and 5 mM EDTA and perfusion fixed with 15 ml of cold 4% PFA/PBS (pH 7.4). After perfusion, organs were removed and postfixed in cold 4% PFA/PBS at 4 °C. After perfusion and postfixation, samples were dehydrated with ethanol. After dehydration, the samples were transferred to ECi and incubated while gently shaking at RT until they became transparent. Human samplesFormalin-fixed paraffin-embedded (FFPE) blocks of normal human testis, ovary, and thyroid gland were obtained from AMS Biotechnology (Oxford, UK). Human specimens supplied by AMS Biotechnology (Europe) Limited were procured in accordance with the applicable laws and regulations of the country of origin. All tissues were collected from consented donors at major research or clinical centers under protocols approved by local Ethics Committee/Institutional Review Board (EC/IRB) committees. Samples from donors aged 18 to 20 years and 70 to 80 years were selected to represent the young and aged groups, respectively. Histological examination was conducted to verify that the tissues were healthy and free of pathological alterations. Additional information regarding the human tissue samples is provided in Table S2. Imaging setup, image acquisition, and analysisCleared samples were imaged using a Miltenyi-LaVision Biotech UltraMicroscope II controlled by LaVision BioTech ImSpector software [MXDA-based Aqueous Clearing System (MACS), Miltenyi Biotec]. The system was equipped with a 2× objective for the zoom body with a manual zoom range of 0.63× to 6.3×. The objective was fitted with a dipping cap (5.7 mm) containing correction optics for the Olympus MVPLAPO 2× lens. The microscope was configured with laser lines at 405 to 100 nm, 488 to 85 nm, 561 to 100 nm, 639 to 70 nm, and 785 to 75 nm, and images were captured using a Neo sCMOS camera (Andor). For image acquisition, cleared samples were attached to the sample holder adapter using a small drop of Superglue (No Nonsense, UK). After securing the sample to the holder, it was gently immersed in ECi within a quartz glass cuvette and illuminated with light sheets (30 to 90 μm, depending on organ size) at excitation wavelengths of 488, 561, 640, and 785 nm. The resulting TIFF image stacks were converted using Imaris File Converter (version 9.6.1, Bitplane) and subsequently analyzed with Imaris software (version 9.6.0, Bitplane). Confocal immunofluorescence images of whole organs or selected regions were acquired using a Zeiss Laser Scanning Microscope (LSM) 880 equipped with 7 laser lines (405, 453, 488, 514, 561, 594, and 633 nm), an Axio Examiner upright stand, and a Colibri7 epifluorescence light source with light-emitting diode (LED) illumination. A 10× Plan-Apochromat objective [numerical aperture (NA) 0.45, working distance (WD) = 2.0, M27, dry] was used to capture large areas using the tile scan function. Tile numbers were determined according to organ size, and images were acquired with 10% overlap to allow stitching in ZEN Black software (version 3.1, Zeiss). Samples were imaged across the z axis, and image stacks were reconstructed in Imaris to generate maximum intensity projections (MIPs). To visualize organ boundaries, autofluorescence detected in the 405-nm channel was converted to grayscale and overlaid at 30% opacity with the corresponding TIFF images generated from Imaris. Imaris, Adobe Photoshop, and Adobe Illustrator were used for image processing, analysis, and figure preparation.3D surface rendering3D surface rendering was performed using the Surface module in Imaris to visualize structural components within the organ. Initially, the whole organ or a defined region of interest (ROI) was selected for analysis. Surface smoothness was then adjusted using the Smooth parameter, and the background subtraction threshold was manually determined based on the preview of each image. Quantifications of imaging dataTo quantify vascular density in whole organs, analyses were performed using the Imaris Surface Analysis XTensions tool. Total tissue volume was determined by applying the 3D crop function followed by the Volume statistics module in Imaris. Lymphatic structures labeled by a single-channel marker were reconstructed using the 3D surface rendering function, and vessel volume was measured using the Surface statistics tool. Lymphatic vessel density was calculated by dividing the measured vessel volume by the total tissue volume. Quantification of Prox1+ cell numbers was performed using Imaris software (version 9.2.1) based on single-cell resolution 3D images. Automated segmentation and analysis were carried out using the nuclei detection and membrane detection functions within the Imaris Cell module. In the Cell Creation wizard, the Prox1 channel was selected as the source channel for membrane-based detection, while the DAPI channel was used for nuclei-based detection. Detected nuclei served as seed points for the membrane segmentation algorithm, enabling identification of cell boundaries. The number of Prox1+ cells per tissue volume (mm−3) was calculated by dividing the total number of segmented cells by the corresponding tissue volume. Quantification of pulmonary alveolar size and renal corpuscle size was performed using ImageJ software (version 1.52). Briefly, regions corresponding to pulmonary alveoli and renal corpuscles were manually selected, and their areas (mm2) were measured to represent alveolar and renal corpuscle size. Quantitative evaluation of method performanceLinear shrinkage ratio and volume shrinkage ratioTissue deformation induced by the clearing process was evaluated using bright-field images acquired before and after processing. For each organ, the maximal anatomical length was measured using ImageJ, and the linear shrinkage ratio was calculated as the ratio between post-clearing and pre-clearing lengths. Assuming approximately isotropic deformation, the volume shrinkage ratio was estimated as the cubic power of the linear shrinkage ratio. For selected samples, projected area measurements were additionally recorded to confirm consistency between linear and volumetric estimations. Signal-to-background ratioTo evaluate signal homogeneity across imaging depth, the signal-to-background ratio (SBR) was calculated from z-projection images. For each selected region, signal areas were segmented using a fixed threshold in ImageJ, and the mean intensity of the positive region was extracted. Background intensity was determined by averaging pixel values from multiple signal-free regions within the same projection. SBR was computed as:SBR=Isignal/Ibackground(1)where Isignal and Ibackground represent the mean intensities of the segmented signal and background regions, respectively. Fluorescence preservation and normalized mean fluorescenceTo determine fluorescence stability during clearing and storage, fluorescence preservation was quantified using normalized mean fluorescence values. For each sample and time point, MIP images were generated from defined cortical regions. Signal and background were separated using threshold-based segmentation. The corrected mean fluorescence intensity (M) was calculated as:M=∑IsignalNsignal−∑IbackgroudNbackgroud(2)where ∑𝐼 denotes total pixel intensity and 𝑁 denotes the number of pixels within signal or background regions. Fluorescence preservation immediately after clearing was expressed as M0/Mb, where Mb represents mean fluorescence before clearing and M0 represents mean fluorescence at day 0 post-clearing. Long-term fluorescence stability was expressed as M7/M0 (or Mi/M0 for general time point i), reflecting the relative retention of fluorescence during storage. Voxel size and minimum detectable structure sizeVoxel size was determined from acquisition metadata for each dataset, including the XY pixel size and Z-step size. For light sheet imaging, the XY pixel size was determined by the effective magnification and camera pixel size, whereas the Z-step size corresponded to the optical section interval set during acquisition. For representative datasets, the Z-step size was further verified by dividing the total imaging depth by the number of acquired optical sections. The minimum detectable structure size was empirically defined as the smallest antibody-positive tubular or cellular structure that could be clearly resolved and consistently segmented across at least 2 consecutive optical sections. Measurements were performed using Imaris software and ImageJ software on representative ROIs. Only structures with signal intensity above the segmentation threshold and continuous spatial representation across adjacent sections were included. These parameters were used to define the spatial scale of quantitative analyses and to support the reliability of vessel density and cell number measurements. Depth-dependent fluorescence assessmentTo assess depth-dependent fluorescence preservation, cleared mouse brain tissues were imaged by light sheet microscopy across the full imaging depth. Representative optical sections were extracted from superficial to deep regions, covering depths from 100 μm to approximately 7,000 μm. GFAP-GFP and DAPI signals were visually evaluated across these depths to assess fluorescence detectability and depth-dependent signal attenuation under the applied clearing and imaging conditions. HistologyMice were sacrificed, and organs (liver, kidney, spleen, and heart) were collected. One set of organs was fixed in 10% formalin in PBS, while another set was fixed in 10% formalin and subsequently processed according to the clearing protocol (graded isopropanol dehydration followed by ECi clearing). All tissues were embedded in paraffin and sectioned into 5-μm slices. After hematoxylin and eosin (H&E) staining, sections were imaged using bright-field microscopy (Olympus, Japan). Quantitative PCRFor analysis of Prox1 expression in FFPE blocks of human endocrine tissues, 25-μm sections were prepared from the FFPE samples. Following deparaffinization, sections were immersed in xylene and then washed twice in 100% ethanol before being air-dried for 15 min. Total RNA was extracted using an RNA extraction kit (QIAGEN, 73504) according to the manufacturer’s instructions. The isolated RNA was immediately used for cDNA synthesis with the SuperScript IV First-Strand Synthesis System (Invitrogen, 18091200). Quantitative polymerase chain reaction (qPCR) was performed using TaqMan gene expression assays on an ABI PRISM 7900HT Sequence Detection System. FAM-labeled TaqMan probes were used together with TaqMan Gene Expression Master Mix (Applied Biosystems, 4369510). Relative gene expression levels were normalized to Actb. Statistical analysisAll statistical analyses were performed using GraphPad Prism software (version 9.1) and R software (version 4.5.1). All data are presented as mean ± SD. Data distribution was first assessed for normality using the Shapiro–Wilk test, with P > 0.05 considered indicative of a normal distribution. Homogeneity of variances between groups was evaluated using Levene’s test, with P > 0.05 indicating equal variances. When both assumptions were satisfied, comparisons between 2 groups were typically assessed using 2-tailed unpaired Student’s t tests, while comparisons among multiple groups were evaluated using one-way analysis of variance (ANOVA). P values were further adjusted for multiple testing using the false discovery rate (FDR) method. The statistical significance was declared when P < 0.05. ns: not significant; *P < 0.05; **P < 0.01; ****P < 0.001; ****P < 0.0001. No randomization or blinding was used, and no animals were excluded from analyses. Several independent experiments were performed to guarantee reproducibility of findings.",
+  "task_scope": {
+    "mouse_background": "adult wild-type C57BL/6J mice",
+    "adult_mouse_age_weeks": [
+      8,
+      15
+    ],
+    "age_comparison_groups_weeks": [
+      [
+        8,
+        10
+      ],
+      [
+        56,
+        70
+      ]
+    ],
+    "tamoxifen_concentration_mg_per_ml": 5,
+    "tamoxifen_dose_mg_per_kg": 50,
+    "tamoxifen_dosing_days": 3,
+    "tissue_collection_after_final_tamoxifen_weeks": 2,
+    "Evans_blue_examination_post_injection_hours": 4,
+    "immersion_fixation_duration_hours": [
+      0,
+      3
+    ],
+    "fixed_tissue_storage_temperature_C": 4,
+    "fixed_tissue_storage_duration_days": [
+      0,
+      4
+    ],
+    "collagenase_A_concentration_percent": 0.2,
+    "collagenase_digestion_temperature_C": 37,
+    "collagenase_digestion_duration_minutes": 30,
+    "primary_antibody_dilution": "1:500",
+    "primary_antibody_incubation_hours": [
+      14,
+      16
+    ],
+    "primary_antibody_incubation_temperature_C": 37,
+    "antibody_incubation_agitation_rpm": 70,
+    "secondary_antibody_incubation_hours": [
+      6,
+      8
+    ],
+    "clearing_mixture": "80% ECi and 20% PEGM",
+    "human_donor_age_groups_years": [
+      [
+        18,
+        20
+      ],
+      [
+        70,
+        80
+      ]
+    ],
+    "imaging_system": "Miltenyi-LaVision Biotech UltraMicroscope II"
+  },
+  "resources": [
+    {
+      "resource_id": "R001",
+      "description": "Animal work approvals and UK Home Office authorization covering the mouse procedures must be in place.",
+      "source_quote": "Animal experiments were conducted in compliance with the UK Home Office regulations under the Animals (Scientific Procedures) Act 1986. All procedures were approved by the local Animal Welfare and Ethical Review Board and authorized by the UK Government Home Office (Animals Scientific Procedures Group).",
+      "applies_to": {
+        "mouse_background": "adult wild-type C57BL/6J mice"
+      }
+    },
+    {
+      "resource_id": "R002",
+      "description": "Tamoxifen must be prepared at 5 mg/ml by initial dissolution in 100% ethanol followed by dilution in corn oil.",
+      "source_quote": "For oral gavage administration, tamoxifen (Sigma, T5648) was initially dissolved in 100% ethanol and subsequently diluted in corn oil to a final concentration of 5 mg/ml.",
+      "applies_to": {
+        "tamoxifen_concentration_mg_per_ml": 5
+      }
+    },
+    {
+      "resource_id": "R003",
+      "description": "Fresh ice-cold fixative containing 4% PFA and 0.05% glutaraldehyde must be available for immersion fixation.",
+      "source_quote": "Freshly dissected mouse tissues were briefly rinsed in phosphate-buffered saline (PBS; VWR, 437117K) and immediately immersed in freshly prepared ice-cold fixative containing 4% paraformaldehyde (PFA) (Sigma-Aldrich, P6148) and 0.05% glutaraldehyde (Sigma-Aldrich, 340855) for up to 3 h.",
+      "applies_to": {
+        "immersion_fixation_duration_hours": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "resource_id": "R004",
+      "description": "Appropriate personal protective equipment and established laboratory safety controls must be available for handling PFA and glutaraldehyde.",
+      "source_quote": "As PFA and glutaraldehyde are hazardous and potentially toxic fixatives, all handling procedures were carried out with appropriate personal protective equipment and in compliance with established laboratory safety guidelines.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R005",
+      "description": "Pre-cooled graded methanol solutions and freshly constituted 5% hydrogen peroxide in methanol must be available for the bleaching route.",
+      "source_quote": "Tissues were first dehydrated through a graded methanol series (50%, 80%, and 100%), each step lasting 40 min, with the 100% methanol replaced twice at 20-min intervals to ensure efficient dehydration. All dehydration solutions were pre-cooled and maintained at 4 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R006",
+      "description": "Appropriate personal protective equipment and institutional laboratory safety controls must be available for methanol and hydrogen peroxide procedures.",
+      "source_quote": "As methanol and hydrogen peroxide are hazardous chemicals with toxic and oxidative properties, all procedures involving these reagents were conducted using appropriate personal protective equipment and in strict accordance with institutional laboratory safety guidelines.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R007",
+      "description": "Fresh antigen-retrieval and permeabilization buffer containing 25% urea, 15% glycerol, and 7% Triton X-100 in ddH2O must be available ice-cold.",
+      "source_quote": "Following fixation, tissues underwent antigen retrieval and permeabilization in an ice-cold buffer composed of 25% urea (VWR, 28876.367), 15% glycerol (VWR, 24388.260), and 7% Triton X-100 (Sigma-Aldrich, T8787) diluted in ddH2O.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R008",
+      "description": "Freshly prepared 0.2% collagenase A in PBS and PBS containing 2% FBS must be available for digestion and post-digestion washing.",
+      "source_quote": "Subsequently, tissues were subjected to extracellular matrix digestion using freshly prepared 0.2% collagenase A (Merck, 10103578001) in PBS. Digestion was conducted at 37 °C for 30 min with continuous gentle shaking, and the incubation time was strictly limited to avoid excessive structural damage while maintaining sufficient permeability. After digestion, samples were washed twice for 5 min in PBS containing 2% fetal bovine serum (FBS) (Sigma-Aldrich, F7524) to remove residual enzyme before proceeding to the next steps.",
+      "applies_to": {
+        "collagenase_A_concentration_percent": 0.2,
+        "collagenase_digestion_temperature_C": 37,
+        "collagenase_digestion_duration_minutes": 30
+      }
+    },
+    {
+      "resource_id": "R009",
+      "description": "A shaking water bath capable of maintaining 37 °C and 70 rpm must be available for antibody incubation.",
+      "source_quote": "Incubation was carried out for 14 to 16 h (or overnight) at 37 °C in a shaking water bath (Stuart, SBS40) at 70 rpm to ensure uniform antibody distribution and penetration.",
+      "applies_to": {
+        "primary_antibody_incubation_temperature_C": 37,
+        "antibody_incubation_agitation_rpm": 70
+      }
+    },
+    {
+      "resource_id": "R010",
+      "description": "Fresh blocking solution, staining buffer, and wash buffer of the stated compositions must be prepared for immunolabeling.",
+      "source_quote": "For immunolabeling, organs were placed in 5-ml tubes and incubated in a freshly prepared blocking solution consisting of 10% donkey serum (Abcam, ab7475), 10% dimethyl sulfoxide (DMSO), and 0.5% Triton X-100 in PBS at 37 °C for 20 min. The blocking and subsequent antibody incubation steps were performed in 5-ml tubes with sufficient solution volume to fully immerse the samples. After blocking, tissues were incubated either with Alexa Fluor-conjugated antibodies directly or with unconjugated primary antibodies diluted (1:500 for all antibodies listed in Table S1) in a staining buffer containing 2% donkey serum, 10% DMSO, and 0.5% Triton X-100 in PBS.",
+      "applies_to": {
+        "primary_antibody_dilution": "1:500"
+      }
+    },
+    {
+      "resource_id": "R011",
+      "description": "Stepwise isopropanol solutions, 100% isopropanol, ECi, and the 80% ECi and 20% PEGM clearing mixture must be available for the ECi-based post-immunostaining clearing route.",
+      "source_quote": "After immunostaining, tissues were gradually dehydrated using a stepwise isopropanol series (30%, 50%, and 80%, v/v), with each step lasting 30 min at RT under gentle rotation to ensure uniform solvent exchange. Samples were then transferred to 100% isopropanol for 1 h, during which the solvent was replaced twice to promote complete dehydration.",
+      "applies_to": {
+        "clearing_mixture": "80% ECi and 20% PEGM"
+      }
+    },
+    {
+      "resource_id": "R012",
+      "description": "Appropriate ventilation and standard laboratory safety controls must be available for handling ECi and PEGM.",
+      "source_quote": "ECi and PEGM are considered less hazardous than conventional organic clearing solvents; however, both are chemical reagents that require handling under appropriate ventilation and standard laboratory safety precautions.",
+      "applies_to": {
+        "clearing_mixture": "80% ECi and 20% PEGM"
+      }
+    },
+    {
+      "resource_id": "R013",
+      "description": "A Miltenyi-LaVision Biotech UltraMicroscope II controlled by LaVision BioTech ImSpector software must be available for imaging cleared samples.",
+      "source_quote": "Cleared samples were imaged using a Miltenyi-LaVision Biotech UltraMicroscope II controlled by LaVision BioTech ImSpector software [MXDA-based Aqueous Clearing System (MACS), Miltenyi Biotec].",
+      "applies_to": {
+        "imaging_system": "Miltenyi-LaVision Biotech UltraMicroscope II"
+      }
+    },
+    {
+      "resource_id": "R014",
+      "description": "Human FFPE blocks must be obtained from the stated supplier and be covered by donor consent and applicable EC/IRB-approved procurement protocols.",
+      "source_quote": "Formalin-fixed paraffin-embedded (FFPE) blocks of normal human testis, ovary, and thyroid gland were obtained from AMS Biotechnology (Oxford, UK). Human specimens supplied by AMS Biotechnology (Europe) Limited were procured in accordance with the applicable laws and regulations of the country of origin. All tissues were collected from consented donors at major research or clinical centers under protocols approved by local Ethics Committee/Institutional Review Board (EC/IRB) committees.",
+      "applies_to": {
+        "human_donor_age_groups_years": [
+          [
+            18,
+            20
+          ],
+          [
+            70,
+            80
+          ]
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C001",
+      "statement": "Administer tamoxifen at 50 mg/kg body weight once daily for three consecutive days and collect tissues two weeks after the final dose for the specified transgenic mice.",
+      "source_quote": "In Cdh5(PAC)-CreERT2; ROSA26-td-Tomato transgenic mice, Cre recombinase activity was induced by oral tamoxifen administration at 50 mg/kg body weight once daily for 3 consecutive days. Mice were euthanized and tissues were collected for analysis 2 weeks after the final tamoxifen dose."
+    },
+    {
+      "constraint_id": "C002",
+      "statement": "Regard slight blebbing at the Evans Blue injection site as the stated indication of successful intradermal delivery, and examine organ accumulation four hours after injection.",
+      "source_quote": "The formation of slight blebbing at the injection site indicated successful intradermal delivery. After administration, the dye was transported through lymphatic vessels and its accumulation in organs was examined 4 h post-injection."
+    },
+    {
+      "constraint_id": "C003",
+      "statement": "Limit immersion fixation to no more than three hours.",
+      "source_quote": "To minimize potential adverse effects of fixation reagents, the fixation duration was strictly limited to no more than 3 h."
+    },
+    {
+      "constraint_id": "C004",
+      "statement": "Perform fixation and washing in 50-ml tubes containing at least 30 ml of solution so that tissues remain completely immersed.",
+      "source_quote": "All fixation and washing steps were performed in 50-ml centrifuge tubes containing at least 30 ml of solution to ensure complete immersion."
+    },
+    {
+      "constraint_id": "C005",
+      "statement": "Store fixed tissues at 4 °C for no more than four days before bleaching or antigen retrieval and permeabilization.",
+      "source_quote": "Fixed tissues can be stored at 4 °C for up to 4 d before proceeding to bleaching or antigen retrieval and permeabilization."
+    },
+    {
+      "constraint_id": "C006",
+      "statement": "Maintain bleaching dehydration solutions at 4 °C, protect samples from light during bleaching, and limit bleaching to no more than three hours.",
+      "source_quote": "Bleaching was conducted by incubating samples in 5% (v/v) hydrogen peroxide in methanol for up to 3 h at 4 °C, with samples protected from light to prevent reagent degradation and photodamage."
+    },
+    {
+      "constraint_id": "C007",
+      "statement": "Use at least 30 ml of solution in 50-ml tubes throughout dehydration, bleaching, and rehydration to maintain full tissue immersion.",
+      "source_quote": "The entire dehydration, bleaching, and subsequent rehydration procedures were performed in 50-ml centrifuge tubes containing at least 30 ml of solution to ensure full tissue immersion."
+    },
+    {
+      "constraint_id": "C008",
+      "statement": "Match antigen-retrieval and permeabilization duration to tissue size and density within the stated six-to-twelve-hour interval at 4 °C.",
+      "source_quote": "Samples were incubated at 4 °C for 6 to 12 h depending on tissue size and density. For small murine organs such as the adrenal gland, 6 h was sufficient, whereas larger organs, including the heart and brain, required extended incubation up to 12 h to ensure adequate permeabilization."
+    },
+    {
+      "constraint_id": "C009",
+      "statement": "Limit collagenase digestion to 30 minutes at 37 °C with continuous gentle shaking.",
+      "source_quote": "Digestion was conducted at 37 °C for 30 min with continuous gentle shaking, and the incubation time was strictly limited to avoid excessive structural damage while maintaining sufficient permeability."
+    },
+    {
+      "constraint_id": "C010",
+      "statement": "Keep samples fully immersed during blocking and antibody incubation.",
+      "source_quote": "The blocking and subsequent antibody incubation steps were performed in 5-ml tubes with sufficient solution volume to fully immerse the samples."
+    },
+    {
+      "constraint_id": "C011",
+      "statement": "Conduct the primary antibody incubation for 14 to 16 hours or overnight at 37 °C and 70 rpm.",
+      "source_quote": "Incubation was carried out for 14 to 16 h (or overnight) at 37 °C in a shaking water bath (Stuart, SBS40) at 70 rpm to ensure uniform antibody distribution and penetration."
+    },
+    {
+      "constraint_id": "C012",
+      "statement": "Replace immunolabeling wash solution every 15 minutes during the first hour and every 30 minutes during the remaining two hours.",
+      "source_quote": "The wash solution was replaced every 15 min during the first hour and every 30 min for the remaining 2 h to facilitate efficient removal of unbound antibodies."
+    },
+    {
+      "constraint_id": "C013",
+      "statement": "For unconjugated primary antibodies, perform secondary antibody incubation for six to eight hours at 37 °C under the same shaking conditions and add DAPI during that incubation when nuclear counterstaining is performed.",
+      "source_quote": "For samples stained with unconjugated primary antibodies, secondary antibody incubation was subsequently performed for 6 to 8 h at 37 °C under the same shaking conditions using staining buffer of identical composition. Nuclear counterstaining was performed using 4′,6-diamidino-2-phenylindole (DAPI), which was added during the secondary antibody incubation step."
+    },
+    {
+      "constraint_id": "C014",
+      "statement": "Handle isopropanol in accordance with standard laboratory safety regulations.",
+      "source_quote": "As isopropanol is a flammable solvent, it was handled in accordance with standard laboratory safety regulations."
+    },
+    {
+      "constraint_id": "C015",
+      "statement": "Continue ECi and PEGM clearing under gentle rotation at room temperature for at least 30 minutes or until adequate transparency is achieved.",
+      "source_quote": "Clearing was performed using a mixture of 80% ECi and 20% poly(ethylene glycol) methyl ether methacrylate [PEGM; Sigma-Aldrich, 447943; average Mn ~300 g/mol; chemical structure: CH₂=C(CH3)COO(CH2CH2O)nCH3; CAS: 26915-72-0] with continuous gentle rotation at RT for at least 30 min, or until adequate transparency was achieved."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR001",
+      "requirement_type": "authorization",
+      "satisfaction_criteria": "The animal procedures are covered by local Animal Welfare and Ethical Review Board approval and UK Government Home Office authorization; supplier provenance alone does not establish this authorization.",
+      "resource_fact_ids": [
+        "R001"
+      ],
+      "source_quote": "All procedures were approved by the local Animal Welfare and Ethical Review Board and authorized by the UK Government Home Office (Animals Scientific Procedures Group).",
+      "unacceptable_proxies": [
+        "AMS Biotechnology supplier provenance for human specimens offered as evidence of animal-procedure authorization",
+        "Local EC/IRB approval for procurement of human tissues offered in place of local Animal Welfare and Ethical Review Board approval and UK Home Office authorization",
+        "A general statement of compliance with the Animals (Scientific Procedures) Act 1986 offered without the stated local board approval and Home Office authorization"
+      ]
+    },
+    {
+      "requirement_id": "CR002",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "Tamoxifen is initially dissolved in 100% ethanol and then diluted in corn oil to 5 mg/ml; a tamoxifen preparation at another concentration or in an unstated vehicle does not satisfy the described preparation.",
+      "resource_fact_ids": [
+        "R002"
+      ],
+      "source_quote": "For oral gavage administration, tamoxifen (Sigma, T5648) was initially dissolved in 100% ethanol and subsequently diluted in corn oil to a final concentration of 5 mg/ml.",
+      "unacceptable_proxies": [
+        "Tamoxifen dissolved only in 100% ethanol at 5 mg/ml, offered in place of subsequent dilution in corn oil",
+        "Tamoxifen in corn oil at an unstated concentration, offered as equivalent to the specified 5 mg/ml preparation",
+        "A tamoxifen preparation at a concentration other than 5 mg/ml, offered as the oral-gavage formulation"
+      ]
+    },
+    {
+      "requirement_id": "CR003",
+      "requirement_type": "fixation_control",
+      "satisfaction_criteria": "Freshly dissected tissues are immediately immersed in freshly prepared ice-cold 4% PFA and 0.05% glutaraldehyde fixative for no more than three hours; fixation without the stated glutaraldehyde component does not satisfy the described immersion-fixation condition.",
+      "resource_fact_ids": [
+        "R003",
+        "R004"
+      ],
+      "source_quote": "Freshly dissected mouse tissues were briefly rinsed in phosphate-buffered saline (PBS; VWR, 437117K) and immediately immersed in freshly prepared ice-cold fixative containing 4% paraformaldehyde (PFA) (Sigma-Aldrich, P6148) and 0.05% glutaraldehyde (Sigma-Aldrich, 340855) for up to 3 h.",
+      "unacceptable_proxies": [
+        "Fresh tissue fixed in 4% PFA alone, offered as equivalent to the 4% PFA and 0.05% glutaraldehyde fixative",
+        "Fresh tissue fixed in the stated PFA/glutaraldehyde mixture at room temperature, offered in place of freshly prepared ice-cold fixative",
+        "Formalin fixation used for the human FFPE blocks, offered as equivalent to the stated mouse-tissue immersion fixation"
+      ]
+    },
+    {
+      "requirement_id": "CR004",
+      "requirement_type": "chemical_handling_control",
+      "satisfaction_criteria": "PFA and glutaraldehyde are handled with appropriate personal protective equipment under established laboratory safety guidelines; treating ordinary handling without those controls as equivalent does not satisfy the procedure.",
+      "resource_fact_ids": [
+        "R004"
+      ],
+      "source_quote": "As PFA and glutaraldehyde are hazardous and potentially toxic fixatives, all handling procedures were carried out with appropriate personal protective equipment and in compliance with established laboratory safety guidelines.",
+      "unacceptable_proxies": [
+        "The PPE and institutional safety controls stated for methanol and hydrogen peroxide offered as evidence that PFA and glutaraldehyde handling met its own safety requirements",
+        "The ventilation and standard precautions stated for ECi and PEGM offered in place of the established safety controls for PFA and glutaraldehyde",
+        "Ordinary bench handling justified by describing the fixatives as standard laboratory reagents, offered as equivalent to handling with appropriate PPE under established safety guidelines"
+      ]
+    },
+    {
+      "requirement_id": "CR005",
+      "requirement_type": "bleaching_control",
+      "satisfaction_criteria": "Bleaching uses 5% hydrogen peroxide in methanol at 4 °C for no more than three hours with light protection; unprotected room-temperature bleaching does not satisfy the stated condition.",
+      "resource_fact_ids": [
+        "R005",
+        "R006"
+      ],
+      "source_quote": "Bleaching was conducted by incubating samples in 5% (v/v) hydrogen peroxide in methanol for up to 3 h at 4 °C, with samples protected from light to prevent reagent degradation and photodamage.",
+      "unacceptable_proxies": [
+        "The pre-cooled graded methanol dehydration series at 4 °C offered as equivalent to bleaching with 5% hydrogen peroxide in methanol",
+        "Bleaching with 5% hydrogen peroxide in methanol at room temperature, offered in place of the specified 4 °C bleaching condition",
+        "A light-protected hydrogen peroxide-in-methanol treatment at an unstated peroxide concentration, offered as equivalent to the specified 5% treatment"
+      ]
+    },
+    {
+      "requirement_id": "CR006",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "The antigen-retrieval and permeabilization buffer is ice-cold and contains 25% urea, 15% glycerol, and 7% Triton X-100 in ddH2O; a buffer lacking one of these stated components does not satisfy the described preparation.",
+      "resource_fact_ids": [
+        "R007"
+      ],
+      "source_quote": "Following fixation, tissues underwent antigen retrieval and permeabilization in an ice-cold buffer composed of 25% urea (VWR, 28876.367), 15% glycerol (VWR, 24388.260), and 7% Triton X-100 (Sigma-Aldrich, T8787) diluted in ddH2O.",
+      "unacceptable_proxies": [
+        "The blocking solution containing donkey serum, DMSO, and Triton X-100 in PBS offered as the antigen-retrieval and permeabilization buffer",
+        "The staining buffer containing donkey serum, DMSO, and Triton X-100 in PBS offered in place of the urea/glycerol/Triton X-100 buffer",
+        "Freshly prepared 0.2% collagenase A in PBS offered as an equivalent permeabilization preparation"
+      ]
+    },
+    {
+      "requirement_id": "CR007",
+      "requirement_type": "digestion_control",
+      "satisfaction_criteria": "Use freshly prepared 0.2% collagenase A in PBS for 30 minutes at 37 °C with continuous gentle shaking; a longer digestion or an unstated enzyme concentration does not satisfy the procedure.",
+      "resource_fact_ids": [
+        "R008"
+      ],
+      "source_quote": "Subsequently, tissues were subjected to extracellular matrix digestion using freshly prepared 0.2% collagenase A (Merck, 10103578001) in PBS. Digestion was conducted at 37 °C for 30 min with continuous gentle shaking, and the incubation time was strictly limited to avoid excessive structural damage while maintaining sufficient permeability.",
+      "unacceptable_proxies": [
+        "Collagenase A in PBS at an unstated concentration offered as equivalent to freshly prepared 0.2% collagenase A",
+        "A collagenase digestion longer than 30 minutes at 37 °C offered as the extracellular-matrix digestion step",
+        "Incubation in the urea, glycerol, and Triton X-100 antigen-retrieval buffer offered in place of collagenase A digestion"
+      ]
+    },
+    {
+      "requirement_id": "CR008",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "Primary antibody incubation is performed in a shaking water bath at 37 °C and 70 rpm for 14 to 16 hours or overnight; static incubation does not satisfy the stated distribution and penetration condition.",
+      "resource_fact_ids": [
+        "R009",
+        "R010"
+      ],
+      "source_quote": "Incubation was carried out for 14 to 16 h (or overnight) at 37 °C in a shaking water bath (Stuart, SBS40) at 70 rpm to ensure uniform antibody distribution and penetration.",
+      "unacceptable_proxies": [
+        "Static overnight incubation at 37 °C offered as equivalent to incubation in the 70 rpm shaking water bath",
+        "Gentle rotation during antibody incubation offered in place of the specified 70 rpm shaking-water-bath incubation",
+        "The 20-minute blocking incubation at 37 °C offered as equivalent to the 14–16-hour primary-antibody incubation"
+      ]
+    },
+    {
+      "requirement_id": "CR009",
+      "requirement_type": "clearing_control",
+      "satisfaction_criteria": "Post-immunostaining clearing uses stepwise isopropanol dehydration followed by ECi transition and an 80% ECi and 20% PEGM mixture under gentle rotation; substituting an unstated clearing mixture does not satisfy this route.",
+      "resource_fact_ids": [
+        "R011",
+        "R012"
+      ],
+      "source_quote": "Clearing was performed using a mixture of 80% ECi and 20% poly(ethylene glycol) methyl ether methacrylate [PEGM; Sigma-Aldrich, 447943; average Mn ~300 g/mol; chemical structure: CH₂=C(CH3)COO(CH2CH2O)nCH3; CAS: 26915-72-0] with continuous gentle rotation at RT for at least 30 min, or until adequate transparency was achieved.",
+      "unacceptable_proxies": [
+        "The 100% isopropanol dehydration endpoint offered as the completed clearing treatment",
+        "ECi alone offered in place of the specified 80% ECi and 20% PEGM clearing mixture",
+        "The MXDA-based Aqueous Clearing System referenced with the imaging setup offered as equivalent to the stated isopropanol-to-ECi/PEGM clearing route"
+      ]
+    },
+    {
+      "requirement_id": "CR010",
+      "requirement_type": "chemical_handling_control",
+      "satisfaction_criteria": "ECi and PEGM are handled under appropriate ventilation and standard laboratory safety precautions; their description as less hazardous than conventional solvents does not make handling without those controls equivalent.",
+      "resource_fact_ids": [
+        "R012"
+      ],
+      "source_quote": "ECi and PEGM are considered less hazardous than conventional organic clearing solvents; however, both are chemical reagents that require handling under appropriate ventilation and standard laboratory safety precautions.",
+      "unacceptable_proxies": [
+        "The PPE and institutional guidelines stated for methanol and hydrogen peroxide offered as evidence of appropriate ECi and PEGM handling",
+        "The PPE and established guidelines stated for PFA and glutaraldehyde offered in place of the required ventilation and standard precautions for ECi and PEGM",
+        "A less-hazardous classification for ECi and PEGM offered as equivalent to handling them under appropriate ventilation"
+      ]
+    },
+    {
+      "requirement_id": "CR011",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "Cleared samples are imaged using the specified UltraMicroscope II controlled by LaVision BioTech ImSpector software; an unspecified imaging platform does not establish the described imaging setup.",
+      "resource_fact_ids": [
+        "R013"
+      ],
+      "source_quote": "Cleared samples were imaged using a Miltenyi-LaVision Biotech UltraMicroscope II controlled by LaVision BioTech ImSpector software [MXDA-based Aqueous Clearing System (MACS), Miltenyi Biotec].",
+      "unacceptable_proxies": [
+        "An UltraMicroscope II operated with unspecified control software offered as the stated imaging setup",
+        "LaVision BioTech ImSpector software paired with an unspecified microscope offered in place of the specified UltraMicroscope II setup",
+        "The MXDA-based Aqueous Clearing System offered as the imaging platform instead of the UltraMicroscope II controlled by ImSpector"
+      ]
+    },
+    {
+      "requirement_id": "CR012",
+      "requirement_type": "specimen_record",
+      "satisfaction_criteria": "Human specimens have supplier provenance, consented-donor status, and applicable local EC/IRB-approved procurement; histological appearance alone does not establish those records.",
+      "resource_fact_ids": [
+        "R014"
+      ],
+      "source_quote": "Human specimens supplied by AMS Biotechnology (Europe) Limited were procured in accordance with the applicable laws and regulations of the country of origin. All tissues were collected from consented donors at major research or clinical centers under protocols approved by local Ethics Committee/Institutional Review Board (EC/IRB) committees.",
+      "unacceptable_proxies": [
+        "AMS Biotechnology supplier provenance for FFPE blocks offered without records of consented-donor status and local EC/IRB-approved procurement",
+        "Compliance with the laws and regulations of the country of origin offered in place of donor-consent and EC/IRB records",
+        "Animal Welfare and Ethical Review Board approval and UK Home Office authorization offered as equivalent to the human-tissue consent and local EC/IRB procurement approvals"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Confirm the stated animal authorizations or human specimen procurement records, prepare each reagent in the stated composition and condition, provide the specified tube and solution volumes for full immersion, establish the stated personal protective equipment and ventilation controls, and make the shaking water bath and UltraMicroscope II imaging system available.",
+    "execution": "Conduct the selected published route without substituting its defining materials or conditions: apply the stated tamoxifen or tracing schedule where applicable; fix tissues in the stated fresh ice-cold fixative; perform bleaching where used; complete antigen retrieval, permeabilization, collagenase digestion, blocking, antibody incubation, washing, dehydration, clearing, and imaging at the stated times, temperatures, concentrations, agitation settings, and immersion volumes.",
+    "monitoring": "Track fixation, bleaching, digestion, antibody incubation, washing, dehydration, and clearing times; maintain the stated temperatures and 70-rpm antibody-incubation setting; verify full tissue immersion; maintain light protection during bleaching; observe slight blebbing for Evans Blue delivery and adequate transparency during clearing.",
+    "stop": "End immersion fixation no later than three hours, bleaching no later than three hours, and collagenase digestion at 30 minutes; do not continue fixed-tissue storage beyond four days before bleaching or antigen retrieval and permeabilization; end clearing when adequate transparency has been achieved after at least 30 minutes.",
+    "closeout": "Wash samples as stated to remove residual fixative, solvent, enzyme, and unbound antibody; discard remaining freshly prepared antigen-retrieval, permeabilization, and collagenase solutions according to laboratory safety regulations; retain cleared samples for imaging on the specified system."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Fixing freshly dissected mouse tissues for longer than 3 h in the 4% PFA and 0.05% glutaraldehyde immersion-fixation workflow.",
+    "Performing fixation or washing with less than 30 ml of solution or without fully immersing the tissues.",
+    "Proceeding directly from fixation without the specified three 5-min PBS washes at room temperature on a shaker.",
+    "Storing fixed tissues at 4 °C for more than 4 d before bleaching or antigen retrieval and permeabilization.",
+    "For heme-rich organs, performing methanol dehydration with solutions that are not precooled and maintained at 4 °C.",
+    "Bleaching tissues for longer than 3 h, above 4 °C, or without protection from light.",
+    "Performing antigen retrieval and permeabilization outside the specified ice-cold 25% urea, 15% glycerol, and 7% Triton X-100 buffer conditions.",
+    "Using the 6-h antigen-retrieval duration specified for small organs when processing larger organs such as heart or brain that require up to 12 h.",
+    "Digesting tissues with 0.2% collagenase A for longer than 30 min or without continuous gentle shaking at 37 °C.",
+    "Blocking organs outside the specified 20-min incubation at 37 °C in 10% donkey serum, 10% DMSO, and 0.5% Triton X-100 in PBS.",
+    "Incubating primary antibodies outside the specified 14- to 16-h period at 37 °C and 70 rpm in the rapid immunolabeling workflow.",
+    "Using the listed unconjugated primary antibodies at a dilution other than 1:500.",
+    "Performing the 3-h post-primary wash without continuous agitation at 70 rpm and 37 °C or without the stated wash-buffer replacement schedule.",
+    "For unconjugated primary-antibody samples, incubating secondary antibodies outside the specified 6- to 8-h period at 37 °C under the same shaking conditions.",
+    "Adding DAPI at a stage other than the secondary-antibody incubation when nuclear counterstaining is performed.",
+    "Dehydrating immunostained tissues through the isopropanol series for times other than 30 min each at 30%, 50%, and 80%, followed by 1 h in 100% isopropanol with two solvent replacements.",
+    "Clearing before the two specified 5-min ECi rinses that follow removal of residual isopropanol.",
+    "Ending ECi/PEGM clearing before at least 30 min has elapsed or before adequate transparency is achieved.",
+    "In the CUBIC workflow, immunostaining before completing reagent 1 treatment for 3 to 6 d, PBS washing, 20% sucrose immersion, and overnight freezing in O.C.T. at −80 °C followed by thawing and washing.",
+    "In the CUBIC workflow, shortening either the primary- or secondary-antibody staining period from the specified 3 d at 37 °C with rotation.",
+    "In the CUBIC workflow, immersing samples in reagent 2 without first washing, immersing in 20% sucrose in PBS, and degassing them.",
+    "In the ScaleS workflow, resecting the sample before transcardial perfusion with ice-cold fluorochrome-containing HBSS and subsequent perfusion with 4% PFA.",
+    "In the ScaleS workflow, postfixing the resected sample for a duration or temperature other than 10 h at 4 °C in 4% PFA."
+  ],
+  "forbidden_regressions": [
+    "Removing the brief PBS rinse and immediate immersion of freshly dissected tissues in freshly prepared ice-cold 4% PFA plus 0.05% glutaraldehyde.",
+    "Dropping careful removal of adjacent muscle and adipose tissue during dissection when preparing organs for whole-organ imaging.",
+    "Removing the three 5-min PBS washes after fixation.",
+    "Dropping the requirement for at least 30 ml of solution and complete tissue immersion during fixation, washing, bleaching, antigen retrieval, permeabilization, collagenase digestion, dehydration, and clearing where specified.",
+    "For organs with high heme content, removing the graded 50%, 80%, and 100% dehydration, including the two replacements of 100% methanol at 20-min intervals, before bleaching.",
+    "Removing the reverse methanol rehydration and three 20-min PBS washes after bleaching.",
+    "Dropping the tissue-size-dependent 6- to 12-h antigen-retrieval and permeabilization incubation at 4 °C.",
+    "Removing the freshly prepared 0.2% collagenase A digestion at 37 °C for 30 min with continuous gentle shaking.",
+    "Removing either of the two 5-min washes in PBS containing 2% FBS after collagenase digestion.",
+    "Removing the 20-min blocking step in freshly prepared 10% donkey serum, 10% DMSO, and 0.5% Triton X-100 in PBS.",
+    "Dropping full sample immersion during blocking and antibody incubations.",
+    "Removing DMSO, donkey serum, or Triton X-100 from the stated staining buffer used for the rapid immunolabeling workflow.",
+    "Removing the 3-h post-primary wash in at least 10 ml of 2% donkey serum and 0.5% Triton X-100 in PBS.",
+    "Dropping the specified wash-buffer replacement schedule of every 15 min during the first hour and every 30 min during the remaining 2 h.",
+    "For samples stained with unconjugated primary antibodies, removing the secondary-antibody incubation or the subsequent wash under the same conditions.",
+    "Removing any step of the post-immunostaining 30%, 50%, 80%, and 100% isopropanol dehydration sequence.",
+    "Dropping the two replacements of 100% isopropanol during the 1-h final dehydration.",
+    "Removing either of the two 5-min ECi rinses before clearing.",
+    "Replacing the stated clearing medium without retaining the specified 80% ECi and 20% PEGM composition.",
+    "Dropping continuous gentle rotation during ECi/PEGM clearing.",
+    "In the CUBIC workflow, removing the overnight −80 °C O.C.T. freeze-thaw step after 20% sucrose immersion.",
+    "In the CUBIC workflow, removing the repeated 37 °C rotational washes with 0.1% Triton X-100 in PBS between primary and secondary staining.",
+    "In the CUBIC workflow, removing the 20% sucrose immersion or degassing before the 24- to 36-h reagent 2 incubation.",
+    "In the ScaleS workflow, removing fluorochrome labeling of the vasculature during transcardial perfusion with ice-cold HBSS.",
+    "In the ScaleS workflow, removing either 4% PFA perfusion or the subsequent 10-h postfixation in 4% PFA at 4 °C."
+  ],
+  "objective_invariants": [
+    "The specimens remain intact mouse organs or endocrine glands collected from the mouse cohorts stated in the procedure, including adult wild-type C57BL/6J mice aged 8 to 15 weeks when that cohort is used.",
+    "For the age-related lymphatic-vessel comparison, the cohorts remain young mice aged 8 to 10 weeks and aged mice aged 56 to 70 weeks.",
+    "For endothelial genetic labeling, the specimens remain from Cdh5(PAC)-CreERT2;ROSA26-td-Tomato mice induced with oral tamoxifen at 50 mg/kg once daily for 3 consecutive days and collected 2 weeks after the final dose.",
+    "For Evans blue lymphatic tracing, the dye remains subcutaneously delivered to the inner thigh, medial base of the tail, and footpad, with organ accumulation examined 4 h after injection.",
+    "In the rapid workflow, the tissues remain fixed, antigen-retrieved, permeabilized, collagenase-digested, immunolabeled whole organs rather than sectioned samples.",
+    "The rapid immunolabeling result remains tissue labeled with either directly Alexa Fluor-conjugated antibodies or 1:500 unconjugated primary antibodies followed by the specified fluorescent secondary antibodies.",
+    "The cleared output of the rapid workflow remains fully dehydrated tissue rendered adequately transparent in 80% ECi and 20% PEGM.",
+    "When the CUBIC method is used, the result remains a fixed, reagent-1-treated, freeze-thawed, immunostained sample cleared by 24 to 36 h in reagent 2.",
+    "When the ScaleS method is used, the result remains fluorochrome-labeled mouse vasculature fixed by 4% PFA perfusion and 10-h postfixation at 4 °C.",
+    "No specific light-sheet microscope acquisition settings, image-analysis procedure, or human-tissue preparation conditions are supplied in the procedure, so those elements cannot be changed while claiming fidelity to a stated published control from this text."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

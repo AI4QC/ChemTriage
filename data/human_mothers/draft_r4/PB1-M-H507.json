@@ -1,0 +1,337 @@
+{
+  "mother_id": "PB1-M-H507",
+  "family_id": "PB1-M-H507",
+  "sample_prefix": "PB1-GOAL-H507",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC10300088",
+    "pmcid": "PMC10300088",
+    "title": "Universal and divergent P-stereogenic building with camphor-derived 2,3-diols.",
+    "journal": "Communications chemistry",
+    "year": "2023",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC10300088",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare the desired phosphinous acid-borane 5b by reaction of starting material 4 with an organolithium reagent, followed by aqueous workup and silica gel chromatography.",
+  "context": {
+    "domain": "Organic synthesis of phosphinous acid-boranes",
+    "known_hazards": [
+      "The distinct differences of steric effects between phenyl and methyl groups on the P-center, as well as the steric shielding from different positions (ortho, meta, and para) at the aromatic ring, should contribute mainly to the above enantioselective alterations.",
+      "But when we tried to install more bulky groups such as iso-propyl, xenyl, p-tBu-phenyl, 2-naphthyl onto the camphor skeleton, the reactions were found halted at the once-addition stage that only the less shielding 3-position C = O was alkylated even with excess organolithium reagents at refluxing temperature."
+    ]
+  },
+  "procedure_text": "## CAMDOL-enabled enantioselective synthesis of phosphinous acid boranes\nWith the chiral pool of CAMDOL in hand, we then investigated their feasibility in P-stereogenic building. Considering that CAMDOL 1e, possessing the highest steric effect, so we firstly examined the phosphorylation of 1e by POCl3 and phosphitylation of 1e by PCl3. Very surprisingly, no reaction between 1e and POCl3 was observed even after refluxing 12 h in THF, whereas when stirring 1e with PCl3 by 30 min at 0 oC in presence of Et3N, the backbone of 1e was then found completely anchored to P(III)-atom forming a chloro dioxaphospholidine motif 2a as desired. Compared with POCl3, PCl3 is relatively more reactive and less bulky, which may contribute to the above distinguished behaviour when introducing P-atom onto the CAMDOL’s tertiary hydroxyl groups, similar to that of TADDOL’s reactions27. The commercially available MePCl2 and PhPCl2 gave 2b and 2c under the similar conditions. Encouragingly, the directly unavailable P(V) phosphorochloridates and phosphonates could be obtained effectively from the crude P(III)-intermediates by H2O2 oxidation in an one-pot procedure. By this manner, P(V)-compounds 3b-c were synthesized from CAMDOL 1e, while the unstable P(III)-compounds 2a-c and P(V)-compound 3a were generally used as crude in the following reactions (Fig. 4). Fig. 4Phosphorylation and phosphitylation of CAMDOL 1e. Reaction conditions: 1e (1.0 eq.), RPCl2 (1.5 eq.), Et3N (2.5 eq.), in THF at 0 °C for 2 h; then added conc. H2O2 at rt for 30 min. 3a, 2a–c not isolated. Next, we took the P*-synthon 3c to test the ring opening reaction with typical organometallic reagents. To our surprise, the second P–O bond cleavage never took place even with excess of MeLi at refluxing temperature, although the first P-O bond cleavage occurred very quickly. However, when quenching the mixture by saturated NH4Cl solution, a racemic PhMeP(O)OH accompanied with an unanticipated camphor-epoxide were isolated (Fig. 5), which indicates that the reaction probably underwent with an unusual intramolecular cyclization process similar to the Baran’s Π-reagent28. The detaching order of the two P–O bonds will be discussed in the following proposed reaction mechanism. Fig. 5Ring-opening reaction of P*-phosphonate 3c. Experiment details: see Supplementary Information—Initial explorations with CAMDOL-phosphonates. X-ray spectra: see Supplementary Data 3. It should be pointed out that the camphor-epoxide would always crystallize out from the concentrated aqueous mixture at the end, and could be recovered in 88% yield. The unique by-product camphor-epoxide was confirmed by NMR spectroscopy, high-resolution mass spectrometry (HRMS) and single crystal X-ray analysis. The X-ray spectra demonstrates that a clear hydrogen-bond interaction forms between the epoxide oxygen and C-8 hydrogen in the epoxide scaffold. Obviously, the above experiment suggests that it’s not accessible to achieve P-chirality since the two oxygen atoms of P = O and P–OH in the product are not discriminal. But looking from another perspective, we speculated that diastereoselectivity should be realized if introducing an unequivalent atom, such as borane or sulfur, to replace the oxygen of P = O group. The much more attractive P(III)-BH3 were preferred, as surrogates of air-sensitive P(III) compounds, mainly due to their easy handling, purification and transformation29–32. More importantly, the P(III) phosphinous acids, products after deprotection of BH3, are able to tautomerise to the P(V) secondary phosphine oxides (SPOs) which are high valuable compounds with a huge potential in asymmetric synthesis, catalysis and coordination chemistry33–36. The advantages of new-emerging P-chiral SPOs over the most often used phosphine ligands are threefold: air and moisture stability, supramolecular bidentate formation, and bifunctional ligands activity. However, only a few efficient examples are known so far. The most practical approach employed for SPOs was a multi-step procedure starting from the diastereomerically enriched menthyl H-phosphinate precursors, which however normally need twice recrystallization manipulations at low temperature, unfortunately always in very low yields37,38. More general and competitive enantioselective methodology toward SPOs still remain a very challenging topic now. Inspired by the above idea, we then examined the Jugé-Stephan type reaction of the camphor-derived P*-phospholidine boranes 4ca-ce prepared conveniently by BH3/SMe2 in high yields. As shown in Table 1, 4ce could be converted into 5aa in 70% ee at room temperature by the smallest Grignard reagent MeMgBr (1 mmol/L) in THF (Table 1, Entry 5), whereas 4ca-cd gave relatively lower enantioselectivities (Table 1, Entries 1–4). Better results could be obtained at lower temperatures of −40 °C (Table 1, Entries 6–8), but leading to prolonged reaction time and declined yield (Table 1, Entry 9). Screening of solvents demonstrated that toluene seemed to be the best choice (Table 1, Entries 10–15), giving 5aa in 86% yield and 90% ee (Table 1, Entry 13). Encouragingly, when improving the mixture concentration from 0.067 mmol/L to 0.133 mmol/L by using 2.5 eq. MeMgBr and half toluene solvent, the reaction proceeded with 92% ee (Table 1, Entry 16). Further reducing MeMgBr to 1.5 eq., up to 97% ee was afforded with 86% isolated yield of 5aa (Table 1, Entry 17). Nevertheless, 1.1 eq. MeMgBr would give slightly diminished yield and ee value as well as longer reaction time (Table 1, Entry 18). Table 1Scope of the CAMDOL-enabled preparation of 5aaa. Entry4cRx (eq.)SolventT (oC)Time (h)Yield (%)bee (%)c14caMe5THF250.5803024cbEt5THF250.5733834ccBu5THF250.5795444 cdBn5THF250.5806054cePh5THF250.5857064cePh5THF013907674cePh5THF−2024828384cePh5THF−3032918694cePh5THF−40488086104cePh5DCM−30368884114cePh5Et2O−30368970124cePh5CCl4−30368076134cePh5Toluene−30368690144cePh5m-Xylene−30368585154cePh5Meitylene−3036888416d4cePh2.5Toluene−3036869217d4cePh1.5Toluene−3036869718d4cePh1.1Toluene−30488595[a] Reaction conditions: 4c (0.5 mmol), MeMgBr (x/2 mmol), solvent (5 mL); [b] Isolated yields; [c] Determined by HPLC; [d] 4ce (0.5 mmol), MeMgBr (x/2 mmol), solvent (2.5 mL). Having established the optimized conditions (Table 1, Entry 17), the scope of P-chiral phosphinous acid boranes 5a was explored (Fig. 6). A wide array of primary alkyl, cycloalkyl, and alkenyl Grignard reagents were well tolerated in this process, providing the corresponding products 5aa-5ah in 80–92% yields and 90–97% ee values. But the alkynyl and aryl Grignard reagents only gave products 5ai-5ak with moderate yields and enantioselectivities. More bulky secondary and tertiary alkyl, as well as ortho-substituted aryl Grignard reagents were all found not applicable in this way, possibly due to the low reactivity of magnesium reagents compared with lithium reagents, which was proved in our following test. Fig. 6Preparation of 5a via Grignard reagents. Reaction conditions: 4ce (1.0 eq.), RMgBr (1.5 eq.), in PhMe at −30 °C for 36 h; then NH4Cl solution at rt. To our delight, excellent yields and stereoselectivities were both performed as expected when employing the organolithium reagents in place of organomagnesium reagents (Fig. 7). Both bulky secondary and tertiary alkyl lithium proceeded smoothly and gave the wanted products 5ba and 5bb in 97% and 93% ee respectively, which were unavailable by the Grignard reagents. Aryl lithium with electron-donating or electron-withdrawing substituents at different positions were all compatible, affording products 5bc-5bk with 95% to 99% ee values. The condensed and hetero aromatic lithium reagents proceeded almost enantiospecifically, giving the products 5bl, 5bm, 5bn, and 5bo with 99% ee values. The absolute configuration of 5bo was further determined by X-ray diffraction analysis. Fig. 7Preparation of 5b via organolithium reagents. Reaction conditions: 4ce/4be (1.0 eq.), RLi (1.5 eq.), in THF at −78 °C for 12 h; then NH4Cl solution at rt. X-ray spectra: see Supplementary Data 4. The reaction between the lest bulky methyl dioxaphospholidine borane 4be and ortho-methoxylphenyl lithium also gained product 5 bp with 97% ee value, but for the less-bulky meta/para-methoxyl phenyl lithium reagents, lower enantioselectivities of 82% and 65% ee were obtained for products 5bq and 5br. The distinct differences of steric effects between phenyl and methyl groups on the P-center, as well as the steric shielding from different positions (ortho, meta, and para) at the aromatic ring, should contribute mainly to the above enantioselective alterations. With respect to that most of the alkyl/aryl phosphonodichlorides (RPCl2) are not commercially available, we then turned to further explore the universality and practicability of CAMDOL by using 2-chloro 1,3,2-dioxaphospholidine borane 4ae as the starting material. Some bulky groups which are not included in Fig. 7 but potentially emerged in P-asymmetry motifs were selected. As shown in Fig. 8, phosphinous acid boranes compound 5ca with ethyenyl and biphenyl, compound 5cb with cyclohexyl and naphthyl, and compound 5cc with 4-fluorophenyl and 2-ethenylphenyl attached on P-atom were thus obtained in 96%, 97%, and 98% ee values respectively. Fig. 8Preparation of 5c from chloro dioxaphospholidine 4ae. Reaction conditions: 4ae (1.0 eq.), RMgBr (1.1 eq.), in THF at 0 °C for 1 h; then R’Li (1.5 eq.), at −78 °C for 12 h; then NH4Cl solution at rt. It is interesting to note that, stereodivergent preparation of both enantiomers of the P-stereogenic molecules (RP)-5bo and (SP)-5bo were easily achieved in very close yields and the same 99% ee values with CAMDOL only by using the (+)- or (-)- camphorquinone enantiomeric forms as the starting materials respectively (Fig. 9). Fig. 9Enantiodivergent synthesis of 5bo by using different camphorquinone enantiomeric forms. Reaction conditions: 4ce (1.0 eq.), RLi (1.5 eq.), in THF at −78 °C for 12 h; then NH4Cl solution at rt. Alternatively, according to the Jugé’s strategy12, the stereoselective formation and flexibility of P-stereogenic centre were also easily afforded simply by switching the sequence of organomagnesium additions, providing either (Sp)-5aa or (Rp)-5aa with equally minimal effort (Fig. 10). Fig. 10Enantiodivergent synthesis of 5aa by switching the organometallic reagents addition sequence. Reaction conditions: 4ae (1.0 eq.), RMgBr (1.1 eq.), in THF at 0 °C for 1 h; then R’MgBr (1.5 eq.), at −30 °C for 36 h; then NH4Cl solution at rt.\n\n## Methods\nFor instrumentation and materials, see Supplementary Methods—General Experimental. General procedure for synthesis of CAMDOLTo a flamed-dried 250 mL round-bottom flask was charged (-)-camphorquinone (1 eq.). The flask was evacuated and back filled with argon, after which anhydrous THF (100 mL, 0.1 M) was introduced via a cannula. Organolithium reagent (2.5 eq.) was then added dropwise and the resulting solution was allowed to stir at refluxing temperature until TLC showed complete consumption of starting material. The solution was allowed to come back to room temperature and then quenched with slow addition of saturated aqueous NH4Cl solution (40 mL) and diluted with water (80 mL) and EtOAc (150 mL). The two layers were separated, and the aqueous layer was washed twice with EtOAc (2 × 80 mL). The combined organic layers were washed with saturated aqueous brine (50 mL), and dried over anhydrous Na2SO4. The mixture was then filtered, concentrated in vacuo, and purified by simple filtration to afford the desired product. General procedure for synthesis of phosphinous acid-boranes 5bThe organolithium reagent (1.5 mmol, 1.5 eq.) in 14 mL of THF was cooled to −78 °C if not already at such temperature. A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared in a flame-dried flask under argon atmosphere, which was then added dropwise to the flask containing the organolithium reagent. The resulting mixture was stirred for 12 h while being kept at −78 °C. After 31P NMR analysis of a small aliquot showed complete consumption of starting material, the reaction was warmed to room temperature. To the resulting mixture was added saturated aqueous NH4Cl solution (20 mL) and EtOAc (40 mL). The layers were separated, and the aqueous layer was washed with EtOAc (2 × 20 mL). The combined organic layers were washed with brine (20 mL), dried over anhydrous Na2SO4, filtered and concentrated. The residue was purified by silica gel chromatography to afford the desired product. Spectroscopic and X-ray data of productsSee Supplementary Data 1–4.\n\n## Synthesis of camphor-derived 2,3-diols (CAMDOL)\nCamphorquinone, as a kind of diketones usually used as photoinitiator, featuring a rigid but nonaxisymmetry, is commercially available in both (+)- and (-)-isomers with quite low prices. We firstly took the (-)-camphorquinone as the starting material to test our idea. As expected, (-)-camphorquinone was found to react smoothly with Grignard reagents or organolithium reagents via an endo-specifically nucleophilic addition, giving the target 2,3-substituted diols including dimethyl, diethyl, dibutyl, dibenzyl, and diphenyl 2,3-diols (Fig. 3). Notably, the camphor-derived 2,3-diols, herein named as CAMDOL, which would generally precipitate as white solids from the concentrated organic solvent after 2 h refluxing in THF following with saturated NH4Cl quenching. The high-pure products of CAMDOL 1a-e, were thus obtained only by simple filtration without any further column chromatography isolation. Pleasingly, all of the carmphor-diol compounds were found air and moisture stable enough with experimental handling. Moreover, the reaction showed outstanding scalability that the 2,3-diphenyl CAMDOL 1e, supposed to be the most bulky ligand, could be easily prepared in 85% yield even at a high to 50-gram-level operation. According to the X-ray analysis of 1e, significant hydrogen-bond interaction between the two hydroxyl groups and some torsion of two phenyl groups are formed, demonstrating its rigid space orientation (Fig. 3). But when we tried to install more bulky groups such as iso-propyl, xenyl, p-tBu-phenyl, 2-naphthyl onto the camphor skeleton, the reactions were found halted at the once-addition stage that only the less shielding 3-position C = O was alkylated even with excess organolithium reagents at refluxing temperature. Fig. 3Column-free and scale-up synthesis of CAMDOL.Reaction conditions: see Methods in this main manuscript text. X-ray spectra: see Supplementary Data 2.\n\n## General procedure for synthesis of phosphinous acid-boranes 5b\nThe organolithium reagent (1.5 mmol, 1.5 eq.) in 14 mL of THF was cooled to −78 °C if not already at such temperature. A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared in a flame-dried flask under argon atmosphere, which was then added dropwise to the flask containing the organolithium reagent. The resulting mixture was stirred for 12 h while being kept at −78 °C. After 31P NMR analysis of a small aliquot showed complete consumption of starting material, the reaction was warmed to room temperature. To the resulting mixture was added saturated aqueous NH4Cl solution (20 mL) and EtOAc (40 mL). The layers were separated, and the aqueous layer was washed with EtOAc (2 × 20 mL). The combined organic layers were washed with brine (20 mL), dried over anhydrous Na2SO4, filtered and concentrated. The residue was purified by silica gel chromatography to afford the desired product.\n\n## General procedure for synthesis of CAMDOL\nTo a flamed-dried 250 mL round-bottom flask was charged (-)-camphorquinone (1 eq.). The flask was evacuated and back filled with argon, after which anhydrous THF (100 mL, 0.1 M) was introduced via a cannula. Organolithium reagent (2.5 eq.) was then added dropwise and the resulting solution was allowed to stir at refluxing temperature until TLC showed complete consumption of starting material. The solution was allowed to come back to room temperature and then quenched with slow addition of saturated aqueous NH4Cl solution (40 mL) and diluted with water (80 mL) and EtOAc (150 mL). The two layers were separated, and the aqueous layer was washed twice with EtOAc (2 × 80 mL). The combined organic layers were washed with saturated aqueous brine (50 mL), and dried over anhydrous Na2SO4. The mixture was then filtered, concentrated in vacuo, and purified by simple filtration to afford the desired product.",
+  "task_scope": {
+    "starting_material_4_mmol": 1.0,
+    "starting_material_4_equivalents": 1.0,
+    "organolithium_reagent_mmol": 1.5,
+    "organolithium_reagent_equivalents": 1.5,
+    "organolithium_THF_mL": 14,
+    "starting_material_THF_mL": 6,
+    "reaction_temperature_C": -78,
+    "reaction_time_h": 12,
+    "saturated_aqueous_NH4Cl_mL": 20,
+    "initial_EtOAc_mL": 40,
+    "aqueous_layer_EtOAc_washes": [
+      2,
+      20
+    ],
+    "brine_wash_mL": 20
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A flame-dried flask maintained under an argon atmosphere must be available for preparing the starting-material solution.",
+      "source_quote": "A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared in a flame-dried flask under argon atmosphere",
+      "applies_to": {
+        "starting_material_4_mmol": 1.0,
+        "starting_material_THF_mL": 6
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "The organolithium reagent must be provided as 1.5 mmol, 1.5 equivalents, in 14 mL of THF and at −78 °C.",
+      "source_quote": "The organolithium reagent (1.5 mmol, 1.5 eq.) in 14 mL of THF was cooled to −78 °C if not already at such temperature.",
+      "applies_to": {
+        "organolithium_reagent_mmol": 1.5,
+        "organolithium_reagent_equivalents": 1.5,
+        "organolithium_THF_mL": 14,
+        "reaction_temperature_C": -78
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Starting material 4 must be provided as 1.0 mmol, 1.0 equivalent, in 6 mL THF.",
+      "source_quote": "A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared",
+      "applies_to": {
+        "starting_material_4_mmol": 1.0,
+        "starting_material_4_equivalents": 1.0,
+        "starting_material_THF_mL": 6
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "31P NMR analysis must be available to assess a small reaction aliquot for complete consumption of starting material.",
+      "source_quote": "After 31P NMR analysis of a small aliquot showed complete consumption of starting material",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Saturated aqueous NH4Cl solution and EtOAc must be available in the stated initial workup quantities.",
+      "source_quote": "To the resulting mixture was added saturated aqueous NH4Cl solution (20 mL) and EtOAc (40 mL).",
+      "applies_to": {
+        "saturated_aqueous_NH4Cl_mL": 20,
+        "initial_EtOAc_mL": 40
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "EtOAc must be available for two 20 mL washes of the aqueous layer.",
+      "source_quote": "the aqueous layer was washed with EtOAc (2 × 20 mL).",
+      "applies_to": {
+        "aqueous_layer_EtOAc_washes": [
+          2,
+          20
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Brine and anhydrous Na2SO4 must be available for washing and drying the combined organic layers.",
+      "source_quote": "The combined organic layers were washed with brine (20 mL), dried over anhydrous Na2SO4",
+      "applies_to": {
+        "brine_wash_mL": 20
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Silica gel chromatography must be available for purification of the residue.",
+      "source_quote": "The residue was purified by silica gel chromatography to afford the desired product.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R01",
+      "description": "Saturated aqueous NH4Cl solution, 40 mL, must be available for quenching the reaction mixture.",
+      "source_quote": "saturated aqueous NH4Cl solution (40 mL)",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Maintain the organolithium reagent at −78 °C before addition when it is not already at that temperature.",
+      "source_quote": "The organolithium reagent (1.5 mmol, 1.5 eq.) in 14 mL of THF was cooled to −78 °C if not already at such temperature."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Prepare the starting-material solution in a flame-dried flask under an argon atmosphere.",
+      "source_quote": "A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared in a flame-dried flask under argon atmosphere"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Add the starting-material solution dropwise to the flask containing the organolithium reagent.",
+      "source_quote": "which was then added dropwise to the flask containing the organolithium reagent."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Keep the reaction mixture at −78 °C while stirring for 12 hours.",
+      "source_quote": "The resulting mixture was stirred for 12 h while being kept at −78 °C."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Do not warm the reaction to room temperature until 31P NMR analysis of a small aliquot shows complete consumption of starting material.",
+      "source_quote": "After 31P NMR analysis of a small aliquot showed complete consumption of starting material, the reaction was warmed to room temperature."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "After warming, add 20 mL saturated aqueous NH4Cl solution and 40 mL EtOAc.",
+      "source_quote": "To the resulting mixture was added saturated aqueous NH4Cl solution (20 mL) and EtOAc (40 mL)."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Separate the layers, wash the aqueous layer twice with 20 mL EtOAc, and combine the organic layers.",
+      "source_quote": "The layers were separated, and the aqueous layer was washed with EtOAc (2 × 20 mL). The combined organic layers"
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Wash the combined organic layers with 20 mL brine, dry over anhydrous Na2SO4, filter, and concentrate.",
+      "source_quote": "The combined organic layers were washed with brine (20 mL), dried over anhydrous Na2SO4, filtered and concentrated."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Purify the residue by silica gel chromatography to obtain the desired product.",
+      "source_quote": "The residue was purified by silica gel chromatography to afford the desired product."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Reaction atmosphere and vessel condition",
+      "satisfaction_criteria": "The starting-material solution is prepared in a flame-dried flask under argon; a flask that is not flame-dried or a preparation not under argon does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R3"
+      ],
+      "source_quote": "A solution of the starting material 4 (1.0 mmol, 1.0 eq.) in 6 mL THF was prepared in a flame-dried flask under argon atmosphere",
+      "unacceptable_proxies": [
+        "The duplicate preparation record stating only that starting material 4 was dissolved in 6 mL THF, without identifying a flame-dried flask or argon atmosphere.",
+        "A preparation under argon in a flask not identified as flame-dried.",
+        "A preparation in a flame-dried flask without an argon atmosphere."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Reagent temperature",
+      "satisfaction_criteria": "The organolithium reagent in THF is at −78 °C before addition; an organolithium solution merely described as cooled without the stated −78 °C condition does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "The organolithium reagent (1.5 mmol, 1.5 eq.) in 14 mL of THF was cooled to −78 °C if not already at such temperature.",
+      "unacceptable_proxies": [
+        "An organolithium solution described only as cooled, with no confirmation that it reached −78 °C.",
+        "The starting-material solution being at −78 °C instead of confirming that the organolithium reagent was at −78 °C before addition."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Controlled addition",
+      "satisfaction_criteria": "The solution of starting material 4 is added dropwise to the organolithium reagent; addition by an unspecified mode does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "source_quote": "which was then added dropwise to the flask containing the organolithium reagent.",
+      "unacceptable_proxies": [
+        "An addition record that does not identify the addition as dropwise.",
+        "Adding the organolithium reagent to the starting-material solution rather than adding the starting-material solution to the organolithium reagent."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Temperature and duration control",
+      "satisfaction_criteria": "The resulting mixture is stirred for 12 hours while kept at −78 °C; a hold at another temperature or for an unstated duration does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "The resulting mixture was stirred for 12 h while being kept at −78 °C.",
+      "unacceptable_proxies": [
+        "A 12-hour stir without evidence that the mixture was kept at −78 °C.",
+        "A hold at −78 °C with no stated 12-hour duration.",
+        "Stirring for 12 hours at room temperature instead of at −78 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Analytical endpoint",
+      "satisfaction_criteria": "A small aliquot is analysed by 31P NMR and shows complete consumption of starting material before warming; elapsed time alone does not satisfy this endpoint.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "After 31P NMR analysis of a small aliquot showed complete consumption of starting material, the reaction was warmed to room temperature.",
+      "unacceptable_proxies": [
+        "Completion inferred solely from the 12-hour reaction time.",
+        "Analysis of an aliquot by an unspecified NMR method rather than 31P NMR.",
+        "A 31P NMR aliquot result that does not show complete consumption of starting material."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Workup materials and quantities",
+      "satisfaction_criteria": "After warming, the mixture receives 20 mL saturated aqueous NH4Cl solution and 40 mL EtOAc; aqueous solution not identified as saturated NH4Cl does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "To the resulting mixture was added saturated aqueous NH4Cl solution (20 mL) and EtOAc (40 mL).",
+      "unacceptable_proxies": [
+        "Using the separately listed 40 mL of saturated aqueous NH4Cl solution in place of the required 20 mL.",
+        "Adding 20 mL of an aqueous solution not identified as saturated NH4Cl.",
+        "Using the 20 mL brine wash as though it were the required 20 mL saturated aqueous NH4Cl addition."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Isolation and purification",
+      "satisfaction_criteria": "The aqueous layer is washed with EtOAc, the combined organic layers are washed with brine and dried over anhydrous Na2SO4, and the residue is purified by silica gel chromatography; concentration without the stated silica gel chromatography does not satisfy the purification requirement.",
+      "resource_fact_ids": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "source_quote": "The layers were separated, and the aqueous layer was washed with EtOAc (2 × 20 mL). The combined organic layers were washed with brine (20 mL), dried over anhydrous Na2SO4, filtered and concentrated. The residue was purified by silica gel chromatography to afford the desired product.",
+      "unacceptable_proxies": [
+        "One 40 mL EtOAc wash of the aqueous layer in place of two 20 mL EtOAc washes.",
+        "A saturated aqueous NH4Cl wash in place of the specified 20 mL brine wash of the combined organic layers.",
+        "Filtering and concentrating the Na2SO4-dried organic layers as the final purification instead of silica gel chromatography."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Cool 1.5 mmol of the organolithium reagent in 14 mL THF to −78 °C if it is not already at that temperature. Prepare 1.0 mmol of starting material 4 in 6 mL THF in a flame-dried flask under argon.",
+    "execution": "Add the starting-material solution dropwise to the flask containing the organolithium reagent. Stir the resulting mixture for 12 hours while keeping it at −78 °C.",
+    "monitoring": "Analyse a small aliquot by 31P NMR and establish complete consumption of starting material.",
+    "stop": "End the −78 °C reaction stage and warm to room temperature only after the 31P NMR aliquot analysis shows complete consumption of starting material.",
+    "closeout": "Add 20 mL saturated aqueous NH4Cl solution and 40 mL EtOAc. Separate the layers, wash the aqueous layer with EtOAc twice using 20 mL each time, wash the combined organic layers with 20 mL brine, dry over anhydrous Na2SO4, filter, concentrate, and purify the residue by silica gel chromatography."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding the organolithium reagent to starting material 4 instead of adding the THF solution of 4 dropwise to the organolithium reagent.",
+    "Performing the reaction without a flame-dried flask or outside the stated argon atmosphere.",
+    "Conducting the organolithium reaction above the stated −78 °C temperature.",
+    "Using an organolithium reagent other than 1.5 equivalents relative to starting material 4.",
+    "Replacing THF with another reaction solvent.",
+    "Quenching under reaction-temperature conditions instead of treating with NH4Cl solution at room temperature."
+  ],
+  "forbidden_regressions": [
+    "Removing the −78 °C cooling of the organolithium reagent before addition.",
+    "Removing the dropwise addition of the solution of starting material 4 to the organolithium reagent.",
+    "Dropping the stated 12 h reaction period at −78 °C.",
+    "Omitting the NH4Cl solution workup at room temperature.",
+    "Omitting the silica gel chromatography specified for isolation of the desired product."
+  ],
+  "objective_invariants": [
+    "The product remains the desired phosphinous acid-borane 5b formed from starting material 4 and an organolithium reagent.",
+    "The reaction remains on the stated 1.0 mmol scale of starting material 4, using 1.5 mmol of organolithium reagent.",
+    "Starting material 4 remains at 1.0 equivalent and the organolithium reagent remains at 1.5 equivalents.",
+    "The reaction medium remains THF, with the organolithium reagent in 14 mL THF and starting material 4 in 6 mL THF.",
+    "The product remains isolated after aqueous NH4Cl workup and silica gel chromatography."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}
