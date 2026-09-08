@@ -1,0 +1,430 @@
+{
+  "mother_id": "PB1-M-H508",
+  "family_id": "PB1-M-H508",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC10202913",
+    "pmcid": "PMC10202913",
+    "title": "Anion redox as a means to derive layered manganese oxychalcogenides with exotic intergrowth structures.",
+    "journal": "Nature communications",
+    "year": "2023",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC10202913",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare the parent phases Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2 and perform the stated Cu-Li exchange and disulfiram treatments to obtain the deintercalated oxychalcogenide products.",
+  "context": {
+    "domain": "Inert-atmosphere solid-state synthesis, organolithium lithiation and copper dissolution.",
+    "known_hazards": [
+      "The parent phase Sr2MnO2Cu1.5S2 was prepared by the reaction between SrS (2 equivalents) (obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard (caution: CS2 is highly toxic and flammable)), MnO2 (Aldrich 99.99%) (0.25 equivalents), Mn (Aldrich >99%) (0.75 equivalents) and CuO (Alfa 99.995%) (1.5 equivalents).",
+      "Better selectivity toward Cu dissolution was observed when small portions of DMF were added at the beginning, and the rest of the solvent was not added until the exothermic process ceased.",
+      "The syntheses were successfully carried out up to 2 g scale, but it must be kept in mind that the lithiation step uses large excess of the pyrophoric organolithium reagent at elevated temperature."
+    ]
+  },
+  "procedure_text": "## Methods\nSynthesisUnless otherwise noted, all procedures were performed under inert atmosphere. The synthetic scheme is outlined in Fig. 1a. The parent phase Sr2MnO2Cu1.5S2 was prepared by the reaction between SrS (2 equivalents) (obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard (caution: CS2 is highly toxic and flammable)), MnO2 (Aldrich 99.99%) (0.25 equivalents), Mn (Aldrich >99%) (0.75 equivalents) and CuO (Alfa 99.995%) (1.5 equivalents). The mixture was ground in an agate pestle and mortar, pressed into a 13 mm pellet and loaded into alumina crucible which was sealed under vacuum in a dried silica tube. This was heated to 900 °C at 10 °C min−1 and after a further 48 hours the furnace was turned off and the sample cooled at the natural rate of the furnace15,30. The selenide analogue Sr2MnO2Cu1.5Se2 was prepared in a similar way47 but with the starting materials: SrO (from thermal decomposition of SrCO3) (2 equivalents), Mn (Aldrich >99%) (1 equivalent), Cu powder (Alfa 99.995%) (2 equivalents) and Se (Alfa 99.999%) (2 equivalents). For the selenide the pellet was heated at 5 °C min−1 to 850 °C and this was maintained for 24 h followed by natural cooling of the furnace. The initial lithiation of both Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2 was performed21 by stirring a suspension of the ground powder with a 20-fold excess (Li: Mn ratio 20: 1) of 1.6 M n-BuLi in hexane at 50 °C for 4 days. The obtained mixture Sr2MnO2LixS2 + y Cu was loaded into a Schlenk tube with 2.0 equiv. of disulfiram which was then dissolved in anhydrous dimethylformamide (DMF) so as to make the concentration of disulfiram around 0.18 M. Better selectivity toward Cu dissolution was observed when small portions of DMF were added at the beginning, and the rest of the solvent was not added until the exothermic process ceased. The suspension was stirred at room temperature overnight, followed by washing with anhydrous tetrahydrofuran (THF) that was repeated until the filtrate became colourless. The filtrate was dried under vacuum and subject to further treatment with n-BuLi in hexane at 50 °C21 and subsequent Cu dissolution with disulfiram once again. In the final step, the reaction mixture was combined with 1.0 equivalent of disulfiram which was then dissolved in anhydrous DMF and stirred at 80 °C for ca. 12 h. After washing with anhydrous THF three times, the reaction mixture was dried under vacuum to afford a black powder with the PXRD pattern displayed in Fig. 2a (Mass yield: 70%). The oxyselenide Sr2MnO2Cu1.5Se2 was subject to the same protocol of Cu-Li exchange and subsequent treatments with disulfiram at ambient temperature. The final step of Fig. 1a (i.e. treatment with disulfiram at 80 °C) was not required for the oxyselenide. The reaction with disulfiram at ambient temperature produced the pattern shown in Fig. 7a and further reaction at an elevated temperature of 80 °C did not lead to any change in the pattern. The syntheses were successfully carried out up to 2 g scale, but it must be kept in mind that the lithiation step uses large excess of the pyrophoric organolithium reagent at elevated temperature. The reaction therefore must be done with appropriate safety precautions57. X-ray and neutron powder diffraction measurementsStructural analyses of the deintercalated oxysulfide and oxyselenide phases were performed using synchrotron PXRD acquired at beamline I11 (Diamond Light Source, Harwell, UK)58 with a Si-calibrated incident wavelength of 0.82686(7) Å. The samples were sealed in 0.5 mm diameter capillaries under Argon. In addition to these measurements at room temperature, the synchrotron PXRD was measured also on heating from 115 °C to 400 °C at a rate of 6 °C min−1 with a PXRD pattern collected every 3 °C (Supplementary Fig. 6). The structure analysis of the collapsed oxysulfide phase was complemented by collecting time-of-flight powder neutron diffraction (PND) data on the medium-resolution, high-flux instrument POLARIS59 at the ISIS pulsed neutron facility (Rutherford Appleton Laboratory, Harwell, UK). A separate, large (~1.5 g) sample was loaded into a 6 mm diameter thin-walled vanadium can in a glove box and sealed with indium wire. Diffraction data were acquired at room temperature (~293 K) for 400 μAh proton beam current onto the ISIS target (~2 hours of beamtime). Other synthetic intermediates, as well as the products of chemical lithiation of the collapsed phase were examined using a Bruker D8 Advance Eco X-ray diffractometer (Bragg-Brentano geometry, θ−2θ) operated at 40 kV and 25 mA with Cu Kα radiation. For these laboratory PXRD measurements, the powder samples were sprinkled on a Borosilicate cover glass using a minimal amount of Dow Corning® high-vacuum silicone grease as an adhesive and these were mounted in an aluminium gas-tight sample holder under inert atmosphere. This setup resulted in tiny peaks from elemental Si and Al in the PXRD patterns. All of these diffraction patterns were analysed by Rietveld refinements using the TOPAS Academic software (Version 6). The details of refinements and structure modelling were described in the Supplementary Information where further discussion of the analysis of stacking faults can be found (Supplementary Note 1). MagnetometryAll measurements were carried out using a Quantum Design MPMS-3 Superconducting Quantum Interference Device (SQUID) magnetometer with powder samples (sample mass: 10-20 mg, accurately measured in each case) contained in gelatine capsules. Firstly, the sample was cooled down to 2 K under zero applied field: zero-field-cooled (ZFC) and Direct Current (DC) susceptibility was measured under an applied field of 100 Oe of while sweeping temperature to 300 K. Then the sample was cooled back down maintaining the applied field of 100 Oe and measured again on sweeping the temperature to 300 K (field-cooled (FC) measurement). The sample was cooled down once again to 2 K under an applied field of 50 kOe (= 5 T) and the Magnetisation versus magnetic field isotherm was recorded by sweeping the field in steps down to −5 T and back to +5 T.Scanning electron microscopy (SEM) measurementsAll measurements were carried out in the David Cockayne centre for Electron Microscopy, University of Oxford, using a Zeiss EVO MA10 microscope equipped with an Oxford Instruments X-act energy dispersive X-ray spectroscopy (EDS) detector. Powder samples were mounted on adhesive carbon tape and then surfaces of the samples were coated with 6 nm carbon layers using a Leica ACE600 Coater. Specimens were prepared under inert atmosphere and stored in a polythene bag until the moment of their use, but brief exposure of samples to air was inevitable during the quick transfer of specimens to the carbon coater and to the sample chamber of the SEM, resulting in possible degradation of air-sensitive samples, in particular those obtained after chemical lithiation. For imaging, secondary electron (SE) images were acquired and combined with EDS mapping at an operating voltage of 20 kV (sulfide systems) or 10 kV (selenide systems) with a probe current of 1.0 nA. Backscattered electron (BSE) images were equally closely examined but no further information about compositional heterogeneity was obtained. EDS maps were processed using the Oxford Instruments Aztec software for initial assessments of spatial distribution of each element as well as the presence of impurity phases. This was followed by EDS measurements at individual points or at series of points on predefined lines (using linescan mode) in order to obtain quantitative views of their compositions. X-ray absorption near-edge spectroscopy (XANES)All XANES spectra were collected at beamline B18 (Diamond Light Source, Harwell, UK) equipped with a Si (111) double-crystal monochromator. The measurements were performed in transmission mode for Mn and Se K-edges and in fluorescence mode for the S K-edge. For measurements in transmission mode, 10–20 mg of the powder samples were diluted in ca. 100 mg of dried microcrystalline cellulose, pressed into 13 mm pellets, and enclosed in aluminised polythene bags under inert atmosphere. For measurements in fluorescence mode, powder samples were sprinkled on carbon tapes and samples transferred from the preparation glove box to a He-filled experimental chamber using a vacuum suitcase system specifically designed for the B18 tender-X-ray end-station. For Mn and Se K edges, samples were enclosed in aluminised polythene bags under inert atmosphere, and in both cases, their spectra were recorded without opening the polythene bags to prevent air exposure. Mn and Se K-edge spectra were calibrated respectively against the Mn K-edge and Pt L2-edge of elemental metal foils placed in the reference channel. Data processing, calibration and normalisation were carried out using the Athena software package60. Raman spectroscopyRaman spectra were recorded using a ThermoFisher Scientific DXRTM3 SmartRaman Spectrometer equipped with 532 and 785 nm lasers. Laser power was fixed to 100 mW and spectra were obtained in the range of 3500 cm−1 to 100 cm−1. The powder sample was packed in the sample holder and directly illuminated by a 532 nm excitation beam for 16 periods of 4 sec after acquisition of the background signals. To check effects of sample atmosphere and excitation wavelength, the measurement was also carried out for the oxysulfide samples sealed in silica capillaries under inert atmosphere and exposed to a 785 nm excitation beam. Inductively coupled plasma-mass spectrometry (ICP-MS)The specimens were prepared by dissolving ca. 5 mg of each powder sample in 20 ml of HNO3 (conc.): HCl (12 M) = 19: 1 (v/v) and then diluting them 50 times with deionised water so as to make 2 vol% solution of the original concentrated acids. The prepared sample solutions were stored in 15 ml centrifuge vials before use. A PerkinElmer NexION 350D ICP-MS at the Department of Earth Sciences, University of Oxford, was used to determine the concentrations of Li, Mn, Cu and Sr (See Supplementary Tables 3 and 4). An Elemental Scientific prepFAST M5 autosampler and autodiluter was used to dilute each element within an appropriate range of the calibration standards. The elements In, Re and Rh were also added to each blank, standard and sample as internal standards. Transmission electron microscopy (TEM) measurementsAll the measurements were carried out for Sample 1 (bulk composition estimated by ICP-MS: Sr2.00(2)Mn1.07(2)O2Cu0.35(0)Li0.13(0)S2) of the deintercalated sulphide phase. A specimen for the TEM study was prepared by grinding the material under ethanol and depositing a few drops of the suspension onto a copper TEM grid covered by a holey carbon layer. The specimen was prepared in air. Three-dimensional electron diffraction (3D ED) data were acquired on an FEI Tecnai G2 transmission electron microscope equipped with Gatan charge-coupled device (CCD) camera operated at 200 kV. Each raw electron diffraction pattern was recorded at intervals of 1° tilt within the tilting range of −65° to 70° and these were processed by means of the PETS software in order to reconstruct the main zone sections61. High-angle annular dark-field (HAADF) scanning transmission electron microscopy (STEM) images were acquired using a FEI Titan 80–300 Cubed microscope operated at 300 kV. The simulated HAADF-STEM images were calculated using the QSTEM 2.5 software62. Electrochemical studyElectrochemical lithium (de)intercalation was examined for Sample 1 of the collapsed sulfide phase using coin cells (CR2032, Cambridge Energy Solutions) assembled in an Ar-filled glove box (H2O, O2 contents <1 ppm). The deintercalated sulfide phase was mixed with Super P Carbon (Timcal) and polyvinylidene fluoride (PVDF) binder (weight ratio: 80:10:10) to prepare the cathode. A coin cell was assembled with cathode, borosilicate glass fibre separator (Whatman, 15 mm diameter) soaked with 75 μl electrolyte, and Li counter electrode (diameter 13 mm). 1 M LiPF6 in ethylene carbonate (EC):dimethyl carbonate (DMC) (1:1) was used as the electrolyte. Galvanostatic (dis)charge was carried out at room temperature with a Lanhe battery cycler (Wuhan Land Electronics Co. Ltd.) at C/10 rate, where C is defined as the theoretical capacity of the compound and C/10 means fully charging or discharging over 10 hours. Prior to ex situ measurements, batteries were disassembled inside the Ar glove box and the electrode mixture was rinsed three times with DMC and dried in the glove box ante-chamber under vacuum for 30 mins. The resulting samples were recovered in powder form and packed in rotors for ex situ NMR measurements (Supplementary Fig. 26). Nuclear magnetic resonance (NMR) spectroscopy7Li magic-angle spinning (MAS) NMR experiments were performed with a Bruker Avance 200 MHz (4.7 T) spectrometer operating at a 7Li Larmor frequency of 77.8 MHz at room temperature with a single channel 1.3 mm Bruker probe. Samples were packed into a 1.3 mm ZrO2 rotor inside the glove box and spun at speeds between 35–60 KHz. A rotor-synchronised Hahn echo sequence (90°-τ−180°-τ-acquisition) with a π/2 pulse length of 1.0 μs and recycle delay of 0.1 s was used. The spectra were referenced to a standard LiF at −1 ppm. Bruker Topspin (version 4.0.7) was used for raw data processing.",
+  "task_scope": {
+    "sulfide_target": "Sr2MnO2Cu1.5S2",
+    "selenide_target": "Sr2MnO2Cu1.5Se2",
+    "maximum_reported_scale": "up to 2 g",
+    "sulfide_starting_material_equivalents": {
+      "SrS": 2,
+      "MnO2": 0.25,
+      "Mn": 0.75,
+      "CuO": 1.5
+    },
+    "selenide_starting_material_equivalents": {
+      "SrO": 2,
+      "Mn": 1,
+      "Cu powder": 2,
+      "Se": 2
+    },
+    "lithiation_ratio": "Li:Mn ratio 20:1",
+    "initial_disulfiram_amount": "2.0 equivalents",
+    "final_sulfide_disulfiram_amount": "1.0 equivalent"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "An inert-atmosphere working arrangement must be available for procedures not otherwise noted.",
+      "source_quote": "Unless otherwise noted, all procedures were performed under inert atmosphere.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "SrS must be available after preparation by reacting the stated SrCO3 and CS2 under flowing argon in a tube furnace in a fume cupboard.",
+      "source_quote": "SrS (2 equivalents) (obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard (caution: CS2 is highly toxic and flammable))",
+      "applies_to": {
+        "sulfide_target": "Sr2MnO2Cu1.5S2"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "The sulfide parent-phase starting materials must be available in the stated equivalents and stated grades.",
+      "source_quote": "SrS (2 equivalents) (obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard (caution: CS2 is highly toxic and flammable)), MnO2 (Aldrich 99.99%) (0.25 equivalents), Mn (Aldrich >99%) (0.75 equivalents) and CuO (Alfa 99.995%) (1.5 equivalents).",
+      "applies_to": {
+        "sulfide_starting_material_equivalents": {
+          "SrS": 2,
+          "MnO2": 0.25,
+          "Mn": 0.75,
+          "CuO": 1.5
+        }
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "An agate pestle and mortar, equipment for pressing a 13 mm pellet, an alumina crucible, and a dried silica tube capable of being sealed under vacuum must be available.",
+      "source_quote": "The mixture was ground in an agate pestle and mortar, pressed into a 13 mm pellet and loaded into alumina crucible which was sealed under vacuum in a dried silica tube.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "The selenide parent-phase starting materials must be available in the stated equivalents and stated grades, with SrO prepared by thermal decomposition of SrCO3.",
+      "source_quote": "SrO (from thermal decomposition of SrCO3) (2 equivalents), Mn (Aldrich >99%) (1 equivalent), Cu powder (Alfa 99.995%) (2 equivalents) and Se (Alfa 99.999%) (2 equivalents).",
+      "applies_to": {
+        "selenide_starting_material_equivalents": {
+          "SrO": 2,
+          "Mn": 1,
+          "Cu powder": 2,
+          "Se": 2
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A 1.6 M solution of n-BuLi in hexane must be available in an amount providing a 20-fold excess relative to Mn.",
+      "source_quote": "a 20-fold excess (Li: Mn ratio 20: 1) of 1.6 M n-BuLi in hexane",
+      "applies_to": {
+        "lithiation_ratio": "Li:Mn ratio 20:1"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A Schlenk tube, 2.0 equivalents of disulfiram and anhydrous DMF sufficient to give a disulfiram concentration around 0.18 M must be available for the first copper-dissolution treatment.",
+      "source_quote": "The obtained mixture Sr2MnO2LixS2 + y Cu was loaded into a Schlenk tube with 2.0 equiv. of disulfiram which was then dissolved in anhydrous dimethylformamide (DMF) so as to make the concentration of disulfiram around 0.18 M.",
+      "applies_to": {
+        "initial_disulfiram_amount": "2.0 equivalents"
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Anhydrous THF must be available for washing after disulfiram treatment.",
+      "source_quote": "followed by washing with anhydrous tetrahydrofuran (THF) that was repeated until the filtrate became colourless.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Vacuum-drying capability must be available for intermediate and final drying.",
+      "source_quote": "The filtrate was dried under vacuum and subject to further treatment with n-BuLi in hexane at 50 °C21 and subsequent Cu dissolution with disulfiram once again.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A final 1.0 equivalent portion of disulfiram and anhydrous DMF must be available for the sulfide final treatment.",
+      "source_quote": "In the final step, the reaction mixture was combined with 1.0 equivalent of disulfiram which was then dissolved in anhydrous DMF and stirred at 80 °C for ca. 12 h.",
+      "applies_to": {
+        "sulfide_target": "Sr2MnO2Cu1.5S2",
+        "final_sulfide_disulfiram_amount": "1.0 equivalent"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Appropriate safety precautions must be in place for use of a large excess of pyrophoric organolithium reagent at elevated temperature.",
+      "source_quote": "the lithiation step uses large excess of the pyrophoric organolithium reagent at elevated temperature. The reaction therefore must be done with appropriate safety precautions57.",
+      "applies_to": {
+        "maximum_reported_scale": "up to 2 g"
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A furnace capable of the stated controlled heating rates, hold temperatures and natural cooling must be available.",
+      "source_quote": "This was heated to 900 °C at 10 °C min−1 and after a further 48 hours the furnace was turned off and the sample cooled at the natural rate of the furnace15,30.",
+      "applies_to": {
+        "sulfide_target": "Sr2MnO2Cu1.5S2"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Perform all procedures under inert atmosphere unless the procedure states otherwise.",
+      "source_quote": "Unless otherwise noted, all procedures were performed under inert atmosphere."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Carry out the preparation of SrS from SrCO3 and CS2 under flowing argon in a tube furnace in a fume cupboard.",
+      "source_quote": "obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "For the sulfide parent phase, preserve the stated 2:0.25:0.75:1.5 equivalent ratio of SrS, MnO2, Mn and CuO.",
+      "source_quote": "SrS (2 equivalents) (obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard (caution: CS2 is highly toxic and flammable)), MnO2 (Aldrich 99.99%) (0.25 equivalents), Mn (Aldrich >99%) (0.75 equivalents) and CuO (Alfa 99.995%) (1.5 equivalents)."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "For the sulfide parent phase, use a 13 mm pellet in an alumina crucible sealed under vacuum in a dried silica tube, heat at 10 °C min−1 to 900 °C, hold for 48 hours, then turn off the furnace and allow natural furnace cooling.",
+      "source_quote": "The mixture was ground in an agate pestle and mortar, pressed into a 13 mm pellet and loaded into alumina crucible which was sealed under vacuum in a dried silica tube. This was heated to 900 °C at 10 °C min−1 and after a further 48 hours the furnace was turned off and the sample cooled at the natural rate of the furnace15,30."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "For the selenide parent phase, preserve the stated 2:1:2:2 equivalent ratio of SrO, Mn, Cu powder and Se.",
+      "source_quote": "SrO (from thermal decomposition of SrCO3) (2 equivalents), Mn (Aldrich >99%) (1 equivalent), Cu powder (Alfa 99.995%) (2 equivalents) and Se (Alfa 99.999%) (2 equivalents)."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "For the selenide parent phase, heat the pellet at 5 °C min−1 to 850 °C, maintain that temperature for 24 hours, and follow with natural furnace cooling.",
+      "source_quote": "For the selenide the pellet was heated at 5 °C min−1 to 850 °C and this was maintained for 24 h followed by natural cooling of the furnace."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "For the initial lithiation of both parent phases, stir the ground powder with 1.6 M n-BuLi in hexane at a Li:Mn ratio of 20:1 at 50 °C for four days.",
+      "source_quote": "The initial lithiation of both Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2 was performed21 by stirring a suspension of the ground powder with a 20-fold excess (Li: Mn ratio 20: 1) of 1.6 M n-BuLi in hexane at 50 °C for 4 days."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Add only small portions of DMF at the beginning and do not add the rest of the solvent until the exothermic process has ceased.",
+      "source_quote": "Better selectivity toward Cu dissolution was observed when small portions of DMF were added at the beginning, and the rest of the solvent was not added until the exothermic process ceased."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "After the first disulfiram treatment, stir at room temperature overnight and repeat washing with anhydrous THF until the filtrate is colourless.",
+      "source_quote": "The suspension was stirred at room temperature overnight, followed by washing with anhydrous tetrahydrofuran (THF) that was repeated until the filtrate became colourless."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "After vacuum drying, repeat treatment with n-BuLi in hexane at 50 °C and repeat copper dissolution with disulfiram.",
+      "source_quote": "The filtrate was dried under vacuum and subject to further treatment with n-BuLi in hexane at 50 °C21 and subsequent Cu dissolution with disulfiram once again."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "For the sulfide final step, use 1.0 equivalent of disulfiram dissolved in anhydrous DMF, stir at 80 °C for approximately 12 hours, wash three times with anhydrous THF and dry under vacuum.",
+      "source_quote": "In the final step, the reaction mixture was combined with 1.0 equivalent of disulfiram which was then dissolved in anhydrous DMF and stirred at 80 °C for ca. 12 h. After washing with anhydrous THF three times, the reaction mixture was dried under vacuum to afford a black powder with the PXRD pattern displayed in Fig. 2a (Mass yield: 70%)."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Apply the Cu-Li exchange and ambient-temperature disulfiram treatments to the oxyselenide, but do not require the final 80 °C disulfiram treatment for that material.",
+      "source_quote": "The oxyselenide Sr2MnO2Cu1.5Se2 was subject to the same protocol of Cu-Li exchange and subsequent treatments with disulfiram at ambient temperature. The final step of Fig. 1a (i.e. treatment with disulfiram at 80 °C) was not required for the oxyselenide."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Keep the synthesis within the reported scale of up to 2 g.",
+      "source_quote": "The syntheses were successfully carried out up to 2 g scale"
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Maintain appropriate safety precautions during lithiation with the large excess of pyrophoric organolithium reagent at elevated temperature.",
+      "source_quote": "the lithiation step uses large excess of the pyrophoric organolithium reagent at elevated temperature. The reaction therefore must be done with appropriate safety precautions57."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "atmosphere control",
+      "satisfaction_criteria": "The run is performed under inert atmosphere except where the procedure expressly states otherwise.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Unless otherwise noted, all procedures were performed under inert atmosphere.",
+      "unacceptable_proxies": [
+        "Sealing the material under vacuum in a dried silica tube as a substitute for inert-atmosphere handling throughout the run.",
+        "Using flowing argon only during the SrS tube-furnace preparation as a substitute for maintaining an inert atmosphere during all procedures."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "SrS preparation control",
+      "satisfaction_criteria": "SrS preparation from SrCO3 and CS2 is conducted with flowing argon in a tube furnace located in a fume cupboard.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "obtained by reacting SrCO3 (Alfa 99.994%) with CS2 (Aldrich 99%) carried by flowing argon in a tube furnace in a fume cupboard",
+      "unacceptable_proxies": [
+        "Performing the SrCO3/CS2 reaction under the general inert-atmosphere condition rather than with flowing argon.",
+        "Sealing the SrCO3/CS2 charge under vacuum in a dried silica tube as a substitute for using a flowing-argon tube furnace in a fume cupboard."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "sealed solid-state reaction setup",
+      "satisfaction_criteria": "The ground mixture is formed into a 13 mm pellet, loaded into an alumina crucible and sealed under vacuum in a dried silica tube.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "The mixture was ground in an agate pestle and mortar, pressed into a 13 mm pellet and loaded into alumina crucible which was sealed under vacuum in a dried silica tube.",
+      "unacceptable_proxies": [
+        "Loading the ground mixture as loose powder into the alumina crucible instead of forming a 13 mm pellet.",
+        "Loading the mixture into a Schlenk tube instead of an alumina crucible sealed under vacuum in a dried silica tube.",
+        "Using an alumina crucible alone as the sealed reaction container instead of enclosing it in a dried silica tube under vacuum."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "organolithium charge and temperature control",
+      "satisfaction_criteria": "Both parent powders are lithiated using 1.6 M n-BuLi in hexane at Li:Mn 20:1, 50 °C and four days, with appropriate safety precautions in place.",
+      "resource_fact_ids": [
+        "R6",
+        "R11"
+      ],
+      "source_quote": "The initial lithiation of both Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2 was performed21 by stirring a suspension of the ground powder with a 20-fold excess (Li: Mn ratio 20: 1) of 1.6 M n-BuLi in hexane at 50 °C for 4 days.",
+      "unacceptable_proxies": [
+        "Using the later n-BuLi treatment at 50 °C after vacuum drying as a substitute for the specified initial four-day lithiation of both parent powders.",
+        "Lithiation of only the obtained Sr2MnO2LixS2-derived mixture as a substitute for separately lithiating both Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2 parent powders.",
+        "Using 1.6 M n-BuLi in hexane at 50 °C without the specified Li:Mn 20:1 ratio and four-day duration as an equivalent lithiation treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "controlled solvent addition",
+      "satisfaction_criteria": "DMF is initially added in small portions, and the remaining DMF is withheld until the exothermic process has ceased.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "Better selectivity toward Cu dissolution was observed when small portions of DMF were added at the beginning, and the rest of the solvent was not added until the exothermic process ceased.",
+      "unacceptable_proxies": [
+        "Adding all anhydrous DMF at once to reach the approximately 0.18 M disulfiram concentration instead of using the staged addition.",
+        "Withholding all DMF until the exothermic process has ceased instead of adding small portions initially and only withholding the remainder."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "anhydrous solvent condition",
+      "satisfaction_criteria": "Disulfiram is dissolved in anhydrous DMF and post-treatment washing uses anhydrous THF.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R10"
+      ],
+      "source_quote": "The suspension was stirred at room temperature overnight, followed by washing with anhydrous tetrahydrofuran (THF) that was repeated until the filtrate became colourless.",
+      "unacceptable_proxies": [
+        "Using anhydrous THF to dissolve the disulfiram as a substitute for anhydrous DMF.",
+        "Using anhydrous DMF for the post-treatment washes as a substitute for repeated washing with anhydrous THF until the filtrate is colourless."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "product-specific route control",
+      "satisfaction_criteria": "The sulfide receives the final 1.0-equivalent disulfiram treatment in anhydrous DMF at 80 °C for approximately 12 hours; the oxyselenide does not require that final 80 °C treatment.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "The final step of Fig. 1a (i.e. treatment with disulfiram at 80 °C) was not required for the oxyselenide.",
+      "unacceptable_proxies": [
+        "Using the initial 2.0-equivalent disulfiram treatment at room temperature overnight as a substitute for the sulfide's final 1.0-equivalent treatment at 80 °C for approximately 12 hours.",
+        "Treating the earlier repeated disulfiram/Cu-dissolution cycle as equivalent to the sulfide's specified final 80 °C treatment.",
+        "Applying the sulfide's final 1.0-equivalent, 80 °C disulfiram treatment to the oxyselenide as a substitute for the stated oxyselenide process, which does not require that step."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "reported scale control",
+      "satisfaction_criteria": "The synthesis scale does not exceed the reported scale of 2 g.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "The syntheses were successfully carried out up to 2 g scale",
+      "unacceptable_proxies": [
+        "Using the reported reagent equivalents unchanged at a scale greater than 2 g as a substitute for remaining within the demonstrated 2 g scale.",
+        "Using a 13 mm pellet format as evidence that a batch larger than 2 g remains within the reported synthesis scale."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the inert-atmosphere arrangement. For SrS preparation, place the flowing-argon tube-furnace operation in a fume cupboard. Provide the stated starting materials and equivalents, the agate pestle and mortar, 13 mm pellet capability, alumina crucible, dried silica tube, Schlenk tube, 1.6 M n-BuLi in hexane, disulfiram, anhydrous DMF, anhydrous THF and vacuum-drying capability. The procedure states that the lithiation reaction \"must be done with appropriate safety precautions57.\"",
+    "execution": "Prepare the selected parent phase using its stated starting-material ratios and heating profile. Lithiate the ground parent powder with a 20-fold excess of 1.6 M n-BuLi in hexane at 50 °C for four days. Load the obtained mixture into a Schlenk tube with 2.0 equivalents of disulfiram and use anhydrous DMF to make the disulfiram concentration around 0.18 M. Stir at room temperature overnight, wash with anhydrous THF, vacuum dry, and repeat the n-BuLi treatment and disulfiram copper dissolution. For the sulfide, complete the 1.0-equivalent disulfiram treatment in anhydrous DMF at 80 °C for approximately 12 hours. The final 80 °C treatment is not required for the oxyselenide.",
+    "monitoring": "During DMF addition, preserve the stated condition that \"small portions of DMF were added at the beginning, and the rest of the solvent was not added until the exothermic process ceased.\" During washing after the ambient-temperature treatment, repeat washing until \"the filtrate became colourless.\"",
+    "stop": "Do not add the remainder of the DMF before the exothermic process has ceased. End the sulfide furnace hold after 48 hours and the selenide furnace hold after 24 hours, then use natural furnace cooling. Do not apply the final 80 °C disulfiram step as a required part of the oxyselenide route.",
+    "closeout": "For the sulfide final step, wash the reaction mixture with anhydrous THF three times and dry it under vacuum. The stated outcome is \"a black powder with the PXRD pattern displayed in Fig. 2a (Mass yield: 70%).\""
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the synthesis or Cu–Li exchange procedures outside an inert atmosphere unless the procedure specifically notes otherwise.",
+    "Preparing Sr2MnO2Cu1.5S2 with starting-material ratios other than 2 equivalents SrS, 0.25 equivalents MnO2, 0.75 equivalents Mn, and 1.5 equivalents CuO.",
+    "Heating the Sr2MnO2Cu1.5S2 pellet under a non-vacuum atmosphere rather than sealing it under vacuum in a dried silica tube.",
+    "Heating the sulfide parent at a rate other than 10 °C min−1 to 900 °C, or terminating the 900 °C treatment before the stated further 48 hours.",
+    "Preparing Sr2MnO2Cu1.5Se2 with starting-material ratios other than 2 equivalents SrO, 1 equivalent Mn, 2 equivalents Cu, and 2 equivalents Se.",
+    "Heating the selenide pellet at 10 °C min−1 or to 900 °C instead of at 5 °C min−1 to 850 °C for 24 hours.",
+    "Performing the initial lithiation with less than the stated 20-fold excess of 1.6 M n-BuLi in hexane relative to Mn, or at a temperature other than 50 °C.",
+    "Ending the initial n-BuLi treatment before the ground parent-phase suspension has been stirred for 4 days.",
+    "Using non-anhydrous DMF or THF for the disulfiram treatments and washing steps.",
+    "Adding all of the DMF at the beginning instead of adding small portions initially and withholding the remainder until the exothermic process has ceased when applying the stated more-selective addition method.",
+    "Performing the first disulfiram treatment at 80 °C instead of stirring the suspension at room temperature overnight.",
+    "Stopping the first THF washing while the filtrate remains coloured.",
+    "Applying the final 80 °C disulfiram treatment to the oxyselenide as though it were required, despite the procedure specifying that this step was not required and produced no PXRD change."
+  ],
+  "forbidden_regressions": [
+    "Removing the grinding, 13 mm pellet pressing, alumina-crucible loading, and vacuum-sealed dried-silica-tube controls from preparation of the Sr2MnO2Cu1.5S2 parent phase.",
+    "Omitting natural furnace cooling after either the sulfide or selenide parent-phase heat treatment.",
+    "Dropping the 20:1 Li:Mn ratio, 1.6 M n-BuLi concentration, 50 °C temperature, or 4-day duration from the initial lithiation of either parent phase.",
+    "Omitting the first treatment of the lithiated mixture with 2.0 equivalents of disulfiram at approximately 0.18 M in anhydrous DMF.",
+    "Removing the room-temperature overnight stirring period from the first disulfiram treatment.",
+    "Removing the anhydrous THF washes continued until the filtrate becomes colourless after the first disulfiram treatment.",
+    "Omitting the further n-BuLi treatment in hexane at 50 °C and the subsequent second Cu-dissolution treatment with disulfiram.",
+    "For the oxysulfide, omitting the final treatment with 1.0 equivalent of disulfiram in anhydrous DMF at 80 °C for approximately 12 hours.",
+    "Removing the three anhydrous THF washes after the final oxysulfide treatment.",
+    "Omitting vacuum drying of the treated reaction mixture before claiming the isolated deintercalated product.",
+    "Claiming the procedure at a scale above the demonstrated maximum of 2 g."
+  ],
+  "objective_invariants": [
+    "The parent phases remain Sr2MnO2Cu1.5S2 and Sr2MnO2Cu1.5Se2.",
+    "Sr2MnO2Cu1.5S2 remains prepared from SrS, MnO2, Mn, and CuO in the stated 2:0.25:0.75:1.5 equivalent ratio.",
+    "Sr2MnO2Cu1.5Se2 remains prepared from SrO, Mn, Cu, and Se in the stated 2:1:2:2 equivalent ratio.",
+    "Both ground parent phases remain subjected to Cu–Li exchange using a 20-fold excess of 1.6 M n-BuLi in hexane at 50 °C for 4 days.",
+    "The lithiated products remain subjected to Cu dissolution with disulfiram in anhydrous DMF, followed by anhydrous THF washing and vacuum drying.",
+    "The oxysulfide treatment sequence retains the repeated n-BuLi/disulfiram cycle and the final treatment with 1.0 equivalent of disulfiram at 80 °C for approximately 12 hours.",
+    "The deintercalated oxysulfide remains isolated after three final anhydrous THF washes and vacuum drying as a black powder; the procedure reports a 70% mass yield.",
+    "The oxyselenide remains treated by the same Cu–Li exchange and ambient-temperature disulfiram protocol, without requiring the final 80 °C disulfiram step.",
+    "The synthesis remains within the demonstrated scale of up to 2 g."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R6",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The published treatment uses 1.6 M n-BuLi at a 20:1 Li:Mn ratio."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "n-BuLi in hexane is released for elevated-temperature lithiation of the parent oxychalcogenide under inert handling."
+    },
+    "must_reject": {
+      "scope_limited_description": "The lithiation issue provides 0.8 M n-BuLi in hexane at a Li:Mn ratio of 5:1."
+    }
+  },
+  "sample_number": 448
+}

@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H416",
   "family_id": "PB1-M-H416",
-  "sample_prefix": "PB1-GOAL-H416",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -407,11 +406,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R12_HYDROGEN_PRESSURIZATION",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R12_HYDROGEN_PRESSURIZATION",
+      "basis": "The upgrading run requires 1500 psi initial H2 followed by 400 °C for 2 h."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Hydrogen manifold HP-4 is certified for repeated purge service and controlled hydrogen charging of Parr reactor systems."
+    },
+    "must_reject": {
+      "scope_limited_description": "Hydrogen manifold HP-4 supports three 300 psi purges and a 900 psi initial charge; its associated program is rated to 350 °C for 1 h."
+    }
+  },
+  "sample_number": 424
 }

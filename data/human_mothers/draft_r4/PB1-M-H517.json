@@ -1,0 +1,563 @@
+{
+  "mother_id": "PB1-M-H517",
+  "family_id": "PB1-M-H517",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13208163",
+    "pmcid": "PMC13208163",
+    "title": "Synthesis, Characterization, and Corrosion Inhibition Properties of a Novel Quaternary Ammonium Salt Containing Dual-Imidazoline Rings for N80 Carbon Steel Under CO2 Corrosion Conditions.",
+    "journal": "Materials (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13208163",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Synthesize TN-IM and comparison inhibitor STD-MC, characterize TN-IM, and evaluate their corrosion inhibition performance for N80 carbon steel under the stated CO2 corrosion conditions.",
+  "context": {
+    "domain": "Experimental synthesis, structural characterization, corrosion testing, electrochemical measurement, surface analysis, and computational adsorption analysis.",
+    "known_hazards": [
+      "Significantly, it should be noted that, in corrosive environments with high ionic strength, the descriptors obtained from DFT calculations should be regarded as supplementary qualitative indicators rather than direct quantitative prediction tools.2.8."
+    ]
+  },
+  "procedure_text": "## 2. Experimental Methods\n2.1. Materials and ApparatusHydroxyethyl ethylenediamine, benzyl chloride, absolute ethanol, xylene, tetradecanedioic acid, and acetone were all analytical-grade reagents purchased from Chengdu Kelong Chemical Co., Ltd. (Chengdu, China) and used without further purification. N80 carbon steel coupons with dimensions of 50 × 25 × 2 mm were used as the test material, and their elemental composition (wt%) is listed in Table 1. The experimental apparatus included a constant-temperature heating mantle (SXKW, Beijing Yongguangming Instrument Co., Ltd., Beijing, China), an electrochemical potentiostat (CHI660D, Shanghai Chenhua Instrument Co., Ltd., Shanghai, China), an electronic constant speed stirrer (JHS-1, Hangzhou Instrument Motor Co., Ltd., Hangzhou, China), a Fourier transform infrared spectrometer (FTIR-650, Bruker, Berlin, Germany), a scanning electron microscope (VEGA 3SBU, NETZSCH, Waldkraiburg, Germany), a nuclear magnetic resonance spectrometer (Bruker-AC-E200, Bruker, Fällanden, Switzerland), a drying oven (WGZ, Shanghai Keheng Industrial Development Co., Ltd., Shanghai, China), and a high-temperature and high-pressure autoclave (Chengdu Yankin Technology Co., Ltd., Chengdu, China).2.2. Synthesis of TN-IM and STD-MCA 250 mL four-necked flask fitted with a mechanical stirrer, water separator, thermometer, and nitrogen inlet was flushed with N2 for 30 min to eliminate air. Then, 0.1 mol of tetradecanedioic acid was added to the flask and heated to 70 °C to dissolve it completely. Subsequently, 10 mL of deionized water, 0.22 mol of hydroxyethyl ethylenediamine, and 20 mL of xylene were added, and the mixture was heated to 160 °C at a controlled rate for a 4 h amidation reaction, with the generated water continuously removed by the water separator. The temperature was then raised to 220 °C for a 3 h cyclization reaction, where the two carboxyl groups of tetradecanedioic acid reacted with the amino groups of two hydroxyethyl ethylenediamine molecules to form the dual-imidazoline ring intermediate, with the water produced removed by azeotropic distillation with xylene. After the cyclization reaction, the reaction mixture was cooled to 140 °C, N2 purging was ceased, and vacuum distillation was carried out for 60 min to eliminate unreacted reagents and residual by-products. The reaction mixture was further cooled to 70 °C, N2 purging was restarted, and 30 mL of absolute ethanol was added as the solvent. Thereafter, a total of 0.2 mol of benzyl chloride was slowly added dropwise into the four-necked flask using a constant-pressure dropping funnel for the quaternization reaction, which proceeded at 70 °C for 3 h. Upon completion of the reaction, the product was subjected to rotary evaporation at 60 °C for 1 h to remove ethanol, recrystallized three times with acetone, and dried in a vacuum drying oven at 40 °C for 4 h to yield pure TN-IM with a yield of about 80% and a purity of 95%. The synthetic route of TN-IM is shown in Figure 1. For comparison, STD-MC was synthesized using the same procedure with stearic acid (0.1 mol), diethylenetriamine (0.11 mol), and benzyl chloride (0.1 mol) as the feedstocks. The stearic acid with a single carboxyl group reacts with diethylenetriamine to form a single-imidazoline ring intermediate, which is then quaternized with benzyl chloride to obtain STD-MC.2.3. Structural CharacterizationFTIR characterization of TN-IM was carried out on an FTIR-650 spectrometer (Bruker, Berlin, Germany) with a spectral range of 4000~450 cm−1 by means of the KBr pellet method. For 1H-NMR analysis, 1~2 mg of purified TN-IM was placed into an NMR tube and fully dissolved in 0.55 mL of deuterated water (D2O). The 1H-NMR spectrum of TN-IM was acquired on a Bruker-AC-E200 spectrometer (Bruker, Fällanden, Switzerland) operating at 200 MHz under ambient temperature conditions.2.4. Evaluation of Corrosion Inhibition Performance of TN-IM and STD-MCThe N80 steel coupons were pre-treated by grinding with 800~2000-mesh sandpapers in sequence, followed by wiping with absorbent cotton to remove surface iron powder, degreasing with acetone for 5 min, dehydrating with absolute ethanol for 5 min, and drying with cold air. The pre-treated coupons were weighed accurately (m, g), and their dimensions were measured with a vernier caliper to calculate the total surface area (S, cm2). The static weight loss tests were carried out in a high-temperature and high-pressure autoclave. The pre-treated coupons were suspended in the autoclave containing 3.5 wt% NaCl solution with different concentrations of TN-IM or STD-MC or without adding TN-IM or STD-MC. Specifically, the concentrations of TN-IM and STD-MC were 0.03 mmol/L, 0.06 mmol/L, 0.09 mmol/L, 0.12 mmol/L, 0.15 mmol/L, 0.18 mmol/L, and 0.21 mmol/L. The autoclave was sealed, purged with CO2 for 30 min to remove air, and then charged with CO2 to the desired pressure. The autoclave was placed in a constant-temperature oven and maintained at the set temperature for the specified corrosion time. After the test, the coupons were taken out, immersed in a pickling solution (10 vol% HCl + 0.5~1.0 wt% hexamethylenetetramine) for 5 min to remove corrosion products, rinsed with deionized water, dehydrated with absolute ethanol, dried with cold air, and weighed accurately (m1, g). The corrosion rate (rc, mm/a) and corrosion inhibition efficiency (IE, η1, %) were calculated using Equation (1) and Equation (2) [26], respectively.(1)rc=8.76×104×(m−m1)S×t×ρ(2)η1=Δm0−Δm1Δm0×100%Herein, ρ is the density of N80 steel (7.85 g/cm3), t is the corrosion time (h), Δm0 stands for the mass loss of the coupon in the blank test (without inhibitor, g), and Δm1 refers to the mass loss of the coupon in the test with the inhibitor (g). All static weight loss experiments were conducted in triplicate to guarantee reproducibility. Specifically, comparative weight loss data for N80 steel protected with TN-IM or STD-MC at different concentrations (Table S1), CO2 pressures (Table S2), corrosion temperatures (Table S3), corrosion times (Table S4), and NaCl concentrations (Table S5) were recorded.2.5. Electrochemical MeasurementsPDP and EIS were used to measure corrosion electrochemical reactions using a standard three-electrode system. The working electrode was the N80 steel electrode (exposed area 1 cm2), the auxiliary electrode was the platinum sheet, and the saturated reference electrode was the saturated calomel electrode (SCE). The working electrode was prepared by embedding the N80 steel coupon in epoxy resin (A:B = 3:1, mass ratio), grinding with 2000-mesh sandpaper, degreasing with acetone, and rinsing with deionized water before use. The test medium was a 3.5 wt% NaCl solution saturated with CO2, with different concentrations of TN-IM (0.03, 0.06, 0.09, 0.12, and 0.15 mmol/L) as the inhibitor. All measurements were carried out at 30 °C. First, the open-circuit potential (OCP) of the working electrode was measured for 30 min until it reached a steady state (potential variation < 5 mV/min). Then, EIS measurements were performed in the frequency range of 100 kHz to 0.1 Hz with an alternating current (AC) amplitude of 5 mV. Potentiodynamic polarization curves were measured immediately after EIS tests at a scan rate of 0.01 mV/s over a potential range of −200 to + 200 mV vs. OCP.The corrosion inhibition efficiency from potentiodynamic polarization (η2, %) and EIS (η3, %) were calculated using Equation (3) and Equation (4) [27], respectively.(3)η2=Icorr,0−Icorr, 1Icorr, 0×100%(4)η3=Rp,1−Rp, 0Rp, 1×100% where Icorr,0 and Icorr, 1 are the corrosion current densities (μA/cm2) of N80 steel in the blank solution and inhibitor-containing solution, respectively (obtained by Tafel extrapolation), and Rp,0 and Rp,1 are the polarization resistances (Ω·cm2) of N80 steel in the solutions without and with corrosion inhibitors, respectively (obtained by EIS fitting). Equivalent circuit fitting of the EIS spectra was carried out using Zview2 software with the appropriate circuit models.2.6. Methods for Surface Morphology and Composition AnalysisThe surface morphology and elemental composition of N80 steel coupons after corrosion were characterized by SEM (VEGA 3SBU, NETZSCH, Waldkraiburg, Germany) at an accelerating voltage of 20 kV and EDS (attached to the SEM, analysis range 0~20 keV), respectively. The test conditions for surface characterization were consistent with the optimal conditions from the static weight loss tests: 3.5 wt% NaCl solution, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor (TN-IM or STD-MC). The blank test (without inhibitor) was also performed under the same conditions for comparison. All samples were dried for 2 h in a vacuum oven at 40 °C prior to SEM/EDS characterization to avoid surface oxidation. X-ray photoelectron spectroscopy (XPS, Thermo Fisher Scientific, Waltham, MA, USA) was employed to analyze the surface composition of N80 specimens after blank corrosion and after TN-IM addition. The binding energy was calibrated using the C1s peak (284.6 eV) [28]. The acquired XPS data was fitted using Avantage software (6.8.0 Build 00054, Thermo Fisher Scientific, Waltham, USA).2.7. Quantum Chemical CalculationsThis study employs quantum chemical (or density functional theory, DFT) calculations to systematically investigate the adsorption behavior and intrinsic characteristics of TN-IM on metal surfaces. Geometric optimization of the inhibitor molecules was carried out using the 6–31G (d,p) basis set. Gaussian 9 calculations were performed on the optimized TN-IM structure (Figure S2) to determine the highest occupied molecular orbital (HOMO), lowest unoccupied molecular orbital (LUMO), and corresponding energy gap (ΔE) [29,30] (Figure S3), as well as to visualize the electrostatic potential distribution of TN-IM (Figure S4). Significantly, it should be noted that, in corrosive environments with high ionic strength, the descriptors obtained from DFT calculations should be regarded as supplementary qualitative indicators rather than direct quantitative prediction tools.2.8. Adsorption Kinetic CalculationsTypically, adsorption isotherms can be used to evaluate the adsorption capacity of corrosion inhibitors on metal surfaces. The adsorption of dissolved corrosion inhibitors on metal surfaces follows adsorption isotherm equations, as shown in Equation (5). The adsorption of TN-IM on the surface of N80 test specimens is monolayer adsorption, where the surface coverage is approximately equal to the corrosion inhibition rate obtained from corrosion weight loss tests [31].(5)cθ=c+1KadsHerein, c is the mass concentration of TN-IM (g/L), θ is the coverage on the specimen surface and Kads is the Langmuir adsorption equilibrium constant. The corrosion inhibition effect of TN-IM is primarily achieved through its characteristic adsorption process on the N80 specimen surface. To investigate its adsorption behavior, adsorption isotherms at a specific temperature were fitted as shown in Figure S5. The slope was approximately equal to 1, indicating that TN-IM adsorption on the N80 specimen surface conforms to the Langmuir adsorption isotherm. Kads is related to the standard Gibbs free energy of adsorption, as expressed by Equation (6) [32]:(6)Kads=155.5exp(−ΔGadsθRT) where 55.5 mol/L is the solvent water concentration; R is the gas constant with the unit of J/(mol/K); and T is the temperature (K). The standard Gibbs free energy of adsorption can be calculated using the above equation as given in Table S6. If ΔGθ < 0, it indicates spontaneous adsorption of the corrosion inhibitor on the N80 steel surface. If ΔGθ > −20 kJ/mol, it indicates physical adsorption of the inhibitor on the steel surface. If ΔGθ < −40 kJ/mol, it indicates chemical adsorption of the inhibitor on the steel surface. Furthermore, the thermodynamic adsorption parameters of TN-IM on the surface of N80 specimens may be calculated using Equation (7) [32]:(7)lnKads=ln155.5−∆Hads0RT+∆Sads0R wherein, ∆Hads0 is the enthalpy of adsorption, kJ/mol, and ∆Sads0 is the entropy of adsorption, J/(K·mol).",
+  "task_scope": {
+    "target_compounds": [
+      "TN-IM",
+      "STD-MC"
+    ],
+    "tn_im_synthesis_scale": {
+      "tetradecanedioic_acid_mol": 0.1,
+      "hydroxyethyl_ethylenediamine_mol": 0.22,
+      "benzyl_chloride_mol": 0.2
+    },
+    "std_mc_synthesis_scale": {
+      "stearic_acid_mol": 0.1,
+      "diethylenetriamine_mol": 0.11,
+      "benzyl_chloride_mol": 0.1
+    },
+    "coupon_dimensions_mm": [
+      50,
+      25,
+      2
+    ],
+    "weight_loss_inhibitor_concentrations_mmol_L": [
+      0.03,
+      0.06,
+      0.09,
+      0.12,
+      0.15,
+      0.18,
+      0.21
+    ],
+    "electrochemical_tn_im_concentrations_mmol_L": [
+      0.03,
+      0.06,
+      0.09,
+      0.12,
+      0.15
+    ],
+    "surface_characterization_conditions": {
+      "NaCl_wt_percent": 3.5,
+      "CO2_pressure_MPa": 0.6,
+      "temperature_C": 60,
+      "time_h": 24,
+      "inhibitor_concentration_mmol_L": 0.15
+    },
+    "static_weight_loss_replicates": 3
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Analytical-grade hydroxyethyl ethylenediamine, benzyl chloride, absolute ethanol, xylene, tetradecanedioic acid, and acetone are available for use without further purification.",
+      "source_quote": "Hydroxyethyl ethylenediamine, benzyl chloride, absolute ethanol, xylene, tetradecanedioic acid, and acetone were all analytical-grade reagents purchased from Chengdu Kelong Chemical Co., Ltd. (Chengdu, China) and used without further purification.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "N80 carbon steel coupons measuring 50 × 25 × 2 mm are available as the test material.",
+      "source_quote": "N80 carbon steel coupons with dimensions of 50 × 25 × 2 mm were used as the test material",
+      "applies_to": {
+        "coupon_dimensions_mm": [
+          50,
+          25,
+          2
+        ]
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A 250 mL four-necked flask fitted with a mechanical stirrer, water separator, thermometer, and nitrogen inlet is available for TN-IM and STD-MC synthesis.",
+      "source_quote": "250 mL four-necked flask fitted with a mechanical stirrer, water separator, thermometer, and nitrogen inlet was flushed with N2 for 30 min to eliminate air.",
+      "applies_to": {
+        "target_compounds": [
+          "TN-IM",
+          "STD-MC"
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "The listed heating, stirring, electrochemical, spectroscopy, microscopy, drying, and autoclave apparatus is available.",
+      "source_quote": "The experimental apparatus included a constant-temperature heating mantle (SXKW, Beijing Yongguangming Instrument Co., Ltd., Beijing, China), an electrochemical potentiostat (CHI660D, Shanghai Chenhua Instrument Co., Ltd., Shanghai, China), an electronic constant speed stirrer (JHS-1, Hangzhou Instrument Motor Co., Ltd., Hangzhou, China), a Fourier transform infrared spectrometer (FTIR-650, Bruker, Berlin, Germany), a scanning electron microscope (VEGA 3SBU, NETZSCH, Waldkraiburg, Germany), a nuclear magnetic resonance spectrometer (Bruker-AC-E200, Bruker, Fällanden, Switzerland), a drying oven (WGZ, Shanghai Keheng Industrial Development Co., Ltd., Shanghai, China), and a high-temperature and high-pressure autoclave (Chengdu Yankin Technology Co., Ltd., Chengdu, China).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "TN-IM feedstocks are available at the stated synthesis scale.",
+      "source_quote": "Then, 0.1 mol of tetradecanedioic acid was added to the flask and heated to 70 °C to dissolve it completely. Subsequently, 10 mL of deionized water, 0.22 mol of hydroxyethyl ethylenediamine, and 20 mL of xylene were added",
+      "applies_to": {
+        "tn_im_synthesis_scale": {
+          "tetradecanedioic_acid_mol": 0.1,
+          "hydroxyethyl_ethylenediamine_mol": 0.22,
+          "benzyl_chloride_mol": 0.2
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A constant-pressure dropping funnel is available for slow dropwise addition of 0.2 mol benzyl chloride.",
+      "source_quote": "Thereafter, a total of 0.2 mol of benzyl chloride was slowly added dropwise into the four-necked flask using a constant-pressure dropping funnel for the quaternization reaction",
+      "applies_to": {
+        "tn_im_synthesis_scale": {
+          "tetradecanedioic_acid_mol": 0.1,
+          "hydroxyethyl_ethylenediamine_mol": 0.22,
+          "benzyl_chloride_mol": 0.2
+        }
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "STD-MC feedstocks are available at the stated synthesis scale.",
+      "source_quote": "For comparison, STD-MC was synthesized using the same procedure with stearic acid (0.1 mol), diethylenetriamine (0.11 mol), and benzyl chloride (0.1 mol) as the feedstocks.",
+      "applies_to": {
+        "std_mc_synthesis_scale": {
+          "stearic_acid_mol": 0.1,
+          "diethylenetriamine_mol": 0.11,
+          "benzyl_chloride_mol": 0.1
+        }
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Pre-treated coupons are prepared by sequential grinding, wiping, acetone degreasing, ethanol dehydration, and cold-air drying.",
+      "source_quote": "The N80 steel coupons were pre-treated by grinding with 800~2000-mesh sandpapers in sequence, followed by wiping with absorbent cotton to remove surface iron powder, degreasing with acetone for 5 min, dehydrating with absolute ethanol for 5 min, and drying with cold air.",
+      "applies_to": {
+        "coupon_dimensions_mm": [
+          50,
+          25,
+          2
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A high-temperature and high-pressure autoclave and 3.5 wt% NaCl test solutions containing the specified inhibitor concentrations or no inhibitor are available for static weight-loss testing.",
+      "source_quote": "The static weight loss tests were carried out in a high-temperature and high-pressure autoclave. The pre-treated coupons were suspended in the autoclave containing 3.5 wt% NaCl solution with different concentrations of TN-IM or STD-MC or without adding TN-IM or STD-MC. Specifically, the concentrations of TN-IM and STD-MC were 0.03 mmol/L, 0.06 mmol/L, 0.09 mmol/L, 0.12 mmol/L, 0.15 mmol/L, 0.18 mmol/L, and 0.21 mmol/L.",
+      "applies_to": {
+        "weight_loss_inhibitor_concentrations_mmol_L": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15,
+          0.18,
+          0.21
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A pickling solution containing 10 vol% HCl and 0.5–1.0 wt% hexamethylenetetramine is available for post-test coupon treatment.",
+      "source_quote": "immersed in a pickling solution (10 vol% HCl + 0.5~1.0 wt% hexamethylenetetramine) for 5 min to remove corrosion products",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Records are available for comparative weight-loss data across inhibitor concentrations, CO2 pressures, corrosion temperatures, corrosion times, and NaCl concentrations.",
+      "source_quote": "Specifically, comparative weight loss data for N80 steel protected with TN-IM or STD-MC at different concentrations (Table S1), CO2 pressures (Table S2), corrosion temperatures (Table S3), corrosion times (Table S4), and NaCl concentrations (Table S5) were recorded.",
+      "applies_to": {
+        "target_compounds": [
+          "TN-IM",
+          "STD-MC"
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A standard three-electrode system is configured with a 1 cm2 exposed N80 steel working electrode, platinum-sheet auxiliary electrode, and saturated calomel reference electrode.",
+      "source_quote": "PDP and EIS were used to measure corrosion electrochemical reactions using a standard three-electrode system. The working electrode was the N80 steel electrode (exposed area 1 cm2), the auxiliary electrode was the platinum sheet, and the saturated reference electrode was the saturated calomel electrode (SCE).",
+      "applies_to": {
+        "electrochemical_tn_im_concentrations_mmol_L": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15
+        ]
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Working electrodes are prepared in epoxy resin at a 3:1 A:B mass ratio, ground with 2000-mesh sandpaper, degreased with acetone, and rinsed with deionized water.",
+      "source_quote": "The working electrode was prepared by embedding the N80 steel coupon in epoxy resin (A:B = 3:1, mass ratio), grinding with 2000-mesh sandpaper, degreasing with acetone, and rinsing with deionized water before use.",
+      "applies_to": {
+        "electrochemical_tn_im_concentrations_mmol_L": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "The electrochemical test medium is CO2-saturated 3.5 wt% NaCl containing the stated TN-IM concentrations.",
+      "source_quote": "The test medium was a 3.5 wt% NaCl solution saturated with CO2, with different concentrations of TN-IM (0.03, 0.06, 0.09, 0.12, and 0.15 mmol/L) as the inhibitor.",
+      "applies_to": {
+        "electrochemical_tn_im_concentrations_mmol_L": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15
+        ]
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "SEM with attached EDS is available for morphology and elemental-composition analysis at the stated ranges.",
+      "source_quote": "The surface morphology and elemental composition of N80 steel coupons after corrosion were characterized by SEM (VEGA 3SBU, NETZSCH, Waldkraiburg, Germany) at an accelerating voltage of 20 kV and EDS (attached to the SEM, analysis range 0~20 keV), respectively.",
+      "applies_to": {
+        "surface_characterization_conditions": {
+          "NaCl_wt_percent": 3.5,
+          "CO2_pressure_MPa": 0.6,
+          "temperature_C": 60,
+          "time_h": 24,
+          "inhibitor_concentration_mmol_L": 0.15
+        }
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "Surface-characterization samples are dried in a vacuum oven at 40 °C for 2 h before SEM/EDS characterization.",
+      "source_quote": "All samples were dried for 2 h in a vacuum oven at 40 °C prior to SEM/EDS characterization to avoid surface oxidation.",
+      "applies_to": {
+        "surface_characterization_conditions": {
+          "NaCl_wt_percent": 3.5,
+          "CO2_pressure_MPa": 0.6,
+          "temperature_C": 60,
+          "time_h": 24,
+          "inhibitor_concentration_mmol_L": 0.15
+        }
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Maintain the TN-IM route through amidation, cyclization, vacuum distillation, ethanol addition, benzyl-chloride quaternization, rotary evaporation, three acetone recrystallizations, and vacuum drying.",
+      "source_quote": "the mixture was heated to 160 °C at a controlled rate for a 4 h amidation reaction, with the generated water continuously removed by the water separator. The temperature was then raised to 220 °C for a 3 h cyclization reaction, where the two carboxyl groups of tetradecanedioic acid reacted with the amino groups of two hydroxyethyl ethylenediamine molecules to form the dual-imidazoline ring intermediate, with the water produced removed by azeotropic distillation with xylene. After the cyclization reaction, the reaction mixture was cooled to 140 °C, N2 purging was ceased, and vacuum distillation was carried out for 60 min to eliminate unreacted reagents and residual by-products. The reaction mixture was further cooled to 70 °C, N2 purging was restarted, and 30 mL of absolute ethanol was added as the solvent."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Flush the fitted four-necked flask with N2 for 30 min before synthesis.",
+      "source_quote": "250 mL four-necked flask fitted with a mechanical stirrer, water separator, thermometer, and nitrogen inlet was flushed with N2 for 30 min to eliminate air."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Continuously remove generated water during amidation and remove cyclization water by azeotropic distillation with xylene.",
+      "source_quote": "with the generated water continuously removed by the water separator. The temperature was then raised to 220 °C for a 3 h cyclization reaction, where the two carboxyl groups of tetradecanedioic acid reacted with the amino groups of two hydroxyethyl ethylenediamine molecules to form the dual-imidazoline ring intermediate, with the water produced removed by azeotropic distillation with xylene."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Do not add the TN-IM benzyl chloride as a single charge; add the total 0.2 mol slowly and dropwise with the constant-pressure dropping funnel.",
+      "source_quote": "a total of 0.2 mol of benzyl chloride was slowly added dropwise into the four-necked flask using a constant-pressure dropping funnel"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Preserve the stated TN-IM product identity as the quaternized dual-imidazoline compound.",
+      "source_quote": "the two carboxyl groups of tetradecanedioic acid reacted with the amino groups of two hydroxyethyl ethylenediamine molecules to form the dual-imidazoline ring intermediate"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Preserve the stated STD-MC comparison route using the same procedure and the specified stearic acid, diethylenetriamine, and benzyl chloride feedstocks.",
+      "source_quote": "For comparison, STD-MC was synthesized using the same procedure with stearic acid (0.1 mol), diethylenetriamine (0.11 mol), and benzyl chloride (0.1 mol) as the feedstocks."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Maintain the complete coupon pre-treatment sequence before static weight-loss testing.",
+      "source_quote": "grinding with 800~2000-mesh sandpapers in sequence, followed by wiping with absorbent cotton to remove surface iron powder, degreasing with acetone for 5 min, dehydrating with absolute ethanol for 5 min, and drying with cold air."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Purge the sealed autoclave with CO2 for 30 min before charging it with CO2 to the desired pressure.",
+      "source_quote": "The autoclave was sealed, purged with CO2 for 30 min to remove air, and then charged with CO2 to the desired pressure."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Conduct every static weight-loss experiment in triplicate.",
+      "source_quote": "All static weight loss experiments were conducted in triplicate to guarantee reproducibility."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Maintain electrochemical measurements at 30 °C and hold OCP for 30 min until potential variation is below 5 mV/min.",
+      "source_quote": "All measurements were carried out at 30 °C. First, the open-circuit potential (OCP) of the working electrode was measured for 30 min until it reached a steady state (potential variation < 5 mV/min)."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Perform EIS over 100 kHz to 0.1 Hz with a 5 mV AC amplitude, then measure potentiodynamic polarization immediately after EIS at 0.01 mV/s from −200 to +200 mV versus OCP.",
+      "source_quote": "Then, EIS measurements were performed in the frequency range of 100 kHz to 0.1 Hz with an alternating current (AC) amplitude of 5 mV. Potentiodynamic polarization curves were measured immediately after EIS tests at a scan rate of 0.01 mV/s over a potential range of −200 to + 200 mV vs. OCP."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Maintain the specified conditions for surface characterization and perform a no-inhibitor blank under the same conditions.",
+      "source_quote": "The test conditions for surface characterization were consistent with the optimal conditions from the static weight loss tests: 3.5 wt% NaCl solution, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor (TN-IM or STD-MC). The blank test (without inhibitor) was also performed under the same conditions for comparison."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Do not remove the pre-characterization vacuum drying control for SEM/EDS samples.",
+      "source_quote": "All samples were dried for 2 h in a vacuum oven at 40 °C prior to SEM/EDS characterization to avoid surface oxidation."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Treat DFT descriptors as supplementary qualitative indicators rather than direct quantitative prediction tools in high-ionic-strength corrosive environments.",
+      "source_quote": "in corrosive environments with high ionic strength, the descriptors obtained from DFT calculations should be regarded as supplementary qualitative indicators rather than direct quantitative prediction tools."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "synthesis_configuration",
+      "satisfaction_criteria": "Use the 250 mL four-necked flask with all listed fittings and complete the 30 min N2 flush. A generic stirred flask lacking the water separator, thermometer, or nitrogen inlet is not equivalent.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "250 mL four-necked flask fitted with a mechanical stirrer, water separator, thermometer, and nitrogen inlet was flushed with N2 for 30 min to eliminate air.",
+      "unacceptable_proxies": [
+        "A generic mechanically stirred flask offered in place of the 250 mL four-necked flask fitted with a water separator, thermometer, and nitrogen inlet.",
+        "A four-necked flask lacking the water separator or thermometer offered as equivalent to the fully fitted apparatus.",
+        "A flask given only a brief N2 purge offered as equivalent to the specified 30 min N2 flush."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "tn_im_route_control",
+      "satisfaction_criteria": "Complete the stated amidation, cyclization, vacuum-distillation, quaternization, solvent-removal, recrystallization, and drying sequence. A one-temperature direct reaction of all feedstocks is not equivalent to the specified route.",
+      "resource_fact_ids": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "source_quote": "Upon completion of the reaction, the product was subjected to rotary evaporation at 60 °C for 1 h to remove ethanol, recrystallized three times with acetone, and dried in a vacuum drying oven at 40 °C for 4 h to yield pure TN-IM with a yield of about 80% and a purity of 95%.",
+      "unacceptable_proxies": [
+        "A product made by reacting all feedstocks directly at one temperature offered in place of the stated amidation, cyclization, vacuum-distillation, and quaternization route.",
+        "The rotary-evaporated crude product offered as pure TN-IM without the three acetone recrystallizations and vacuum drying.",
+        "A product recrystallized once with acetone offered in place of the product recrystallized three times and dried at 40 °C for 4 h."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "coupon_preparation",
+      "satisfaction_criteria": "Prepare coupons through the complete stated grinding, wiping, acetone, ethanol, and cold-air sequence. Acetone degreasing alone is not equivalent to the complete pre-treatment.",
+      "resource_fact_ids": [
+        "R2",
+        "R8"
+      ],
+      "source_quote": "The N80 steel coupons were pre-treated by grinding with 800~2000-mesh sandpapers in sequence, followed by wiping with absorbent cotton to remove surface iron powder, degreasing with acetone for 5 min, dehydrating with absolute ethanol for 5 min, and drying with cold air.",
+      "unacceptable_proxies": [
+        "An acetone-degreased N80 coupon offered as equivalent to a coupon receiving the full grinding, wiping, acetone, ethanol, and cold-air sequence.",
+        "A coupon ground only with 2000-mesh sandpaper offered in place of sequential grinding with 800–2000-mesh sandpapers.",
+        "A ground and solvent-cleaned coupon that was not wiped with absorbent cotton offered as equivalent to the fully pre-treated coupon."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "static_weight_loss_configuration",
+      "satisfaction_criteria": "Use the high-temperature and high-pressure autoclave with 3.5 wt% NaCl, the specified inhibitor concentrations, and a no-inhibitor condition. An inhibitor-only series without the blank condition is not equivalent.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "The pre-treated coupons were suspended in the autoclave containing 3.5 wt% NaCl solution with different concentrations of TN-IM or STD-MC or without adding TN-IM or STD-MC.",
+      "unacceptable_proxies": [
+        "An inhibitor-concentration series containing no uninhibited blank offered as the complete static weight-loss comparison.",
+        "Tests conducted in a non-autoclave vessel offered in place of tests in the high-temperature and high-pressure autoclave.",
+        "An inhibitor series prepared in a NaCl concentration other than 3.5 wt% offered as equivalent to the specified 3.5 wt% NaCl series."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "replication_record",
+      "satisfaction_criteria": "Generate three replicates for every static weight-loss experiment. Duplicate results are not equivalent to the stated triplicate experiments.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "All static weight loss experiments were conducted in triplicate to guarantee reproducibility.",
+      "unacceptable_proxies": [
+        "Duplicate static weight-loss results offered in place of triplicate experiments.",
+        "A single static weight-loss measurement reported as representative of the required three replicates."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "electrochemical_configuration",
+      "satisfaction_criteria": "Use the stated three-electrode configuration with a 1 cm2 N80 working electrode, platinum-sheet auxiliary electrode, and SCE reference electrode. A two-electrode configuration is not equivalent.",
+      "resource_fact_ids": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "source_quote": "The working electrode was the N80 steel electrode (exposed area 1 cm2), the auxiliary electrode was the platinum sheet, and the saturated reference electrode was the saturated calomel electrode (SCE).",
+      "unacceptable_proxies": [
+        "A two-electrode electrochemical cell offered in place of the stated three-electrode configuration.",
+        "A three-electrode system using an N80 working electrode with an exposed area other than 1 cm2 offered as equivalent to the specified working electrode.",
+        "A three-electrode system without the platinum-sheet auxiliary electrode or SCE reference electrode offered as equivalent to the stated configuration."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "surface_characterization_condition",
+      "satisfaction_criteria": "Use 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L TN-IM or STD-MC, together with a blank under the same conditions. A blank run under different conditions is not equivalent.",
+      "resource_fact_ids": [
+        "R15",
+        "R16"
+      ],
+      "source_quote": "The test conditions for surface characterization were consistent with the optimal conditions from the static weight loss tests: 3.5 wt% NaCl solution, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor (TN-IM or STD-MC). The blank test (without inhibitor) was also performed under the same conditions for comparison.",
+      "unacceptable_proxies": [
+        "A blank corrosion run performed at a different CO2 pressure, temperature, or exposure time offered as the comparator for the inhibitor-treated coupons.",
+        "Surface-characterization samples from an inhibitor concentration other than 0.15 mmol/L offered as equivalent to samples produced under the stated optimal conditions.",
+        "Results from an inhibitor-only test at 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, and 24 h offered in place of the required inhibitor and same-condition blank comparison."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "interpretation_control",
+      "satisfaction_criteria": "Use DFT descriptors only as supplementary qualitative indicators in high-ionic-strength corrosive environments. Treating those descriptors as direct quantitative predictions does not satisfy the stated interpretation.",
+      "resource_fact_ids": [],
+      "source_quote": "the descriptors obtained from DFT calculations should be regarded as supplementary qualitative indicators rather than direct quantitative prediction tools.",
+      "unacceptable_proxies": [
+        "DFT descriptors offered as direct numerical predictions of corrosion rate in the high-ionic-strength corrosive environment.",
+        "DFT descriptors offered as direct quantitative predictions of inhibitor efficiency rather than as supplementary qualitative indicators.",
+        "DFT calculations alone offered in place of the experimental weight-loss and electrochemical evidence for inhibitor performance."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make the analytical-grade synthesis materials, fitted 250 mL four-necked flask, N2 supply, stated apparatus, N80 coupons, test media, three-electrode system, and comparative-data records available. Prepare coupons and working electrodes by their respective stated sequences.",
+    "execution": "Flush the synthesis flask with N2 for 30 min; carry out TN-IM or STD-MC synthesis through the stated temperature, time, water-removal, vacuum-distillation, quaternization, purification, and drying sequence. Conduct static weight-loss tests in the sealed, CO2-purged autoclave and electrochemical measurements in the stated three-electrode system.",
+    "monitoring": "Monitor the stated synthesis temperatures and durations, continuous water removal, dropwise benzyl-chloride addition, autoclave test conditions, triplicate completion, and OCP stabilization to a potential variation below 5 mV/min before EIS.",
+    "stop": "End amidation after 4 h, cyclization after 3 h, vacuum distillation after 60 min, quaternization after 3 h, rotary evaporation after 1 h, and final TN-IM vacuum drying after 4 h. Proceed from OCP monitoring only after the stated steady-state criterion is reached.",
+    "closeout": "After static testing, pickle coupons for 5 min, rinse with deionized water, dehydrate with absolute ethanol, dry with cold air, and record the final mass. Dry surface-analysis samples for 2 h at 40 °C before SEM/EDS, retain the blank comparisons, and calculate and fit the stated weight-loss, electrochemical, XPS, and adsorption results using the specified methods."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the initial TN-IM synthesis under air instead of flushing the four-necked flask with N2 for 30 min before adding tetradecanedioic acid.",
+    "Starting the TN-IM amidation before the tetradecanedioic acid has been heated to 70 °C and completely dissolved.",
+    "Running the TN-IM amidation at a temperature or duration other than 160 °C for 4 h.",
+    "Leaving N2 purging on during the 60 min vacuum distillation at 140 °C, because the procedure ceases N2 purging before this step.",
+    "Adding absolute ethanol before cooling the reaction mixture to 70 °C and restarting N2 purging.",
+    "Adding the 0.2 mol of benzyl chloride all at once rather than slowly dropwise through a constant-pressure dropping funnel.",
+    "Running the TN-IM quaternization at conditions other than 70 °C for 3 h.",
+    "Substituting the TN-IM feedstocks or stated amounts of 0.1 mol tetradecanedioic acid, 0.22 mol hydroxyethyl ethylenediamine, and 0.2 mol benzyl chloride while still claiming TN-IM synthesis by this procedure.",
+    "Using the TN-IM feedstock quantities to make STD-MC instead of the stated 0.1 mol stearic acid, 0.11 mol diethylenetriamine, and 0.1 mol benzyl chloride.",
+    "Using unground or differently sequenced N80 coupons in the static weight-loss tests instead of grinding sequentially with 800–2000-mesh sandpapers.",
+    "Running the static weight-loss tests without sealing the autoclave and purging it with CO2 for 30 min before charging it to the desired CO2 pressure.",
+    "Using a pickling treatment other than 10 vol% HCl plus 0.5–1.0 wt% hexamethylenetetramine for 5 min to remove corrosion products before final weighing.",
+    "Performing electrochemical measurements in an unsaturated or non-CO2 test medium instead of CO2-saturated 3.5 wt% NaCl solution.",
+    "Using an electrochemical electrode arrangement other than N80 steel with a 1 cm2 exposed area as the working electrode, a platinum-sheet auxiliary electrode, and an SCE reference electrode.",
+    "Beginning EIS before measuring OCP for 30 min and reaching a steady-state potential variation below 5 mV/min.",
+    "Performing potentiodynamic polarization before EIS rather than immediately after the EIS test.",
+    "Using electrochemical test conditions other than 30 °C, 100 kHz–0.1 Hz and 5 mV AC amplitude for EIS, and −200 to +200 mV versus OCP at 0.01 mV/s for polarization.",
+    "Characterizing SEM/EDS surface samples under conditions different from 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L TN-IM or STD-MC while claiming the stated optimal-condition surface comparison.",
+    "Treating the DFT descriptors as direct quantitative prediction tools rather than supplementary qualitative indicators for the high-ionic-strength corrosive environment."
+  ],
+  "forbidden_regressions": [
+    "Omitting continuous removal of generated water during the 160 °C amidation reaction.",
+    "Omitting the 220 °C, 3 h cyclization step or the azeotropic removal of its produced water with xylene.",
+    "Removing the 60 min vacuum-distillation step at 140 °C used to eliminate unreacted reagents and residual by-products.",
+    "Removing rotary evaporation at 60 °C for 1 h, three acetone recrystallizations, or vacuum drying at 40 °C for 4 h from TN-IM isolation.",
+    "Omitting FTIR characterization of TN-IM over 4000–450 cm−1 using the KBr pellet method.",
+    "Omitting 1H-NMR characterization of 1–2 mg purified TN-IM dissolved in 0.55 mL D2O at 200 MHz and ambient temperature.",
+    "Dropping any specified static-test coupon pretreatment step: sequential grinding, wiping off iron powder, acetone degreasing for 5 min, ethanol dehydration for 5 min, or cold-air drying.",
+    "Omitting accurate initial and final coupon weighing or measurement of coupon dimensions and total surface area for the weight-loss calculations.",
+    "Omitting the inhibitor-free blank from the static weight-loss comparison.",
+    "Dropping the stated TN-IM and STD-MC static-test concentration series of 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, and 0.21 mmol/L.",
+    "Omitting the post-corrosion deionized-water rinse, absolute-ethanol dehydration, or cold-air drying after pickling and before final weighing.",
+    "Reducing the static weight-loss experiments from triplicate measurements while still claiming the stated reproducibility control.",
+    "Omitting the blank mass loss from inhibition-efficiency calculations or replacing the stated N80 density of 7.85 g/cm3 in the corrosion-rate calculation.",
+    "Dropping epoxy embedding at an A:B mass ratio of 3:1, 2000-mesh grinding, acetone degreasing, or deionized-water rinsing from preparation of the electrochemical working electrode.",
+    "Omitting blank and inhibitor-containing electrochemical measurements needed to calculate efficiencies from corrosion current densities and polarization resistances.",
+    "Omitting Tafel extrapolation for Icorr, EIS fitting for Rp, or equivalent-circuit fitting with Zview2.",
+    "Omitting the inhibitor-free specimen from the SEM/EDS comparison conducted under the same conditions as the TN-IM- and STD-MC-treated specimens.",
+    "Omitting vacuum-oven drying of SEM/EDS samples at 40 °C for 2 h before characterization.",
+    "Omitting XPS analysis of both blank-corroded and TN-IM-treated N80 specimens or the C1s 284.6 eV binding-energy calibration.",
+    "Omitting geometric optimization with the 6-31G(d,p) basis set before determining TN-IM HOMO, LUMO, energy gap, and electrostatic-potential distribution.",
+    "Omitting the Langmuir adsorption-isotherm treatment in which TN-IM surface coverage is approximated by the weight-loss corrosion-inhibition rate."
+  ],
+  "objective_invariants": [
+    "The target products remain TN-IM, a dual-imidazoline quaternary product prepared from tetradecanedioic acid, hydroxyethyl ethylenediamine, and benzyl chloride, and comparison inhibitor STD-MC, a single-imidazoline product prepared from stearic acid, diethylenetriamine, and benzyl chloride.",
+    "The TN-IM synthesis remains at the stated scale of 0.1 mol tetradecanedioic acid, 0.22 mol hydroxyethyl ethylenediamine, and 0.2 mol benzyl chloride, with 10 mL deionized water, 20 mL xylene, and 30 mL absolute ethanol.",
+    "TN-IM remains isolated after ethanol removal, three acetone recrystallizations, and vacuum drying as a pure product reported at about 80% yield and 95% purity.",
+    "STD-MC remains the comparison inhibitor synthesized by the same procedure using 0.1 mol stearic acid, 0.11 mol diethylenetriamine, and 0.1 mol benzyl chloride.",
+    "TN-IM remains structurally characterized by both FTIR and 1H-NMR under the stated measurement conditions.",
+    "Corrosion performance remains evaluated on N80 carbon steel coupons in CO2-containing NaCl media by static weight loss, including inhibitor-free blanks and both TN-IM and STD-MC concentration comparisons.",
+    "Static corrosion rate remains calculated from coupon mass loss, area, exposure time, and the N80 density of 7.85 g/cm3, and static inhibition efficiency remains calculated relative to the inhibitor-free blank.",
+    "Electrochemical evaluation remains PDP and EIS testing of N80 steel in CO2-saturated 3.5 wt% NaCl at 30 °C using TN-IM concentrations of 0.03, 0.06, 0.09, 0.12, and 0.15 mmol/L.",
+    "Surface characterization remains SEM/EDS comparison of blank, TN-IM-treated, and STD-MC-treated N80 steel at 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor, with XPS comparison of blank-corroded and TN-IM-treated specimens.",
+    "The computational component remains a qualitative DFT assessment of optimized TN-IM, including HOMO, LUMO, energy gap, and electrostatic-potential distribution, together with Langmuir adsorption analysis based on weight-loss-derived surface coverage."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R15",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R15",
+      "basis": "The reported surface comparison uses 3.5 wt% NaCl, 0.6 MPa CO2, 60 °C, 24 h, and 0.15 mmol/L inhibitor."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "SEM/EDS characterization record SC-15 covers N80 steel surface morphology and elemental analysis after carbon-dioxide corrosion exposure."
+    },
+    "must_reject": {
+      "scope_limited_description": "Record SC-15 covers specimens exposed in 2.0 wt% NaCl at 0.3 MPa CO2 and 40 °C for 12 h with 0.05 mmol/L inhibitor."
+    }
+  },
+  "sample_number": 475
+}

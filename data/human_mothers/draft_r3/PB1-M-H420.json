@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H420",
   "family_id": "PB1-M-H420",
-  "sample_prefix": "PB1-GOAL-H420",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -395,11 +394,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "RF-06",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "RF-06",
+      "basis": "The casting stage requires 120 °C and at least 0.098 MPa vacuum."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Flat-mold vacuum oven VO-6 is released for resin degassing and controlled thermal casting with chamber-pressure logging."
+    },
+    "must_reject": {
+      "scope_limited_description": "Vacuum oven VO-6 is qualified to 100 °C and 0.05 MPa vacuum for a 30 min casting cycle."
+    }
+  },
+  "sample_number": 427
 }

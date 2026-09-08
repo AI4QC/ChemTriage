@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H401",
   "family_id": "PB1-M-H401",
-  "sample_prefix": "PB1-GOAL-H401",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -366,11 +365,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R9",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R9",
+      "basis": "The published isolation requires two −32 °C crystallization periods with distinct durations."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Cold-storage qualification CS-17 covers crystallization cabinets used for air-sensitive cluster samples and records continuous temperature monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "Cold-storage unit CS-17 is qualified at −20 °C for a maximum residence of 3 days."
+    }
+  },
+  "sample_number": 406
 }

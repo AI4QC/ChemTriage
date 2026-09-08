@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H419",
   "family_id": "PB1-M-H419",
-  "sample_prefix": "PB1-GOAL-H419",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -510,11 +509,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R6",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The source fabricates films at 190 °C and 50 MPa."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The hydraulic press is commissioned for heated fabrication of neat and plasticized PLA films with logged platen force and temperature."
+    },
+    "must_reject": {
+      "scope_limited_description": "The hydraulic press is qualified to 160 °C and 20 MPa for film fabrication."
+    }
+  },
+  "sample_number": 493
 }

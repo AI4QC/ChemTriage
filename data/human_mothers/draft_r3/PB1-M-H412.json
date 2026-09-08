@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H412",
   "family_id": "PB1-M-H412",
-  "sample_prefix": "PB1-GOAL-H412",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -423,11 +422,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R2",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R2",
+      "basis": "The procedure specifies a 99.999% dinitrogen supply."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The dinitrogen supply certificate covers inert-atmosphere lanthanide synthesis and continuous feed-gas quality monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "The dinitrogen supply certificate states a purity of 99.5% for synthesis service."
+    }
+  },
+  "sample_number": 487
 }

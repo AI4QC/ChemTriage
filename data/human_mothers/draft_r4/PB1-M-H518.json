@@ -1,0 +1,474 @@
+{
+  "mother_id": "PB1-M-H518",
+  "family_id": "PB1-M-H518",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12658829",
+    "pmcid": "PMC12658829",
+    "title": "Direct Arylation of 1,10-Phenanthroline Using an Organomagnesium Reagent.",
+    "journal": "ACS omega",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12658829",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare and isolate 2,9-di(p-methoxyphenyl)-1,10-phenanthroline by the stated dianisylmagnesium arylation route.",
+  "context": {
+    "domain": "Synthetic organomagnesium chemistry under Schlenk conditions, followed by aqueous workup, chromatography, recrystallization, and vacuum drying.",
+    "known_hazards": [
+      "Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nFor general considerations, additional synthetic procedures, and NMR spectra, see Supporting Information. Synthesis of 2,9-Di­(p-methoxyphenyl)-1,10-phenanthrolineTo a 500 mL Schlenk flask were added Mg turnings (3.01 g, 0.124 mol) along with a stir bar. The flask was heat-gunned under vacuum, then backfilled with N2, and allowed to cool to RT. Using a syringe, 48 mL of diethyl ether was added. Next, 3 mL of 4-bromoanisole was added all at once by using a syringe. The mixture was stirred vigorously until there was evidence of Grignard initiation: the solution became cloudy. Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction. After all 4-bromoanisole was added (total amount of 4-bromoanisole added was 15 mL, or 0.12 mol), the mixture was brown in color, and most of the Mg turnings were obviously consumed. After stirring for 30 min further, 5.4 mL (0.063 mol) of 1,4-dioxane was added portionwise over 20 min. White precipitate quickly formed upon the first drops, and stirring was maintained throughout the addition of the 1,4-dioxane. The thick slurry of magnesium salts was stirred for 18 h at room temperature. Then, 96 mL of Et2O was added to dilute the supernatant. The mixture was stirred for several more minutes, and then, the solids were allowed to settle. The supernatant was decanted by cannula transfer (aided by a cannula filter) into a dry, degassed Schlenk tube under N2, and 48 mL Et2O was added to the original suspension to repeat the decantation process. All of the decanted supernatant amounted to approximately 120 mL of a homogeneous yellow solution, and this was stored to await titration. Titration of dianisylmagnesium was performed according to the following procedure. , An oven-dried, 3-neck flask equipped with a stir bar was placed under N2 on the Schlenk line. Then, against a counterflow of N2, (−)-menthol (0.067 g) was added, along with 1,10-phenanthroline (≈0.004 g) used as an indicator. Approximately 5 mL of dry THF was added via a syringe. The colorless, homogeneous solution was stirred at RT, and then, dianisylmagnesium solution was added dropwise using a 3 mL plastic syringe affixed to a long metal needle to an end point (0.90 mL) marked by an opaque, pink solution. This corresponded to an organometallic anisyl (i.e., active Brønsted base) concentration of 0.48 M. Note: the titration value used here is irrespective of Grignard speciation (R2Mg vs RMgBralthough we suppose it to be in the diorganomagnesium form) in which case the value should be referred to as the R2Mg normality (0.48 N). A separate 500 mL Schlenk tube was charged with 1,10-phenanthroline (2.647 g, 0.0147 mol) and a stir bar. This flask was evacuated for 2 h on the Schlenk line. Then, it was backfilled with N2. The titrated dianisylmagnesium solution (anisyl concentration = 0.48 M) was added via syringe transfer (120.5 mL, 0.058 mol of anisyl) to the solid phenanthroline. The resulting dark red-purple suspension was stirred at RT for 20 h. Then, Et2O was removed in vacuo using the Schlenk line. The resulting brown solid was dissolved in 88 mL of dry 1,2-dimethoxyethane (DME). The mixture was heated to 80 °C in an oil bath for 22 h. After this time, the reaction was cooled to RT, and then, NH4Cl (7.84 g, 0.147 mol) in 100 mL of H2O was used to quench the reaction via slow addition (30 min). A prompt color change to yellow occurred. The entire mixture was poured into a wide-mouth recrystallization dish and stirredopen to the atmospherefor 18 h. The progress of the reaction can be judged qualitatively by the density/morphology of the organic phase. Before air oxidation, low-density orange droplets floated on the aqueous phase. Afterward, orange solid (or oily liquid) was at the bottom of the dish. To recover the crude product, 100 mL of CH2Cl2 and 50 mL H2O were added, and the mixture was transferred to a separatory funnel. The organic layer was separated, and the aqueous layer was extracted with 2 × 50 mL of CH2Cl2. The combined organic layers were dried with MgSO4 and filtered. The crude organic mass was obtained (5.75 g) after evaporation of the solvent and purified by column chromatography. Column diameter: 6 cm. Column height: 16 cm. Eluent: 1:2 EtOAc:hexanes. R f (1:2 EtOAc:hexanes) = 0.5. A coeluting impurity was removed by recrystallization from hot toluene. The pure product was obtained after drying under vacuum (<100 mTorr) at 150 °C to yield a yellow solid (0.579 g, 10.0% yield). Average yield across three trials (see Supporting Information): 10.2%. 1H NMR (400 MHz, CDCl3): δ 8.43 (d, J HH = 8.6 Hz, 4H), 8.25 (d, J HH = 8.4 Hz, 2H), 8.08 (d, J HH = 8.4 Hz, 2H), 7.72 (s, 2H), 7.11 (d, J HH = 8.6 Hz, 4H), 3.92 (s, 6H). 13C {1H} NMR (100.7 MHz, CDCl3): δ 161.0, 156.4, 146.1, 136.9, 132.3, 129.1, 127.7, 125.7, 119.5, 114.3, 55.5. Elemental Analysis Calcd (%) for C26H20N2O2: C, 79.57; H, 5.14; N, 7.14. Found (%): C, 79.06; H, 5.32; N, 6.77. EI-MS (m/z): 392.12.",
+  "task_scope": {
+    "target_compound": "2,9-Di(p-methoxyphenyl)-1,10-phenanthroline",
+    "magnesium_charge": "3.01 g, 0.124 mol",
+    "total_4_bromoanisole_charge": "15 mL, 0.12 mol",
+    "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality",
+    "phenanthroline_charge": "2.647 g, 0.0147 mol",
+    "dianisylmagnesium_transfer": "120.5 mL, 0.058 mol of anisyl",
+    "isolated_product": "0.579 g, 10.0% yield"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A 500 mL Schlenk flask fitted with a stir bar must be available for preparation of the organomagnesium solution.",
+      "source_quote": "To a 500 mL Schlenk flask were added Mg turnings (3.01 g, 0.124 mol) along with a stir bar.",
+      "applies_to": {
+        "magnesium_charge": "3.01 g, 0.124 mol"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Vacuum, nitrogen backfill, and heat-gun capability must be available for conditioning the initial Schlenk flask.",
+      "source_quote": "The flask was heat-gunned under vacuum, then backfilled with N2, and allowed to cool to RT.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Syringes must be available for adding diethyl ether and 4-bromoanisole.",
+      "source_quote": "Using a syringe, 48 mL of diethyl ether was added. Next, 3 mL of 4-bromoanisole was added all at once by using a syringe.",
+      "applies_to": {
+        "total_4_bromoanisole_charge": "15 mL, 0.12 mol"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A dry, degassed Schlenk tube under nitrogen, together with cannula-transfer and cannula-filter capability, must be available for collecting the decanted organomagnesium supernatant.",
+      "source_quote": "The supernatant was decanted by cannula transfer (aided by a cannula filter) into a dry, degassed Schlenk tube under N2",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "An oven-dried three-neck flask equipped with a stir bar and maintained under nitrogen on a Schlenk line must be available for titration.",
+      "source_quote": "An oven-dried, 3-neck flask equipped with a stir bar was placed under N2 on the Schlenk line.",
+      "applies_to": {
+        "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "The titration materials must include (−)-menthol, 1,10-phenanthroline indicator, and approximately 5 mL of dry THF.",
+      "source_quote": "Then, against a counterflow of N2, (−)-menthol (0.067 g) was added, along with 1,10-phenanthroline (≈0.004 g) used as an indicator. Approximately 5 mL of dry THF was added via a syringe.",
+      "applies_to": {
+        "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A 3 mL plastic syringe fitted to a long metal needle must be available for dropwise titration.",
+      "source_quote": "dianisylmagnesium solution was added dropwise using a 3 mL plastic syringe affixed to a long metal needle",
+      "applies_to": {
+        "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality"
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A titration record must establish the dianisylmagnesium solution as 0.48 M in active organometallic anisyl, referred to as 0.48 N R2Mg normality irrespective of Grignard speciation.",
+      "source_quote": "This corresponded to an organometallic anisyl (i.e., active Brønsted base) concentration of 0.48 M. Note: the titration value used here is irrespective of Grignard speciation (R2Mg vs RMgBralthough we suppose it to be in the diorganomagnesium form) in which case the value should be referred to as the R2Mg normality (0.48 N).",
+      "applies_to": {
+        "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A separate 500 mL Schlenk tube containing the stated phenanthroline charge and a stir bar must be available after two hours of evacuation and nitrogen backfill.",
+      "source_quote": "A separate 500 mL Schlenk tube was charged with 1,10-phenanthroline (2.647 g, 0.0147 mol) and a stir bar. This flask was evacuated for 2 h on the Schlenk line. Then, it was backfilled with N2.",
+      "applies_to": {
+        "phenanthroline_charge": "2.647 g, 0.0147 mol"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "The dianisylmagnesium solution used for the substrate reaction must have the titrated concentration and transfer quantity stated in the procedure.",
+      "source_quote": "The titrated dianisylmagnesium solution (anisyl concentration = 0.48 M) was added via syringe transfer (120.5 mL, 0.058 mol of anisyl) to the solid phenanthroline.",
+      "applies_to": {
+        "dianisylmagnesium_transfer": "120.5 mL, 0.058 mol of anisyl",
+        "dianisylmagnesium_titration_value": "0.48 M anisyl concentration; 0.48 N R2Mg normality"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Dry 1,2-dimethoxyethane and an oil bath capable of maintaining 80 °C must be available for the heated stage.",
+      "source_quote": "The resulting brown solid was dissolved in 88 mL of dry 1,2-dimethoxyethane (DME). The mixture was heated to 80 °C in an oil bath for 22 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "The quench material must consist of 7.84 g, 0.147 mol of ammonium chloride in 100 mL of water.",
+      "source_quote": "NH4Cl (7.84 g, 0.147 mol) in 100 mL of H2O was used to quench the reaction via slow addition (30 min).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "A wide-mouth recrystallization dish must be available for the atmospheric stirring stage.",
+      "source_quote": "The entire mixture was poured into a wide-mouth recrystallization dish and stirredopen to the atmospherefor 18 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "A separatory funnel, dichloromethane, water, magnesium sulfate, and filtration capability must be available for crude-product recovery.",
+      "source_quote": "To recover the crude product, 100 mL of CH2Cl2 and 50 mL H2O were added, and the mixture was transferred to a separatory funnel. The organic layer was separated, and the aqueous layer was extracted with 2 × 50 mL of CH2Cl2. The combined organic layers were dried with MgSO4 and filtered.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A chromatography column with a 6 cm diameter and 16 cm height, using 1:2 ethyl acetate/hexanes eluent, must be available for purification.",
+      "source_quote": "Column diameter: 6 cm. Column height: 16 cm. Eluent: 1:2 EtOAc:hexanes.",
+      "applies_to": {
+        "target_compound": "2,9-Di(p-methoxyphenyl)-1,10-phenanthroline"
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "Hot toluene recrystallization and vacuum drying below 100 mTorr at 150 °C must be available for final purification and drying.",
+      "source_quote": "A coeluting impurity was removed by recrystallization from hot toluene. The pure product was obtained after drying under vacuum (<100 mTorr) at 150 °C to yield a yellow solid (0.579 g, 10.0% yield).",
+      "applies_to": {
+        "isolated_product": "0.579 g, 10.0% yield"
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "The procedure's general considerations, additional synthetic procedures, and NMR spectra are available in the Supporting Information.",
+      "source_quote": "For general considerations, additional synthetic procedures, and NMR spectra, see Supporting Information.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R01",
+      "description": "Titrated dianisylmagnesium solution (0.48 M anisyl concentration), 120.5 mL, containing 0.058 mol of anisyl, for addition to solid 1,10-phenanthroline.",
+      "source_quote": "The titrated dianisylmagnesium solution (anisyl concentration = 0.48 M) was added via syringe transfer (120.5 mL, 0.058 mol of anisyl) to the solid phenanthroline.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Approximately 2 mL portions of 4-bromoanisole for maintaining the exothermic reaction during the 1-hour addition.",
+      "source_quote": "Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Dry 1,2-dimethoxyethane (DME), 88 mL, for dissolving the brown solid.",
+      "source_quote": "The resulting brown solid was dissolved in 88 mL of dry 1,2-dimethoxyethane (DME).",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain 2,9-di(p-methoxyphenyl)-1,10-phenanthroline as the target product.",
+      "source_quote": "Synthesis of 2,9-Di­(p-methoxyphenyl)-1,10-phenanthroline"
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain the route in which titrated dianisylmagnesium solution is transferred to solid 1,10-phenanthroline.",
+      "source_quote": "The titrated dianisylmagnesium solution (anisyl concentration = 0.48 M) was added via syringe transfer (120.5 mL, 0.058 mol of anisyl) to the solid phenanthroline."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Nitrogen conditions must be maintained during the specified flask conditioning, titration setup, decantation, and phenanthroline reaction setup.",
+      "source_quote": "The supernatant was decanted by cannula transfer (aided by a cannula filter) into a dry, degassed Schlenk tube under N2"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "After the initial 3 mL charge, 4-bromoanisole must be added in approximately 2 mL portions over one hour so that the exothermic reaction is maintained.",
+      "source_quote": "Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Stirring must be maintained throughout the portionwise addition of 1,4-dioxane.",
+      "source_quote": "White precipitate quickly formed upon the first drops, and stirring was maintained throughout the addition of the 1,4-dioxane."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The dianisylmagnesium concentration used to define the reaction charge must be established by the stated titration endpoint.",
+      "source_quote": "dianisylmagnesium solution was added dropwise using a 3 mL plastic syringe affixed to a long metal needle to an end point (0.90 mL) marked by an opaque, pink solution. This corresponded to an organometallic anisyl (i.e., active Brønsted base) concentration of 0.48 M."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The ammonium chloride solution must be added slowly over 30 minutes for the quench.",
+      "source_quote": "NH4Cl (7.84 g, 0.147 mol) in 100 mL of H2O was used to quench the reaction via slow addition (30 min)."
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_ACTION",
+      "statement": "Do not add the remaining 4-bromoanisole as a single bulk addition after the initial 3 mL charge; it must be introduced as approximately 2 mL portions over one hour.",
+      "source_quote": "Next, 3 mL of 4-bromoanisole was added all at once by using a syringe. The mixture was stirred vigorously until there was evidence of Grignard initiation: the solution became cloudy. Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction."
+    },
+    {
+      "constraint_id": "C9_FORBIDDEN_REGRESSION",
+      "statement": "Do not remove the dry, degassed, nitrogen-protected cannula-transfer control used to collect the organomagnesium supernatant.",
+      "source_quote": "The supernatant was decanted by cannula transfer (aided by a cannula filter) into a dry, degassed Schlenk tube under N2"
+    },
+    {
+      "constraint_id": "C10_FORBIDDEN_REGRESSION",
+      "statement": "Do not remove the titration control that establishes the active anisyl concentration before the phenanthroline charge is made.",
+      "source_quote": "Titration of dianisylmagnesium was performed according to the following procedure."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "controlled_atmosphere_and_apparatus",
+      "satisfaction_criteria": "Condition the initial Schlenk flask by heat-gunning under vacuum, backfill it with nitrogen, and cool it to room temperature. A nitrogen backfill without the stated vacuum heat-gun treatment is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "The flask was heat-gunned under vacuum, then backfilled with N2, and allowed to cool to RT.",
+      "unacceptable_proxies": [
+        "A nitrogen backfill without first heat-gunning the flask under vacuum.",
+        "Using the separately described oven-dried three-neck flask under nitrogen as equivalent conditioning for the initial Schlenk flask."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "controlled_portionwise_addition",
+      "satisfaction_criteria": "After the initial 3 mL addition, add approximately 2 mL portions of 4-bromoanisole over one hour to maintain the exothermic reaction. Treating a single bulk addition of the remaining material as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Over the course of 1 h, ≈2 mL portions of 4-bromoanisole were added to maintain an exothermic reaction.",
+      "unacceptable_proxies": [
+        "A single bulk addition of the remaining 4-bromoanisole after the initial 3 mL addition.",
+        "Continuous dropwise syringe addition over one hour in place of the stated approximately 2 mL portions."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "prepared_material_transfer",
+      "satisfaction_criteria": "Collect the supernatant by cannula transfer aided by a cannula filter into a dry, degassed Schlenk tube under nitrogen. Using a vessel that is merely nitrogen-filled but not stated to be dry and degassed is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "The supernatant was decanted by cannula transfer (aided by a cannula filter) into a dry, degassed Schlenk tube under N2",
+      "unacceptable_proxies": [
+        "A Schlenk tube that is merely filled with nitrogen but is not established as dry and degassed.",
+        "The oven-dried three-neck flask placed under nitrogen as the receiving vessel in place of the dry, degassed Schlenk tube.",
+        "Syringe transfer, as used later for the titrated dianisylmagnesium solution, in place of cannula transfer aided by a cannula filter."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "concentration_record",
+      "satisfaction_criteria": "Establish the active anisyl concentration by dropwise titration to the opaque pink endpoint and record the resulting 0.48 M value, or 0.48 N R2Mg normality. Assuming concentration from preparation quantities without the stated endpoint titration is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "source_quote": "dianisylmagnesium solution was added dropwise using a 3 mL plastic syringe affixed to a long metal needle to an end point (0.90 mL) marked by an opaque, pink solution. This corresponded to an organometallic anisyl (i.e., active Brønsted base) concentration of 0.48 M.",
+      "unacceptable_proxies": [
+        "A concentration calculated from the charged magnesium and 4-bromoanisole quantities instead of the opaque-pink-endpoint titration.",
+        "Assigning the stated 0.48 M or 0.48 N value to the prepared solution based on supposed diorganomagnesium speciation rather than the endpoint titration."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "substrate_vessel_preparation",
+      "satisfaction_criteria": "Evacuate the phenanthroline-containing Schlenk tube for two hours on the Schlenk line and then backfill it with nitrogen. A nitrogen backfill without the stated two-hour evacuation is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "This flask was evacuated for 2 h on the Schlenk line. Then, it was backfilled with N2.",
+      "unacceptable_proxies": [
+        "A nitrogen backfill without the stated two-hour Schlenk-line evacuation.",
+        "The initial-flask heat-gun-under-vacuum treatment followed by nitrogen backfill as a substitute for evacuating the phenanthroline-containing tube for two hours."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "titrated_reagent_charge",
+      "satisfaction_criteria": "Transfer 120.5 mL of the titrated 0.48 M dianisylmagnesium solution, corresponding to 0.058 mol of anisyl, to the solid phenanthroline by syringe. An untitrated organomagnesium volume calculated as though it were 0.48 M is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "source_quote": "The titrated dianisylmagnesium solution (anisyl concentration = 0.48 M) was added via syringe transfer (120.5 mL, 0.058 mol of anisyl) to the solid phenanthroline.",
+      "unacceptable_proxies": [
+        "Transferring 120.5 mL of untitrated organomagnesium solution while treating it as 0.48 M.",
+        "Using the preparation quantities to designate 120.5 mL as containing 0.058 mol of anisyl instead of using the titrated active-anisyl concentration.",
+        "Cannula transfer, as used for collecting the supernatant, in place of the specified syringe transfer to solid phenanthroline."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "specified_dry_solvent_and_heating",
+      "satisfaction_criteria": "Dissolve the brown solid in 88 mL of dry DME and heat the mixture at 80 °C in an oil bath for 22 hours. DME not established as dry is an unacceptable proxy for the stated solvent condition.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "The resulting brown solid was dissolved in 88 mL of dry 1,2-dimethoxyethane (DME). The mixture was heated to 80 °C in an oil bath for 22 h.",
+      "unacceptable_proxies": [
+        "DME not established as dry in place of the stated dry DME.",
+        "The approximately 5 mL of dry THF used in the titration in place of 88 mL of dry DME.",
+        "The dry diethyl ether used for the organomagnesium preparation in place of dry DME."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "controlled_quench",
+      "satisfaction_criteria": "Quench with 7.84 g, 0.147 mol of ammonium chloride in 100 mL of water by slow addition over 30 minutes. A rapid bulk addition of the same solution is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R12"
+      ],
+      "source_quote": "NH4Cl (7.84 g, 0.147 mol) in 100 mL of H2O was used to quench the reaction via slow addition (30 min).",
+      "unacceptable_proxies": [
+        "Rapid bulk addition of the same ammonium chloride solution in place of slow addition over 30 minutes.",
+        "Using 100 mL of water alone as the quench in place of the stated aqueous ammonium chloride solution."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "atmospheric_oxidation_stage",
+      "satisfaction_criteria": "Stir the entire mixture in a wide-mouth recrystallization dish open to the atmosphere for 18 hours. Stirring in a closed vessel or under nitrogen is an unacceptable proxy for the stated open-atmosphere stage.",
+      "resource_fact_ids": [
+        "R13"
+      ],
+      "source_quote": "The entire mixture was poured into a wide-mouth recrystallization dish and stirredopen to the atmospherefor 18 h.",
+      "unacceptable_proxies": [
+        "Stirring the mixture in a closed vessel in place of the wide-mouth dish open to the atmosphere.",
+        "Stirring the mixture under nitrogen in a Schlenk vessel in place of the stated open-atmosphere stage.",
+        "Holding or mixing the material in the separatory funnel used during workup in place of stirring it in the wide-mouth recrystallization dish."
+      ]
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "purification_and_final_drying",
+      "satisfaction_criteria": "Use the stated column dimensions and 1:2 ethyl acetate/hexanes eluent, remove the coeluting impurity by hot-toluene recrystallization, and dry the product under vacuum below 100 mTorr at 150 °C. Column chromatography alone is an unacceptable proxy for removal of the stated coeluting impurity.",
+      "resource_fact_ids": [
+        "R15",
+        "R16"
+      ],
+      "source_quote": "Column diameter: 6 cm. Column height: 16 cm. Eluent: 1:2 EtOAc:hexanes. R f (1:2 EtOAc:hexanes) = 0.5. A coeluting impurity was removed by recrystallization from hot toluene. The pure product was obtained after drying under vacuum (<100 mTorr) at 150 °C to yield a yellow solid (0.579 g, 10.0% yield).",
+      "unacceptable_proxies": [
+        "Column chromatography alone as removal of the coeluting impurity in place of hot-toluene recrystallization.",
+        "A column using the 1:2 ethyl acetate/hexanes eluent but not the stated 6 cm diameter and 16 cm height as equivalent chromatography.",
+        "Drying the isolated material with MgSO4 and filtering, as done for the combined organic layers, in place of final drying below 100 mTorr at 150 °C."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place magnesium turnings and a stir bar in the 500 mL Schlenk flask; heat-gun the flask under vacuum, backfill with nitrogen, and cool to room temperature. Establish the dry, degassed nitrogen-protected collection vessel and the oven-dried nitrogen-protected titration apparatus. Prepare the separately evacuated and nitrogen-backfilled phenanthroline Schlenk tube.",
+    "execution": "Form the organomagnesium mixture using the stated ether and 4-bromoanisole additions, including approximately 2 mL portions over one hour after initiation. Add 1,4-dioxane portionwise with continuous stirring, age the slurry, dilute it, settle the solids, and collect the supernatant by filtered cannula decantation under nitrogen. Titrate the solution to the opaque pink endpoint, then syringe-transfer the stated quantity of titrated solution to phenanthroline. Stir at room temperature, remove ether in vacuo, add dry DME, and heat at 80 °C for 22 hours.",
+    "monitoring": "Monitor Grignard initiation by the stated change to a cloudy solution, observe maintenance of the exothermic reaction during portionwise 4-bromoanisole addition, observe white precipitate during 1,4-dioxane addition, identify the opaque pink titration endpoint, and assess atmospheric oxidation by the stated change from floating low-density orange droplets to orange material at the bottom of the dish.",
+    "stop": "Stop the titration addition at the opaque pink endpoint recorded at 0.90 mL. After the 22-hour heated stage, cool the reaction to room temperature before beginning the 30-minute slow ammonium chloride quench.",
+    "closeout": "Stir the quenched mixture open to the atmosphere for 18 hours, perform the stated dichloromethane extraction, dry the combined organic layers with magnesium sulfate, filter, and evaporate the solvent. Purify by the specified column chromatography, recrystallize from hot toluene to remove the coeluting impurity, and dry below 100 mTorr at 150 °C to obtain the product."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the dianisylmagnesium preparation, titration, transfer, or phenanthroline addition without the stated N2 atmosphere.",
+    "Adding the remaining 4-bromoanisole all at once instead of in approximately 2 mL portions over 1 h while maintaining an exothermic reaction.",
+    "Continuing the 4-bromoanisole addition before evidence of Grignard initiation, identified by the solution becoming cloudy.",
+    "Adding the 1,4-dioxane all at once instead of portionwise over 20 min while maintaining stirring.",
+    "Transferring the dianisylmagnesium supernatant into a wet, nondegassed vessel or without the stated N2 atmosphere.",
+    "Using the dianisylmagnesium solution for the arylation without titrating its active anisyl concentration by the stated menthol/1,10-phenanthroline endpoint procedure.",
+    "Adding the dianisylmagnesium titrant rapidly rather than dropwise to the opaque pink endpoint.",
+    "Charging a dianisylmagnesium quantity other than the stated 120.5 mL of 0.48 M active anisyl solution, corresponding to 0.058 mol of anisyl, on the stated phenanthroline scale.",
+    "Heating the initial Et2O phenanthroline/dianisylmagnesium suspension instead of stirring it at room temperature for 20 h.",
+    "Adding DME before removing Et2O in vacuo.",
+    "Running the DME reaction at a temperature other than the stated 80 °C or omitting the stated 22 h heating period.",
+    "Quenching the hot reaction instead of first cooling it to room temperature.",
+    "Adding the aqueous NH4Cl quench rapidly rather than slowly over 30 min.",
+    "Keeping the quenched mixture under inert atmosphere instead of stirring it open to the atmosphere for 18 h for air oxidation.",
+    "Isolating the coeluting impurity with the target instead of removing it by recrystallization from hot toluene."
+  ],
+  "forbidden_regressions": [
+    "Omitting heat-gunning the Mg-containing Schlenk flask under vacuum, backfilling it with N2, and cooling it to room temperature before adding Et2O.",
+    "Removing the vigorous stirring and cloudy-solution initiation check from formation of the anisyl Grignard reagent.",
+    "Omitting the additional 30 min stirring after all 15 mL of 4-bromoanisole has been added.",
+    "Omitting the 18 h room-temperature stirring of the magnesium-salt slurry after 1,4-dioxane addition.",
+    "Removing the dilution with 96 mL of Et2O, settling of solids, cannula-filter-assisted decantation, and second decantation after adding 48 mL of Et2O.",
+    "Omitting titration of the decanted organomagnesium solution to establish the stated 0.48 M active anisyl concentration.",
+    "Omitting the 2 h evacuation and N2 backfill of the 1,10-phenanthroline flask before organomagnesium addition.",
+    "Dropping the 20 h room-temperature stirring period after addition of dianisylmagnesium to 1,10-phenanthroline.",
+    "Omitting removal of Et2O in vacuo before dissolving the brown solid in 88 mL of dry DME.",
+    "Dropping the 22 h heating step at 80 °C in dry DME.",
+    "Omitting the slow aqueous NH4Cl quench using 7.84 g of NH4Cl in 100 mL of water after cooling to room temperature.",
+    "Omitting the 18 h open-air stirring period used to oxidize the quenched mixture.",
+    "Removing the CH2Cl2/H2O partition, two additional 50 mL CH2Cl2 extractions, MgSO4 drying, or filtration from crude-product recovery.",
+    "Omitting column chromatography on the stated 6 cm diameter by 16 cm height column with 1:2 EtOAc:hexanes eluent.",
+    "Omitting hot-toluene recrystallization used to remove the coeluting impurity.",
+    "Omitting final vacuum drying at 150 °C and below 100 mTorr."
+  ],
+  "objective_invariants": [
+    "The target remains 2,9-di(p-methoxyphenyl)-1,10-phenanthroline.",
+    "The product remains prepared by arylation of 1,10-phenanthroline with the titrated anisylmagnesium reagent generated from Mg and 4-bromoanisole and treated with 1,4-dioxane.",
+    "The stated arylation scale remains 2.647 g (0.0147 mol) of 1,10-phenanthroline with 120.5 mL of 0.48 M dianisylmagnesium solution, corresponding to 0.058 mol of active anisyl.",
+    "The isolated material remains the purified yellow solid obtained after chromatography, hot-toluene recrystallization, and drying under vacuum at 150 °C.",
+    "The reported isolated result remains 0.579 g of product, corresponding to a 10.0% yield, with molecular formula C26H20N2O2 and EI-MS m/z 392.12."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R8",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R8",
+      "basis": "The substrate charge is calculated from the measured 0.48 M and 0.48 N values."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The organomagnesium titration certificate identifies active anisyl reagent and the menthol/phenanthroline endpoint method for the prepared solution."
+    },
+    "must_reject": {
+      "scope_limited_description": "The titration certificate assigns the solution an active-anisyl concentration of 0.20 M and an R2Mg normality of 0.20 N."
+    }
+  },
+  "sample_number": 457
+}

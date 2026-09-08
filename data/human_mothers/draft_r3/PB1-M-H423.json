@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H423",
   "family_id": "PB1-M-H423",
-  "sample_prefix": "PB1-GOAL-H423",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -297,7 +296,7 @@
         "R7",
         "R8"
       ],
-      "source_quote": "For the measurements on I11 using 0.82 Å X-rays, samples were ground with amorphous glass to limit X-ray absorption and minimize preferred orientation and were sealed inside 0.5 mm diameter borosilicate glass capillaries. On ID22/ID31 samples were undiluted in 0.5 mm borosilicate capillaries because more penetrating X-rays (0.35 Å on ID22, 0.4 Å on ID31) were used than on I11.",
+      "source_quote": "For the measurements on I11 using 0.82 Å X-rays, samples were ground with amorphous glass to limit X-ray absorption and minimize preferred orientation and were sealed inside 0.5 mm diameter borosilicate glass capillaries. The temperature dependence of the lattice parameters of Sr2MnO2Cu3.5S3 (sample 1) was measured using the high-count rate Mythen position sensitive detector PSD of the I11 beamline to continuously collect patterns on cooling the sample from 300 to 100 K at a rate of 6 K min–1, with a pattern collected every 1.5 K on average. On ID22/ID31 samples were undiluted in 0.5 mm borosilicate capillaries because more penetrating X-rays (0.35 Å on ID22, 0.4 Å on ID31) were used than on I11.",
       "unacceptable_proxies": [
         "The I11 amorphous-glass dilution preparation offered for ID22 or ID31 in place of the required undiluted sample.",
         "An undiluted sample preparation offered for I11 in place of grinding with amorphous glass.",
@@ -408,13 +407,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R1",
   "review_status": {
-    "quote_problems": [
-      "critical_requirements/CR6: 引文不在原文里 — for the measurements on i11 using 0.82 å x-rays, samples were ground w"
-    ],
+    "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R1",
+      "basis": "The source requires both O2 and H2O typically below 1 ppm."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Argon glovebox GB-SR is commissioned for air-sensitive solid precursors and sealed-ampoule loading with continuous oxygen and moisture monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "Argon glovebox GB-SR maintains oxygen and water levels at 5 ppm during solid handling."
+    }
+  },
+  "sample_number": 433
 }

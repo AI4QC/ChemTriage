@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H424",
   "family_id": "PB1-M-H424",
-  "sample_prefix": "PB1-GOAL-H424",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -359,11 +358,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R6",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The reported workup calls for 200 mL of pre-chilled deionized water after the exotherm subsides."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "A chilled deionized-water charge is staged in the reaction-area cold bath for post-oxidation dilution."
+    },
+    "must_reject": {
+      "scope_limited_description": "The staged post-oxidation dilution charge contains 50 mL of pre-chilled deionized water."
+    }
+  },
+  "sample_number": 436
 }
