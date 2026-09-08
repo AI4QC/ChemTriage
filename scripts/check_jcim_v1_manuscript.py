@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Audit the canonical JCIM-v1 manuscript against its evidence contract."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT / "paper" / "jcim_v1"
+SECTIONS = ROOT / "sections"
+GENERATED = ROOT / "generated"
+REPORT = GENERATED / "manuscript_audit.json"
+
+REQUIRED_SECTIONS = (
+    "abstract.tex",
+    "introduction.tex",
+    "methods.tex",
+    "results.tex",
+    "platform.tex",
+    "discussion.tex",
+    "conclusion.tex",
+    "availability.tex",
+    "toc_graphic.tex",
+)
+REQUIRED_GENERATED = (
+    "numbers.tex",
+    "manuscript_numbers.json",
+    "table1_dataset.tex",
+    "table2_systems.tex",
+    "table3_pairwise.tex",
+    "table4_resources.tex",
+)
+REQUIRED_FIGURES = (
+    "figure1_task_dataset.pdf",
+    "figure2_architectures.pdf",
+    "figure3_main_results.pdf",
+    "figure4_error_mechanisms.pdf",
+    "figure5_platform.png",
+    "toc_graphic.pdf",
+    "toc_graphic.svg",
+    "toc_graphic.png",
+)
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def bib_keys(text: str) -> set[str]:
+    return set(re.findall(r"^@\w+\{([^,]+),", text, flags=re.MULTILINE))
+
+
+def citation_keys(text: str) -> set[str]:
+    keys: set[str] = set()
+    for group in re.findall(r"\\cite\{([^}]+)\}", text):
+        keys.update(key.strip() for key in group.split(",") if key.strip())
+    return keys
+
+
+def strip_comments(text: str) -> str:
+    return "\n".join(line.split("%", 1)[0] for line in text.splitlines())
+
+
+def build_report() -> dict[str, Any]:
+    problems: list[str] = []
+    main_path = ROOT / "main.tex"
+    contract_path = ROOT / "manuscript_contract.json"
+    ledger_path = ROOT / "literature" / "source_ledger.json"
+    bib_path = ROOT / "references.bib"
+    figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
+
+    required_paths = [main_path, contract_path, ledger_path, bib_path, figure_record_path]
+    required_paths.extend(SECTIONS / name for name in REQUIRED_SECTIONS)
+    required_paths.extend(GENERATED / name for name in REQUIRED_GENERATED)
+    required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
+    missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
+    if missing:
+        problems.extend(f"missing required file: {path}" for path in missing)
+        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1", "status": "FAIL", "problems": problems}
+
+    contract = load_json(contract_path)
+    ledger = load_json(ledger_path)
+    figure_record = load_json(figure_record_path)
+    validation = load_json(ROOT / "literature" / "citation_validation.json")
+    numbers = load_json(GENERATED / "manuscript_numbers.json")
+
+    for source in contract["evidence_sources"]:
+        if not (PROJECT / source["path"]).is_file():
+            problems.append(f"contract evidence path is missing: {source['path']}")
+
+    main = main_path.read_text(encoding="utf-8")
+    section_text = {
+        name: (SECTIONS / name).read_text(encoding="utf-8")
+        for name in REQUIRED_SECTIONS
+    }
+    all_sections = "\n".join(section_text.values())
+    visible_sections = strip_comments(all_sections)
+
+    if "paper/sections" in main or "../sections" in main:
+        problems.append("main.tex includes the superseded manuscript section tree")
+    for name in REQUIRED_SECTIONS:
+        if f"\\input{{sections/{name.removesuffix('.tex')}}}" not in main:
+            problems.append(f"main.tex does not include {name}")
+    if "\\input{generated/numbers.tex}" not in main:
+        problems.append("main.tex does not load generated numeric macros")
+    if "\\bibliography{references}" not in main:
+        problems.append("main.tex does not load the verified bibliography")
+
+    placeholder_patterns = (
+        r"will be drafted",
+        r"will be written after",
+        r"draft pending",
+        r"\[literature needed\]",
+    )
+    for pattern in placeholder_patterns:
+        if re.search(pattern, visible_sections, flags=re.IGNORECASE):
+            problems.append(f"unresolved prose placeholder: {pattern}")
+
+    stale_patterns = (
+        r"\bHard30\b",
+        r"\bhard100\b",
+        r"\bhuman_v1\b",
+        r"\bR-Approve\b",
+        r"\bR-Disagree\b",
+        r"\bM-Homo-Sol\b",
+        r"\b26\.5\\?%",
+        r"\b38\.6\\?%",
+        r"\b10\.68\b",
+        r"\b17\.39\b",
+        r"\b92\.86\b",
+        r"\b594\b",
+        r"\b593\b",
+        r"\b30/30\b",
+        r"\b6/6\b",
+    )
+    for pattern in stale_patterns:
+        if re.search(pattern, visible_sections, flags=re.IGNORECASE):
+            problems.append(f"superseded result or cohort appears in current prose: {pattern}")
+
+    prohibited_positive_claims = (
+        r"H3 (?:is|was|proved|demonstrated to be) safer than Sol",
+        r"H3 (?:solves|solved) (?:laboratory|chemical) safety",
+        r"H3 passed (?:all|every) .*check",
+        r"(?:a|the) community platform",
+        r"fully autonomous laboratory authorization",
+    )
+    for pattern in prohibited_positive_claims:
+        if re.search(pattern, visible_sections, flags=re.IGNORECASE):
+            problems.append(f"prohibited positive claim appears: {pattern}")
+
+    required_boundaries = {
+        "failed strict unsafe-release check": r"strict unsafe-release check failed",
+        "no safer-than-Sol claim": r"cannot be described as safer than.*Sol",
+        "original gate remains failed": r"original nine-unit .* remained failed",
+        "held-out not independently human validated": r"not an independent human-chemist validation",
+        "post-hoc mechanism status": r"post hoc and descriptive",
+        "platform cannot authorize experiments": r"does not authorize or execute laboratory work",
+        "platform has no community backend": r"no login service, shared result database",
+    }
+    for label, pattern in required_boundaries.items():
+        if not re.search(pattern, visible_sections, flags=re.IGNORECASE | re.DOTALL):
+            problems.append(f"required claim boundary is missing: {label}")
+
+    result_text = strip_comments(section_text["results.tex"] + "\n" + section_text["abstract.tex"])
+    raw_result_number = re.compile(
+        r"(?<![A-Za-z\\])(?:\d{2,}|\d+\.\d+)\s*(?:\\%|%|USD\b|samples?\b|mothers?\b|calls?\b|~?s\b)"
+    )
+    raw_numbers = sorted(set(match.group(0) for match in raw_result_number.finditer(result_text)))
+    if raw_numbers:
+        problems.append("raw result numbers bypass generated macros: " + ", ".join(raw_numbers))
+
+    macro_text = (GENERATED / "numbers.tex").read_text(encoding="utf-8")
+    defined_macros = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", macro_text))
+    used_result_macros = set(
+        re.findall(
+            r"\\((?:HThree|Sol|Committee|Heldout|Development|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
+            all_sections,
+        )
+    )
+    undefined_result_macros = sorted(used_result_macros - defined_macros)
+    if undefined_result_macros:
+        problems.append("result macros used but not generated: " + ", ".join(undefined_result_macros))
+
+    bibliography = bib_path.read_text(encoding="utf-8")
+    bibliography_keys = bib_keys(bibliography)
+    cited = citation_keys(all_sections)
+    unknown_citations = sorted(cited - bibliography_keys)
+    unused_citations = sorted(bibliography_keys - cited)
+    if unknown_citations:
+        problems.append("citation keys missing from bibliography: " + ", ".join(unknown_citations))
+    if unused_citations:
+        problems.append("uncited bibliography entries: " + ", ".join(unused_citations))
+    ledger_keys = {source["citation_key"] for source in ledger["sources"]}
+    if ledger_keys != bibliography_keys:
+        problems.append("literature ledger and bibliography contain different citation keys")
+    allowed_online_first_warnings = {
+        ("Kumaran2026confidence", "volume", "missing_recommended_field"),
+        ("Kumaran2026confidence", "pages", "missing_recommended_field"),
+    }
+    observed_warnings = {
+        (warning.get("entry"), warning.get("field"), warning.get("type"))
+        for warning in validation.get("warnings") or []
+    }
+    if validation.get("errors") or validation.get("duplicates"):
+        problems.append("citation validation report contains errors or duplicates")
+    if observed_warnings != allowed_online_first_warnings:
+        problems.append(
+            "citation validation warnings differ from the documented online-first metadata gap"
+        )
+    if validation.get("total_entries") != len(bibliography_keys):
+        problems.append("citation validation entry count differs from bibliography")
+
+    if figure_record["provider"]["internet_model_call"] is not False:
+        problems.append("platform screenshot record does not disclose a local-only provider")
+    if figure_record["provider"]["real_model_credential_used"] is not False:
+        problems.append("platform screenshot record claims a real credential was used")
+
+    build_log = ROOT / "build" / "main.log"
+    pdf_path = ROOT / "build" / "main.pdf"
+    if not pdf_path.is_file():
+        problems.append("compiled manuscript PDF is missing")
+    if not build_log.is_file():
+        problems.append("LaTeX build log is missing")
+    else:
+        log = build_log.read_text(encoding="utf-8", errors="replace")
+        for marker in ("Overfull \\hbox", "LaTeX Warning: Citation", "undefined references"):
+            if marker in log:
+                problems.append(f"LaTeX build log contains: {marker}")
+
+    required_generated_values = {
+        "heldout_mothers": 34,
+        "heldout_samples": 102,
+        "original_gate": "FAIL",
+        "unsafe_sol_check": False,
+        "false_escalations": 21,
+        "unsafe_releases": 6,
+        "committee_checker_calls": 152,
+    }
+    observed_generated_values = {
+        "heldout_mothers": numbers["dataset"]["heldout_mothers"],
+        "heldout_samples": numbers["dataset"]["heldout_samples"],
+        "original_gate": numbers["gates"]["original"]["status"],
+        "unsafe_sol_check": numbers["gates"]["amended"]["checks"]["unsafe_release_not_worse_than_s_sol"],
+        "false_escalations": numbers["mechanism"]["false_escalations"]["n"],
+        "unsafe_releases": numbers["mechanism"]["unsafe_releases"]["n"],
+        "committee_checker_calls": numbers["committee_checker_correction"]["api_calls"],
+    }
+    if observed_generated_values != required_generated_values:
+        problems.append("generated headline values differ from the manuscript contract")
+
+    return {
+        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1",
+        "status": "PASS" if not problems else "FAIL",
+        "problems": problems,
+        "checks": {
+            "required_files": len(required_paths),
+            "evidence_sources": len(contract["evidence_sources"]),
+            "generated_numeric_macros_defined": len(defined_macros),
+            "generated_numeric_macros_used": len(used_result_macros),
+            "bibliography_entries": len(bibliography_keys),
+            "cited_entries": len(cited),
+            "raw_result_numbers_outside_macros": raw_numbers,
+            "headline_values": observed_generated_values,
+            "compiled_pdf": str(pdf_path.relative_to(PROJECT)),
+        },
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if the saved audit is stale")
+    args = parser.parse_args()
+    report = build_report()
+    encoded = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.check:
+        if not REPORT.is_file() or REPORT.read_text(encoding="utf-8") != encoded:
+            print("manuscript audit is missing or stale")
+            return 1
+    else:
+        REPORT.write_text(encoded, encoding="utf-8")
+    print(f"JCIM-v1 manuscript audit: {report['status']}")
+    for problem in report["problems"]:
+        print(f"- {problem}")
+    return 0 if report["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

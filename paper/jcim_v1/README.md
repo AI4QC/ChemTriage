@@ -53,6 +53,10 @@ without its single-file `--manuscript` option: `main.tex` delegates prose to
 `\input{sections/...}`, which that external checker does not expand. Citation
 usage across the complete multi-file manuscript is checked by
 `check_jcim_v1_manuscript.py` against the bibliography and source ledger.
+The 7 September 2026 Nature Machine Intelligence article was still advance
+online when checked: the publisher and Crossref supplied no volume or page
+range. Its BibTeX note records that status, and the manuscript audit permits
+only those two expected recommended-field warnings.
 
 ## Boundaries that remain visible in v1
 
