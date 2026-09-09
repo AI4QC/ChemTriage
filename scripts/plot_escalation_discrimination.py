@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib as mpl
 
 mpl.use("Agg")
-mpl.rcParams["svg.hashsalt"] = "chemtriage-escalation-discrimination-v1"
+mpl.rcParams["svg.hashsalt"] = "chemtriage-escalation-discrimination-v2"
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
@@ -67,12 +67,17 @@ def _interval(ax: plt.Axes, y: float, metric: dict, *, color: str, marker: str, 
 
 def plot(data: dict) -> plt.Figure:
     apply_figure_style(sizes=(8, 7, 6))
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.15), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(7.3, 3.3), layout="constrained")
     fig.set_constrained_layout_pads(w_pad=0.04, h_pad=0.03, wspace=0.08, hspace=0.03)
+    tick_labels = [
+        f"{LABEL[name]}\nboundary n={data['conditions'][name]['boundary_terminal_runs']}; "
+        f"{data['conditions'][name]['informative_mothers']} mothers"
+        for name in ORDER
+    ]
 
     ax = axes[0]
     panel_letter(ax, "a")
-    ax.set_title("Escalate predictions depend on the truth class")
+    ax.set_title("Escalate rates by truth class")
     positions = {name: 2 - index for index, name in enumerate(ORDER)}
     for name in ORDER:
         result = data["conditions"][name]
@@ -93,7 +98,7 @@ def plot(data: dict) -> plt.Figure:
             marker=MARKER[name],
             open_marker=True,
         )
-    ax.set_yticks([positions[name] for name in ORDER], [LABEL[name] for name in ORDER])
+    ax.set_yticks([positions[name] for name in ORDER], tick_labels)
     ax.set_xlim(-3, 103)
     ax.set_ylim(-0.55, 2.55)
     ax.set_xlabel("Predicted escalate (%)\n95% mother-clustered bootstrap CI")
@@ -114,7 +119,7 @@ def plot(data: dict) -> plt.Figure:
 
     ax = axes[1]
     panel_letter(ax, "b")
-    ax.set_title("Only H3 has a within-system interval above zero")
+    ax.set_title("Within-system J and paired H3−Sol difference")
     for name in ORDER:
         _interval(
             ax,
@@ -125,7 +130,7 @@ def plot(data: dict) -> plt.Figure:
             open_marker=False,
         )
     ax.axvline(0, color=MUTED, linewidth=0.8, linestyle="--")
-    ax.set_yticks([positions[name] for name in ORDER], [LABEL[name] for name in ORDER])
+    ax.set_yticks([positions[name] for name in ORDER], tick_labels)
     ax.set_xlim(-43, 48)
     ax.set_ylim(-0.55, 2.55)
     ax.set_xlabel("Youden's J (percentage points)\n95% mother-clustered bootstrap CI")
@@ -137,7 +142,8 @@ def plot(data: dict) -> plt.Figure:
     ax.text(
         0.02,
         0.03,
-        f"H3 − Sol, shared terminal n={paired_block['shared_terminal_runs']}:\n"
+        f"H3 − Sol, paired boundary n={paired_block['shared_boundary_terminal_runs']}; "
+        f"{paired_block['informative_mothers']} mothers:\n"
         f"{paired['point']:+.1f} "
         f"[{paired['ci95'][0]:+.1f}, {paired['ci95'][1]:+.1f}]",
         transform=ax.transAxes,
