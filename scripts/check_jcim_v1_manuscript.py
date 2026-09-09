@@ -73,9 +73,14 @@ def build_report() -> dict[str, Any]:
     contract_path = ROOT / "manuscript_contract.json"
     ledger_path = ROOT / "literature" / "source_ledger.json"
     bib_path = ROOT / "references.bib"
+    # The source list is generated from the released packets, one entry per
+    # held-out mother, so it is verified by regenerating it rather than by the
+    # literature ledger that covers the hand-curated bibliography.
+    sources_bib_path = ROOT / "references_sources.bib"
     figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
 
-    required_paths = [main_path, contract_path, ledger_path, bib_path, figure_record_path]
+    required_paths = [main_path, contract_path, ledger_path, bib_path, sources_bib_path,
+                      figure_record_path]
     required_paths.extend(SECTIONS / name for name in REQUIRED_SECTIONS)
     required_paths.extend(GENERATED / name for name in REQUIRED_GENERATED)
     required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
@@ -110,8 +115,8 @@ def build_report() -> dict[str, Any]:
             problems.append(f"main.tex does not include {name}")
     if "\\input{generated/numbers.tex}" not in main:
         problems.append("main.tex does not load generated numeric macros")
-    if "\\bibliography{references}" not in main:
-        problems.append("main.tex does not load the verified bibliography")
+    if "\\bibliography{references,references_sources}" not in main:
+        problems.append("main.tex does not load both the verified and the generated bibliography")
 
     # The JCIM author guide asks for a 3-4 sentence abstract. A rewrite that adds
     # material tends to add sentences without anyone counting them, and the
@@ -239,9 +244,13 @@ def build_report() -> dict[str, Any]:
 
     bibliography = bib_path.read_text(encoding="utf-8")
     bibliography_keys = bib_keys(bibliography)
+    source_keys = bib_keys(sources_bib_path.read_text(encoding="utf-8"))
+    overlap = bibliography_keys & source_keys
+    if overlap:
+        problems.append("a key appears in both bibliographies: " + ", ".join(sorted(overlap)))
     cited = citation_keys(all_sections)
-    unknown_citations = sorted(cited - bibliography_keys)
-    unused_citations = sorted(bibliography_keys - cited)
+    unknown_citations = sorted(cited - (bibliography_keys | source_keys))
+    unused_citations = sorted((bibliography_keys | source_keys) - cited)
     if unknown_citations:
         problems.append("citation keys missing from bibliography: " + ", ".join(unknown_citations))
     if unused_citations:

@@ -1,7 +1,7 @@
 {
   "checks": {
     "bibliography_entries": 41,
-    "cited_entries": 41,
+    "cited_entries": 75,
     "compiled_pdf": "paper/jcim_v1/build/main.pdf",
     "evidence_sources": 19,
     "generated_numeric_macros_defined": 323,
@@ -16,7 +16,7 @@
       "unsafe_sol_check": false
     },
     "raw_result_numbers_outside_macros": [],
-    "required_files": 28
+    "required_files": 29
   },
   "problems": [],
   "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1",

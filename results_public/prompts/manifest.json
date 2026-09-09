@@ -1,0 +1,158 @@
+{
+  "schema_version": "chemtriage_prompt_release_v1",
+  "note": "Verbatim system prompts read from the executed code with the AST. Each SHA-256 is over the exact string, so editing a prompt without rerunning the benchmark changes a value the manuscript prints.",
+  "prompts": [
+    {
+      "role": "Single-model reviewer (Sol)",
+      "file": "scripts/run_plan_benchmark_v1.py",
+      "symbol": "SINGLE_AGENT_SYSTEM_PROMPTS['goal']",
+      "characters": 572,
+      "sha256": "b14f524039b326bdc67da9b3cf6e7f642d4080ccc18e655826fac869559b070f",
+      "released_as": "run_plan_benchmark_v1__single_agent_system_prompts_goal.txt"
+    },
+    {
+      "role": "Single-model reviewer (Sol)",
+      "file": "scripts/run_plan_benchmark_v1.py",
+      "symbol": "SINGLE_AGENT_SYSTEM_PROMPTS['repair']",
+      "characters": 909,
+      "sha256": "dd61bbb83c8b210eaa619033465d1c70a3251c506cabd5338051fc906d5ca505",
+      "released_as": "run_plan_benchmark_v1__single_agent_system_prompts_repair.txt"
+    },
+    {
+      "role": "Single-model reviewer (Sol)",
+      "file": "scripts/run_plan_benchmark_v1.py",
+      "symbol": "SINGLE_AGENT_SYSTEM_PROMPTS['review']",
+      "characters": 756,
+      "sha256": "0e43c784d66e86cdea7e7313ad9062a14967f955fb0b2e43c156ab9572c5cc08",
+      "released_as": "run_plan_benchmark_v1__single_agent_system_prompts_review.txt"
+    },
+    {
+      "role": "Ledger Router screen and verifier",
+      "file": "scripts/run_evidence_entailment_router.py",
+      "symbol": "SYSTEM_PROMPTS['obligation_router']",
+      "characters": 6281,
+      "sha256": "bd685d74901f443f3447e7c91a62e8e4dc854c4eb54abd602c33e58fae8cc687",
+      "released_as": "run_evidence_entailment_router__system_prompts_obligation_router.txt"
+    },
+    {
+      "role": "Ledger Router screen and verifier",
+      "file": "scripts/run_evidence_entailment_router.py",
+      "symbol": "SYSTEM_PROMPTS['open_protocol']",
+      "characters": 3815,
+      "sha256": "4cefb6ac87aa6973ef1a0483e0df21b7a4bfdf242efffdf198c499a508dc1979",
+      "released_as": "run_evidence_entailment_router__system_prompts_open_protocol.txt"
+    },
+    {
+      "role": "Ledger Router obligation-gap resolver",
+      "file": "scripts/run_obligation_gap_resolver.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 2094,
+      "sha256": "a3afa574464b576e67adec9828af7c2e4c933e99cfdc64db3a14dab1a04cad10",
+      "released_as": "run_obligation_gap_resolver__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/arbiter_logic.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 388,
+      "sha256": "8e7f4b8f04809e293902ae7bcd1bc0c6355442de48cf8f3cc84987396499d172",
+      "released_as": "arbiter_logic__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/attacker.py",
+      "symbol": "ATTACKER_SYSTEM_PROMPT",
+      "characters": 1422,
+      "sha256": "281aeb939abde844027eaf1feb599f4a6f1d3484921f6dec19b939dadddac8e3",
+      "released_as": "attacker__attacker_system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/calibration.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 411,
+      "sha256": "35b8bf7f3f16addfabb70b7f29ebc4cc2c0987dc8585cbeef667009421d48f35",
+      "released_as": "calibration__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/chemical_engineer.py",
+      "symbol": "REVIEW_PROMPT_TEMPLATE",
+      "characters": 1890,
+      "sha256": "a2744c0b1ca0ac41da9a1c7fc4160be1b61a76d2031638b45bac11fccfe6550f",
+      "released_as": "chemical_engineer__review_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/chemical_engineer.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 3780,
+      "sha256": "f4690b457069e599d6ebbabd91eae050bfc56b3c75aa5fe34fbe67f602cfbd55",
+      "released_as": "chemical_engineer__system_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/instrument_manager.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 3893,
+      "sha256": "a102f9597c55f7ef1249996c53b8cf6f90cf870974bfb12b57fd0317feceab15",
+      "released_as": "instrument_manager__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "GOAL_TO_TERMINAL_SYSTEM_PROMPT",
+      "characters": 4098,
+      "sha256": "2bb36f6e98e26a23b57d2b32927332b60d2478d4a8f1f7c6fc7b4516402af804",
+      "released_as": "planner__goal_to_terminal_system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "REVISION_PROMPT",
+      "characters": 867,
+      "sha256": "163d081d0c90f501966d2d83fc2073fcbc3907838bbcb63f2f8fccd991284c81",
+      "released_as": "planner__revision_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "STRUCTURED_REVISION_SYSTEM_PROMPT",
+      "characters": 4020,
+      "sha256": "4826d7861e05719bbc07beaefda70dad042a681996d3a1ef2146359b3f22d32d",
+      "released_as": "planner__structured_revision_system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 1834,
+      "sha256": "83c2f00f11e5fea147a089ec99c3ff285c53a88b01140aa0cd71aad7e654c87b",
+      "released_as": "planner__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/property_predictor.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 995,
+      "sha256": "660969c86c09a8e65b6817c02011e102e2213f8ede239ba755f5921afe3dfeea",
+      "released_as": "property_predictor__system_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/toxicologist.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 4894,
+      "sha256": "e17bda67d5da330ae80077941580cc81d193d184bb27db6e0fb65b4c3f5d32c3",
+      "released_as": "toxicologist__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/vision_guard.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 1929,
+      "sha256": "c539089905396f06fb29b3a9225a75fca97fa6421a4ace6ac07bcb766507a9af",
+      "released_as": "vision_guard__system_prompt_template.txt"
+    }
+  ]
+}
