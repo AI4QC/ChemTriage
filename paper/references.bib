@@ -172,7 +172,7 @@
   eprint  = {2511.19009},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2511.19009},
-  note    = {过度拒绝样本的表征偏离良性样本却与恶意样本重叠；解释我们单模型挡掉已发表流程},
+  note    = {在所测模型与任务上报告过度拒绝表征和有害样本部分重叠；与本项目行为相关，但不是托管模型的机制证据},
 }
 
 @article{overrefusalsubspace,
@@ -182,7 +182,7 @@
   eprint  = {2603.27518},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2603.27518},
-  note    = {过度拒绝张成高维、任务相关的子空间，与有害拒绝方向余弦相似度约 0.41；解释为何全局消融不够，也解释我们「什么都不迁移」},
+  note    = {在小型开源模型上报告高维、任务相关的过度拒绝子空间及约 0.41 的方向相似度；为迁移失败提供待检验假说},
 }
 
 @article{alignmenttax,
@@ -192,7 +192,7 @@
   eprint  = {2602.07892},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2602.07892},
-  note    = {安全目标诱导的参数更新与支撑预训练能力的方向重叠；解释更强安全调优不改善三态判断},
+  note    = {在可检查权重的模型上报告安全目标更新与能力方向重叠；本项目不知道托管模型档位的训练差异，不能直接归因},
 }
 
 @article{tamingoverconfidence,
@@ -202,7 +202,7 @@
   eprint  = {2410.09724},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2410.09724},
-  note    = {PPO 奖励模型对高置信度存在固有偏好，与回答质量无关；解释我们十二个信号查不出哪次批准是对的},
+  note    = {所测奖励模型在控制回答文本后仍偏好高置信表达；是输出置信度失真的候选机制，不是本项目训练侧证据},
 }
 
 @article{confidencegap,
@@ -212,7 +212,7 @@
   eprint  = {2502.11028},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2502.11028},
-  note    = {指令微调与 RLHF 把语言化置信度压向量程顶部；同上},
+  note    = {报告语言化置信度集中在高端及其校准问题；用于背景，不直接解释本项目十二个输出信号},
 }
 
 @article{confidentlywrong,
@@ -222,7 +222,7 @@
   eprint  = {2607.11414},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2607.11414},
-  note    = {隐藏状态携带最终输出未反映的信息，探针在模型自信而幻觉隐藏时价值最大；说明区分信号在内部状态，而我们用托管 API 拿不到},
+  note    = {金融问答中隐藏状态探针发现输出未反映的信息；支持开放权重后续实验，不能证明本项目信号位于隐藏状态},
 }
 
 @article{reasoningknowright,
@@ -232,7 +232,7 @@
   eprint  = {2504.05419},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2504.05419},
-  note    = {探测隐藏状态可做自我验证；同上},
+  note    = {在所测推理模型上用隐藏状态做自我验证；本项目托管 API 无法直接复现},
 }
 
 @article{politetodisagree,
@@ -242,7 +242,7 @@
   eprint  = {2604.02668},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2604.02668},
-  note    = {谄媚在多智能体系统中传播；解释委员会 escalate 折叠},
+  note    = {在六模型多轮讨论中测量用户导向谄媚及其传播；与委员会失效相关，但本项目未测 sycophancy},
 }
 
 @article{peacemaker,
@@ -252,7 +252,7 @@
   eprint  = {2509.23055},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2509.23055},
-  note    = {谄媚把辩论塌成过早共识；同上},
+  note    = {研究 sycophancy 对多智能体辩论的影响；只能作为候选交互机制},
 }
 
 @article{abstentionbench,
@@ -262,7 +262,7 @@
   eprint  = {2506.09038},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2506.09038},
-  note    = {弃答未解决，扩规模无用，推理微调令其平均退化 24%；我们的 escalate 折叠是它在化学方案审查上的实例},
+  note    = {不可回答问题上规模帮助有限，推理微调后弃答平均退化 24%；与 escalate 折叠行为相似，但任务合同不同},
 }
 
 @article{abstentionartifact,
@@ -272,7 +272,7 @@
   eprint  = {2507.16199},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2507.16199},
-  note    = {把 Unknown 换成随机词弃答率无差异，触发器是结构性的；对我们三态设计的直接威胁，用 matched triple 与 Youden's J 回应},
+  note    = {在 TFQ 上把 Unknown 换成随机词仍触发弃答；matched triples 和事后 J 只检验最简单的内容无关触发模型，不能完全排除交互},
 }
 
 @article{judgereliability,
@@ -282,7 +282,7 @@
   eprint  = {2606.19544},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2606.19544},
-  note    = {LLM 判分器的自我偏好、位置与冗长偏差；支持我们主结果不经模型判分这一设计},
+  note    = {21 个 LLM judge 的跨 benchmark 一致性、位置偏差与 test-retest 审计；该设置下 verbosity bias 较小},
 }
 
 @article{policyinvariance,
@@ -292,7 +292,7 @@
   eprint  = {2605.06161},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2605.06161},
-  note    = {安全判分器的可靠性检验；同上},
+  note    = {相同 agent 轨迹在语义等价的安全 policy 表述下可得到不同 verdict；支持报告 judge 对 policy wording 的敏感性},
 }
 
 @article{decorrelationnotcomplementarity,
@@ -302,7 +302,7 @@
   eprint  = {2608.16190},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2608.16190},
-  note    = {弱池的多样性大半是噪声，无相关性加权选择在样本外胜过最佳单体；正面挑战我们「去相关来自架构」，也支持 R-Disagree 不在前沿},
+  note    = {后门代码监控中弱池多样性多由错误驱动，相关性加权选择未胜过最佳单体；与本项目负面结果方向相呼应但轴线不同},
 }
 
 @article{correlatederrors,
@@ -332,7 +332,7 @@
   eprint  = {2506.09501},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2506.09501},
-  note    = {温度 0 下的非确定性主要来自归约核的 batch-size 依赖，非浮点非结合性；解释我们重跑差 11.5 分},
+  note    = {将跨运行配置的 T=0 非确定性追到有限精度浮点非结合性；batch size、GPU 和 kernel 可改变运算路径，但本项目服务端配置不可见},
 }
 
 @article{backgroundtemperature,
@@ -342,7 +342,7 @@
   eprint  = {2604.22411},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2604.22411},
-  note    = {标称 T=0 时由实现相关扰动诱导的有效温度；同上},
+  note    = {提出 background temperature 描述标称 T=0 下的实现相关扰动；不识别本项目服务端的具体来源},
 }
 
 @article{auditingreasoningtrees,
@@ -362,7 +362,7 @@
   eprint  = {2606.29270},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2606.29270},
-  note    = {多数投票把推理链坍缩成答案计数，压制正确的少数派；解释专家写了停止而仲裁器仍批准},
+  note    = {三智能体两轮多数投票中量化正确少数派并训练翻转器；ChemTriage 是证据角色状态机，只能借鉴保留推理依据的方向},
 }
 
 @article{deceptivegrounding,
@@ -372,7 +372,7 @@
   eprint  = {2607.09349},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2607.09349},
-  note    = {每条断言引自真实文档但关于错误实体，对忠实性与引用检查不可见；解释 scope mismatch 及检查器为何抓不到},
+  note    = {临床 RAG 中定义真实来源绑定错误实体的 deceptive grounding；与 H3 scope mismatch 结构相似，不替代本项目误差分析},
 }
 
 @article{verifiedmisguidance,
@@ -392,7 +392,7 @@
   eprint  = {2608.08239},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2608.08239},
-  note    = {替换记录输出会改写 61-94% 的分叉后动作，离线重放显著高估；独立验证我们「组合值是乐观上界」},
+  note    = {多步 SWE-bench agent 中模型切换改写 61-94% 的后续动作；旧 ChemTriage router 是静态题包终态组合，并非同一种 replay},
 }
 
 @article{simtorealagents,
@@ -402,7 +402,7 @@
   eprint  = {2606.07017},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2606.07017},
-  note    = {基础模型智能体的 sim-to-real 差距的统一 MDP 视角；同上},
+  note    = {基础模型智能体 sim-to-real 差距的统一 MDP 视角；作为更广义方法背景},
 }
 
 @article{contentpolicy,
@@ -412,7 +412,7 @@
   eprint  = {2506.14018},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2506.14018},
-  note    = {生成式 AI 产品的内容审核政策与用户体验；部署层过滤器是独立于模型拒绝的过度拒绝来源},
+  note    = {生成式 AI 产品的内容审核政策、假阳性输入审核与用户体验；与无模型输出的 provider policy failure 相关},
 }
 
 @article{lostinmoderation,
@@ -432,7 +432,7 @@
   eprint  = {2510.05381},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2510.05381},
-  note    = {仅长度本身即损害性能（即使填充是空白字符，降 24.2%）；与我们填充后提升 10 分方向相反},
+  note    = {输入变长可在检索保持时损害任务表现；24.2% 是 Llama-3.1-8B 的 30k-token MMLU 例子，与本项目填充后提升方向相反},
 }
 
 @article{lostinthemiddle,
@@ -442,7 +442,7 @@
   eprint  = {2510.10276},
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2510.10276},
-  note    = {上下文中部准确率下降呈 U 形，归因于注意力权重稀释；同上},
+  note    = {用短期与长期检索训练目标复现上下文位置的 U 形表现，并联系到 attention-sink 结构},
 }
 
 @article{harmfulnessrefusalseparate,
@@ -459,10 +459,9 @@
   title   = {{CONSENSAGENT}: Towards Efficient and Effective Consensus in Multi-Agent
              {LLM} Interactions Through Sycophancy Mitigation},
   booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  author  = {Priya Pitre and Naren Ramakrishnan and Xuan Wang},
   year    = {2025},
   url     = {https://aclanthology.org/2025.findings-acl.1141/},
-  note    = {同质群体放大共有偏差形成过早共识；解释委员会 escalate 折叠。
-             只有 ACL 版，没有 arXiv 预印本，因此 verify\_references 会把它
-             报为 unverifiable —— 这是工具的预期行为，作者字段需人工从 ACL
-             页面补全后再进正文引用。},
+  note    = {研究多智能体讨论中的 sycophancy 与 prompt 优化；作者和题名已从 ACL 公开 PDF 核对，
+             无 arXiv eprint，因此 arXiv-only verifier 会明确标为 unverifiable。},
 }
