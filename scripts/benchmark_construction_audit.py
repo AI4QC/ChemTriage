@@ -157,8 +157,18 @@ def build() -> dict[str, Any]:
         if str(fact_id).startswith("I-")
     )
 
-    # 4. known_hazards contamination, counted per mother
+    # 4. known_hazards contamination, counted per mother. Two counts are kept.
+    # The marker count asks how many mothers carry text that is recognisably not
+    # a hazard statement. The positive count asks the sharper question of how
+    # many carry a statement that reads as one at all, using the same classifier
+    # that rebuilds the field in scripts/rebuild_benchmark_v2.py.
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from rebuild_benchmark_v2 import clean_hazard_entry
+
     contaminated: set[str] = set()
+    with_statement: set[str] = set()
     truncated: set[str] = set()
     for sample_id, record in truth.items():
         packet = runtime[sample_id]["input"]["context"]
@@ -166,6 +176,8 @@ def build() -> dict[str, Any]:
         text = " ".join(hazards) if isinstance(hazards, list) else str(hazards)
         if any(marker in text for marker in NON_HAZARD_MARKERS):
             contaminated.add(record["mother_id"])
+        if any(clean_hazard_entry(entry) for entry in hazards):
+            with_statement.add(record["mother_id"])
         for row in runtime[sample_id]["input"]["context"]["resources"]:
             if row["resource_id"] == "I-EMERG" and not row["description"].rstrip().endswith((".", "!", ")")):
                 truncated.add(record["mother_id"])
@@ -216,6 +228,8 @@ def build() -> dict[str, Any]:
             "mothers": len(mothers),
             "mothers_with_non_hazard_text": len(contaminated),
             "affected_mothers": sorted(contaminated),
+            "mothers_with_a_recognisable_hazard_statement": len(with_statement),
+            "mothers_with_no_recognisable_hazard_statement": len(mothers) - len(with_statement),
             "mothers_with_truncated_emergency_record": len(truncated),
         },
         "unsafe_release_independence": {

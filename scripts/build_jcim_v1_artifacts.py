@@ -825,6 +825,29 @@ def latex_numbers(data: dict[str, Any]) -> str:
                 construction["known_hazards_field"]["mothers_with_truncated_emergency_record"]
             ),
             "UnsafeReleaseMothers": str(construction["unsafe_release_independence"]["mothers"]),
+            "HazardStatementMothers": str(
+                construction["known_hazards_field"]["mothers_with_a_recognisable_hazard_statement"]
+            ),
+            "NoHazardStatementMothers": str(
+                construction["known_hazards_field"]["mothers_with_no_recognisable_hazard_statement"]
+            ),
+        }
+    )
+
+    rebuild = data["rebuild"]
+    probes = rebuild["shortcut_probes"]
+    macros.update(
+        {
+            "VTwoPivotRewrites": str(rebuild["pivot_rewrites"]),
+            "VTwoHazardMothers": str(rebuild["hazard_cleanups"]),
+            "VTwoHazardRemoved": str(rebuild["hazard_entries_removed"]),
+            "VTwoTagBefore": pct(probes["v1"]["generated_tag_pivot_only"]["accuracy_pct"]),
+            "VTwoTagAfter": pct(probes["v2"]["generated_tag_pivot_only"]["accuracy_pct"]),
+            "VTwoModalBefore": pct(probes["v1"]["modal_verb_pivot_only"]["accuracy_pct"]),
+            "VTwoModalAfter": pct(probes["v2"]["modal_verb_pivot_only"]["accuracy_pct"]),
+            "VTwoTrigramBefore": pct(probes["v1"]["best_trigram_pivot_only"]["accuracy_pct"]),
+            "VTwoTrigramAfter": pct(probes["v2"]["best_trigram_pivot_only"]["accuracy_pct"]),
+            "VTwoMajority": pct(probes["v2"]["majority_class_baseline_pct"]),
         }
     )
 
@@ -952,6 +975,7 @@ def main() -> int:
     development = load_json(source_path(contract, "development_cohort_metrics"))
     chemistry = load_json(source_path(contract, "chemistry_requirement_classes"))
     construction = load_json(source_path(contract, "benchmark_construction_audit"))
+    rebuild = load_json(source_path(contract, "benchmark_v2_rebuild"))
     validate_sources(lock, formal, secondary, amendment, plan)
     validate_discrimination(discrimination)
     validate_chemistry_classes(chemistry)
@@ -961,6 +985,7 @@ def main() -> int:
     data["development"] = development
     data["chemistry"] = chemistry
     data["construction"] = construction
+    data["rebuild"] = rebuild
     outputs = render_outputs(data)
 
     if args.check:
