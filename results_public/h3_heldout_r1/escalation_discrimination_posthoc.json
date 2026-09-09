@@ -1,5 +1,5 @@
 {
-  "schema_version": "h3_escalation_discrimination_posthoc_v1",
+  "schema_version": "h3_escalation_discrimination_posthoc_v2",
   "status": "posthoc_secondary_exploratory",
   "primary_result_unchanged": true,
   "analysis_scope": "approve-versus-escalate boundary among terminal held-out-r1 responses",
@@ -15,17 +15,18 @@
   },
   "method": {
     "statistic": "Youden's J = P(predicted escalate | truth escalate) - P(predicted escalate | truth approve)",
-    "unit": "source-paper mother",
+    "unit": "source-paper mother represented by at least one boundary-terminal record",
     "draws": 10000,
     "seed": 20260830,
     "interval": "two-sided 95% percentile mother-clustered bootstrap",
-    "reject_truth_role": "excluded from this boundary analysis; retained in the primary three-class evaluation",
-    "coverage_role": "nonterminal responses are excluded from J and remain reported by the primary terminal-coverage analysis"
+    "reject_truth_role": "excluded before the bootstrap cluster population is formed; retained in the primary three-class evaluation",
+    "coverage_role": "nonterminal responses are excluded from J and remain reported by the primary terminal-coverage analysis; all-terminal counts are retained only as coverage context"
   },
   "conditions": {
     "H3": {
-      "terminal_runs": 100,
-      "mothers": 34,
+      "all_terminal_runs": 100,
+      "boundary_terminal_runs": 67,
+      "informative_mothers": 34,
       "escalate_truth_n": 33,
       "approve_truth_n": 34,
       "draws_requested": 10000,
@@ -54,8 +55,9 @@
       }
     },
     "S-Sol": {
-      "terminal_runs": 98,
-      "mothers": 34,
+      "all_terminal_runs": 98,
+      "boundary_terminal_runs": 65,
+      "informative_mothers": 33,
       "escalate_truth_n": 33,
       "approve_truth_n": 32,
       "draws_requested": 10000,
@@ -64,8 +66,8 @@
       "escalate_rate_on_escalate_truth": {
         "point": 84.84848484848484,
         "ci95": [
-          71.875,
-          96.875
+          72.72727272727273,
+          96.96969696969697
         ]
       },
       "escalate_rate_on_approve_truth": {
@@ -78,14 +80,15 @@
       "youden_j": {
         "point": 3.598484848484844,
         "ci95": [
-          -11.875,
-          19.128787878787875
+          -11.74242424242425,
+          19.034090909090907
         ]
       }
     },
     "M-Hetero-Fixed": {
-      "terminal_runs": 86,
-      "mothers": 33,
+      "all_terminal_runs": 86,
+      "boundary_terminal_runs": 57,
+      "informative_mothers": 33,
       "escalate_truth_n": 28,
       "approve_truth_n": 29,
       "draws_requested": 10000,
@@ -115,8 +118,9 @@
     }
   },
   "paired_h3_minus_s_sol": {
-    "shared_terminal_runs": 96,
-    "mothers": 34,
+    "all_shared_terminal_runs": 96,
+    "shared_boundary_terminal_runs": 64,
+    "informative_mothers": 33,
     "escalate_truth_n": 32,
     "approve_truth_n": 32,
     "draws_requested": 10000,
@@ -138,29 +142,29 @@
       "escalate_rate_on_escalate_truth": {
         "point": 0.0,
         "ci95": [
-          -16.66666666666667,
-          17.24137931034484
+          -17.241379310344826,
+          18.181818181818173
         ],
-        "bootstrap_fraction_above_zero": 0.4295,
-        "bootstrap_fraction_below_zero": 0.4264
+        "bootstrap_fraction_above_zero": 0.4306,
+        "bootstrap_fraction_below_zero": 0.4273
       },
       "escalate_rate_on_approve_truth": {
         "point": -18.75,
         "ci95": [
           -39.39393939393939,
-          2.941176470588232
+          0.0
         ],
-        "bootstrap_fraction_above_zero": 0.0252,
-        "bootstrap_fraction_below_zero": 0.9532
+        "bootstrap_fraction_above_zero": 0.0223,
+        "bootstrap_fraction_below_zero": 0.9537
       },
       "youden_j": {
         "point": 18.75,
         "ci95": [
-          -3.0303030303030454,
-          41.911764705882355
+          -3.125,
+          41.53225806451613
         ],
-        "bootstrap_fraction_above_zero": 0.9491,
-        "bootstrap_fraction_below_zero": 0.0418
+        "bootstrap_fraction_above_zero": 0.948,
+        "bootstrap_fraction_below_zero": 0.0453
       }
     }
   },

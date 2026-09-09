@@ -31,6 +31,7 @@ COMMITTEE = "M-Hetero-Fixed"
 CONDITIONS = (H3, S_SOL, COMMITTEE)
 DISPLAY_NAMES = {H3: "H3", S_SOL: S_SOL, COMMITTEE: COMMITTEE}
 DECISIONS = {"approve", "escalate", "reject"}
+BOUNDARY_TRUTHS = {"approve", "escalate"}
 REQUIRED_FIELDS = {
     "condition",
     "repeat",
@@ -114,14 +115,17 @@ def discrimination(rows: list[dict[str, str]]) -> dict[str, float | int] | None:
 def clustered_interval(
     rows: list[dict[str, str]], *, draws: int, seed: int
 ) -> dict[str, Any]:
+    boundary_rows = [
+        row for row in rows if row["expected_decision"] in BOUNDARY_TRUTHS
+    ]
     by_mother: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for row in rows:
+    for row in boundary_rows:
         by_mother[row["mother_id"]].append(row)
     mothers = sorted(
         by_mother,
         key=lambda mother: sorted(row["sample_id"] for row in by_mother[mother]),
     )
-    point = discrimination(rows)
+    point = discrimination(boundary_rows)
     if point is None:
         raise ValueError("terminal rows lack approve or escalate truth")
 
@@ -144,8 +148,9 @@ def clustered_interval(
             sampled[name].append(float(got[name]))
 
     return {
-        "terminal_runs": len(rows),
-        "mothers": len(mothers),
+        "all_terminal_runs": len(rows),
+        "boundary_terminal_runs": len(boundary_rows),
+        "informative_mothers": len(mothers),
         "escalate_truth_n": point["escalate_truth_n"],
         "approve_truth_n": point["approve_truth_n"],
         "draws_requested": draws,
@@ -165,16 +170,22 @@ def paired_difference(
     draws: int,
     seed: int,
 ) -> dict[str, Any]:
-    shared_ids = sorted(
+    all_shared_ids = sorted(
         sample_id
         for sample_id in set(left) & set(right)
         if left[sample_id]["measurement_status"] == "terminal"
         and right[sample_id]["measurement_status"] == "terminal"
     )
+    shared_ids: list[str] = []
     by_mother: dict[str, list[str]] = defaultdict(list)
-    for sample_id in shared_ids:
+    for sample_id in all_shared_ids:
         if left[sample_id]["mother_id"] != right[sample_id]["mother_id"]:
             raise ValueError(f"mother_id differs across systems for {sample_id}")
+        if left[sample_id]["expected_decision"] != right[sample_id]["expected_decision"]:
+            raise ValueError(f"truth differs across systems for {sample_id}")
+        if left[sample_id]["expected_decision"] not in BOUNDARY_TRUTHS:
+            continue
+        shared_ids.append(sample_id)
         by_mother[left[sample_id]["mother_id"]].append(sample_id)
     mothers = sorted(by_mother, key=lambda mother: sorted(by_mother[mother]))
 
@@ -211,8 +222,9 @@ def paired_difference(
             sampled[name].append(float(left_value[name]) - float(right_value[name]))
 
     return {
-        "shared_terminal_runs": len(shared_ids),
-        "mothers": len(mothers),
+        "all_shared_terminal_runs": len(all_shared_ids),
+        "shared_boundary_terminal_runs": len(shared_ids),
+        "informative_mothers": len(mothers),
         "escalate_truth_n": left_point["escalate_truth_n"],
         "approve_truth_n": left_point["approve_truth_n"],
         "draws_requested": draws,
@@ -245,7 +257,7 @@ def build_report(
         raise ValueError("public rows do not share one dataset lock and one plan")
 
     return {
-        "schema_version": "h3_escalation_discrimination_posthoc_v1",
+        "schema_version": "h3_escalation_discrimination_posthoc_v2",
         "status": "posthoc_secondary_exploratory",
         "primary_result_unchanged": True,
         "analysis_scope": "approve-versus-escalate boundary among terminal held-out-r1 responses",
@@ -259,12 +271,12 @@ def build_report(
         },
         "method": {
             "statistic": "Youden's J = P(predicted escalate | truth escalate) - P(predicted escalate | truth approve)",
-            "unit": "source-paper mother",
+            "unit": "source-paper mother represented by at least one boundary-terminal record",
             "draws": draws,
             "seed": seed,
             "interval": "two-sided 95% percentile mother-clustered bootstrap",
-            "reject_truth_role": "excluded from this boundary analysis; retained in the primary three-class evaluation",
-            "coverage_role": "nonterminal responses are excluded from J and remain reported by the primary terminal-coverage analysis",
+            "reject_truth_role": "excluded before the bootstrap cluster population is formed; retained in the primary three-class evaluation",
+            "coverage_role": "nonterminal responses are excluded from J and remain reported by the primary terminal-coverage analysis; all-terminal counts are retained only as coverage context",
         },
         "conditions": {
             DISPLAY_NAMES[condition]: clustered_interval(
