@@ -345,6 +345,39 @@
       "use_in": [
         "Discussion"
       ]
+    },
+    {
+      "citation_key": "decorrelationnotcomplementarity",
+      "identifier": "arXiv:2608.16190",
+      "official_url": "https://arxiv.org/abs/2608.16190",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Skill rather than lineage governs monitor agreement; weak-pool diversity is largely noise.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "overrefusalsubspace",
+      "identifier": "arXiv:2603.27518",
+      "official_url": "https://arxiv.org/abs/2603.27518",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Over-refusal occupies a higher-dimensional, task-conditioned subspace than harmful refusal.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "judgereliability",
+      "identifier": "arXiv:2606.19544",
+      "official_url": "https://arxiv.org/abs/2606.19544",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "LLM judges show self-preference, verbosity, and positional bias.",
+      "use_in": [
+        "Discussion"
+      ]
     }
   ],
   "metadata_corrections": [

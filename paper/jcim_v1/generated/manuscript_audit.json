@@ -1,7 +1,7 @@
 {
   "checks": {
-    "bibliography_entries": 28,
-    "cited_entries": 28,
+    "bibliography_entries": 31,
+    "cited_entries": 31,
     "compiled_pdf": "paper/jcim_v1/build/main.pdf",
     "evidence_sources": 16,
     "generated_numeric_macros_defined": 163,
