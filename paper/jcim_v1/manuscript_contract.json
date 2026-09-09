@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "Three-State Evaluation of AI Reviewers for Chemical Laboratory Plans: From a Code-Frozen Cohort to a Content-Held-Out Benchmark",
+    "working_title": "ChemTriage: Deciding Whether a Published Chemical Procedure Can Proceed, Must Wait for a Missing Record, or Must Not Run Here",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -13,7 +13,7 @@
     },
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
     "confidentiality_boundary": "local repository and public literature only",
-    "superseded_working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage",
+    "superseded_working_title": "Three-State Evaluation of AI Reviewers for Chemical Laboratory Plans: From a Code-Frozen Cohort to a Content-Held-Out Benchmark",
     "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-authored cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from development as the primary evidence base."
   },
   "analysis_contract": {
