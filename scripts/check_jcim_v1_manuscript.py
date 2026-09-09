@@ -6,11 +6,17 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+
+from scripts.check_terminology import canonical_paths, load_deprecated, scan, visible_tex  # noqa: E402
+
+
 ROOT = PROJECT / "paper" / "jcim_v1"
 SECTIONS = ROOT / "sections"
 GENERATED = ROOT / "generated"
@@ -34,6 +40,7 @@ REQUIRED_GENERATED = (
     "table2_systems.tex",
     "table3_pairwise.tex",
     "table4_resources.tex",
+    "table5_chemistry.tex",
 )
 REQUIRED_FIGURES = (
     "figure1_task_dataset.pdf",
@@ -64,7 +71,7 @@ def citation_keys(text: str) -> set[str]:
 
 
 def strip_comments(text: str) -> str:
-    return "\n".join(line.split("%", 1)[0] for line in text.splitlines())
+    return visible_tex(text)
 
 
 def build_report() -> dict[str, Any]:
@@ -87,7 +94,7 @@ def build_report() -> dict[str, Any]:
     missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
     if missing:
         problems.extend(f"missing required file: {path}" for path in missing)
-        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1", "status": "FAIL", "problems": problems}
+        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3", "status": "FAIL", "problems": problems}
 
     contract = load_json(contract_path)
     ledger = load_json(ledger_path)
@@ -108,6 +115,73 @@ def build_report() -> dict[str, Any]:
     all_sections = "\n".join(section_text.values())
     visible_sections = strip_comments(all_sections)
 
+    deprecated = load_deprecated()
+    terminology_paths = canonical_paths()
+    terminology_hits: list[str] = []
+    if not deprecated:
+        problems.append("manuscript contract has no terminology ledger")
+    else:
+        for path in terminology_paths:
+            for lineno, term, replacement in scan(path, deprecated):
+                hit = (
+                    f"{path.relative_to(PROJECT)}:{lineno}: deprecated {term!r}; "
+                    f"use {replacement!r}"
+                )
+                terminology_hits.append(hit)
+                problems.append(hit)
+
+    evidence_rows = contract["evidence_sources"]
+    claim_rows = contract["claim_intents"]
+    evidence_ids = [row["evidence_id"] for row in evidence_rows]
+    claim_ids = [row["claim_id"] for row in claim_rows]
+    if len(evidence_ids) != len(set(evidence_ids)):
+        problems.append("manuscript contract contains duplicate evidence IDs")
+    if len(claim_ids) != len(set(claim_ids)):
+        problems.append("manuscript contract contains duplicate claim IDs")
+    claims = {row["claim_id"]: set(row["evidence_ids"]) for row in claim_rows}
+    known_evidence = set(evidence_ids)
+    marked_claims = 0
+    marked_evidence = 0
+    for filename, text in section_text.items():
+        for lineno, line in enumerate(text.splitlines(), 1):
+            claim_groups = re.findall(r"\[claim:([^\]]+)\]", line)
+            evidence_groups = re.findall(r"\[evidence:([^\]]+)\]", line)
+            line_claims = {
+                item.strip()
+                for group in claim_groups
+                for item in group.split(",")
+                if item.strip()
+            }
+            line_evidence = {
+                item.strip()
+                for group in evidence_groups
+                for item in group.split(",")
+                if item.strip()
+            }
+            marked_claims += len(line_claims)
+            marked_evidence += len(line_evidence)
+            unknown_claims = sorted(line_claims - set(claims))
+            unknown_evidence = sorted(line_evidence - known_evidence)
+            if unknown_claims:
+                problems.append(
+                    f"{filename}:{lineno}: unknown claim markers: {', '.join(unknown_claims)}"
+                )
+            if unknown_evidence:
+                problems.append(
+                    f"{filename}:{lineno}: unknown evidence markers: {', '.join(unknown_evidence)}"
+                )
+            declared = set().union(*(claims.get(claim_id, set()) for claim_id in line_claims))
+            mismatched = sorted(line_evidence - declared) if line_claims else []
+            if mismatched:
+                problems.append(
+                    f"{filename}:{lineno}: evidence not declared for marked claims: "
+                    + ", ".join(mismatched)
+                )
+
+    amendment_ids = [row.get("amendment_id") or row.get("id") for row in contract["amendments"]]
+    if len(amendment_ids) != len(set(amendment_ids)):
+        problems.append("manuscript contract contains duplicate amendment IDs")
+
     if "paper/sections" in main or "../sections" in main:
         problems.append("main.tex includes the superseded manuscript section tree")
     for name in REQUIRED_SECTIONS:
@@ -124,7 +198,7 @@ def build_report() -> dict[str, Any]:
     abstract = strip_comments(section_text["abstract.tex"])
     body = abstract.split("\\begin{abstract}")[-1].split("\\end{abstract}")[0]
     sentences = [s for s in re.split(r"(?<=[.])\s+", body.strip()) if len(s) > 25]
-    if len(sentences) > 4:
+    if not 3 <= len(sentences) <= 4:
         problems.append(
             f"abstract has {len(sentences)} sentences; the JCIM author guide asks for 3-4"
         )
@@ -167,18 +241,22 @@ def build_report() -> dict[str, Any]:
     # The manuscript now reports three cohorts, so naming an earlier condition is
     # legitimate. What must not happen is a bare mention that reads as if it
     # belonged to the held-out comparison, so these names are allowed only in a
-    # section that has already named the cohort they came from.
+    # sentence that also identifies the early-cohort context.
     scoped_patterns = (
         r"\bR-Approve\b",
         r"\bR-Disagree\b",
         r"\bM-Homo-Sol\b",
     )
-    cohort_named = re.search(r"code-frozen|chemist-authored", visible_sections,
-                             flags=re.IGNORECASE)
-    for pattern in scoped_patterns:
-        if re.search(pattern, visible_sections, flags=re.IGNORECASE) and not cohort_named:
-            problems.append(
-                f"earlier-cohort condition named without naming its cohort: {pattern}")
+    for filename, text in section_text.items():
+        for lineno, line in enumerate(strip_comments(text).splitlines(), 1):
+            for pattern in scoped_patterns:
+                if re.search(pattern, line, flags=re.IGNORECASE) and not re.search(
+                    r"code-frozen|chemist-reviewed", line, flags=re.IGNORECASE
+                ):
+                    problems.append(
+                        f"{filename}:{lineno}: earlier-cohort condition named without "
+                        f"its cohort: {pattern}"
+                    )
 
     stale_patterns = (
         r"\bHard30\b",
@@ -215,6 +293,8 @@ def build_report() -> dict[str, Any]:
         "original gate remains failed": r"original nine-unit .* remained failed",
         "held-out not independently human validated": r"not an independent human-chemist validation",
         "post-hoc mechanism status": r"post hoc and descriptive",
+        "template shortcut limits construct validity": r"does not isolate chemical evidence adjudication",
+        "template feature use remains unknown": r"do not establish whether .* relied on the same surface cue",
         "platform cannot authorize experiments": r"does not authorize or execute laboratory work",
         "platform has no community backend": r"no login service, shared result database",
     }
@@ -234,7 +314,7 @@ def build_report() -> dict[str, Any]:
     defined_macros = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", macro_text))
     used_result_macros = set(
         re.findall(
-            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Development|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
+            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
             all_sections,
         )
     )
@@ -300,6 +380,11 @@ def build_report() -> dict[str, Any]:
         "false_escalations": 21,
         "unsafe_releases": 6,
         "committee_checker_calls": 152,
+        "code_frozen_architecture_runs": 70,
+        "chemist_reviewed_architecture_runs": 98,
+        "discrimination_boundary_runs": 64,
+        "chemistry_terminal_samples": 100,
+        "null_chemistry_correct": 99,
     }
     observed_generated_values = {
         "heldout_mothers": numbers["dataset"]["heldout_mothers"],
@@ -309,12 +394,17 @@ def build_report() -> dict[str, Any]:
         "false_escalations": numbers["mechanism"]["false_escalations"]["n"],
         "unsafe_releases": numbers["mechanism"]["unsafe_releases"]["n"],
         "committee_checker_calls": numbers["committee_checker_correction"]["api_calls"],
+        "code_frozen_architecture_runs": numbers["development"]["cohorts"]["code_frozen"]["architecture_shared"]["terminal_runs_per_condition"],
+        "chemist_reviewed_architecture_runs": numbers["development"]["cohorts"]["chemist_reviewed"]["architecture_shared"]["terminal_runs_per_condition"],
+        "discrimination_boundary_runs": numbers["discrimination"]["paired_h3_minus_s_sol"]["shared_boundary_terminal_runs"],
+        "chemistry_terminal_samples": numbers["chemistry"]["cohort"]["terminal_samples"],
+        "null_chemistry_correct": numbers["construction"]["null_chemistry_baseline"]["correct"],
     }
     if observed_generated_values != required_generated_values:
         problems.append("generated headline values differ from the manuscript contract")
 
     return {
-        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1",
+        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3",
         "status": "PASS" if not problems else "FAIL",
         "problems": problems,
         "checks": {
@@ -325,6 +415,10 @@ def build_report() -> dict[str, Any]:
             "bibliography_entries": len(bibliography_keys),
             "cited_entries": len(cited),
             "raw_result_numbers_outside_macros": raw_numbers,
+            "terminology_files": len(terminology_paths),
+            "deprecated_term_occurrences": len(terminology_hits),
+            "claim_markers": marked_claims,
+            "evidence_markers": marked_evidence,
             "headline_values": observed_generated_values,
             "compiled_pdf": str(pdf_path.relative_to(PROJECT)),
         },
