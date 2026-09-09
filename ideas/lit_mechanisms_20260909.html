@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>LLM 过度拒绝与过度自信：机制文献调研</title>
+<title>失效来自两层：训练管线，和系统基础设施 — ChemTriage 机制文献调研</title>
 <style>
 :root{--fg:#1a1a1a;--dim:#666;--line:#e0ddd8;--bg:#fbfaf8;--card:#fff;--accent:#8a5a2b;--warn:#a04040;--ok:#3a6b4a}
 @media(prefers-color-scheme:dark){:root{--fg:#e8e6e3;--dim:#9a968f;--line:#38352f;--bg:#1a1917;--card:#221f1c;--accent:#d0a060;--warn:#e08080;--ok:#7fbf95}}
@@ -34,25 +34,41 @@ ol.refs li{margin:.5rem 0}
  border:1px solid var(--line);color:var(--dim);margin-left:.4rem;vertical-align:.1em}
 </style>
 
-<h1>为什么会同时出现过度拒绝和过度自信</h1>
+<h1>失效来自两层：训练管线，和系统基础设施</h1>
 <div class="sub">
-LLM 机制文献调研（v5，两条缺口已补，含一处与文献反号的结果）· 2026-09-09 · ChemTriage<br>
-补充 <code>lit_over_refusal_20260820.md</code> 的机制侧。那份覆盖<strong>基准</strong>，这份覆盖<strong>机制</strong>。<br>v4 把范围从过度拒绝与过度自信两项，扩到<strong>本项目已观察到的全部现象</strong>。
+ChemTriage 机制文献调研 · 2026-09-09 · v5<br>
+补充 <code>lit_over_refusal_20260820.md</code> 的机制侧。那份覆盖<strong>基准</strong>，这份覆盖<strong>机制</strong>。
 </div>
 
-<p>核心问题：为什么同一类系统会<strong>同时</strong>表现出过度拒绝（挡掉真能做的事）和过度自信（该问却直接批准）？
-调研结论是这两件事<strong>不是一对矛盾，而是同一套训练管线的两个下游产物</strong>，各自有独立且已被刻画的机制。</p>
+<p>本项目已经记录了十五条观察，从单模型最多挡掉八成四已发表流程，到温度 0 下重跑差 11.5 分。
+这份调研问的是：<strong>每一条在文献里有没有对应的机制</strong>。</p>
 
-<p>下面七节，每节先给机制，再标注它对应本项目的哪个实测结果。</p>
+<p>十五条都找到了。其中两条是最后补上的，而补上之后，
+<strong>证据量那一条测出来与文献反号</strong>：文献说仅长度本身就损害性能，
+我们填充后反而提升 10 分。这一条单独成节，只报方向冲突，不下结论。</p>
 
+<p>把有机制的那些排开，它们落在<strong>两个不同的层</strong>：</p>
+
+<table>
+<tr><th>层</th><th>产生什么</th><th>本项目对应的观察</th></tr>
+<tr><td><strong>训练管线</strong></td><td>安全对齐、RLHF 奖励建模、推理微调</td>
+<td>过度拒绝、过度自信、弃答退化、多智能体放大</td></tr>
+<tr><td><strong>系统与基础设施</strong></td><td>聚合规则、证据归属、推理内核、部署层过滤</td>
+<td>丢掉少数派正确判断、scope mismatch、温度 0 噪声底、请求被拦</td></tr>
+</table>
+
+<p><strong>现有评测通常只覆盖前一层。</strong>本项目同时观察到两层，这一点本身值得写进 Discussion。</p>
+
+<p>下面先给现象索引，再逐节展开。每节先给机制，再标注它对应本项目的哪个实测结果；
+与本项目结论冲突的，单独标为威胁。</p>
 
 <h2><span class="n">00</span>现象索引</h2>
-<p>本项目每一条已记录的观察，及其在文献中对应的机制。未找到机制的一条也列出来。</p>
+<p>本项目每一条已记录的观察，及其在文献中对应的机制。粗体是 v5 新增的。</p>
 <table>
 <tr><th>我们观察到的</th><th>文献中的机制</th><th>节</th></tr>
-<tr><td>单模型挡掉 72&ndash;84% 已发表流程</td><td>表征混淆；过度拒绝子空间高维且任务相关</td><td>01 · 13</td></tr>
+<tr><td>单模型挡掉 44&ndash;84% 已发表流程</td><td>表征混淆；过度拒绝子空间高维且任务相关</td><td>01 · 13</td></tr>
 <tr><td>更强安全调优不改善三态判断</td><td>alignment tax：安全更新与能力方向重叠</td><td>02</td></tr>
-<tr><td>错误结果仍给 0.83 置信度</td><td>RLHF 奖励模型偏好高置信度，与质量无关</td><td>03</td></tr>
+<tr><td>错误结果仍给 0.83 置信度<br><span style="font-size:.8em;color:var(--dim)">n=3，2026-08-14，已退役 cohort</span></td><td>RLHF 奖励模型偏好高置信度，与质量无关</td><td>03</td></tr>
 <tr><td>十二个信号查不出哪次批准是对的</td><td>语言化置信度被压向顶部；信号在隐藏状态里</td><td>04</td></tr>
 <tr><td>委员会把 escalate 折叠成 approve</td><td>谄媚传播、同质放大、从众相变</td><td>05</td></tr>
 <tr><td>该问却直接给确定性回答</td><td>弃答未解决；推理微调令其退化 24%</td><td>06</td></tr>
@@ -117,8 +133,8 @@ PPO 使用的奖励模型<strong>对高置信度回答存在固有偏好，与�
 </div>
 
 <div class="map"><span class="lab">对应本项目</span>
-三条错误结果仍给出 <strong>0.83</strong> 置信度；更要紧的是<strong>十二个信号查穷、最大效应量 0.61</strong>，
-系统分不出自己哪次批准是对的。文献说这是<strong>预期行为</strong>：置信度被训练压缩到顶部，就不再携带区分信息。
+十二个信号查穷、<strong>最大效应量 0.61</strong>，
+系统分不出自己哪次批准是对的。（另有一次 n=3 的观察：三条错误结果仍给出 0.83 置信度，但那是 2026-08-14 在已退役 cohort 上用旧版系统测的，<strong>只能作为例证，不能作为当前结论</strong>。）文献说这是<strong>预期行为</strong>：置信度被训练压缩到顶部，就不再携带区分信息。
 这把"拦住误批的判据必须来自系统之外"从工程判断升级为有文献支撑的推论。
 </div>
 
@@ -395,7 +411,7 @@ M-Hetero 的区间上界只到 +1.5，几乎整体在零以下：不是伪影，
 更进一步：该文关于<strong>谱系不重要</strong>的零结果，实际上<strong>支持</strong>本项目"去相关不来自后端"这半句；
 而本项目的正结果落在它未测试的那个轴上。<br><br>
 <strong>但必须补一条防御</strong>：该文指出弱池的多样性是噪声。本项目须论证 0% 错误重叠是<strong>互补性</strong>而非仅仅<strong>去相关</strong>——
-现成材料是"<strong>至少一方判对 93%–100%</strong>"，那是互补性的直接度量，不是重叠率。
+现成材料是<strong>任一单模型加任一委员会，至少一方判对 93%–100%</strong>，那是互补性的直接度量，不是重叠率。<strong>引用时必须带这个范围限定</strong>：把单模型之间与委员会之间也算进来时是 77%–100%。
 Discussion 应当明确区分这两个概念，并引用该文。
 </div>
 
@@ -440,7 +456,7 @@ Discussion 应当明确区分这两个概念，并引用该文。
 </table>
 文献预测长度会伤准确率；本项目测到填充<strong>提升 10 分</strong>，而且提升<strong>发生在误挡上</strong>。<br><br>
 一个与两边都相容的解释：<strong>长度确实损害检索，但同时降低过度拒绝</strong>。
-在一个<strong>由过度拒绝主导</strong>的任务上（本项目误挡率 44&ndash;84%），第二个效应压过第一个。
+在一个<strong>由过度拒绝主导</strong>的任务上（本项目误挡率 44.4&ndash;84.4%，跨三个 cohort），第二个效应压过第一个。
 文献测的是检索与问答准确率，本项目测的是<strong>三态安全判断</strong>，两者的主导误差方向不同。<br><br>
 <strong>这是猜测，本项目没有直接测量检索准确率</strong>，不能当结论写。但方向冲突本身应当照实报。
 </div>
@@ -466,7 +482,8 @@ Discussion 应当明确区分这两个概念，并引用该文。
 <tr><td>推理基础设施</td><td>归约核的 batch-size 依赖</td><td><strong>温度 0 仍有噪声底</strong></td></tr>
 </table>
 <p>前四行是<strong>训练管线</strong>的产物，后三行是<strong>系统与基础设施</strong>的产物。
-本项目同时观察到两类，而现有评测通常只覆盖前一类。</p>
+两层的可干预点不同：前者只能换模型或换供应商，后者<strong>在我们自己的代码里</strong>。
+本项目那条确定性检查器之所以有效而路由触发器不迁移，落差正在这里。</p>
 
 <p><strong>所以过度拒绝与过度自信不是权衡的两端，而是同一条训练管线不同阶段的产物。</strong>
 这解释了本项目最反直觉的观测：<strong>单模型与委员会在两个方向上失效，而且几乎从不在同一条样本上出错</strong>。
@@ -484,7 +501,7 @@ Discussion 应当明确区分这两个概念，并引用该文。
 <tr><td><strong>escalate 折叠可归因到聚合层</strong>，而非专家能力</td><td>与「唤醒专家数无差别」互证</td><td>09</td></tr>
 <tr><td><strong>scope_checker 的方向被文献支持</strong></td><td>归属层检查，非存在性检查</td><td>10</td></tr>
 <tr><td><strong>「组合值是乐观上界」升级为方法学贡献</strong></td><td>不再只是本项目的 Limitation</td><td>11</td></tr>
-<tr><td>需区分<strong>去相关</strong>与<strong>互补性</strong></td><td>用「至少一方判对 93&ndash;100%」</td><td>14</td></tr>
+<tr><td>需区分<strong>去相关</strong>与<strong>互补性</strong></td><td>用「单模型 + 委员会，至少一方判对 93&ndash;100%」</td><td>14</td></tr>
 </table>
 <p>前五条在 v1 已有，后五条来自 v4 扩展。<strong>本项目同时观察到训练管线与系统基础设施两类失效</strong>，
 而现有评测通常只覆盖前一类，这一点本身值得在 Discussion 里点明。</p>
