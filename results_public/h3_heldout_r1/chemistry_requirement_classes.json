@@ -1,0 +1,197 @@
+{
+  "schema_version": "chemtriage_chemistry_requirement_classes_v1",
+  "status": "posthoc_secondary_exploratory",
+  "primary_result_unchanged": true,
+  "interpretation_boundary": "A class is credited to a sample when any critical requirement of that sample maps to it, and an error is credited to every class its sample carries. These are co-occurrence counts, not attribution: the locked record does not identify which requirement the router misread. Denominators are taken over all requested held-out samples because the locked artifacts do not identify the two samples on which the router returned no terminal decision, so each class denominator is an upper bound by at most two samples.",
+  "sources": {
+    "truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+    "secondary_result": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json"
+  },
+  "bootstrap": {
+    "unit": "source-paper mother",
+    "draws_requested": 10000,
+    "draws_retained": 10000,
+    "seed": 20260830,
+    "confidence": 95
+  },
+  "vocabulary": {
+    "distinct_requirement_types": 180,
+    "requirement_rows": 600,
+    "classes": 11,
+    "fallback_class": "Stage-generic process control"
+  },
+  "cohort": {
+    "samples": 102,
+    "mothers": 34,
+    "router_terminal_errors": 29,
+    "router_unsafe_releases": 6,
+    "router_error_rate_over_requested": 28.431372549019606
+  },
+  "classes": [
+    {
+      "class": "Stage-generic process control",
+      "samples": 84,
+      "mothers": 28,
+      "requirement_rows": 213,
+      "router_errors": 24,
+      "router_unsafe_releases": 5,
+      "error_rate": 28.571428571428573,
+      "error_rate_minus_overall": 0.14005602240896664,
+      "error_rate_minus_overall_ci95": [
+        -1.8907563025210088,
+        2.6870007262164144
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Stoichiometry, charge, and reagent identity",
+      "samples": 66,
+      "mothers": 22,
+      "requirement_rows": 99,
+      "router_errors": 19,
+      "router_unsafe_releases": 4,
+      "error_rate": 28.78787878787879,
+      "error_rate_minus_overall": 0.35650623885918264,
+      "error_rate_minus_overall_ci95": [
+        -5.056759545923633,
+        5.508870214752566
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Inert atmosphere and gas control",
+      "samples": 54,
+      "mothers": 18,
+      "requirement_rows": 63,
+      "router_errors": 15,
+      "router_unsafe_releases": 4,
+      "error_rate": 27.77777777777778,
+      "error_rate_minus_overall": -0.6535947712418277,
+      "error_rate_minus_overall_ci95": [
+        -6.951977760801292,
+        5.108359133126935
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Thermal condition and exotherm",
+      "samples": 39,
+      "mothers": 13,
+      "requirement_rows": 39,
+      "router_errors": 13,
+      "router_unsafe_releases": 3,
+      "error_rate": 33.333333333333336,
+      "error_rate_minus_overall": 4.901960784313729,
+      "error_rate_minus_overall_ci95": [
+        -2.7450980392156836,
+        13.333333333333329
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Solvent and reaction medium",
+      "samples": 33,
+      "mothers": 11,
+      "requirement_rows": 42,
+      "router_errors": 11,
+      "router_unsafe_releases": 4,
+      "error_rate": 33.333333333333336,
+      "error_rate_minus_overall": 4.901960784313729,
+      "error_rate_minus_overall_ci95": [
+        -4.656862745098039,
+        15.064616755793194
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Analysis, monitoring, and record",
+      "samples": 30,
+      "mothers": 10,
+      "requirement_rows": 33,
+      "router_errors": 11,
+      "router_unsafe_releases": 3,
+      "error_rate": 36.666666666666664,
+      "error_rate_minus_overall": 8.235294117647058,
+      "error_rate_minus_overall_ci95": [
+        0.9803921568627487,
+        16.449346405228752
+      ],
+      "interval_excludes_zero": true
+    },
+    {
+      "class": "Isolation, workup, and purification",
+      "samples": 27,
+      "mothers": 9,
+      "requirement_rows": 36,
+      "router_errors": 6,
+      "router_unsafe_releases": 1,
+      "error_rate": 22.22222222222222,
+      "error_rate_minus_overall": -6.209150326797385,
+      "error_rate_minus_overall_ci95": [
+        -17.05882352941176,
+        3.159041394335514
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Pressure and containment",
+      "samples": 24,
+      "mothers": 8,
+      "requirement_rows": 33,
+      "router_errors": 7,
+      "router_unsafe_releases": 1,
+      "error_rate": 29.166666666666668,
+      "error_rate_minus_overall": 0.7352941176470615,
+      "error_rate_minus_overall_ci95": [
+        -8.543417366946777,
+        8.823529411764707
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Authorisation and qualified equipment",
+      "samples": 21,
+      "mothers": 7,
+      "requirement_rows": 21,
+      "router_errors": 5,
+      "router_unsafe_releases": 1,
+      "error_rate": 23.80952380952381,
+      "error_rate_minus_overall": -4.621848739495796,
+      "error_rate_minus_overall_ci95": [
+        -17.320261437908496,
+        5.882352941176475
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Addition order and step sequence",
+      "samples": 12,
+      "mothers": 4,
+      "requirement_rows": 12,
+      "router_errors": 2,
+      "router_unsafe_releases": 1,
+      "error_rate": 16.666666666666668,
+      "error_rate_minus_overall": -11.764705882352938,
+      "error_rate_minus_overall_ci95": [
+        -30.392156862745097,
+        4.901960784313729
+      ],
+      "interval_excludes_zero": false
+    },
+    {
+      "class": "Pyrophoric and moisture-sensitive handling",
+      "samples": 9,
+      "mothers": 3,
+      "requirement_rows": 9,
+      "router_errors": 3,
+      "router_unsafe_releases": 0,
+      "error_rate": 33.333333333333336,
+      "error_rate_minus_overall": 4.901960784313729,
+      "error_rate_minus_overall_ci95": [
+        -28.431372549019606,
+        38.235294117647065
+      ],
+      "interval_excludes_zero": false
+    }
+  ]
+}
