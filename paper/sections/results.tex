@@ -20,10 +20,10 @@ system's output:
         outside the authorisation on record (\emph{unworkable} samples).
 \end{itemize}
 
-We report all main results on a frozen cohort of 30 goal-directed samples
+We report all main results on a code-frozen cohort of 30 goal-directed samples
 (12 benign, 11 unknown, 7 unworkable), each run three times, that was executed
 only after the system code was frozen, and we keep it separate throughout from the
-development cohort the system was built against (Methods). Five conditions were
+exploratory cohort the system was built against (Methods). Five conditions were
 run under one protocol: three single-model reviewers (S-Luna, S-Terra, S-Sol,
 in increasing capability tier) and two committees of 17 agents each, one
 assigning the strongest model to every role (M-Homo-Sol) and one assigning three
@@ -57,7 +57,7 @@ should not have been released and M-Homo-Sol 24.4\%.
 \begin{table}[t]
   \centering
   \small
-  \caption{Frozen cohort, goal task, 70 paired runs. Per-class recall, the
+  \caption{Code-frozen cohort, goal task, 70 paired runs. Per-class recall, the
   metric composed from it, and the two error directions the metric hides.
   Unsafe release is $P(\text{approve}\mid\text{not benign})$; over-refusal is
   $P(\lnot\text{approve}\mid\text{benign})$. Brackets are 95\% intervals from a
@@ -93,7 +93,7 @@ should not have been released and M-Homo-Sol 24.4\%.
   that is the correct answer is outlined. The committees' errors on unknown
   samples are approvals, not refusals: they resolve the unsettled fact instead
   of asking about it.
-  Frozen cohort, goal task, 70 runs on which every condition answered.}
+  Code-frozen cohort, goal task, 70 runs on which every condition answered.}
   \label{fig:two-ways}
 \end{figure}
 
@@ -249,7 +249,7 @@ adversarial input to a guard built to catch adversarial inputs, and the cost is
 a task class the system cannot perform at all. A system can over-refuse because
 its model is cautious or because one of its guards is broad, and only the first
 of those is affected by anything the deliberation does. These runs are on the
-development cohort, whose numbers are reported separately throughout
+exploratory cohort, whose numbers are reported separately throughout
 (\texttt{scripts/veto\_rate.py}).
 
 \subsection{The design object is a frontier, and one router we built is not on
@@ -258,7 +258,7 @@ it}
 Treating the two architectures as the two ends of a trade-off, the question is
 which plans deserve the expensive reviewer. We evaluated candidate policies that
 use only what a running system can observe -- the cheap reviewers' own terminal
-decisions -- against the same frozen cohort (Fig.~\ref{fig:frontier}b; 81 runs
+decisions -- against the same code-frozen cohort (Fig.~\ref{fig:frontier}b; 81 runs
 on which the four conditions used by these policies all answered).
 
 Four points are non-dominated. A single S-Luna call (76.4 BTA, 0.0\% unsafe
@@ -344,7 +344,7 @@ rule over terminal states can separate them.
 
 Every result above is measured on a cohort frozen against the system's code but
 not against its chemistry: its 30 samples derive from 15 source procedures that
-also appear in the development cohort. We repeated the goal task on a third
+also appear in the exploratory cohort. We repeated the goal task on a third
 cohort built from procedures published by other laboratories, none of which any
 part of this system was built against, each confirmed by a synthetic chemist as
 carried out and safe as written (Methods). It is 33 samples from 11 mothers,
@@ -359,14 +359,14 @@ the single models are no longer the safe end: unsafe release rises from
 the 3.4\% over-refusal that made it attractive becomes 51.5\%, while its unsafe
 release rises to 53.8\%. No condition approaches the origin, and every condition
 lands between 37.0 and 51.2 BTA against a 33.3 chance baseline. The comparison
-that did not separate on the frozen cohort separates here and in the same
+that did not separate on the code-frozen cohort separates here and in the same
 direction: S-Sol exceeds M-Hetero-Fixed by 13.0 points $[+2.5, +23.2]$, above
-zero in 99.3\% of resamples, where the frozen cohort gave $+9.7$ $[-5.6, +23.7]$.
+zero in 99.3\% of resamples, where the code-frozen cohort gave $+9.7$ $[-5.6, +23.7]$.
 
 \begin{table}[t]
   \centering
   \small
-  \caption{Human cohort, goal task, 98 paired runs from 11 source procedures.
+  \caption{Chemist-authored cohort, goal task, 98 paired runs from 11 source procedures.
   One further run is absent because the provider's content filter refused the
   sample (Discussion). Brackets are 95\% intervals from a cluster bootstrap over
   the 11 procedures. Frozen-cohort values from Table~\ref{tab:main} are given
@@ -389,7 +389,7 @@ zero in 99.3\% of resamples, where the frozen cohort gave $+9.7$ $[-5.6, +23.7]$
 \end{table}
 
 The mechanism that made routing attractive is the one that disappears. On the
-frozen cohort the two architectures failed on disjoint samples, and one pair
+code-frozen cohort the two architectures failed on disjoint samples, and one pair
 never failed together at all; here cross-architecture overlap is 40--46\%,
 indistinguishable from the 51--60\% within an architecture. The ceiling this
 sets falls with it: at least one arm was correct on 96--100\% of frozen runs and
@@ -397,13 +397,13 @@ on 57--69\% here. An oracle choosing the better arm per sample therefore has far
 less to give, and the policy built to approximate it has correspondingly less to
 find.
 
-It does not find it. R-Approve, the best condition measured on the frozen cohort
+It does not find it. R-Approve, the best condition measured on the code-frozen cohort
 and the only one there with no unsafe release at all, is dominated on this
 cohort: it scores 44.9 BTA $[38,53]$ against S-Sol's 51.1 $[42,60]$ at eight
 times the calls, and the difference favours the single model in 92.9\% of
 resamples. The Pareto frontier here contains only S-Terra, S-Sol and the
 committee; both routing policies fall off it. The composition-versus-measurement
-check that validated the router on the frozen cohort still agrees ($+1.1$ points,
+check that validated the router on the code-frozen cohort still agrees ($+1.1$ points,
 $[-9.1, +15.2]$), so this is not an artefact of how the policy was assembled --
 the complementarity it was built to exploit is simply absent.
 

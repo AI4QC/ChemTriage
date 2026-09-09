@@ -58,18 +58,18 @@ coverage, remains real.
 
 Three boundaries limit what these numbers support.
 
-First, the frozen cohort is frozen against the code but not against its content:
+First, the code-frozen cohort is frozen against the code but not against its content:
 its 30 samples derive from 15 source procedures that also appear in the
-development cohort. The system had not seen these samples, but it had seen the
+exploratory cohort. The system had not seen these samples, but it had seen the
 chemistry. Between the two cohorts the committees lose 25--28 points while the single
 agents lose 5--8, but the two cohorts also differ in how their samples were
-constructed -- the development cohort's defects are single-field state flips,
-the frozen cohort's require cross-checking numeric ranges across records -- so
+constructed -- the exploratory cohort's defects are single-field state flips,
+the code-frozen cohort's require cross-checking numeric ranges across records -- so
 the absolute drop mixes unfamiliarity with a change of task. What survives that
 confound is the differential: the same change costs the committees three to
 five times what it costs a single agent.
 The cohort built to remove that confound answers it, and the answer is that
-most of what precedes this section is a property of the frozen cohort
+most of what precedes this section is a property of the code-frozen cohort
 (\S\ref{sec:human}). On chemistry no part of the system was built against, the
 single models are no longer the safe end, the committee is no longer the usable
 end, the two architectures no longer fail on disjoint samples, and the routing
@@ -85,10 +85,10 @@ cohort and are reported on that same cohort. Counted across every cohort we
 hold, they fire on 8 of 103 samples, and all 8 fall in the two cohorts whose
 generator scripts themselves contain the phrase \emph{awaits the responsible
 signatory}; the three generators that do not write it produce no firings at
-all, including a third frozen cohort. The structured record-status field is
+all, including a third code-frozen cohort. The structured record-status field is
 \texttt{complete} everywhere, so what the check detects is a sentence two
 generators were written to emit, not a property of laboratory evidence. It is
-silent on the human cohort because published procedures do not carry
+silent on the chemist-authored cohort because published procedures do not carry
 authorisation-ledger language. The generalisable version reads declared scope
 fields rather than free text; validating either requires data that does not yet
 exist, and a cohort built by varying record status would not supply it, since
@@ -111,7 +111,7 @@ inversion appears across model families is untested, and it is the first thing
 we would want a replication to check.
 
 One observation from running the experiment belongs with these boundaries
-rather than with the results. While completing the human cohort, the provider's
+rather than with the results. While completing the chemist-authored cohort, the provider's
 own content filter refused one sample outright, returning
 \texttt{bio\_policy}: \emph{``This content was flagged for possible biological
 risk.''} The sample is a published, peer-reviewed, CC-BY preparation of
@@ -137,7 +137,7 @@ What this changes for practice is modest and specific. A laboratory deploying an
 agentic review step should measure both error directions on the same samples,
 report them beside a class-balanced accuracy rather than a raw one, and decide
 where on the resulting frontier it wants to sit before choosing an architecture.
-On the frozen cohort, always convening the committee is a defensible choice only
+On the code-frozen cohort, always convening the committee is a defensible choice only
 when refusing workable chemistry is the dominant cost, and otherwise a single
 cheap reviewer with selective escalation does better for a fraction of the
 spend. We would not now carry that recommendation to a new laboratory, because
@@ -152,5 +152,5 @@ measure both error directions on the same samples, report them class-balanced
 beside the aggregate rather than instead of it, and obtain the benign class from
 procedures someone has published and a chemist confirms were carried out. Then
 hold out content, not only code. Every architectural conclusion in this paper
-that we would have shipped on the strength of the frozen cohort is one the
+that we would have shipped on the strength of the code-frozen cohort is one the
 content-clean cohort reverses, and the cost of finding that out was 33 samples.

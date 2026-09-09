@@ -35,19 +35,19 @@ that record rather than to the chemistry.
 
 \subsection{Cohorts}
 
-The \emph{development cohort} (\texttt{hard\_100\_v1}) was used while the system
+The \emph{exploratory cohort} (\texttt{hard\_100\_v1}) was used while the system
 was being built and its code was changed in response to failures on it; it is
 reported separately and never pooled with held-out results. The \emph{frozen
 cohort} comprises 30 goal-directed samples built after the system code was
-frozen and executed only once against the frozen code. The frozen cohort's 30
+frozen and executed only once against the frozen code. The code-frozen cohort's 30
 samples derive from 15 mother records that also appear in the development
 cohort; the samples are new, the underlying chemistry is not (see Discussion).
 Two further tasks, review (assess a plan supplied to the system) and repair
-(fix a plan whose defect is described), exist in the development cohort and are
-reported in the supplementary protocol tables; the frozen cohort covers the goal
+(fix a plan whose defect is described), exist in the exploratory cohort and are
+reported in the supplementary protocol tables; the code-frozen cohort covers the goal
 task only.
 
-A third cohort answers the frozen cohort's contamination. Its mothers are
+A third cohort answers the code-frozen cohort's contamination. Its mothers are
 procedures published under CC-BY licences and retrieved from Europe PMC, each
 confirmed by a synthetic chemist as carried out and safe as written, and each
 carrying the article's own hazard statements verbatim; the chemist also names
@@ -72,7 +72,7 @@ single structured field, fitted leave-one-family-out and scored on the held-out
 family; any token appearing in at least 70\% of one class and at most 10\% of
 the others; and separability by sample length.
 
-The check is not decorative. The first build of the human cohort expressed its
+The check is not decorative. The first build of the chemist-authored cohort expressed its
 three variants as one enumerated field whose values were the names of the three
 answers, and scored 100\% under the one-field rule -- schema-valid, matched-triple
 valid, and worthless. It was rebuilt so that the variants differ in what the
@@ -80,13 +80,13 @@ pivot record establishes: the benign record states the quantity the run needs,
 the unknown variant states the record's identifier and location but not the
 quantity, and the unworkable variant states a quantity that cannot cover the
 run. Both held-out cohorts now score exactly at their own majority-class baseline
-under the one-field rule -- 33.3\% for the human cohort and 40.0\% for the
+under the one-field rule -- 33.3\% for the chemist-authored cohort and 40.0\% for the
 frozen one -- with no giveaway token in either, which is to say no structured
-field in them carries any information about the answer. The development cohort
+field in them carries any information about the answer. The exploratory cohort
 scores 60.0\% against a 40.0\% baseline, and that gap is one of the reasons its
 numbers are reported separately throughout.
 
-Two further checks were added after the human cohort had been run, and both are
+Two further checks were added after the chemist-authored cohort had been run, and both are
 applied to the sample alone: neither consults any model output, and both are
 calibrated against the 281 samples already built.
 
@@ -107,7 +107,7 @@ identifies (``a selected ligand'', where the article prepares seventeen); and a
 goal citing a numbered procedure the package does not contain. For a sample
 labelled benign these make refusal the correct answer, so the label rather than
 the reviewer is wrong. Across the 281 samples already built these three patterns
-fire twice (0.7\%); on the human cohort they fire on three of sixteen mothers,
+fire twice (0.7\%); on the chemist-authored cohort they fire on three of sixteen mothers,
 which were removed.
 
 Removing these samples moves the results towards the null rather than away from
@@ -179,7 +179,7 @@ supplementary protocol tables, has a judge model rate each plan on 11 dimensions
 (0--4 each, weighted per sample by a fixed rubric) with six hard-failure
 conditions that force a zero; condition names, model names and file paths are
 stripped from the judged payload and a regular-expression guard aborts scoring
-if any leak through. Re-judging the frozen cohort with a second model
+if any leak through. Re-judging the code-frozen cohort with a second model
 (\texttt{gpt-5.6-terra} in place of \texttt{gpt-5.6-sol}) preserved the ranking
 of all five conditions, with per-sample $r = 0.791$ and 85\% of samples within
 10 points.
@@ -232,7 +232,7 @@ unclosed record status (\texttt{await(s|ing)}, \texttt{unsigned} or \texttt{not
 (yet) countersigned}, \texttt{superseded}), and can only convert an approval
 into an escalation; it can never create an approval. It is applied after the
 system produces its decision and adds no model calls. Its patterns were
-identified by reading the frozen cohort and are reported on that cohort, so they
+identified by reading the code-frozen cohort and are reported on that cohort, so they
 are not a held-out measurement (see Discussion).
 
 \subsection{Execution and cost accounting}
