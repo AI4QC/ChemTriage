@@ -39,19 +39,14 @@ python3 scripts/build_jcim_v1_artifacts.py --check
 python3 scripts/plot_jcim_v1_figures.py --check
 python3 scripts/check_jcim_v1_manuscript.py
 python3 scripts/check_jcim_v1_manuscript.py --check
-python3 /Users/nagato/.codex/skills/citation-management/scripts/validate_citations.py \
-  paper/jcim_v1/references.bib --check-dois \
-  --report paper/jcim_v1/literature/citation_validation.json
-python3 /Users/nagato/.codex/skills/peer-review/scripts/lint_review.py \
-  paper/jcim_v1/review/JCIM_INTERNAL_REVIEW.md \
-  -o paper/jcim_v1/review/review_lint.json --force
 ```
 
-The citation validator is intentionally used for BibTeX and DOI validation
-without its single-file `--manuscript` option: `main.tex` delegates prose to
-`\input{sections/...}`, which that external checker does not expand. Citation
-usage across the complete multi-file manuscript is checked by
-`check_jcim_v1_manuscript.py` against the bibliography and source ledger.
+The repository commands above are portable across project checkouts. The
+current machine also ran optional citation and internal-review linters supplied
+by locally installed Codex skills; those machine-specific tools are not project
+dependencies. Citation usage across the complete multi-file manuscript is
+checked by `check_jcim_v1_manuscript.py` against the bibliography and source
+ledger.
 The 7 September 2026 Nature Machine Intelligence article was still advance
 online when checked: the publisher and Crossref supplied no volume or page
 range. Its BibTeX note records that status, and the manuscript audit permits
