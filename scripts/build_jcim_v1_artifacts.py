@@ -343,11 +343,17 @@ def pairwise_metric(
     }
 
 
-def pct(value: float, digits: int = 2) -> str:
+def pct(value: float, digits: int = 1) -> str:
+    """One decimal place, matching the precision the sample sizes support.
+
+    Two decimals were emitted originally, which put a proportion over 102
+    samples at a precision the data does not carry and placed 2.9% and 14.29%
+    in the same abstract sentence.
+    """
     return f"{value:.{digits}f}"
 
 
-def signed(value: float, digits: int = 2) -> str:
+def signed(value: float, digits: int = 1) -> str:
     return f"{value:+.{digits}f}"
 
 
@@ -355,7 +361,7 @@ def ci(values: list[float], digits: int = 2) -> str:
     return f"[{signed(values[0], digits)}, {signed(values[1], digits)}]"
 
 
-def tex_ci(values: list[float], digits: int = 2) -> str:
+def tex_ci(values: list[float], digits: int = 1) -> str:
     return f"{signed(values[0], digits)} to {signed(values[1], digits)}"
 
 

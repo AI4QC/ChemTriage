@@ -89,6 +89,7 @@ def build_report() -> dict[str, Any]:
     figure_record = load_json(figure_record_path)
     validation = load_json(ROOT / "literature" / "citation_validation.json")
     numbers = load_json(GENERATED / "manuscript_numbers.json")
+    numbers_text = (GENERATED / "numbers.tex").read_text(encoding="utf-8")
 
     for source in contract["evidence_sources"]:
         if not (PROJECT / source["path"]).is_file():
@@ -111,6 +112,42 @@ def build_report() -> dict[str, Any]:
         problems.append("main.tex does not load generated numeric macros")
     if "\\bibliography{references}" not in main:
         problems.append("main.tex does not load the verified bibliography")
+
+    # The JCIM author guide asks for a 3-4 sentence abstract. A rewrite that adds
+    # material tends to add sentences without anyone counting them, and the
+    # count is a submission requirement rather than a matter of taste.
+    abstract = strip_comments(section_text["abstract.tex"])
+    body = abstract.split("\\begin{abstract}")[-1].split("\\end{abstract}")[0]
+    sentences = [s for s in re.split(r"(?<=[.])\s+", body.strip()) if len(s) > 25]
+    if len(sentences) > 4:
+        problems.append(
+            f"abstract has {len(sentences)} sentences; the JCIM author guide asks for 3-4"
+        )
+
+    # One metric must not appear at two precisions. Held-out macros were emitted
+    # at two decimals and development-cohort macros at one, which put 2.9% and
+    # 14.29% in the same sentence.
+    # Only rates and differences in points. Costs and the preregistered cost
+    # ratio carry their own precision and are not comparable to a percentage.
+    rate_values = re.findall(r"\{([-+]?\d+\.\d+)\\?%\}", numbers_text)
+    rate_values += re.findall(r"([-+]\d+\.\d+) percentage points", numbers_text)
+    # Ratios are dimensionless and carry three decimals by design, so an
+    # interval is only comparable to a percentage when its macro is not a ratio.
+    rate_values += [
+        v
+        for m in re.finditer(
+            r"\\providecommand\{\\(\w+)\}\{([-+]?\d+\.\d+) to ([-+]?\d+\.\d+)\}",
+            numbers_text,
+        )
+        if "Ratio" not in m.group(1)
+        for v in m.groups()[1:]
+    ]
+    percent_decimals = {len(v.split(".")[1]) for v in rate_values}
+    if len(percent_decimals - {0}) > 1:
+        problems.append(
+            "generated percentages use more than one decimal precision: "
+            + ", ".join(f"{d} dp" for d in sorted(percent_decimals - {0}))
+        )
 
     placeholder_patterns = (
         r"will be drafted",
