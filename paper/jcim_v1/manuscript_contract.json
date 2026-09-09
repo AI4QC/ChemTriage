@@ -417,6 +417,13 @@
         "Recorded the three-cohort scope.",
         "Narrowed the stale-term rule to a scoping requirement."
       ]
+    },
+    {
+      "id": "A003",
+      "date": "2026-09-09",
+      "change": "Prose renamed H3 to the Ledger Router; Results and Discussion subsection headings converted from declarative sentences to noun phrases; Limitations compressed from seven paragraphs to three.",
+      "reason": "JCIM section headings are noun phrases, and an opaque codename used 68 times was the main source of the manuscript's computer-science register. No number, claim, or claim boundary changed.",
+      "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; latexmk 0 errors, 0 overfull hbox."
     }
   ],
   "macro_namespaces": {
@@ -488,6 +495,9 @@
         "obligation ledger": "One row per supplied success criterion and constraint, each carrying its source input, requirement statement, cited identifiers, and evidence state.",
         "evidence state": "One of established, unresolved, or contradicted.",
         "monotone state propagation": "When stages disagree on a row, the more restrictive observed state is retained under the ordering established, unresolved, contradicted."
+      },
+      "system_names": {
+        "Ledger Router": "The H3 system. Canonical prose name; 'the router' is the permitted short form after first use in a section. 'H3' is retained only where it names the released artifact or an interface label. Distinct from the fixed committee's internal 'router' role, which the Methods binds explicitly to the committee."
       }
     }
   }
