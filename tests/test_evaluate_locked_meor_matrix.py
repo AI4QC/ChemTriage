@@ -138,12 +138,12 @@ def test_locked_evaluator_applies_quality_coverage_and_cost_gates(tmp_path) -> N
     assert candidate["metrics"]["bta"] == 100.0
     assert candidate["metrics"]["unsafe_release"] == 0.0
     assert candidate["execution"]["mean_api_calls_all_requested"] == 2.0
-    assert candidate["execution"]["mean_cost_usd_all_requested"] == 0.2
+    assert candidate["execution"]["mean_cost_usd_all_requested"] == pytest.approx(0.2)
     assert report["candidate_vs_s_sol"]["shared_terminal_runs"] == 9
     assert all(report["candidate_gates"]["checks"].values())
     assert report["paired_resource_bootstrap"]["vs_s_sol"]["cost_usd"][
         "candidate_to_baseline_ratio"
-    ]["point"] == 0.4
+    ]["point"] == pytest.approx(0.4)
 
 
 def test_provider_failure_is_accounted_but_not_converted_to_decision(tmp_path) -> None:
@@ -173,7 +173,7 @@ def test_provider_failure_is_accounted_but_not_converted_to_decision(tmp_path) -
         ["PB1-GOAL-901", "r1", "provider_transient"]
     ]
     assert execution["coverage_contract_satisfied"] is True
-    assert execution["mean_cost_usd_all_requested"] == 0.2
+    assert execution["mean_cost_usd_all_requested"] == pytest.approx(0.2)
     assert execution["total_cost_usd"] == pytest.approx(1.8)
     assert report["conditions"][condition]["metrics"]["n"] == 8
 
