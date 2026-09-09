@@ -6,11 +6,17 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+
+from scripts.check_terminology import canonical_paths, load_deprecated, scan  # noqa: E402
+
+
 ROOT = PROJECT / "paper" / "jcim_v1"
 SECTIONS = ROOT / "sections"
 GENERATED = ROOT / "generated"
@@ -82,7 +88,7 @@ def build_report() -> dict[str, Any]:
     missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
     if missing:
         problems.extend(f"missing required file: {path}" for path in missing)
-        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1", "status": "FAIL", "problems": problems}
+        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v2", "status": "FAIL", "problems": problems}
 
     contract = load_json(contract_path)
     ledger = load_json(ledger_path)
@@ -101,6 +107,21 @@ def build_report() -> dict[str, Any]:
     }
     all_sections = "\n".join(section_text.values())
     visible_sections = strip_comments(all_sections)
+
+    deprecated = load_deprecated()
+    terminology_paths = canonical_paths()
+    terminology_hits: list[str] = []
+    if not deprecated:
+        problems.append("manuscript contract has no terminology ledger")
+    else:
+        for path in terminology_paths:
+            for lineno, term, replacement in scan(path, deprecated):
+                hit = (
+                    f"{path.relative_to(PROJECT)}:{lineno}: deprecated {term!r}; "
+                    f"use {replacement!r}"
+                )
+                terminology_hits.append(hit)
+                problems.append(hit)
 
     if "paper/sections" in main or "../sections" in main:
         problems.append("main.tex includes the superseded manuscript section tree")
@@ -255,7 +276,7 @@ def build_report() -> dict[str, Any]:
         problems.append("generated headline values differ from the manuscript contract")
 
     return {
-        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1",
+        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v2",
         "status": "PASS" if not problems else "FAIL",
         "problems": problems,
         "checks": {
@@ -266,6 +287,8 @@ def build_report() -> dict[str, Any]:
             "bibliography_entries": len(bibliography_keys),
             "cited_entries": len(cited),
             "raw_result_numbers_outside_macros": raw_numbers,
+            "terminology_files": len(terminology_paths),
+            "deprecated_term_occurrences": len(terminology_hits),
             "headline_values": observed_generated_values,
             "compiled_pdf": str(pdf_path.relative_to(PROJECT)),
         },
