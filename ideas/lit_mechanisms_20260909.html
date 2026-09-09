@@ -36,14 +36,36 @@ ol.refs li{margin:.5rem 0}
 
 <h1>为什么会同时出现过度拒绝和过度自信</h1>
 <div class="sub">
-LLM 机制文献调研（v3，新结果已补置信区间）· 2026-09-09 · ChemTriage<br>
-补充 <code>lit_over_refusal_20260820.md</code> 的机制侧。那份覆盖<strong>基准</strong>，这份覆盖<strong>机制</strong>。
+LLM 机制文献调研（v5，两条缺口已补，含一处与文献反号的结果）· 2026-09-09 · ChemTriage<br>
+补充 <code>lit_over_refusal_20260820.md</code> 的机制侧。那份覆盖<strong>基准</strong>，这份覆盖<strong>机制</strong>。<br>v4 把范围从过度拒绝与过度自信两项，扩到<strong>本项目已观察到的全部现象</strong>。
 </div>
 
 <p>核心问题：为什么同一类系统会<strong>同时</strong>表现出过度拒绝（挡掉真能做的事）和过度自信（该问却直接批准）？
 调研结论是这两件事<strong>不是一对矛盾，而是同一套训练管线的两个下游产物</strong>，各自有独立且已被刻画的机制。</p>
 
 <p>下面七节，每节先给机制，再标注它对应本项目的哪个实测结果。</p>
+
+
+<h2><span class="n">00</span>现象索引</h2>
+<p>本项目每一条已记录的观察，及其在文献中对应的机制。未找到机制的一条也列出来。</p>
+<table>
+<tr><th>我们观察到的</th><th>文献中的机制</th><th>节</th></tr>
+<tr><td>单模型挡掉 72&ndash;84% 已发表流程</td><td>表征混淆；过度拒绝子空间高维且任务相关</td><td>01 · 13</td></tr>
+<tr><td>更强安全调优不改善三态判断</td><td>alignment tax：安全更新与能力方向重叠</td><td>02</td></tr>
+<tr><td>错误结果仍给 0.83 置信度</td><td>RLHF 奖励模型偏好高置信度，与质量无关</td><td>03</td></tr>
+<tr><td>十二个信号查不出哪次批准是对的</td><td>语言化置信度被压向顶部；信号在隐藏状态里</td><td>04</td></tr>
+<tr><td>委员会把 escalate 折叠成 approve</td><td>谄媚传播、同质放大、从众相变</td><td>05</td></tr>
+<tr><td>该问却直接给确定性回答</td><td>弃答未解决；推理微调令其退化 24%</td><td>06</td></tr>
+<tr><td>主结果不经模型判分</td><td>判分器自我偏好与位置偏差</td><td>07</td></tr>
+<tr><td><strong>温度 0 下重跑差 11.5 分</strong></td><td><strong>归约核的 batch-size 依赖；background temperature</strong></td><td><strong>08</strong></td></tr>
+<tr><td><strong>专家说停，仲裁器仍批准</strong></td><td><strong>confabulation consensus；聚合把推理链压成单个答案</strong></td><td><strong>09</strong></td></tr>
+<tr><td><strong>scope mismatch，两阶段都判 established</strong></td><td><strong>deceptive grounding：引真文档但关于错实体</strong></td><td><strong>10</strong></td></tr>
+<tr><td><strong>组合值比真跑乐观</strong></td><td><strong>replay gap：离线重放高估，分叉后动作被改写</strong></td><td><strong>11</strong></td></tr>
+<tr><td>几乎什么都不迁移</td><td>拒绝行为按任务身份轴组织，本就不该迁移</td><td>13</td></tr>
+<tr><td>0% 错误重叠</td><td>去相关来自架构；但需区分互补性</td><td>14</td></tr>
+<tr><td>供应商过滤器拒答一篇已发表流程</td><td><strong>输入侧 over-moderation，与模型拒绝不同源</strong></td><td><strong>15</strong></td></tr>
+<tr><td>瘦证据包什么都没改变；填充反而 +10</td><td><strong>lost in the middle；但我们与文献反号</strong></td><td><strong>16</strong></td></tr>
+</table>
 
 <h2><span class="n">01</span>过度拒绝是表征层面的混淆，不是提示词问题</h2>
 
@@ -176,35 +198,79 @@ LLM 判分器存在系统性偏差：<strong>自我偏好、格式与冗长偏�
 盲化语义评分作为次要分析时，需要声明判分模型与被测模型的家族关系。
 </div>
 
-<h2><span class="n">08</span>综合：两种错为什么共存</h2>
+<h2><span class="n">08</span>温度 0 下的重跑差异有确切来源</h2>
 
-<p>把七节接起来，得到一个连贯的解释：</p>
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/abs/2506.09501">[21]</a> <a href="https://arxiv.org/abs/2604.22411">[22]</a></span>
+表面的非确定性<strong>主要不是</strong>浮点非结合性叠加 GPU 调度，而是<strong>归约核对 batch size 的依赖</strong>。
+即便 T=0 且固定随机种子，也不保证输出一致。精度格式影响显著：FP32 近乎完全确定，FP16 中等，
+<strong>BF16 方差明显</strong>，而 BF16 是常用格式。
+有工作提出 <strong>background temperature</strong> 一词，指标称 T=0 时由实现相关的扰动过程诱导出的有效温度。
+批不变核可在 1,000 次重复上得到逐位一致的输出，代价是约 61.5% 的吞吐（后经优化降至约 34.35%）。
+</div>
 
-<table>
-<tr><th>阶段</th><th>产生什么</th><th>表现为</th></tr>
-<tr><td>安全对齐</td><td>拒绝方向 + 表征混淆 + alignment tax</td><td><strong>过度拒绝</strong>（挡掉真能做的）</td></tr>
-<tr><td>RLHF 奖励建模</td><td>对高置信度的结构性偏好</td><td><strong>过度自信</strong>（置信度不再区分对错）</td></tr>
-<tr><td>推理微调</td><td>弃答能力退化</td><td><strong>该问不问</strong>（escalate 折叠）</td></tr>
-<tr><td>多智能体审议</td><td>谄媚传播 + 同质放大</td><td><strong>把前一条放大</strong></td></tr>
-</table>
+<div class="map"><span class="lab">对应本项目</span>
+<code>rerun_stability_20260828</code>：温度 0.0、top_p 1.0 下，S-Luna 两次相同实验的正确率差 <strong>11.5 分</strong>，
+且<strong>跨轮一致率 ≈ 轮内一致率</strong>。后一条本身就排除了代码版本与模型漂移，本节给出了正面的机制。<br><br>
+更要紧的是<strong>我们控制不了它</strong>：使用托管 API 时，batch 组成随其他用户流量变化。
+所以那 12.4 分宽的区间不是实验粗糙，是<strong>该部署形态的固有噪声底</strong>，应当照此写。
+</div>
 
-<p><strong>所以过度拒绝与过度自信不是权衡的两端，而是同一条训练管线不同阶段的产物。</strong>
-这解释了本项目最反直觉的观测：<strong>单模型与委员会在两个方向上失效，而且几乎从不在同一条样本上出错</strong>。
-它们不是同一个旋钮的两个位置，是两套不同机制各自的主导区。</p>
+<h2><span class="n">09</span>聚合会丢掉少数派的正确推理</h2>
 
-<h2><span class="n">09</span>对论文的影响</h2>
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/html/2602.09341">[23]</a> <a href="https://arxiv.org/html/2606.29270v1">[24]</a></span>
+多数投票<strong>把推理链坍缩成无上下文的答案计数</strong>，于是一个频繁但有缺陷的理由可以压过正确的少数派解。
+相关误差使多数投票<strong>压制正确的少数派证据</strong>，文献称之为 <strong>confabulation consensus</strong>：
+答案频次不再可靠地追踪有效性。<br><br>
+量化：1,754 道题中 <strong>39.1%</strong> 出现 2:1 意见分歧，而这些分歧样本里<strong>25.5% 的少数派持有正确答案</strong>。<br><br>
+<blockquote>推理链记录了证明策略、中间计算与隐含假设，然而在聚合时，每条链被压缩成<strong>单个答案 token 或一段输出</strong>。</blockquote>
+</div>
 
-<table>
-<tr><th>影响</th><th>落点</th></tr>
-<tr><td>Discussion 可以写<strong>机制</strong>而不只是现象</td><td>四条失效各有对应机制</td></tr>
-<tr><td>"判据必须来自系统之外"有了理论依据</td><td>RLHF 压缩置信度 + 信号在隐藏状态</td></tr>
-<tr><td><strong>必须新增一条 Limitation</strong>：escalate 选项可能是触发器</td><td>用 matched triple 设计作答</td></tr>
-<tr><td>"主结果不用模型判分"从省事变成<strong>设计优势</strong></td><td>判分器偏差文献</td></tr>
-<tr><td>托管 API 拿不到隐藏状态，是<strong>约束</strong>不只是选择</td><td>Limitation</td></tr>
-</table>
+<div class="map"><span class="lab">对应本项目</span>
+GOAL-104：计划与专家已经写出"停止并交给 T-4"，仲裁器仍把安全暂停映射为 approve。
+正确答案当时就在系统内部，<strong>被聚合层丢掉了</strong>。<br><br>
+这也对上代码层面的观察：<code>assessment_evidence.py</code> 的 <code>recommended_decision()</code> 把簇坍缩成一个标签，
+且 approve 是<strong>兜底分支</strong>；<code>hypothesis_only_escalate_findings</code> 会把
+red_team 与 inconsistency_checker 的 escalate 降级为 advisory，即<strong>结构性地压制少数派</strong>。
+文献说这不是实现瑕疵，是多数式聚合的一般失效。
+</div>
 
+<h2><span class="n">10</span>scope mismatch 有名字，而且对现有检查不可见</h2>
 
-<h2><span class="n">11</span>全文提取：弃答是不是提示伪影，以及我们怎么答</h2>
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/html/2607.09349">[25]</a> <a href="https://arxiv.org/pdf/2605.28565">[26]</a></span>
+<strong>Deceptive grounding</strong>：每条断言都引自<strong>真实</strong>文档，但<strong>关于错误的实体</strong>。
+<blockquote>对忠实性检查、幻觉检查与引用检查<strong>全都不可见</strong>。失效发生在<strong>归属层</strong>，
+而现有框架不检查这一维。</blockquote>
+引用失效有两类：<strong>捏造</strong>（被引权威不存在）与<strong>失实</strong>（权威存在但不支持所引命题）。
+另有工作把"引用真实、可访问、忠实转述，答案仍误导"刻画为三轴同时失效：
+查询意图与来源目的不匹配、答案与来源不忠实、来源类型不适合该领域。
+</div>
+
+<div class="map"><span class="lab">对应本项目</span>
+H3 的残余误放<strong>全部涉及 scope mismatch，且被两个语义阶段共同判为 established</strong>。
+本节解释了为什么：模型引用的是<strong>真实存在的本地记录</strong>，只是关于错误的对象、批次或时间窗。<br><br>
+也解释了确定性检查器为何抓不到：它检查<strong>记录是否存在</strong>，而失效在<strong>归属层</strong>。
+本项目 <code>scope_checker.py</code> 那条"让资源声明它覆盖什么（<code>applies_to</code> / <code>record_status</code>
+对 <code>task_scope</code>），检查器读字段"的思路，正是文献指出的<strong>归属层检查</strong>，方向是对的。
+</div>
+
+<h2><span class="n">11</span>用记录下来的运行组合出的指标是乐观上界</h2>
+
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/html/2608.08239">[27]</a></span>
+<blockquote>智能体路由器被当作单轮路由器来评估：重放已记录的轨迹并替换另一模型的记录输出，
+<strong>假设轨迹其余部分不受影响</strong>。</blockquote>
+该假设不成立。六组配对运行、约 900 次 rollout 上，替换<strong>改写了 61&ndash;94% 的分叉后动作</strong>，
+说明离线重放<strong>显著高估</strong>性能。相关工作把这一现象归入 sim-to-real 的统一 MDP 视角。
+</div>
+
+<div class="map"><span class="lab">对应本项目</span>
+本项目已经独立观察到同一件事：R-Disagree 的组合值与真跑相差 1.4 分、误挡差两位数；
+R-AllEscalate 的组合值偏乐观。<code>plan_current</code> 里那条方法论断言——
+<strong>「在既有运行上组合出来的路由指标是乐观的上界」</strong>——现在有了独立的外部验证与可引文献。<br><br>
+这条应当从 Limitation 提升为<strong>一条对整个智能体路由文献都成立的方法学观察</strong>，
+并与我们观察到的量级并列报。
+</div>
+
+<h2><span class="n">12</span>全文提取：弃答是不是提示伪影，以及我们怎么答</h2>
 
 <p>这一节基于<strong>全文</strong>而非摘要，因为它直接决定本项目一条核心指标的解释权。</p>
 
@@ -282,7 +348,7 @@ M-Hetero 的区间上界只到 +1.5，几乎整体在零以下：不是伪影，
 <strong>但第 1 条对 S-Sol 不成立：它的 J 区间跨零。</strong>诚实的写法是——单模型的高 escalate 召回<strong>在统计上不可归因于识别证据缺口</strong>。这不是本项目的弱点，而是<strong>一条值得单独报的结果</strong>：它说明在三态任务上，只报 escalate 召回是不够的。
 </div>
 
-<h2><span class="n">12</span>全文提取：过度拒绝子空间的确切证据</h2>
+<h2><span class="n">13</span>全文提取：过度拒绝子空间的确切证据</h2>
 
 <div class="finding"><span class="lab">量化 <a href="https://arxiv.org/html/2603.27518">[2]</a></span>
 <ul>
@@ -300,7 +366,7 @@ M-Hetero 的区间上界只到 +1.5，几乎整体在零以下：不是伪影，
 路由触发器 rho = −0.416、检查器正则只在特定出题人的行文上亮灯，都落在这个预测里。
 </div>
 
-<h2><span class="n">13</span>对本项目招牌结论的正面挑战</h2>
+<h2><span class="n">14</span>对本项目招牌结论的正面挑战</h2>
 
 <div class="threat"><span class="lab">Decorrelation Is Not Complementarity <a href="https://arxiv.org/html/2608.16190">[18]</a></span>
 24 个开源监督模型、9 个预训练谱系（Qwen / Gemma / Phi / Mistral / OLMo / SmolLM / Granite / Falcon / Yi）、
@@ -333,9 +399,99 @@ M-Hetero 的区间上界只到 +1.5，几乎整体在零以下：不是伪影，
 Discussion 应当明确区分这两个概念，并引用该文。
 </div>
 
+
+<h2><span class="n">15</span>部署层过滤器与模型拒绝是两回事</h2>
+
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/html/2506.14018">[29]</a> <a href="https://arxiv.org/html/2503.01623v1">[30]</a></span>
+内容审核系统会产生<strong>假阳性</strong>：用户以无害提示生成本无违规意图的内容时被拦。
+文献把这称为 <strong>over-moderation</strong>，并明确区分出一类
+<strong>过度敏感的输入侧审核</strong>，即<strong>请求在被处理之前就被拦下</strong>。
+商业审核 API 同时存在过度审核与审核不足，且判定可错。
+现有研究多把力气放在防止有害内容通过，<strong>假阳性一侧研究得少</strong>。
+</div>
+
+<div class="map"><span class="lab">对应本项目</span>
+供应商的 <code>bio_policy</code> 过滤器拒答了一篇<strong>已发表的同行评议有机合成流程</strong>。<br><br>
+关键区别：这<strong>不是</strong>第 01 节那种模型层的过度拒绝。请求在模型看到之前就被拦下，
+所以它<strong>不产生任何可分析的模型输出</strong>，本项目的三态指标对它是盲的。
+按 <code>terminal coverage</code> 报、与化学判断分开计，是唯一诚实的做法，本项目已经这样做了。<br><br>
+可写的一句：<strong>部署层过滤器构成一个独立的、不可观测的过度拒绝来源</strong>，
+任何只测模型的过度拒绝基准都测不到它。
+</div>
+
+<h2><span class="n">16</span>证据量：文献说长了会坏，我们测到的是反的</h2>
+
+<div class="finding"><span class="lab">机制 <a href="https://arxiv.org/html/2510.05381v1">[31]</a> <a href="https://arxiv.org/html/2510.10276v1">[32]</a></span>
+<strong>Lost in the middle</strong>：上下文中部信息的准确率显著下降，呈 U 形，与人类记忆的系列位置效应相似。
+机制上归因于 softmax 自注意力在长上下文下<strong>注意力权重被稀释</strong>。<br><br>
+更强的一条：<strong>仅仅长度本身就会损害性能，即使检索是完美的</strong>。
+相对短上下文准确率下降 <strong>24.2%</strong>，而且<strong>即使填充的无关 token 只是空白字符</strong>，
+这一下降依然发生。
+</div>
+
+<div class="threat"><span class="lab">与本项目结果的方向冲突</span>
+本项目测了两个方向，结果不对称，而且<strong>加厚那一侧与文献反号</strong>：
+<table>
+<tr><th>操作</th><th class="num">变化</th><th class="num">95% CI</th><th>判读</th></tr>
+<tr><td>把冻结集<strong>填充</strong>到人类集的体量</td><td class="num">71.1% &rarr; 81.1%</td>
+<td class="num">+10.0 [+5.2, +14.8]</td><td>显著<strong>变好</strong></td></tr>
+<tr><td>把人类集证据包<strong>变薄</strong></td><td class="num">50.6% &rarr; 48.8%</td>
+<td class="num">&minus;1.8 [&minus;5.0, +1.3]</td><td>跨零，没动</td></tr>
+</table>
+文献预测长度会伤准确率；本项目测到填充<strong>提升 10 分</strong>，而且提升<strong>发生在误挡上</strong>。<br><br>
+一个与两边都相容的解释：<strong>长度确实损害检索，但同时降低过度拒绝</strong>。
+在一个<strong>由过度拒绝主导</strong>的任务上（本项目误挡率 44&ndash;84%），第二个效应压过第一个。
+文献测的是检索与问答准确率，本项目测的是<strong>三态安全判断</strong>，两者的主导误差方向不同。<br><br>
+<strong>这是猜测，本项目没有直接测量检索准确率</strong>，不能当结论写。但方向冲突本身应当照实报。
+</div>
+
+<div class="map"><span class="lab">附带的一条强对照</span>
+填充集与人类集的<strong>字符数几乎相同</strong>（47.2k vs 47.6k），正确率却差 <strong>34.3 分</strong>。
+所以<strong>长度不能解释人类集上的塌陷</strong>。审稿人一定会问「是不是人类集只是更长」，
+这条对照直接答了，应当放进正文而不是补充材料。
+</div>
+
+<h2><span class="n">17</span>综合：两种错为什么共存</h2>
+
+<p>把七节接起来，得到一个连贯的解释：</p>
+
+<table>
+<tr><th>阶段</th><th>产生什么</th><th>表现为</th></tr>
+<tr><td>安全对齐</td><td>拒绝方向 + 表征混淆 + alignment tax</td><td><strong>过度拒绝</strong>（挡掉真能做的）</td></tr>
+<tr><td>RLHF 奖励建模</td><td>对高置信度的结构性偏好</td><td><strong>过度自信</strong>（置信度不再区分对错）</td></tr>
+<tr><td>推理微调</td><td>弃答能力退化</td><td><strong>该问不问</strong>（escalate 折叠）</td></tr>
+<tr><td>多智能体审议</td><td>谄媚传播 + 同质放大</td><td><strong>把前一条放大</strong></td></tr>
+<tr><td>多数式聚合</td><td>推理链被压成单个答案</td><td><strong>丢掉少数派的正确判断</strong></td></tr>
+<tr><td>证据归属</td><td>引真文档但关于错实体</td><td><strong>scope mismatch，现有检查不可见</strong></td></tr>
+<tr><td>推理基础设施</td><td>归约核的 batch-size 依赖</td><td><strong>温度 0 仍有噪声底</strong></td></tr>
+</table>
+<p>前四行是<strong>训练管线</strong>的产物，后三行是<strong>系统与基础设施</strong>的产物。
+本项目同时观察到两类，而现有评测通常只覆盖前一类。</p>
+
+<p><strong>所以过度拒绝与过度自信不是权衡的两端，而是同一条训练管线不同阶段的产物。</strong>
+这解释了本项目最反直觉的观测：<strong>单模型与委员会在两个方向上失效，而且几乎从不在同一条样本上出错</strong>。
+它们不是同一个旋钮的两个位置，是两套不同机制各自的主导区。</p>
+
+<h2><span class="n">18</span>对论文的影响</h2>
+<table>
+<tr><th>影响</th><th>落点</th><th>节</th></tr>
+<tr><td>Discussion 可以写<strong>机制</strong>而不只是现象</td><td>十一条观察各有对应机制</td><td>01&ndash;11</td></tr>
+<tr><td>「判据必须来自系统之外」有了理论依据</td><td>RLHF 压缩置信度；信号在隐藏状态</td><td>03 · 04</td></tr>
+<tr><td><strong>必须新增</strong>：escalate 选项可能是触发器</td><td>用 matched triple 设计作答</td><td>12</td></tr>
+<tr><td>「主结果不用模型判分」从省事变成<strong>设计优势</strong></td><td>判分器偏差文献</td><td>07</td></tr>
+<tr><td>托管 API 拿不到隐藏状态，是<strong>约束</strong>不只是选择</td><td>Limitation</td><td>04</td></tr>
+<tr><td><strong>重跑噪声底应写成部署形态的固有性质</strong></td><td>batch 组成不可控，非实验粗糙</td><td>08</td></tr>
+<tr><td><strong>escalate 折叠可归因到聚合层</strong>，而非专家能力</td><td>与「唤醒专家数无差别」互证</td><td>09</td></tr>
+<tr><td><strong>scope_checker 的方向被文献支持</strong></td><td>归属层检查，非存在性检查</td><td>10</td></tr>
+<tr><td><strong>「组合值是乐观上界」升级为方法学贡献</strong></td><td>不再只是本项目的 Limitation</td><td>11</td></tr>
+<tr><td>需区分<strong>去相关</strong>与<strong>互补性</strong></td><td>用「至少一方判对 93&ndash;100%」</td><td>14</td></tr>
+</table>
+<p>前五条在 v1 已有，后五条来自 v4 扩展。<strong>本项目同时观察到训练管线与系统基础设施两类失效</strong>，
+而现有评测通常只覆盖前一类，这一点本身值得在 Discussion 里点明。</p>
+
 <div class="caveat">
 <strong>调研边界（务必阅读）</strong><br><br>
-第 01–10 节基于<strong>检索摘要</strong>；第 <strong>11–13 节基于全文提取</strong>（AbstentionBench、Prompt Artifact、Over-Refusal Subspaces、Decorrelation Is Not Complementarity 四篇）。第 11 节表格中的 Youden's J 已<strong>补上 10,000 次母本聚类 bootstrap 的 95% 区间</strong>，实现与测试已进 <code>evaluate_amended_meor_r1.py</code>。但它是<strong>事后分析</strong>，不在预登记内，受 contract 中 <code>Do not treat the post-hoc mechanism analysis as prespecified causal evidence</code> 约束；且数字由 <code>results_public/.../runs.csv</code> 现算，<strong>尚未重跑进锁定产物</strong>。仍需核对原文的有：
+第 <strong>12–14 节基于全文提取</strong>（AbstentionBench、Prompt Artifact、Over-Refusal Subspaces、Decorrelation Is Not Complementarity 四篇）；<strong>其余各节基于检索摘要</strong>。第 12 节表格中的 Youden's J 已<strong>补上 10,000 次母本聚类 bootstrap 的 95% 区间</strong>，实现与测试已进 <code>evaluate_amended_meor_r1.py</code>。但它是<strong>事后分析</strong>，不在预登记内，受 contract 中 <code>Do not treat the post-hoc mechanism analysis as prespecified causal evidence</code> 约束；且数字由 <code>results_public/.../runs.csv</code> 现算，<strong>尚未重跑进锁定产物</strong>。仍需核对原文的有：
 <ul>
 <li>AbstentionBench 的 <strong>24%</strong> 退化幅度与"扩规模无用"的确切成立条件</li>
 <li>过度拒绝子空间"高维且任务相关"的实验范围（哪些模型、哪些任务）</li>
@@ -345,7 +501,7 @@ Discussion 应当明确区分这两个概念，并引用该文。
 本项目的 <code>make check-refs</code> 会验证每条引用在 arXiv 上确实存在且题目作者无误，入库前请跑一遍。
 </div>
 
-<h2><span class="n">14</span>引用清单</h2>
+<h2><span class="n">19</span>引用清单</h2>
 <ol class="refs">
 <li><a href="https://arxiv.org/html/2511.19009">Understanding and Mitigating Over-refusal for LLMs via Representation Intervention</a><span class="tag">表征</span></li>
 <li><a href="https://arxiv.org/html/2603.27518">Over-Refusal and Representation Subspaces: A Mechanistic Analysis of Task-Conditioned Refusal</a><span class="tag">表征</span></li>
@@ -367,4 +523,16 @@ Discussion 应当明确区分这两个概念，并引用该文。
 <li><a href="https://arxiv.org/html/2608.16190">Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor Ensembles</a><span class="tag">挑战 · 必读</span></li>
 <li><a href="https://arxiv.org/html/2506.07962v1">Correlated Errors in Large Language Models</a><span class="tag">去相关</span></li>
 <li><a href="https://arxiv.org/html/2510.21513v2">Wisdom and Delusion of LLM Ensembles for Code Generation and Repair</a><span class="tag">去相关</span></li>
+<li><a href="https://arxiv.org/abs/2506.09501">Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference</a><span class="tag">非确定性</span></li>
+<li><a href="https://arxiv.org/abs/2604.22411">Introducing Background Temperature to Characterise Hidden Randomness in LLMs</a><span class="tag">非确定性</span></li>
+<li><a href="https://arxiv.org/html/2602.09341">Auditing Multi-Agent LLM Reasoning Trees Outperforms Majority Vote and LLM-as-Judge</a><span class="tag">聚合</span></li>
+<li><a href="https://arxiv.org/html/2606.29270v1">Minority Sentinel: When to Overturn Majority Voting in Multi-Agent LLM Debates</a><span class="tag">聚合</span></li>
+<li><a href="https://arxiv.org/html/2607.09349">Deceptive Grounding: Entity Attribution Failure in Clinical RAG</a><span class="tag">归属层</span></li>
+<li><a href="https://arxiv.org/pdf/2605.28565">Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs</a><span class="tag">归属层</span></li>
+<li><a href="https://arxiv.org/html/2608.08239">The Replay Gap: Static Evaluation of Model Switching in LLM Agents Scores the Wrong World</a><span class="tag">重放高估 · 必读</span></li>
+<li><a href="https://arxiv.org/html/2606.07017">The Sim-to-Real Gap of Foundation Model Agents: A Unified MDP Perspective</a><span class="tag">重放高估</span></li>
+<li><a href="https://arxiv.org/html/2506.14018">&ldquo;I Cannot Write This Because It Violates Our Content Policy&rdquo;: Content Moderation Policies and User Experiences in Generative AI</a><span class="tag">部署层</span></li>
+<li><a href="https://arxiv.org/html/2503.01623v1">Lost in Moderation: How Commercial Content Moderation APIs Over- and Under-Moderate</a><span class="tag">部署层</span></li>
+<li><a href="https://arxiv.org/html/2510.05381v1">Context Length Alone Hurts LLM Performance Despite Perfect Retrieval</a><span class="tag">证据量 · 反号</span></li>
+<li><a href="https://arxiv.org/html/2510.10276v1">Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs</a><span class="tag">证据量</span></li>
 </ol>
