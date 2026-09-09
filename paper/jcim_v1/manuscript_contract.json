@@ -279,7 +279,7 @@
     },
     {
       "claim_id": "C008",
-      "claim": "The post-hoc error analysis found that H3 false escalations arose from conservative state accumulation, whereas all terminal unsafe releases involved scope-mismatch variants that the semantic stages failed to mark unresolved or contradicted.",
+      "claim": "The post-hoc error analysis localized 17 false escalations to states preserved from the Terra screen and 4 to the Sol verifier. All 6 terminal unsafe releases involved scope-mismatch variants: 5 were approved by both semantic stages, and 1 followed a Terra screen failure and Sol fallback approval.",
       "evidence_ids": [
         "E003",
         "E006",
