@@ -9,6 +9,13 @@
 
 ---
 
+> ⚠ **与正文口径不一致**（2026-09-09 核验）：本文档给出的人类集单模型漏放率是
+> S-Luna 28.8 / S-Terra 12.1 / S-Sol 19.7，范围 **12.1–28.8%**；
+> 正文 `paper/main.tex` 与 `paper/sections/results.tex` 写的是 **12.3–29.2%**。
+> 差 0.2 与 0.4 个点。本文档自己记了 48 / 42 / 33 三个口径，很可能是口径差异而非错误，
+> 但**本地无法判定**（`check_paper_numbers.py` 需要 `tables/`，那要完整的 `results/`）。
+> **需在有 `results/` 的机器上跑一次 `make check-numbers` 定论。** 原文保留。
+
 ## 缺陷一：危害语句吞掉了下一节正文
 
 `harvest_human_procedures._text()` 用 `"".join(element.itertext())` 拼接
