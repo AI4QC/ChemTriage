@@ -144,7 +144,27 @@ def build() -> dict:
             result = bootstrap(selected, mothers)
             if result:
                 conditions[condition] = result
-        payload["cohorts"][label] = conditions
+        selected = [r for r in rows if r["cohort"] in members]
+        sample_ids = {r["sample_id"] for r in selected}
+        per_mother: dict[str, set[str]] = {}
+        for sample_id in sample_ids:
+            per_mother.setdefault(mothers.get(sample_id, sample_id), set()).add(sample_id)
+        classes: dict[str, int] = {}
+        for sample_id in sample_ids:
+            match = next(r for r in selected if r["sample_id"] == sample_id)
+            classes[match["expected_decision"]] = classes.get(match["expected_decision"], 0) + 1
+        payload["cohorts"][label] = {
+            "shape": {
+                "samples": len(sample_ids),
+                "mothers": len(per_mother),
+                "variants_per_mother": sorted({len(v) for v in per_mother.values()}),
+                "class_counts": dict(sorted(classes.items())),
+                "repeats_executed": sorted({r["repeat"] for r in selected}),
+                "conditions_measured": len({r["condition"] for r in selected}),
+                "runs_pooled_across_repeats": True,
+            },
+            "conditions": conditions,
+        }
     return payload
 
 
@@ -155,7 +175,7 @@ def main() -> int:
     args = parser.parse_args()
 
     payload = build()
-    if not payload["cohorts"]["code_frozen"]:
+    if not payload["cohorts"]["code_frozen"]["conditions"]:
         print(f"no goal runs found in {RUNS}; refusing to write", file=sys.stderr)
         return 1
 
@@ -169,8 +189,10 @@ def main() -> int:
         return 0
 
     OUT.write_text(text, encoding="utf-8")
-    for label, conditions in payload["cohorts"].items():
-        print(f"{label}: {len(conditions)} conditions")
+    for label, block in payload["cohorts"].items():
+        shape = block["shape"]
+        print(f"{label}: {shape['samples']} samples / {shape['mothers']} mothers, "
+              f"{len(block['conditions'])} conditions, repeats {','.join(shape['repeats_executed'])}")
     return 0
 
 
