@@ -378,6 +378,116 @@
       "use_in": [
         "Discussion"
       ]
+    },
+    {
+      "citation_key": "chemsafetybench",
+      "identifier": "arXiv:2411.16736",
+      "official_url": "https://arxiv.org/abs/2411.16736",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Over 30k chemistry samples across property, legality, and synthesis-description tasks; scientific safety needs domain knowledge and does not reduce to generic refusal.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "labguard",
+      "identifier": "arXiv:2606.31045",
+      "official_url": "https://arxiv.org/abs/2606.31045",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "safesdl",
+      "identifier": "arXiv:2602.15061",
+      "official_url": "https://arxiv.org/abs/2602.15061",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Safety boundaries and control mechanisms for AI-driven self-driving laboratories.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "scirisk",
+      "identifier": "arXiv:2606.18936",
+      "official_url": "https://arxiv.org/abs/2606.18936",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Risk-dimension-aware benchmark for AI-for-science safety, separating risk categories rather than scoring one refusal rate.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "scihazard",
+      "identifier": "arXiv:2607.18665",
+      "official_url": "https://arxiv.org/abs/2607.18665",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Decomposed harm scoring for scientific safety risks.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "forbiddenscience",
+      "identifier": "arXiv:2502.06867",
+      "official_url": "https://arxiv.org/abs/2502.06867",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Dual-use challenge set and scientific refusal tests, reporting both over- and under-refusal on controlled-substance queries.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "scientificagents",
+      "identifier": "arXiv:2503.24047",
+      "official_url": "https://arxiv.org/abs/2503.24047",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Survey of LLM-based scientific agents across the experimental lifecycle.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "agentsafe",
+      "identifier": "arXiv:2506.14697",
+      "official_url": "https://arxiv.org/abs/2506.14697",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Benchmarks embodied agents on hazardous instructions at the instruction level.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "embguard",
+      "identifier": "arXiv:2605.30924",
+      "official_url": "https://arxiv.org/abs/2605.30924",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Hazard-aware guardrails inserted into embodied planning.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "agentspec",
+      "identifier": "arXiv:2503.18666",
+      "official_url": "https://arxiv.org/abs/2503.18666",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Customizable runtime enforcement for LLM agents, blocking or replanning unsafe actions during execution.",
+      "use_in": [
+        "Discussion"
+      ]
     }
   ],
   "metadata_corrections": [
