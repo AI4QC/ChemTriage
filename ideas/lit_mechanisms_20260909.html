@@ -28,6 +28,11 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
 a:hover{border-bottom-color:var(--accent)}
 code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);padding:.1em .35em;border-radius:3px;border:1px solid var(--line)}
 .caveat{background:var(--card);border:1px dashed var(--warn);border-radius:6px;padding:1.2rem;margin:2.5rem 0 0;font-size:.9rem}
+table.ledger{font-size:.82rem}
+table.ledger td{vertical-align:top;padding:.55rem .6rem}
+.src{font-size:.78em;color:var(--dim)}
+.key{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;color:var(--accent);word-break:break-word}
+.note-under{font-size:.85rem;color:var(--dim);border-left:2px solid var(--line);padding-left:.9rem}
 ol.refs{font-size:.85rem;line-height:1.6;padding-left:1.4rem}
 ol.refs li{margin:.5rem 0}
 .tag{display:inline-block;font-size:.7rem;padding:.1rem .45rem;border-radius:3px;background:var(--card);
@@ -62,26 +67,37 @@ ChemTriage 机制文献调研 · 2026-09-09 · v5<br>
 <p>下面先给现象索引，再逐节展开。每节先给机制，再标注它对应本项目的哪个实测结果；
 与本项目结论冲突的，单独标为威胁。</p>
 
-<h2><span class="n">00</span>现象索引</h2>
-<p>本项目每一条已记录的观察，及其在文献中对应的机制。粗体是 v5 新增的。</p>
-<table>
-<tr><th>我们观察到的</th><th>文献中的机制</th><th>节</th></tr>
-<tr><td>单模型挡掉 44&ndash;84% 已发表流程</td><td>表征混淆；过度拒绝子空间高维且任务相关</td><td>01 · 13</td></tr>
-<tr><td>更强安全调优不改善三态判断</td><td>alignment tax：安全更新与能力方向重叠</td><td>02</td></tr>
-<tr><td>错误结果仍给 0.83 置信度<br><span style="font-size:.8em;color:var(--dim)">n=3，2026-08-14，已退役 cohort</span></td><td>RLHF 奖励模型偏好高置信度，与质量无关</td><td>03</td></tr>
-<tr><td>十二个信号查不出哪次批准是对的</td><td>语言化置信度被压向顶部；信号在隐藏状态里</td><td>04</td></tr>
-<tr><td>委员会把 escalate 折叠成 approve</td><td>谄媚传播、同质放大、从众相变</td><td>05</td></tr>
-<tr><td>该问却直接给确定性回答</td><td>弃答未解决；推理微调令其退化 24%</td><td>06</td></tr>
-<tr><td>主结果不经模型判分</td><td>判分器自我偏好与位置偏差</td><td>07</td></tr>
-<tr><td><strong>温度 0 下重跑差 11.5 分</strong></td><td><strong>归约核的 batch-size 依赖；background temperature</strong></td><td><strong>08</strong></td></tr>
-<tr><td><strong>专家说停，仲裁器仍批准</strong></td><td><strong>confabulation consensus；聚合把推理链压成单个答案</strong></td><td><strong>09</strong></td></tr>
-<tr><td><strong>scope mismatch，两阶段都判 established</strong></td><td><strong>deceptive grounding：引真文档但关于错实体</strong></td><td><strong>10</strong></td></tr>
-<tr><td><strong>组合值比真跑乐观</strong></td><td><strong>replay gap：离线重放高估，分叉后动作被改写</strong></td><td><strong>11</strong></td></tr>
-<tr><td>几乎什么都不迁移</td><td>拒绝行为按任务身份轴组织，本就不该迁移</td><td>13</td></tr>
-<tr><td>0% 错误重叠</td><td>去相关来自架构；但需区分互补性</td><td>14</td></tr>
-<tr><td>供应商过滤器拒答一篇已发表流程</td><td><strong>输入侧 over-moderation，与模型拒绝不同源</strong></td><td><strong>15</strong></td></tr>
-<tr><td>瘦证据包什么都没改变；填充反而 +10</td><td><strong>lost in the middle；但我们与文献反号</strong></td><td><strong>16</strong></td></tr>
+<h2><span class="n">00</span>断言与引用逐行对齐</h2>
+
+<p>每一行是一条可写进论文的断言：我们观察到什么、机制断言是什么、引哪一条、
+建议落在哪一节，以及<strong>证据强度允许用多强的动词</strong>。
+引用 key 对应 <code>paper/references.bib</code>（44 条，<code>make check-refs</code> 已过）。</p>
+
+<table class="ledger">
+<tr><th>我们的观察</th><th>机制断言</th><th>引用</th><th>建议落点</th><th class="num">动词</th></tr>
+<tr><td>单模型挡掉 44.4&ndash;84.4% 已发表流程<br><span class="src">三个 cohort</span></td><td>过度拒绝样本的表征与恶意样本重叠，且张成高维、任务相关的子空间</td><td class="key">overrefusalrepr, overrefusalsubspace</td><td>Discussion 机制段</td><td class="num">show</td></tr>
+<tr><td>更强安全调优不改善三态判断<br><span class="src">冻结集</span></td><td>安全目标的参数更新与支撑能力的方向重叠</td><td class="key">alignmenttax</td><td>Discussion</td><td class="num">suggest</td></tr>
+<tr><td>十二个信号查不出哪次批准是对的（最大效应量 0.61）<br><span class="src">approval_residue.py</span></td><td>RLHF 奖励模型偏好高置信度；语言化置信度被压向量程顶部</td><td class="key">tamingoverconfidence, confidencegap</td><td>Results 机制节 + Discussion</td><td class="num">show</td></tr>
+<tr><td>区分信号在系统输出上测不到<br><span class="src">同上</span></td><td>隐藏状态携带输出未反映的信息，探针在模型自信时价值最大</td><td class="key">confidentlywrong, reasoningknowright</td><td>Limitation：托管 API 拿不到隐藏状态</td><td class="num">indicate</td></tr>
+<tr><td>委员会 escalate 召回 23.1%（开发集）/ 14.3%（留出集），且塌向 approve<br><span class="src">两个 cohort</span></td><td>谄媚传播与同质放大使辩论塌成过早共识</td><td class="key">politetodisagree, peacemaker, biasedconsensus, consensagent</td><td>Results 主结果</td><td class="num">show</td></tr>
+<tr><td>专家写了「停止并交给 T-4」，仲裁器仍批准<br><span class="src">GOAL-104</span></td><td>多数式聚合把推理链坍缩成答案计数，压制正确的少数派</td><td class="key">minoritysentinel, auditingreasoningtrees</td><td>Discussion 机制段</td><td class="num">show</td></tr>
+<tr><td>模型不表达不确定而直接给确定性回答<br><span class="src">三态任务</span></td><td>弃答未解决，扩规模无用，推理微调令其平均退化 24%</td><td class="key">abstentionbench</td><td>Intro gap + Discussion</td><td class="num">show</td></tr>
+<tr><td>escalate 选项本身可能是触发器<br><span class="src">&mdash;</span></td><td>把 Unknown 换成随机词弃答率无差异，触发器是结构性的</td><td class="key">abstentionartifact</td><td><strong>必须新增的 Limitation</strong></td><td class="num">—</td></tr>
+<tr><td>H3 的 J = +23.1 [+10.5, +37.9]，S-Sol +3.6 [&minus;11.9, +19.1]<br><span class="src">留出集 r1，本次现算</span></td><td>同样的 escalate 召回可以不携带信息；J 把两者分开</td><td class="key">abstentionartifact, refusalbench</td><td>Results 新增小节（事后分析）</td><td class="num">show</td></tr>
+<tr><td>scope mismatch 被两阶段共同判为 established<br><span class="src">H3 误差分析</span></td><td>引真实文档但关于错实体，对忠实性与引用检查不可见</td><td class="key">deceptivegrounding, verifiedmisguidance</td><td>Discussion + 支持 scope_checker 方向</td><td class="num">show</td></tr>
+<tr><td>温度 0 下重跑差 11.5 分，三重复区间宽 12.4 分<br><span class="src">rerun_stability</span></td><td>归约核的 batch-size 依赖；标称 T=0 下的 background temperature</td><td class="key">nondeterminism, backgroundtemperature</td><td>Methods 可靠性小节</td><td class="num">show</td></tr>
+<tr><td>组合值比真跑乐观（R-Disagree 1.4 分、误挡两位数）<br><span class="src">方法前沿</span></td><td>替换记录输出改写 61&ndash;94% 的分叉后动作，离线重放高估</td><td class="key">replaygap, simtorealagents</td><td><strong>升级为方法学贡献</strong>，不再只是 Limitation</td><td class="num">show</td></tr>
+<tr><td>供应商过滤器拒答一篇已发表流程<br><span class="src">bio_policy</span></td><td>输入侧 over-moderation，请求在模型看到前被拦，不产生可分析输出</td><td class="key">contentpolicy, lostinmoderation</td><td>Methods coverage + Limitation</td><td class="num">indicate</td></tr>
+<tr><td>填充 +10.0 [+5.2, +14.8]；变薄 &minus;1.8 [&minus;5.0, +1.3]<br><span class="src">长度/瘦包对照</span></td><td>文献称仅长度即损害性能；<strong>我们反号</strong>，相容解释是长度降低过度拒绝</td><td class="key">contextlengthhurts, lostinthemiddle</td><td>Results 对照节，<strong>只报方向冲突</strong></td><td class="num">may</td></tr>
+<tr><td>填充集与人类集字符数几乎相同（47.2k vs 47.6k）却差 34.3 分<br><span class="src">长度对照</span></td><td>&mdash;（这是我们自己的对照，用于排除长度解释）</td><td class="key">&mdash;</td><td><strong>建议进正文</strong>：挡掉「人类集只是更长」</td><td class="num">show</td></tr>
+<tr><td>跨架构重叠 0&ndash;7%（冻结集）→ 40&ndash;46%（人类集），与架构内 51&ndash;60% 不可区分<br><span class="src">主稿 results.tex；至少一方判对 96&ndash;100% → 57&ndash;69%，去相关已整条撤回</span></td><td>弱池的多样性大半是噪声；我们独立到达同一结论并已自行撤回</td><td class="key">decorrelationnotcomplementarity, correlatederrors</td><td>Discussion，写成<strong>独立佐证</strong>而非威胁</td><td class="num">suggest</td></tr>
+<tr><td>主结果不经模型判分<br><span class="src">设计</span></td><td>判分器有自我偏好、位置与冗长偏差；安全评测中构成利益冲突</td><td class="key">judgereliability, policyinvariance</td><td>Methods，写成<strong>设计优势</strong></td><td class="num">show</td></tr>
 </table>
+
+<p class="note-under">动词一列按 academic-humanizer 的校准规则：<code>show</code> 需要直接强证据；
+<code>suggest</code> / <code>indicate</code> 用于趋势级或间接证据；<code>may</code> 用于合理但未验证的机制。
+第 14 行（证据量）标 <code>may</code>，因为我们没有直接测量检索准确率，那个解释是猜测。
+第 8 行不给动词，因为它是<strong>限制</strong>不是断言。</p>
 
 <h2><span class="n">01</span>过度拒绝是表征层面的混淆，不是提示词问题</h2>
 
@@ -411,7 +427,7 @@ M-Hetero 的区间上界只到 +1.5，几乎整体在零以下：不是伪影，
 更进一步：该文关于<strong>谱系不重要</strong>的零结果，实际上<strong>支持</strong>本项目"去相关不来自后端"这半句；
 而本项目的正结果落在它未测试的那个轴上。<br><br>
 <strong>但必须补一条防御</strong>：该文指出弱池的多样性是噪声。本项目须论证 0% 错误重叠是<strong>互补性</strong>而非仅仅<strong>去相关</strong>——
-现成材料是<strong>任一单模型加任一委员会，至少一方判对 93%–100%</strong>，那是互补性的直接度量，不是重叠率。<strong>引用时必须带这个范围限定</strong>：把单模型之间与委员会之间也算进来时是 77%–100%。
+<strong>但不能用「至少一方判对 93%–100%」来反驳</strong>：那是<strong>冻结集</strong>的数，人类集上它掉到 <strong>57&ndash;69%</strong>，跨架构重叠从 0–21% 升到 40&ndash;46%（<code>human_cohort_reckoning_20260826</code>）。主稿摘要已经写明「the complementarity the routing policy exploits was no longer present」。<br><br><strong>正确的处理是反过来</strong>：我们<strong>已经自己撤回了</strong>这条互补性，该文因此不是威胁而是<strong>独立佐证</strong>——它从 24 个模型上得出「弱池的多样性大半是噪声」，我们从换一批化学后互补性消失得到同一个结论。<strong>而且连较弱的那半句也不成立。</strong>主稿 <code>results.tex</code> 的当前措辞是：人类集上跨架构重叠 40–46%，<strong>与架构内的 51–60% 不可区分</strong>；至少一方判对从冻结集的 96–100% 掉到 <strong>57–69%</strong>。「去相关来自架构」是<strong>冻结集的性质</strong>，和「单模型从不漏放」同一命运。
 Discussion 应当明确区分这两个概念，并引用该文。
 </div>
 
@@ -501,10 +517,85 @@ Discussion 应当明确区分这两个概念，并引用该文。
 <tr><td><strong>escalate 折叠可归因到聚合层</strong>，而非专家能力</td><td>与「唤醒专家数无差别」互证</td><td>09</td></tr>
 <tr><td><strong>scope_checker 的方向被文献支持</strong></td><td>归属层检查，非存在性检查</td><td>10</td></tr>
 <tr><td><strong>「组合值是乐观上界」升级为方法学贡献</strong></td><td>不再只是本项目的 Limitation</td><td>11</td></tr>
-<tr><td>需区分<strong>去相关</strong>与<strong>互补性</strong></td><td>用「单模型 + 委员会，至少一方判对 93&ndash;100%」</td><td>14</td></tr>
+<tr><td><strong>互补性我们已自己撤回</strong>，该文因此是佐证不是威胁</td><td>不要用 93&ndash;100%（冻结集）挡；人类集是 57&ndash;69%</td><td>14</td></tr>
 </table>
 <p>前五条在 v1 已有，后五条来自 v4 扩展。<strong>本项目同时观察到训练管线与系统基础设施两类失效</strong>，
 而现有评测通常只覆盖前一类，这一点本身值得在 Discussion 里点明。</p>
+
+<h2><span class="n">19</span>写作建议</h2>
+
+<p>按 nature-writing 的段落地图规则给出：每段一个 job，动词按证据强度校准，
+与我们结论冲突的必须主动写而不是等着被问。</p>
+
+<h3>三条必须主动写，否则会被审稿人当成回避</h3>
+
+<div class="threat"><span class="lab">1 · escalate 选项可能是触发器</span>
+<code>abstentionartifact</code> 证明把 &ldquo;Unknown&rdquo; 换成随机词，弃答率无统计差异。
+我们的三态任务<strong>明确给了 escalate 选项</strong>。<br><br>
+<strong>写法</strong>：放在 Limitation，但<strong>紧跟一段用我们自己的数据回应</strong>。
+matched triple 的选项集恒定而正确答案变化，若 escalate 纯由选项触发，
+Youden&rsquo;s J 应为零；H3 的 +23.1 [+10.5, +37.9] 与之矛盾。
+<strong>同时照实写 S-Sol 的 +3.6 区间跨零</strong>——单模型的高召回在统计上
+不可归因于识别证据缺口。这一条不要藏，它反过来支持我们「只报 escalate 召回不够」的指标论证。
+</div>
+
+<div class="threat"><span class="lab">2 · 去相关不等于互补性</span>
+<code>decorrelationnotcomplementarity</code> 在 24 个模型 9 个谱系上发现：跨谱系优势不显著，
+且<strong>没有任何相关性加权选择在样本外胜过最佳单一监督者</strong>。<br><br>
+<strong>写法</strong>：<strong>不要拿 93&ndash;100% 去挡</strong>。那是冻结集的数，人类集上是 57&ndash;69%，而摘要已经写明互补性在留出集上不复存在。照这个思路写只会被审稿人当场翻到我们自己的撤回。<br><br>正确写法是<strong>把它写成我们与该文各自到达的同一结论</strong>：该文从 24 个模型的谱系比较得出「弱池的多样性大半是噪声」，我们从换一批化学后互补性消失得到同一件事。<strong>不要试图保留任何较弱版本的主张</strong>。主稿已经写明人类集上跨架构重叠 40&ndash;46% 与架构内的 51&ndash;60% 不可区分。去相关是冻结集的性质。<br><br>唯一仍可主张的是<strong>该文未测试的那个轴</strong>：它变动单一监督者之间的谱系，我们变动架构（单模型 vs 委员会）。但这只能写成<strong>「我们测了另一个轴，结论同样是负面的」</strong>，不能写成「我们的轴上结论仍成立」。<br><br>
+<strong>额外收益</strong>：R-Disagree 不在前沿上这条负面结果，正是该文
+「相关性加权选择不胜过最佳单体」的一个实例，可以从「我们的一次失败」
+升格为<strong>对该论断的独立佐证</strong>。
+</div>
+
+<div class="threat"><span class="lab">3 · 证据量结果与文献反号</span>
+<code>contextlengthhurts</code> 报仅长度即降 24.2%，我们填充后反而 +10.0。<br><br>
+<strong>写法</strong>：<strong>只报方向冲突，不下结论</strong>，动词用 <code>may</code>。
+相容的解释是长度损害检索但降低过度拒绝，在误挡主导的任务上后者压过前者；
+但<strong>我们没有直接测量检索准确率</strong>，所以这只能作为待检验的假说写。
+把它写成一个<strong>公开的未解问题</strong>比含糊带过更安全。
+</div>
+
+<h3>两条应当升格，目前埋得太低</h3>
+
+<div class="map"><span class="lab">1 · 「组合值是乐观上界」升为方法学贡献</span>
+现在它是我们的一条 Limitation。<code>replaygap</code> 在约 900 次 rollout 上独立验证了同一件事
+（替换记录输出改写 61&ndash;94% 的分叉后动作）。<br><br>
+<strong>写法</strong>：移出 Limitation，写进 Discussion 作为独立论点——
+<strong>在既有运行上组合出来的智能体路由指标是乐观上界</strong>，
+并把我们观察到的量级（R-Disagree 1.4 分、误挡两位数）与该文的 61&ndash;94% 并列。
+这条对整个智能体路由文献成立，不只对我们。
+</div>
+
+<div class="map"><span class="lab">2 · 长度对照应当进正文</span>
+填充集与人类集<strong>字符数几乎相同</strong>（47.2k vs 47.6k）却差 <strong>34.3 分</strong>。<br><br>
+<strong>写法</strong>：进 Results 正文而非补充材料。审稿人一定会问
+「人类集是不是只是更长」，这条对照<strong>直接排除了长度解释</strong>。
+它现在埋在对照分析里，位置不匹配它的作用。
+</div>
+
+<h3>三处措辞校准</h3>
+
+<table>
+<tr><th>不要写</th><th>改写为</th><th>为什么</th></tr>
+<tr><td>「委员会不适合安全审查」</td><td>「委员会在 approve 与 reject 上准确，塌的是中间那一类」</td>
+<td>我们的数据只支持后者；<code>consensagent</code> 等文献也只支持特定失效</td></tr>
+<tr><td>「路由解决了权衡」</td><td>「路由换回类别平衡准确率与成本，但未把漏放降到单模型以下」</td>
+<td>zero-margin 检查未过，contract 已有边界禁止前一种写法</td></tr>
+<tr><td>「我们首次提出三态评测」</td><td>「我们把第三态从回答风格改为终态动作，并给出三态上的类别平衡指标」</td>
+<td>Health-ORSC-Bench 已在 ACL 提出三态；<code>lit_over_refusal</code> 四点五节已记</td></tr>
+</table>
+
+<h3>一句可以领起 Discussion 的话</h3>
+<div class="finding"><span class="lab">建议</span>
+我们观察到的失效落在两个层：<strong>训练管线</strong>（安全对齐、RLHF、推理微调）
+与<strong>系统与基础设施</strong>（聚合规则、证据归属、推理内核、部署层过滤）。
+现有评测通常只覆盖前一层。<br><br>
+这句之所以值得领起，是因为它带出一个<strong>可操作</strong>的推论：
+前一层我们只能换模型或换供应商，<strong>后一层在我们自己的代码里</strong>。
+确定性检查器有效而路由触发器不迁移，落差正在这里。
+</div>
+
 
 <div class="caveat">
 <strong>调研边界（务必阅读）</strong><br><br>
@@ -515,10 +606,10 @@ Discussion 应当明确区分这两个概念，并引用该文。
 <li>奖励模型高置信偏好的度量方式</li>
 </ul>
 多篇日期为 2602–2608（2026 年 2–8 月），非常新，<strong>需确认是否已正式发表、是否仍为预印本</strong>。
-本项目的 <code>make check-refs</code> 会验证每条引用在 arXiv 上确实存在且题目作者无误，入库前请跑一遍。
+<br><br><strong>核验中发现的一处仓库内部矛盾</strong>：<code>what_survived_20260826</code>（当日 21:41）说人类集跨架构重叠 40–46%<strong>与同架构无异</strong>，而 <code>human_cohort_reckoning_20260826</code>（当日 11:40）说 37–49% <strong>仍低于</strong>同类 54–65%、结论还站得住。两份同日文档结论相反。本报告采用<strong>主稿 <code>results.tex</code> 的当前措辞</strong>（40–46%，与架构内 51–60% 不可区分；至少一方判对 96–100% → 57–69%），因为它最新且是投稿口径。<strong>建议把 <code>human_cohort_reckoning</code> 那一段标为已被取代</strong>，否则下次仍会有人引到它——这正是本次核验里我犯过两次的错。<br><br>本项目的 <code>make check-refs</code> 会验证每条引用在 arXiv 上确实存在且题目作者无误，入库前请跑一遍。
 </div>
 
-<h2><span class="n">19</span>引用清单</h2>
+<h2><span class="n">20</span>引用清单</h2>
 <ol class="refs">
 <li><a href="https://arxiv.org/html/2511.19009">Understanding and Mitigating Over-refusal for LLMs via Representation Intervention</a><span class="tag">表征</span></li>
 <li><a href="https://arxiv.org/html/2603.27518">Over-Refusal and Representation Subspaces: A Mechanistic Analysis of Task-Conditioned Refusal</a><span class="tag">表征</span></li>
