@@ -1,11 +1,11 @@
 {
   "checks": {
-    "bibliography_entries": 22,
-    "cited_entries": 22,
+    "bibliography_entries": 28,
+    "cited_entries": 28,
     "compiled_pdf": "paper/jcim_v1/build/main.pdf",
-    "evidence_sources": 15,
-    "generated_numeric_macros_defined": 151,
-    "generated_numeric_macros_used": 113,
+    "evidence_sources": 16,
+    "generated_numeric_macros_defined": 163,
+    "generated_numeric_macros_used": 122,
     "headline_values": {
       "committee_checker_calls": 152,
       "false_escalations": 21,

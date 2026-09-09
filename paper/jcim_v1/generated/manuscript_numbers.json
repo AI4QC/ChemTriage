@@ -28,6 +28,174 @@
     "heldout_samples": 102,
     "pre_execution_result_hits": 0
   },
+  "discrimination": {
+    "analysis_scope": "approve-versus-escalate boundary among terminal held-out-r1 responses",
+    "conditions": {
+      "H3": {
+        "approve_truth_n": 34,
+        "degenerate_draws": 0,
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "escalate_rate_on_approve_truth": {
+          "ci95": [
+            44.11764705882353,
+            76.47058823529412
+          ],
+          "point": 61.76470588235294
+        },
+        "escalate_rate_on_escalate_truth": {
+          "ci95": [
+            71.875,
+            96.875
+          ],
+          "point": 84.84848484848484
+        },
+        "escalate_truth_n": 33,
+        "mothers": 34,
+        "terminal_runs": 100,
+        "youden_j": {
+          "ci95": [
+            10.477941176470594,
+            37.86764705882353
+          ],
+          "point": 23.083778966131902
+        }
+      },
+      "M-Hetero-Fixed": {
+        "approve_truth_n": 29,
+        "degenerate_draws": 0,
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "escalate_rate_on_approve_truth": {
+          "ci95": [
+            14.814814814814815,
+            48.275862068965516
+          ],
+          "point": 31.03448275862069
+        },
+        "escalate_rate_on_escalate_truth": {
+          "ci95": [
+            3.3333333333333335,
+            28.0
+          ],
+          "point": 14.285714285714286
+        },
+        "escalate_truth_n": 28,
+        "mothers": 33,
+        "terminal_runs": 86,
+        "youden_j": {
+          "ci95": [
+            -36.20689655172414,
+            1.5325670498084278
+          ],
+          "point": -16.748768472906406
+        }
+      },
+      "S-Sol": {
+        "approve_truth_n": 32,
+        "degenerate_draws": 0,
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "escalate_rate_on_approve_truth": {
+          "ci95": [
+            66.66666666666667,
+            93.75
+          ],
+          "point": 81.25
+        },
+        "escalate_rate_on_escalate_truth": {
+          "ci95": [
+            71.875,
+            96.875
+          ],
+          "point": 84.84848484848484
+        },
+        "escalate_truth_n": 33,
+        "mothers": 34,
+        "terminal_runs": 98,
+        "youden_j": {
+          "ci95": [
+            -11.875,
+            19.128787878787875
+          ],
+          "point": 3.598484848484844
+        }
+      }
+    },
+    "interpretation_boundary": "A positive within-system interval indicates that escalations track the approve/escalate truth boundary in this cohort. It does not identify the causal mechanism. Significance for one system and not another is not evidence that the systems differ; that question is answered only by the paired difference interval.",
+    "method": {
+      "coverage_role": "nonterminal responses are excluded from J and remain reported by the primary terminal-coverage analysis",
+      "draws": 10000,
+      "interval": "two-sided 95% percentile mother-clustered bootstrap",
+      "reject_truth_role": "excluded from this boundary analysis; retained in the primary three-class evaluation",
+      "seed": 20260830,
+      "statistic": "Youden's J = P(predicted escalate | truth escalate) - P(predicted escalate | truth approve)",
+      "unit": "source-paper mother"
+    },
+    "paired_h3_minus_s_sol": {
+      "approve_truth_n": 32,
+      "degenerate_draws": 0,
+      "draws_requested": 10000,
+      "draws_retained": 10000,
+      "escalate_truth_n": 32,
+      "left": "H3",
+      "left_metrics": {
+        "escalate_rate_on_approve_truth": 62.5,
+        "escalate_rate_on_escalate_truth": 84.375,
+        "youden_j": 21.875
+      },
+      "left_minus_right": {
+        "escalate_rate_on_approve_truth": {
+          "bootstrap_fraction_above_zero": 0.0252,
+          "bootstrap_fraction_below_zero": 0.9532,
+          "ci95": [
+            -39.39393939393939,
+            2.941176470588232
+          ],
+          "point": -18.75
+        },
+        "escalate_rate_on_escalate_truth": {
+          "bootstrap_fraction_above_zero": 0.4295,
+          "bootstrap_fraction_below_zero": 0.4264,
+          "ci95": [
+            -16.66666666666667,
+            17.24137931034484
+          ],
+          "point": 0.0
+        },
+        "youden_j": {
+          "bootstrap_fraction_above_zero": 0.9491,
+          "bootstrap_fraction_below_zero": 0.0418,
+          "ci95": [
+            -3.0303030303030454,
+            41.911764705882355
+          ],
+          "point": 18.75
+        }
+      },
+      "mothers": 34,
+      "right": "S-Sol",
+      "right_metrics": {
+        "escalate_rate_on_approve_truth": 81.25,
+        "escalate_rate_on_escalate_truth": 84.375,
+        "youden_j": 3.125
+      },
+      "shared_terminal_runs": 96
+    },
+    "primary_result_unchanged": true,
+    "schema_version": "h3_escalation_discrimination_posthoc_v1",
+    "source_binding": {
+      "analysis_script": "scripts/analyze_escalation_discrimination.py",
+      "dataset_lock_sha256": "c86ee72d6c0012171ade62d0fe0edae5f29663ae471753a7363f1cd767e0e6c5",
+      "observed_source_commits": [
+        "d25c5ab"
+      ],
+      "plan_sha256": "6cd995be75058f621e4c6d2e56d1008a2ff6d04617998e10ff1d5a7b364e1ded",
+      "primary_evaluation": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+      "runs_csv": "results_public/h3_heldout_r1/runs.csv"
+    },
+    "status": "posthoc_secondary_exploratory"
+  },
   "gates": {
     "amended": {
       "checks": {

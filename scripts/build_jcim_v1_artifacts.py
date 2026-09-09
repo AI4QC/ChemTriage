@@ -150,6 +150,28 @@ def validate_sources(
         raise ValueError("frozen protocol does not use the repository rate card")
 
 
+def validate_discrimination(discrimination: dict[str, Any]) -> None:
+    """Refuse to build if the post-hoc boundary analysis has changed character.
+
+    The within-system interval for H3 excludes zero while the paired
+    H3-minus-Sol difference does not. That gap is the whole reason the claim is
+    bounded, so a rebuild that silently loses it must fail rather than let the
+    manuscript inherit a stronger claim than the analysis supports.
+    """
+
+    if discrimination.get("status") != "posthoc_secondary_exploratory":
+        raise ValueError("discrimination analysis is not labelled post hoc and exploratory")
+    if discrimination.get("primary_result_unchanged") is not True:
+        raise ValueError("discrimination analysis no longer preserves the primary result")
+    paired = discrimination["paired_h3_minus_s_sol"]["left_minus_right"]["youden_j"]
+    low, high = paired["ci95"]
+    if not (low < 0.0 < high):
+        raise ValueError(
+            "the paired H3-minus-Sol Youden's J interval no longer includes zero; "
+            "the manuscript wording and the claim boundary both need revisiting"
+        )
+
+
 def normalized_payload(
     lock: dict[str, Any],
     formal: dict[str, Any],
@@ -549,6 +571,25 @@ def latex_numbers(data: dict[str, Any]) -> str:
             "HeldoutPerClass": str(d["heldout_decision_counts"]["approve"]),
         }
     )
+    disc = data.get("discrimination")
+    if disc:
+        def _pp(value: float) -> str:
+            return f"{value:+.1f} percentage points"
+
+        def _ci(interval: list[float]) -> str:
+            return f"{interval[0]:+.1f} to {interval[1]:+.1f}"
+
+        for key, label in (("H3", "HThree"), ("S-Sol", "Sol"), ("M-Hetero-Fixed", "Committee")):
+            row = disc["conditions"][key]
+            macros[f"{label}EscalationJ"] = _pp(row["youden_j"]["point"])
+            macros[f"{label}EscalationJCI"] = _ci(row["youden_j"]["ci95"])
+            macros[f"{label}FalseEscalationRate"] = (
+                f"{row['escalate_rate_on_approve_truth']['point']:.1f}\\%"
+            )
+        paired = disc["paired_h3_minus_s_sol"]
+        macros["PairedEscalationSharedRuns"] = str(paired["shared_terminal_runs"])
+        macros["PairedEscalationJDifference"] = _pp(paired["left_minus_right"]["youden_j"]["point"])
+        macros["PairedEscalationJCI"] = _ci(paired["left_minus_right"]["youden_j"]["ci95"])
     protocol = data["protocol"]
     decoding = protocol["decoding"]
     thresholds = protocol["decision_thresholds"]
@@ -715,8 +756,11 @@ def main() -> int:
     secondary = load_json(source_path(contract, "secondary_result"))
     amendment = load_json(source_path(contract, "protocol_amendment"))
     plan = load_json(source_path(contract, "frozen_protocol"))
+    discrimination = load_json(source_path(contract, "posthoc_discrimination"))
     validate_sources(lock, formal, secondary, amendment, plan)
+    validate_discrimination(discrimination)
     data = normalized_payload(lock, formal, secondary, amendment, plan)
+    data["discrimination"] = discrimination
     outputs = render_outputs(data)
 
     if args.check:

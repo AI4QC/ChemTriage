@@ -210,6 +210,17 @@
         "explicit absence of an independent human-validation claim"
       ],
       "verification": "repository review record inspected"
+    },
+    {
+      "evidence_id": "E016",
+      "kind": "posthoc_discrimination",
+      "path": "results_public/h3_heldout_r1/escalation_discrimination_posthoc.json",
+      "supports": [
+        "approve-versus-escalate discrimination",
+        "escalate recall does not imply the escalation tracks the evidence gap",
+        "paired H3-versus-Sol difference"
+      ],
+      "verification": "post-hoc secondary analysis; mother-clustered bootstrap over the published runs table"
     }
   ],
   "claim_intents": [
@@ -311,7 +322,8 @@
     "Numbers imported from the historical TeX draft enter only through generated macros in the \\Dev* namespace. No number may be transcribed from the historical prose.",
     "Do not imply that R-Approve and H3 were compared on the same cohort. R-Approve was evaluated on the code-frozen cohort and H3 on the content-held-out cohort; neither was run on the other.",
     "Do not describe the code-frozen cohort as held out. Its mothers also appear in the exploratory cohort.",
-    "Do not use a deprecated term from the terminology ledger."
+    "Do not use a deprecated term from the terminology ledger.",
+    "Do not present the approve-versus-escalate discrimination as a confirmed H3 advantage. The within-system interval for H3 excludes zero, but the paired H3-minus-Sol difference does not, and the analysis is post hoc."
   ],
   "required_displays": {
     "figures": [
@@ -359,6 +371,15 @@
       "changes": [
         "Removed the 'matched variant' deprecation.",
         "Locked 'matched variant' as the single-record unit."
+      ]
+    },
+    {
+      "amendment_id": "A003",
+      "date": "2026-09-09",
+      "reason": "The post-hoc approve-versus-escalate analysis is published as a separate metadata-only artifact. Wiring it into the macro pipeline lets the manuscript state it without transcribing numbers, and the added boundary keeps the paired interval, which includes zero, from being read as a confirmed advantage.",
+      "changes": [
+        "Added evidence source E016.",
+        "Added a boundary separating the within-system interval from the paired difference."
       ]
     }
   ],
