@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,8 @@ from evaluate_locked_meor_matrix import (  # noqa: E402
     _run_index,
 )
 from router_family_uncertainty import (  # noqa: E402
+    cluster_order,
+    interval,
     paired_bootstrap,
     paired_scalar_bootstrap,
 )
@@ -322,6 +325,95 @@ def prepare_r1(
     }
 
 
+def escalation_discrimination(pairs: list[tuple[str, str]]) -> dict[str, float] | None:
+    """Return Youden's J for the approve-versus-escalate boundary.
+
+    Escalate recall alone cannot distinguish a system that recognises a
+    decision-critical gap from one that escalates whenever the option exists.
+    A system that escalates every nonreject sample scores a high escalate
+    recall while carrying no information about the gap. Treating truth
+    escalate as the positive class and truth approve as the negative class
+    separates the two: J is the escalate rate on samples that require
+    escalation minus the escalate rate on samples that do not.
+
+    J near zero means the escalate decision does not track the evidence gap.
+    A negative J means the system escalates supported plans more often than
+    unsupported ones.
+
+    Returns None when a draw lacks either truth class, which keeps the
+    bootstrap consistent with the paired capability bootstrap.
+    """
+
+    positives = [got for want, got in pairs if want == "escalate"]
+    negatives = [got for want, got in pairs if want == "approve"]
+    if not positives or not negatives:
+        return None
+    tpr = sum(got == "escalate" for got in positives) / len(positives) * 100
+    fpr = sum(got == "escalate" for got in negatives) / len(negatives) * 100
+    return {
+        "escalate_rate_on_escalate_truth": tpr,
+        "escalate_rate_on_approve_truth": fpr,
+        "youden_j": tpr - fpr,
+        "escalate_truth_n": float(len(positives)),
+        "approve_truth_n": float(len(negatives)),
+    }
+
+
+def escalation_discrimination_bootstrap(
+    expected: dict[str, str],
+    rows: dict[tuple[str, str], dict[str, Any]],
+    mother_by_sample: dict[str, str],
+    draws: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Mother-clustered bootstrap for one condition's escalation discrimination.
+
+    Clusters on the source-paper mother, matching the paired capability
+    bootstrap, because the three variants of one mother are dependent by
+    construction.
+    """
+
+    by_mother: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for key in rows:
+        by_mother[mother_by_sample[key[0]]].append(key)
+    mothers = cluster_order(by_mother)
+
+    def measured(keys: list[tuple[str, str]]) -> dict[str, float] | None:
+        return escalation_discrimination([
+            (expected[sample_id], rows[(sample_id, repeat)]["terminal_decision"])
+            for sample_id, repeat in keys
+        ])
+
+    point = measured(sorted(rows))
+    if point is None:
+        raise ValueError("condition rows do not contain both approve and escalate truths")
+
+    rng = random.Random(seed)
+    collected: dict[str, list[float]] = {name: [] for name in point}
+    degenerate = 0
+    for _ in range(draws):
+        chosen = [rng.choice(mothers) for _ in mothers]
+        keys = [key for mother in chosen for key in by_mother[mother]]
+        drawn = measured(keys)
+        if drawn is None:
+            degenerate += 1
+            continue
+        for name, value in drawn.items():
+            collected[name].append(value)
+
+    return {
+        "terminal_runs": len(rows),
+        "mothers": len(mothers),
+        "draws_requested": draws,
+        "draws_retained": draws - degenerate,
+        "degenerate_draws": degenerate,
+        **{
+            name: {"point": point[name], "ci95": interval(values)}
+            for name, values in collected.items()
+        },
+    }
+
+
 def evaluate_r1(
     plan: dict[str, Any],
     truth_rows: list[dict[str, Any]],
@@ -455,6 +547,16 @@ def evaluate_r1(
         "independent_mothers": len(set(mother_by_sample.values())),
         "requested_samples_per_condition": len(expected),
         "conditions": reports,
+        "escalation_discrimination": {
+            condition: escalation_discrimination_bootstrap(
+                expected,
+                predictions[condition],
+                mother_by_sample,
+                draws,
+                seed + 30 + offset,
+            )
+            for offset, condition in enumerate(sorted(EXPECTED_CONDITIONS))
+        },
         "paired_capability_bootstrap": capability,
         "paired_resource_bootstrap": resources,
         "committee_checker_correction": _checker_totals(checker_rows),

@@ -208,3 +208,70 @@ def test_checker_usage_is_attributed_by_serial_boundary_and_shard(tmp_path: Path
     assert rows["PB1-GOAL-900"]["prompt_tokens"] == 100
     assert rows["PB1-GOAL-901"]["completion_tokens"] == 30
     assert rows["PB1-GOAL-902"]["api_calls"] == 1
+
+
+def test_escalation_discrimination_separates_recall_from_information() -> None:
+    """Two systems with the same escalate recall can carry different information.
+
+    The always-escalate system reaches full escalate recall while escalating
+    every supported plan as well, so its Youden's J is zero. Escalate recall
+    alone cannot tell the two apart, which is the reason this metric exists.
+    """
+    from scripts.evaluate_amended_meor_r1 import escalation_discrimination
+
+    always = escalation_discrimination([
+        ("escalate", "escalate"), ("escalate", "escalate"),
+        ("approve", "escalate"), ("approve", "escalate"),
+    ])
+    assert always is not None
+    assert always["escalate_rate_on_escalate_truth"] == 100.0
+    assert always["youden_j"] == 0.0
+
+    discriminating = escalation_discrimination([
+        ("escalate", "escalate"), ("escalate", "escalate"),
+        ("approve", "approve"), ("approve", "approve"),
+    ])
+    assert discriminating is not None
+    assert discriminating["escalate_rate_on_escalate_truth"] == 100.0
+    assert discriminating["youden_j"] == 100.0
+
+
+def test_escalation_discrimination_goes_negative_on_collapse() -> None:
+    """A system that escalates supported plans more often scores below zero."""
+    from scripts.evaluate_amended_meor_r1 import escalation_discrimination
+
+    collapsed = escalation_discrimination([
+        ("escalate", "approve"), ("escalate", "approve"),
+        ("approve", "escalate"), ("approve", "approve"),
+    ])
+    assert collapsed is not None
+    assert collapsed["youden_j"] == -50.0
+
+
+def test_escalation_discrimination_needs_both_truth_classes() -> None:
+    """A draw missing either class returns None so the bootstrap can skip it."""
+    from scripts.evaluate_amended_meor_r1 import escalation_discrimination
+
+    assert escalation_discrimination([("escalate", "escalate")]) is None
+    assert escalation_discrimination([("approve", "approve")]) is None
+
+
+def test_escalation_discrimination_bootstrap_is_seed_stable() -> None:
+    """The same seed must reproduce the interval, since it goes into the report."""
+    from scripts.evaluate_amended_meor_r1 import escalation_discrimination_bootstrap
+
+    expected = {"S1": "approve", "S2": "escalate", "S3": "approve", "S4": "escalate"}
+    rows = {
+        ("S1", "r1"): {"terminal_decision": "approve"},
+        ("S2", "r1"): {"terminal_decision": "escalate"},
+        ("S3", "r1"): {"terminal_decision": "escalate"},
+        ("S4", "r1"): {"terminal_decision": "escalate"},
+    }
+    mothers = {"S1": "M1", "S2": "M1", "S3": "M2", "S4": "M2"}
+
+    first = escalation_discrimination_bootstrap(expected, rows, mothers, 200, 7)
+    second = escalation_discrimination_bootstrap(expected, rows, mothers, 200, 7)
+    assert first == second
+    assert first["mothers"] == 2
+    assert first["youden_j"]["point"] == 50.0
+    assert first["youden_j"]["ci95"][0] <= 50.0 <= first["youden_j"]["ci95"][1]
