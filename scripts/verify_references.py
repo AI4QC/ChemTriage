@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Does every citation exist, and do we cite it by its real title?
 
-Written after an audit of `paper/references.bib` found that eight entries had
-no author list and that most titles were our own paraphrase rather than the
-title the paper was published under -- `refusalbench` was cited as "RefusalBench:
-over-refusal in computational biology" against a real title of "RefusalBench:
-Why Refusal Rate Misranks Frontier LLMs on Biological Research Prompts".
+Written after an audit of `paper/references.bib` found entries with no author
+list and titles paraphrased rather than copied from the publication record. For
+example, `refusalbench` was cited as "RefusalBench: over-refusal in computational
+biology" although its title is "RefusalBench: Why Refusal Rate Misranks Frontier
+LLMs on Biological Research Prompts".
 
 Every entry turned out to be a real paper, so this is not a hallucination
 check that failed to fire; it is a check that a citation a reviewer looks up
@@ -16,9 +16,9 @@ when the underlying work is real.
     python scripts/verify_references.py             # check, exit 1 on mismatch
     python scripts/verify_references.py --emit      # print corrected BibTeX
 
-arXiv is the only source consulted: everything we cite is on it. An entry with
-no `eprint` is reported as unverifiable rather than silently passed, because
-"we could not check it" and "it is fine" must not look the same.
+arXiv entries are checked automatically. A non-arXiv entry passes only when its
+manual source URL is explicitly recorded below; any other entry without an
+`eprint` fails instead of looking like an automatically verified citation.
 """
 
 from __future__ import annotations
@@ -42,6 +42,12 @@ ENTRY = re.compile(r"@(\w+)\s*\{\s*([^,]+),(.*?)\n\}", re.S)
 FIELD = re.compile(r"(\w+)\s*=\s*\{(.*?)\}\s*,?\s*(?=\n\s*\w+\s*=|\n?\Z)", re.S)
 # arXiv ids appear as eprint = {...}, or embedded in a journal/note string.
 EPRINT = re.compile(r"(?:arXiv:)?(\d{4}\.\d{4,5})")
+MANUAL_SOURCES = {
+    "consensagent": {
+        "url": "https://aclanthology.org/2025.findings-acl.1141/",
+        "checked_on": "2026-09-09",
+    },
+}
 
 
 def norm(text: str) -> str:
@@ -146,13 +152,20 @@ def main() -> int:
         return 2
 
     bad_title, missing, no_author, unverifiable = [], [], [], []
+    manual: list[tuple[str, str]] = []
     bad_author: list[tuple[str, str, str]] = []
     emitted = []
     for item in entries:
         key, fields = item["key"], item["fields"]
         if not item["eprint"]:
+            recorded = MANUAL_SOURCES.get(key)
+            source_url = fields.get("url", "").rstrip("/")
+            if recorded and source_url == recorded["url"].rstrip("/"):
+                manual.append((key, recorded["checked_on"]))
+                print(f"  ~  {key:24} 非 arXiv；已记录人工来源核对")
+                continue
             unverifiable.append(key)
-            print(f"  ?  {key:24} 没有 eprint，无法核对")
+            print(f"  ?  {key:24} 没有 eprint，也没有登记人工核对来源")
             continue
         meta = metadata.get(item["eprint"])
         if meta is None:
@@ -191,7 +204,10 @@ def main() -> int:
     if no_author:
         print(f"\n缺作者字段 {len(no_author)} 条：{', '.join(no_author)}")
     if unverifiable:
-        print(f"\n无法核对 {len(unverifiable)} 条：{', '.join(unverifiable)}")
+        print(f"\n没有核对来源 {len(unverifiable)} 条：{', '.join(unverifiable)}")
+    if manual:
+        recorded = ", ".join(f"{key} ({date})" for key, date in manual)
+        print(f"\n非 arXiv 人工来源记录 {len(manual)} 条：{recorded}")
 
     if args.emit:
         print("\n" + "=" * 70 + "\n按 arXiv 元数据生成：\n")
@@ -223,15 +239,21 @@ def main() -> int:
                 print(f"  note    = {{{note}}},")
             print("}\n")
 
-    problems = len(bad_title) + len(missing) + len(bad_author)
+    problems = (
+        len(bad_title)
+        + len(missing)
+        + len(bad_author)
+        + len(no_author)
+        + len(unverifiable)
+    )
     if problems:
         print(f"\nFAIL —— {problems} 条引用和实际文献对不上")
         return 1
-    verified = len(entries) - len(unverifiable)
-    if unverifiable:
+    verified = len(entries) - len(manual)
+    if manual:
         print(
             f"ok —— {verified} 条 arXiv 引用的题目和作者一致；"
-            f"{len(unverifiable)} 条非 arXiv 引用需从原出版源核对"
+            f"{len(manual)} 条非 arXiv 引用有明确的人工核对来源"
         )
     else:
         print(f"ok —— {verified} 条引用的题目和作者都和 arXiv 一致")
