@@ -542,8 +542,8 @@ def latex_numbers(data: dict[str, Any]) -> str:
     d = data["dataset"]
     macros.update(
         {
-            "DevelopmentMothers": str(d["development_mothers"]),
-            "DevelopmentSamples": str(d["development_samples"]),
+            "RouterDevMothers": str(d["development_mothers"]),
+            "RouterDevSamples": str(d["development_samples"]),
             "HeldoutMothers": str(d["heldout_mothers"]),
             "HeldoutSamples": str(d["heldout_samples"]),
             "HeldoutPerClass": str(d["heldout_decision_counts"]["approve"]),

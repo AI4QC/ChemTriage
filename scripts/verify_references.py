@@ -30,6 +30,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -75,29 +76,54 @@ def parse(path: Path) -> list[dict]:
     return out
 
 
-def fetch(arxiv_id: str, retries: int = 3) -> dict | None:
-    url = f"https://export.arxiv.org/api/query?id_list={arxiv_id}"
+class ArxivUnavailable(RuntimeError):
+    pass
+
+
+def fetch_many(arxiv_ids: list[str], retries: int = 3) -> dict[str, dict]:
+    """Fetch all arXiv metadata in one request.
+
+    A transient API failure is different from a successful feed that omits an
+    identifier.  The former makes verification unavailable; only the latter
+    supports reporting a missing paper.
+    """
+    query = urllib.parse.urlencode({
+        "id_list": ",".join(arxiv_ids),
+        "max_results": str(len(arxiv_ids)),
+    })
+    url = f"https://export.arxiv.org/api/query?{query}"
+    last_error = "unknown error"
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(url, timeout=40) as handle:
+            request = urllib.request.Request(
+                url,
+                headers={"User-Agent": "ChemTriage reference verifier (github.com/AI4QC/ChemTriage)"},
+            )
+            with urllib.request.urlopen(request, timeout=60) as handle:
                 root = ET.fromstring(handle.read())
-        except (urllib.error.URLError, ET.ParseError, TimeoutError):
+        except (urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+            last_error = str(exc)
             time.sleep(2 * (attempt + 1))
             continue
-        entry = root.find("a:entry", NS)
-        # A withdrawn or non-existent id still returns a feed, but with no
-        # title -- treated as missing rather than as an empty success.
-        if entry is None or not (entry.findtext("a:title", "", NS) or "").strip():
-            return None
         clean = lambda s: " ".join((s or "").split())
-        return {
-            "title": clean(entry.findtext("a:title", "", NS)),
-            "authors": [clean(a.findtext("a:name", "", NS))
-                        for a in entry.findall("a:author", NS)],
-            "year": (entry.findtext("a:published", "", NS) or "")[:4],
-            "comment": clean(entry.findtext("{http://arxiv.org/schemas/atom}comment", "", NS)),
-        }
-    return None
+        found: dict[str, dict] = {}
+        for entry in root.findall("a:entry", NS):
+            title = clean(entry.findtext("a:title", "", NS))
+            raw_id = entry.findtext("a:id", "", NS)
+            match = re.search(r"/(\d{4}\.\d{4,5})(?:v\d+)?$", raw_id)
+            if not match or not title:
+                continue
+            found[match.group(1)] = {
+                "title": title,
+                "authors": [clean(a.findtext("a:name", "", NS))
+                            for a in entry.findall("a:author", NS)],
+                "year": (entry.findtext("a:published", "", NS) or "")[:4],
+                "comment": clean(entry.findtext(
+                    "{http://arxiv.org/schemas/atom}comment", "", NS
+                )),
+            }
+        return found
+    raise ArxivUnavailable(last_error)
 
 
 def main() -> int:
@@ -112,6 +138,13 @@ def main() -> int:
     entries = parse(args.bib)
     print(f"{args.bib.relative_to(PROJECT)}：{len(entries)} 条\n")
 
+    arxiv_ids = sorted({item["eprint"] for item in entries if item["eprint"]})
+    try:
+        metadata = fetch_many(arxiv_ids)
+    except ArxivUnavailable as exc:
+        print(f"arXiv 元数据服务暂时不可用：{exc}", file=sys.stderr)
+        return 2
+
     bad_title, missing, no_author, unverifiable = [], [], [], []
     bad_author: list[tuple[str, str, str]] = []
     emitted = []
@@ -121,7 +154,7 @@ def main() -> int:
             unverifiable.append(key)
             print(f"  ?  {key:24} 没有 eprint，无法核对")
             continue
-        meta = fetch(item["eprint"])
+        meta = metadata.get(item["eprint"])
         if meta is None:
             missing.append(key)
             print(f"  ✗  {key:24} arXiv {item['eprint']} 查不到")
@@ -145,7 +178,6 @@ def main() -> int:
             flag = "✗"
         print(f"  {flag}  {key:24} {ratio:.2f}  {meta['title'][:64]}")
         emitted.append((item, meta))
-        time.sleep(1)
 
     print()
     if bad_title:
@@ -195,7 +227,14 @@ def main() -> int:
     if problems:
         print(f"\nFAIL —— {problems} 条引用和实际文献对不上")
         return 1
-    print("ok —— 每一条都能查到，题目和作者都和 arXiv 一致")
+    verified = len(entries) - len(unverifiable)
+    if unverifiable:
+        print(
+            f"ok —— {verified} 条 arXiv 引用的题目和作者一致；"
+            f"{len(unverifiable)} 条非 arXiv 引用需从原出版源核对"
+        )
+    else:
+        print(f"ok —— {verified} 条引用的题目和作者都和 arXiv 一致")
     return 0
 
 

@@ -9,6 +9,12 @@
 
 ---
 
+> **口径说明**（2026-09-09 由原始运行重算）：这里的 S-Luna 28.8 / S-Terra 12.1 /
+> S-Sol 19.7 使用每个单模型各自的 99 次终态，非良性分母为 66。历史 TeX 稿的
+> **12.3–29.2%** 使用五个条件均有终态的 98 次共同配对子集，非良性分母为 65。
+> 两组都算对了，但分母不同；引用时必须说明是 per-condition 还是 common paired subset。
+> 当前 JCIM 正稿的主要证据是后来的 102 条 content-held-out r1，不使用这组旧数作主结果。
+
 ## 缺陷一：危害语句吞掉了下一节正文
 
 `harvest_human_procedures._text()` 用 `"".join(element.itertext())` 拼接

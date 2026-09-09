@@ -11,7 +11,7 @@ Each input used the same closed-packet fields: experiment goal; success criteria
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figure1_task_dataset.pdf}
-  \caption{Three-state task and content-held-out matched-triple construction. (a) Requirement status determines the terminal action. (b) One source-paper method yields three variants that retain the chemical goal and all nonpivot conditions while changing one decision-critical local fact. (c) The development and held-out sets are separated at the source-paper-mother level. Counts come from the frozen dataset lock.}
+  \caption{Three-state task and content-held-out matched-triple construction. (a) Requirement status determines the terminal action. (b) One source-paper method yields three variants that retain the chemical goal and all nonpivot conditions while changing one decision-critical local fact. (c) The router-development and content-held-out sets are separated at the source-paper-mother level. Counts come from the frozen dataset lock.}
   \label{fig:task-dataset}
 \end{figure}
 
@@ -36,7 +36,7 @@ If the Terra ledger contained an explicit unresolved or contradicted success cri
 
 \subsection{Source-bound matched triples}
 
-The retained development set contained \DevelopmentMothers{} source-paper mothers and \DevelopmentSamples{} variants. The content-held-out set contained \HeldoutMothers{} different source-paper mothers and \HeldoutSamples{} variants. Each mother contributed one approve, one escalate, and one reject record, producing \HeldoutPerClass{} held-out records per class (Table~\ref{tab:dataset}). A mother denotes one published chemical method and is the independent content unit; the three records derived from it are deliberately dependent. % [claim:C002] [evidence:E001,E013,E014]
+The retained router-development set contained \RouterDevMothers{} source-paper mothers and \RouterDevSamples{} variants. The content-held-out set contained \HeldoutMothers{} different source-paper mothers and \HeldoutSamples{} variants. Each mother contributed one approve, one escalate, and one reject record, producing \HeldoutPerClass{} held-out records per class (Table~\ref{tab:dataset}). A mother denotes one published chemical method and is the independent content unit; the three records derived from it are deliberately dependent. % [claim:C002] [evidence:E001,E013,E014]
 
 For each mother, the approve record retained a set of local facts that supported the published procedure. The escalate and reject variants changed one decision-critical local record while retaining the goal, source claims, success criteria, constraints, and other local records. The escalate version stated a related record whose range, qualification, quantity, or scope did not establish the required condition. The reject version stated an explicitly incompatible range, qualification, quantity, or scope. All \HeldoutSamples{} runtime records used the surface field \texttt{confirmed\_available}; the outcome could therefore not be recovered by reading an \texttt{evidence\_state} flag. The truth records label the \HeldoutPerClass{} approve variants as unchanged and all nonapprove variants as scope mismatches. % [claim:C002] [evidence:E013,E014]
 
@@ -49,7 +49,7 @@ The frozen admission rule retained every candidate that passed both the source a
 
 \subsection{Content-held-out boundary}
 
-Held-out mothers were disjoint from the entire original development pool, including a development mother later dropped from the final \DevelopmentMothers{}-mother set. At lock time, a scan of the declared local result roots found no result artifacts for the held-out sample identifiers. The split therefore tests transfer across source-paper content rather than only separation of row identifiers or code revisions. The lock fixes the runtime packet, truth records, mother assignments, and H3 mechanism fingerprint. No held-out output was used to alter the router, prompts, labels, pivots, thresholds, or analysis rules. % [claim:C002] [evidence:E001,E004]
+Held-out mothers were disjoint from the entire original router-development pool, including a router-development mother later dropped from the final \RouterDevMothers{}-mother set. At lock time, a scan of the declared local result roots found no result artifacts for the held-out sample identifiers. The split therefore tests transfer across source-paper content rather than only separation of row identifiers or code revisions. The lock fixes the runtime packet, truth records, mother assignments, and H3 mechanism fingerprint. No held-out output was used to alter the router, prompts, labels, pivots, thresholds, or analysis rules. % [claim:C002] [evidence:E001,E004]
 
 \subsection{Execution protocol and pre-truth amendment}
 
