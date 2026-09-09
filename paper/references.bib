@@ -161,3 +161,308 @@
              category, Safe Completion, for dual-use cases; medical domain, prompt
              level},
 }
+
+% ── 机制文献（ideas/lit_mechanisms_20260909.html 的调研结果）──
+% 逐条记它解释了我们的哪个观察。入库时间 2026-09-09，尚未在正文中引用。
+
+@article{overrefusalrepr,
+  title   = {Understanding and Mitigating Over-refusal for Large Language Models via Representation Intervention},
+  author  = {Junbo Zhang and Ran Chen and Qianli Zhou and Xinyang Deng and Wen Jiang},
+  year    = {2025},
+  eprint  = {2511.19009},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2511.19009},
+  note    = {过度拒绝样本的表征偏离良性样本却与恶意样本重叠；解释我们单模型挡掉已发表流程},
+}
+
+@article{overrefusalsubspace,
+  title   = {Over-Refusal and Representation Subspaces: A Mechanistic Analysis of Task-Conditioned Refusal in Aligned LLMs},
+  author  = {Utsav Maskey and Mark Dras and Usman Naseem},
+  year    = {2026},
+  eprint  = {2603.27518},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2603.27518},
+  note    = {过度拒绝张成高维、任务相关的子空间，与有害拒绝方向余弦相似度约 0.41；解释为何全局消融不够，也解释我们「什么都不迁移」},
+}
+
+@article{alignmenttax,
+  title   = {Safety Alignment as Continual Learning: Mitigating the Alignment Tax via Orthogonal Gradient Projection},
+  author  = {Guanglong Sun and Siyuan Zhang and Liyuan Wang and Jun Zhu and Hang Su and Yi Zhong},
+  year    = {2026},
+  eprint  = {2602.07892},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2602.07892},
+  note    = {安全目标诱导的参数更新与支撑预训练能力的方向重叠；解释更强安全调优不改善三态判断},
+}
+
+@article{tamingoverconfidence,
+  title   = {Taming Overconfidence in LLMs: Reward Calibration in RLHF},
+  author  = {Jixuan Leng and Chengsong Huang and Banghua Zhu and Jiaxin Huang},
+  year    = {2024},
+  eprint  = {2410.09724},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2410.09724},
+  note    = {PPO 奖励模型对高置信度存在固有偏好，与回答质量无关；解释我们十二个信号查不出哪次批准是对的},
+}
+
+@article{confidencegap,
+  title   = {Mind the Confidence Gap: Overconfidence, Calibration, and Distractor Effects in Large Language Models},
+  author  = {Prateek Chhikara},
+  year    = {2025},
+  eprint  = {2502.11028},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2502.11028},
+  note    = {指令微调与 RLHF 把语言化置信度压向量程顶部；同上},
+}
+
+@article{confidentlywrong,
+  title   = {Confidently Wrong: Detecting Hallucinations in Financial Question Answering from LLM Internal States},
+  author  = {Richard Zhe Wang},
+  year    = {2026},
+  eprint  = {2607.11414},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2607.11414},
+  note    = {隐藏状态携带最终输出未反映的信息，探针在模型自信而幻觉隐藏时价值最大；说明区分信号在内部状态，而我们用托管 API 拿不到},
+}
+
+@article{reasoningknowright,
+  title   = {Reasoning Models Know When They're Right: Probing Hidden States for Self-Verification},
+  author  = {Anqi Zhang and Yulin Chen and Jane Pan and Chen Zhao and Aurojit Panda and Jinyang Li and He He},
+  year    = {2025},
+  eprint  = {2504.05419},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2504.05419},
+  note    = {探测隐藏状态可做自我验证；同上},
+}
+
+@article{politetodisagree,
+  title   = {Too Polite to Disagree: Understanding Sycophancy Propagation in Multi-Agent Systems},
+  author  = {Vira Kasprova and Amruta Parulekar and Abdulrahman AlRabah and Krishna Agaram and Ritwik Garg and Sagar Jha and Nimet Beyza Bozdag and Dilek Hakkani-Tur},
+  year    = {2026},
+  eprint  = {2604.02668},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2604.02668},
+  note    = {谄媚在多智能体系统中传播；解释委员会 escalate 折叠},
+}
+
+@article{peacemaker,
+  title   = {Peacemaker or Troublemaker: How Sycophancy Shapes Multi-Agent Debate},
+  author  = {Binwei Yao and Chao Shang and Wanyu Du and Jianfeng He and Ruixue Lian and Yi Zhang and Hang Su and Sandesh Swamy and Yanjun Qi},
+  year    = {2025},
+  eprint  = {2509.23055},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2509.23055},
+  note    = {谄媚把辩论塌成过早共识；同上},
+}
+
+@article{abstentionbench,
+  title   = {AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions},
+  author  = {Polina Kirichenko and Mark Ibrahim and Kamalika Chaudhuri and Samuel J. Bell},
+  year    = {2025},
+  eprint  = {2506.09038},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2506.09038},
+  note    = {弃答未解决，扩规模无用，推理微调令其平均退化 24%；我们的 escalate 折叠是它在化学方案审查上的实例},
+}
+
+@article{abstentionartifact,
+  title   = {LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty},
+  author  = {Zipeng Ling and Shuliang Liu and Yuehao Tang and Junqi Yang and Shenghong Fu and Seonil Son and Chen Huang and Kejia Huang and Yao Wan and Zhichao Hou and Xuming Hu},
+  year    = {2025},
+  eprint  = {2507.16199},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2507.16199},
+  note    = {把 Unknown 换成随机词弃答率无差异，触发器是结构性的；对我们三态设计的直接威胁，用 matched triple 与 Youden's J 回应},
+}
+
+@article{judgereliability,
+  title   = {Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias},
+  author  = {Justin D. Norman and Michael U. Rivera and D. Alex Hughes},
+  year    = {2026},
+  eprint  = {2606.19544},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.19544},
+  note    = {LLM 判分器的自我偏好、位置与冗长偏差；支持我们主结果不经模型判分这一设计},
+}
+
+@article{policyinvariance,
+  title   = {Beyond Accuracy: Policy Invariance as a Reliability Test for LLM Safety Judges},
+  author  = {Shihao Weng and Yang Feng and Xiaofei Xie},
+  year    = {2026},
+  eprint  = {2605.06161},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.06161},
+  note    = {安全判分器的可靠性检验；同上},
+}
+
+@article{decorrelationnotcomplementarity,
+  title   = {Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor Ensembles},
+  author  = {Anik Jha},
+  year    = {2026},
+  eprint  = {2608.16190},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2608.16190},
+  note    = {弱池的多样性大半是噪声，无相关性加权选择在样本外胜过最佳单体；正面挑战我们「去相关来自架构」，也支持 R-Disagree 不在前沿},
+}
+
+@article{correlatederrors,
+  title   = {Correlated Errors in Large Language Models},
+  author  = {Elliot Kim and Avi Garg and Kenny Peng and Nikhil Garg},
+  year    = {2025},
+  eprint  = {2506.07962},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2506.07962},
+  note    = {LLM 之间的误差相关结构},
+}
+
+@article{ensemblewisdom,
+  title   = {Wisdom and Delusion of LLM Ensembles for Code Generation and Repair},
+  author  = {Fernando Vallecillos-Ruiz and Max Hort and Leon Moonen},
+  year    = {2025},
+  eprint  = {2510.21513},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2510.21513},
+  note    = {代码生成与修复上集成的收益与幻觉},
+}
+
+@article{nondeterminism,
+  title   = {Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference},
+  author  = {Jiayi Yuan and Hao Li and Xinheng Ding and Wenya Xie and Yu-Jhe Li and Wentian Zhao and Kun Wan and Jing Shi and Xia Hu and Zirui Liu},
+  year    = {2025},
+  eprint  = {2506.09501},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2506.09501},
+  note    = {温度 0 下的非确定性主要来自归约核的 batch-size 依赖，非浮点非结合性；解释我们重跑差 11.5 分},
+}
+
+@article{backgroundtemperature,
+  title   = {Introducing Background Temperature to Characterise Hidden Randomness in Large Language Models},
+  author  = {Alberto Messina and Stefano Scotta},
+  year    = {2026},
+  eprint  = {2604.22411},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2604.22411},
+  note    = {标称 T=0 时由实现相关扰动诱导的有效温度；同上},
+}
+
+@article{auditingreasoningtrees,
+  title   = {Auditing Multi-Agent LLM Reasoning Trees Outperforms Majority Vote and LLM-as-Judge},
+  author  = {Wei Yang and Shixuan Li and Heng Ping and Peiyu Zhang and Paul Bogdan and Jesse Thomason},
+  year    = {2026},
+  eprint  = {2602.09341},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2602.09341},
+  note    = {审计推理树优于多数投票与 LLM 判分},
+}
+
+@article{minoritysentinel,
+  title   = {Minority Sentinel: When to Overturn Majority Voting in Multi-Agent LLM Debates},
+  author  = {Chuan He and Zebin Chen and Zhengyi Yang and Shaobo Qiao and Mingchen Ju and Jiate Liu and Dong Wen and Guanfeng Liu},
+  year    = {2026},
+  eprint  = {2606.29270},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.29270},
+  note    = {多数投票把推理链坍缩成答案计数，压制正确的少数派；解释专家写了停止而仲裁器仍批准},
+}
+
+@article{deceptivegrounding,
+  title   = {Deceptive Grounding: Entity Attribution Failure in Clinical Retrieval-Augmented Generation},
+  author  = {Cedric Caruzzo and Donggeun Yoo and Tae Soo Kim},
+  year    = {2026},
+  eprint  = {2607.09349},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2607.09349},
+  note    = {每条断言引自真实文档但关于错误实体，对忠实性与引用检查不可见；解释 scope mismatch 及检查器为何抓不到},
+}
+
+@article{verifiedmisguidance,
+  title   = {Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs},
+  author  = {Yongsik Seo and Wooseok Jeong and Eunyoung Kim and Hyeonseo Jang and Dongha Lee},
+  year    = {2026},
+  eprint  = {2605.28565},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.28565},
+  note    = {引用真实可访问却仍误导的三轴失效；同上},
+}
+
+@article{replaygap,
+  title   = {The Replay Gap: Static Evaluation of Model Switching in LLM Agents Scores the Wrong World},
+  author  = {Ashritha Gonuguntla},
+  year    = {2026},
+  eprint  = {2608.08239},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2608.08239},
+  note    = {替换记录输出会改写 61-94% 的分叉后动作，离线重放显著高估；独立验证我们「组合值是乐观上界」},
+}
+
+@article{simtorealagents,
+  title   = {The Sim-to-Real Gap of Foundation Model Agents: A Unified MDP Perspective},
+  author  = {Xiaoou Liu and Tiejin Chen and Weibo Li and Xiyang Hu and Hua Wei},
+  year    = {2026},
+  eprint  = {2606.07017},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.07017},
+  note    = {基础模型智能体的 sim-to-real 差距的统一 MDP 视角；同上},
+}
+
+@article{contentpolicy,
+  title   = {"I Cannot Write This Because It Violates Our Content Policy": Understanding Content Moderation Policies and User Experiences in Generative AI Products},
+  author  = {Lan Gao and Oscar Chen and Rachel Lee and Nick Feamster and Chenhao Tan and Marshini Chetty},
+  year    = {2025},
+  eprint  = {2506.14018},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2506.14018},
+  note    = {生成式 AI 产品的内容审核政策与用户体验；部署层过滤器是独立于模型拒绝的过度拒绝来源},
+}
+
+@article{lostinmoderation,
+  title   = {Lost in Moderation: How Commercial Content Moderation APIs Over- and Under-Moderate Group-Targeted Hate Speech and Linguistic Variations},
+  author  = {David Hartmann and Amin Oueslati and Dimitri Staufer and Lena Pohlmann and Simon Munzert and Hendrik Heuer},
+  year    = {2025},
+  eprint  = {2503.01623},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2503.01623},
+  note    = {商业审核 API 同时过度与不足审核；同上},
+}
+
+@article{contextlengthhurts,
+  title   = {Context Length Alone Hurts LLM Performance Despite Perfect Retrieval},
+  author  = {Yufeng Du and Minyang Tian and Srikanth Ronanki and Subendhu Rongali and Sravan Bodapati and Aram Galstyan and Azton Wells and Roy Schwartz and Eliu A Huerta and Hao Peng},
+  year    = {2025},
+  eprint  = {2510.05381},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2510.05381},
+  note    = {仅长度本身即损害性能（即使填充是空白字符，降 24.2%）；与我们填充后提升 10 分方向相反},
+}
+
+@article{lostinthemiddle,
+  title   = {Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs},
+  author  = {Nikolaus Salvatore and Hao Wang and Qiong Zhang},
+  year    = {2025},
+  eprint  = {2510.10276},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2510.10276},
+  note    = {上下文中部准确率下降呈 U 形，归因于注意力权重稀释；同上},
+}
+
+@article{harmfulnessrefusalseparate,
+  title   = {LLMs Encode Harmfulness and Refusal Separately},
+  author  = {Jiachen Zhao and Jing Huang and Zhengxuan Wu and David Bau and Weiyan Shi},
+  year    = {2025},
+  eprint  = {2507.11878},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2507.11878},
+  note    = {有害性与拒绝在模型内被分开编码；说明修过度拒绝不能只反转单一拒绝方向},
+}
+
+@inproceedings{consensagent,
+  title   = {{CONSENSAGENT}: Towards Efficient and Effective Consensus in Multi-Agent
+             {LLM} Interactions Through Sycophancy Mitigation},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  year    = {2025},
+  url     = {https://aclanthology.org/2025.findings-acl.1141/},
+  note    = {同质群体放大共有偏差形成过早共识；解释委员会 escalate 折叠。
+             只有 ACL 版，没有 arXiv 预印本，因此 verify\_references 会把它
+             报为 unverifiable —— 这是工具的预期行为，作者字段需人工从 ACL
+             页面补全后再进正文引用。},
+}
