@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "Three-State Evaluation of AI Reviewers for Chemical Laboratory Plans: A Content-Held-Out Benchmark and Interactive Test Platform",
+    "working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -12,8 +12,7 @@
       "maximum": 7000
     },
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
-    "confidentiality_boundary": "local repository and public literature only",
-    "superseded_working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage"
+    "confidentiality_boundary": "local repository and public literature only"
   },
   "analysis_contract": {
     "primary_analysis": "protocol-amended content-held-out r1",
@@ -31,8 +30,8 @@
     "committee_cost_rule": "Use the corrected committee totals that include 152 completed Inconsistency Checker calls.",
     "repeat_rule": "r1 is the primary held-out architecture comparison; incomplete r2/r3 runs do not enter the primary capability analysis.",
     "original_gate_rule": "The original nine-unit eligible_for_merge gate remains FAIL. The r1 amendment does not retroactively change it.",
-    "development_cohort_pairing_rule": "Development-cohort figures use the runs for which all five conditions returned a terminal decision. The excluded runs were all committee runs lost to gateway rate limiting, and 55 percent of them carried an escalate truth against 31 percent of those retained, so the paired subset moves the committee-to-single-model gap. Both the per-condition and the paired denominators are reported, and any figure states which one it uses.",
-    "cross_cohort_rule": "The content-held-out cohort is the primary evidence base. Development-cohort results are reported as the discovery source and are marked as such. A finding is described as replicated only when it was measured separately in both."
+    "code_frozen_pairing_rule": "Figures for the code-frozen cohort use the 70 runs for which all five conditions returned a terminal decision. The excluded runs were all committee runs lost to gateway rate limiting, and 55 percent of them carried an escalate truth against 31 percent of those retained, so the paired subset moves the committee-to-single-model gap. Both the per-condition and the paired denominators are reported, and any figure states which one it uses.",
+    "cross_cohort_rule": "The content-held-out cohort is the primary evidence base. Router-development-set results are reported as the discovery source and are marked as such. A finding is described as replicated only when it was measured separately in both."
   },
   "evidence_sources": [
     {
@@ -309,7 +308,7 @@
     "Do not treat the post-hoc mechanism analysis as prespecified causal evidence.",
     "Do not describe the current platform as a community platform, safety certification system, or deployed laboratory controller.",
     "Do not use incomplete r2/r3 runs in the primary capability analysis.",
-    "Development-cohort numbers enter only through generated macros in the \\Dev* namespace. No number may be transcribed from the historical TeX draft prose.",
+    "Numbers imported from the historical TeX draft enter only through generated macros in the \\Dev* namespace. No number may be transcribed from the historical prose.",
     "Do not imply that R-Approve and H3 were compared on the same cohort. R-Approve was evaluated on the code-frozen cohort and H3 on the content-held-out cohort; neither was run on the other.",
     "Do not describe the code-frozen cohort as held out. Its mothers also appear in the exploratory cohort.",
     "Do not use a deprecated term from the terminology ledger."
@@ -344,11 +343,11 @@
     {
       "amendment_id": "A001",
       "date": "2026-09-09",
-      "reason": "The manuscript is merged with the historical code-frozen and chemist-authored cohort draft. Merging requires a controlled channel for development-cohort numbers and a terminology ledger, because 'development' and 'frozen' each denoted two different datasets across the two drafts.",
+      "reason": "The repository contains a historical draft covering the code-frozen and chemist-reviewed cohorts alongside the canonical JCIM draft. Any later consolidation needs a controlled channel for historical numbers and a terminology ledger, because 'development' and 'frozen' denoted different datasets across the two drafts.",
       "changes": [
         "Narrowed the historical-draft import boundary to a macro-only channel.",
-        "Added \\Dev*/\\Heldout* macro namespace isolation.",
-        "Added a terminology ledger with five renamed cohorts.",
+        "Added \\Dev*/\\RouterDev*/\\Heldout* macro namespace isolation.",
+        "Added a terminology ledger with four renamed terms.",
         "Added the paired-subset denominator rule from the historical draft.",
         "Added a boundary separating R-Approve from H3."
       ]
@@ -366,12 +365,14 @@
   "macro_namespaces": {
     "policy": "Every numeric result in the prose resolves through a generated macro. The namespace prefix records which cohort produced the number, so a cross-cohort comparison cannot be written without being visible.",
     "namespaces": {
-      "\\Dev*": "Numbers from the code-frozen and chemist-authored cohorts; generated by scripts/paper_tables.py.",
+      "\\Dev*": "Numbers from the historical code-frozen and chemist-reviewed cohorts; generated by scripts/paper_tables.py.",
+      "\\RouterDev*": "Counts from the H3 router-development set; generated by scripts/build_jcim_v1_artifacts.py.",
       "\\Heldout*": "Numbers from the content-held-out cohort; generated by scripts/build_jcim_v1_artifacts.py."
     },
     "rules": [
       "A macro belongs to exactly one namespace.",
       "\\Dev* and \\Heldout* macros may not appear in the same comparative sentence unless that sentence is explicitly marked as a cross-cohort comparison.",
+      "\\RouterDev* and \\Heldout* may appear together for dataset split counts, not as a performance comparison.",
       "The audit fails if a raw result number appears outside a macro, in either namespace."
     ]
   },
@@ -391,8 +392,8 @@
         "reason": "Same collision. The qualifier states which system it developed."
       },
       "human cohort": {
-        "replace_with": "chemist-authored cohort",
-        "reason": "'human' is ambiguous between human-written source material and human grading."
+        "replace_with": "chemist-reviewed cohort",
+        "reason": "'human' is ambiguous between human-written source material and human grading. 'Reviewed' describes the chemist's role without implying that every derived variant was written by that reviewer."
       }
     },
     "locked": {
@@ -404,8 +405,8 @@
       },
       "cohorts": {
         "exploratory cohort": "hard_100_v1. Used while the system was being changed.",
-        "code-frozen cohort": "Hard30, 30 variants. Frozen against the system code and executed once. Its mothers also appear in the exploratory cohort; content is not held out.",
-        "chemist-authored cohort": "human_v1, 33 variants from 11 mothers, each signed off by a chemist.",
+        "code-frozen cohort": "Hard30, 30 variants evaluated in three runs after the system code was frozen. Its mothers also appear in the exploratory cohort; content is not held out.",
+        "chemist-reviewed cohort": "human_v1, 33 variants from 11 published-source mothers. A chemistry-trained collaborator reviewed source feasibility and the pivot condition before the matched variants were constructed.",
         "router-development set": "10 source-paper mothers and 30 variants used to develop H3.",
         "content-held-out cohort": "34 source-paper mothers and 102 variants whose content did not enter development. The primary evidence base."
       },

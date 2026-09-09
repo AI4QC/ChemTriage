@@ -17,32 +17,37 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 CONTRACT = PROJECT / "paper" / "jcim_v1" / "manuscript_contract.json"
 
-# A deprecated term is not a violation when it appears inside its replacement.
-ALLOWED_SUPERSTRINGS = {
-    "frozen cohort": ("code-frozen cohort",),
-    "development cohort": (),
-    "development set": ("router-development set",),
-    "human cohort": (),
-    "matched variant": (),
-}
-
-
 def load_deprecated() -> dict[str, str]:
     ledger = json.loads(CONTRACT.read_text(encoding="utf-8")).get("terminology_ledger", {})
     return {term: spec["replace_with"] for term, spec in ledger.get("deprecated", {}).items()}
 
 
 def scan(path: Path, deprecated: dict[str, str]) -> list[tuple[int, str, str]]:
+    text = path.read_text(encoding="utf-8")
+    # Preserve newlines for line numbers while removing full-line TeX comments.
+    visible = "".join(
+        "\n" if line.lstrip().startswith("%") else line
+        for line in text.splitlines(keepends=True)
+    )
     hits: list[tuple[int, str, str]] = []
-    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if line.lstrip().startswith("%"):
-            continue
-        for term, replacement in deprecated.items():
-            for match in re.finditer(re.escape(term), line, flags=re.IGNORECASE):
-                window = line[max(0, match.start() - 24) : match.end()]
-                if any(allowed in window.lower() for allowed in ALLOWED_SUPERSTRINGS.get(term, ())):
+    for term, replacement in deprecated.items():
+        pattern = r"[-\s]+".join(re.escape(part) for part in term.split())
+        for match in re.finditer(pattern, visible, flags=re.IGNORECASE):
+            normalise = lambda value: re.sub(r"[-\s]+", " ", value.lower()).strip()
+            if normalise(term) in normalise(replacement):
+                replacement_pattern = r"[-\s]+".join(
+                    re.escape(part) for part in replacement.split()
+                )
+                covered = any(
+                    allowed.start() <= match.start() and allowed.end() >= match.end()
+                    for allowed in re.finditer(
+                        replacement_pattern, visible, flags=re.IGNORECASE
+                    )
+                )
+                if covered:
                     continue
-                hits.append((lineno, term, replacement))
+            lineno = visible.count("\n", 0, match.start()) + 1
+            hits.append((lineno, term, replacement))
     return hits
 
 
@@ -55,6 +60,7 @@ def main() -> int:
     paths = args.paths or sorted(
         list((PROJECT / "paper" / "jcim_v1" / "sections").glob("*.tex"))
         + list((PROJECT / "paper" / "sections").glob("*.tex"))
+        + [PROJECT / "paper" / "jcim_v1" / "main.tex", PROJECT / "paper" / "main.tex"]
     )
     deprecated = load_deprecated()
     if not deprecated:
