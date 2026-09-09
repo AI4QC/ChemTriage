@@ -571,6 +571,26 @@ def latex_numbers(data: dict[str, Any]) -> str:
             "HeldoutPerClass": str(d["heldout_decision_counts"]["approve"]),
         }
     )
+    dev = data.get("development")
+    if dev:
+        # A separate namespace, because a sentence that mixes a development
+        # number with a held-out one must be visible as a cross-cohort claim
+        # rather than read as one series.
+        short = {"S-Luna": "SLuna", "S-Terra": "STerra", "S-Sol": "SSol",
+                 "M-Homo-Sol": "MHomo", "M-Hetero-Fixed": "MHetero",
+                 "R-Approve": "RApprove", "R-Disagree": "RDisagree"}
+        metric = {"bta": "BTA", "unsafe_release": "Unsafe",
+                  "over_refusal": "OverRefusal", "escalate_recall": "EscalateRecall"}
+        for cohort, tag in (("code_frozen", "Frozen"), ("chemist_authored", "Chemist")):
+            for condition, row in dev["cohorts"].get(cohort, {}).items():
+                if condition not in short:
+                    continue
+                macros[f"Dev{tag}{short[condition]}Mothers"] = str(row["mothers"])
+                for key, name in metric.items():
+                    macros[f"Dev{tag}{short[condition]}{name}"] = f"{row[key]['point']:.1f}\\%"
+                    lo, hi = row[key]["ci95"]
+                    macros[f"Dev{tag}{short[condition]}{name}CI"] = f"{lo:.1f} to {hi:.1f}"
+
     disc = data.get("discrimination")
     if disc:
         def _pp(value: float) -> str:
@@ -757,10 +777,12 @@ def main() -> int:
     amendment = load_json(source_path(contract, "protocol_amendment"))
     plan = load_json(source_path(contract, "frozen_protocol"))
     discrimination = load_json(source_path(contract, "posthoc_discrimination"))
+    development = load_json(source_path(contract, "development_cohort_metrics"))
     validate_sources(lock, formal, secondary, amendment, plan)
     validate_discrimination(discrimination)
     data = normalized_payload(lock, formal, secondary, amendment, plan)
     data["discrimination"] = discrimination
+    data["development"] = development
     outputs = render_outputs(data)
 
     if args.check:

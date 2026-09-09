@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage",
+    "working_title": "Three-State Evaluation of AI Reviewers for Chemical Laboratory Plans: From a Code-Frozen Cohort to a Content-Held-Out Benchmark",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -12,7 +12,9 @@
       "maximum": 7000
     },
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
-    "confidentiality_boundary": "local repository and public literature only"
+    "confidentiality_boundary": "local repository and public literature only",
+    "superseded_working_title": "Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage",
+    "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-authored cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from development as the primary evidence base."
   },
   "analysis_contract": {
     "primary_analysis": "protocol-amended content-held-out r1",
@@ -31,7 +33,8 @@
     "repeat_rule": "r1 is the primary held-out architecture comparison; incomplete r2/r3 runs do not enter the primary capability analysis.",
     "original_gate_rule": "The original nine-unit eligible_for_merge gate remains FAIL. The r1 amendment does not retroactively change it.",
     "code_frozen_pairing_rule": "Figures for the code-frozen cohort use the 70 runs for which all five conditions returned a terminal decision. The excluded runs were all committee runs lost to gateway rate limiting, and 55 percent of them carried an escalate truth against 31 percent of those retained, so the paired subset moves the committee-to-single-model gap. Both the per-condition and the paired denominators are reported, and any figure states which one it uses.",
-    "cross_cohort_rule": "The content-held-out cohort is the primary evidence base. Router-development-set results are reported as the discovery source and are marked as such. A finding is described as replicated only when it was measured separately in both."
+    "cross_cohort_rule": "The content-held-out cohort is the primary evidence base. Router-development-set results are reported as the discovery source and are marked as such. A finding is described as replicated only when it was measured separately in both.",
+    "development_cohort_rule": "Code-frozen and chemist-authored results are discovery evidence and are never pooled with each other or with the content-held-out cohort. The code-frozen cohort shares mothers with the exploratory set, so it is frozen against code and not against content. Every development-cohort number enters the manuscript through a \\Dev macro."
   },
   "evidence_sources": [
     {
@@ -221,6 +224,18 @@
         "paired H3-versus-Sol difference"
       ],
       "verification": "post-hoc secondary analysis; mother-clustered bootstrap over the published runs table"
+    },
+    {
+      "evidence_id": "E017",
+      "kind": "development_cohort_metrics",
+      "path": "results_public/development_cohort_metrics.json",
+      "supports": [
+        "code-frozen cohort results",
+        "chemist-authored cohort results",
+        "the two failure directions",
+        "transfer from code freezing to content held out"
+      ],
+      "verification": "recomputed from the committed runs table; reproduces the previously reported figures, checked by tests/test_development_cohort_metrics.py"
     }
   ],
   "claim_intents": [
@@ -323,7 +338,8 @@
     "Do not imply that R-Approve and H3 were compared on the same cohort. R-Approve was evaluated on the code-frozen cohort and H3 on the content-held-out cohort; neither was run on the other.",
     "Do not describe the code-frozen cohort as held out. Its mothers also appear in the exploratory cohort.",
     "Do not use a deprecated term from the terminology ledger.",
-    "Do not present the approve-versus-escalate discrimination as a confirmed H3 advantage. The within-system interval for H3 excludes zero, but the paired H3-minus-Sol difference does not, and the analysis is post hoc."
+    "Do not present the approve-versus-escalate discrimination as a confirmed H3 advantage. The within-system interval for H3 excludes zero, but the paired H3-minus-Sol difference does not, and the analysis is post hoc.",
+    "Do not describe the code-frozen cohort as held out, and do not report a figure pooled across the code-frozen, chemist-authored, and content-held-out cohorts."
   ],
   "required_displays": {
     "figures": [
@@ -380,6 +396,26 @@
       "changes": [
         "Added evidence source E016.",
         "Added a boundary separating the within-system interval from the paired difference."
+      ]
+    },
+    {
+      "amendment_id": "A004",
+      "date": "2026-09-09",
+      "reason": "The manuscript is extended to report the two earlier cohorts alongside the content-held-out one. Their numbers previously existed only in prose, computed from raw per-run predictions that are gitignored and therefore uncheckable by a reader. They now come from the committed runs table through a separate macro namespace.",
+      "changes": [
+        "Added evidence source E017.",
+        "Added the development-cohort analysis rule.",
+        "Added a boundary against pooling cohorts or calling the code-frozen set held out."
+      ]
+    },
+    {
+      "amendment_id": "A005",
+      "date": "2026-09-09",
+      "reason": "The manuscript reports three cohorts rather than one, so the working title and scope had to follow. The audit rule that forbade naming an earlier condition was narrowed rather than removed: those names are now allowed only in a section that has already named the cohort they came from, which keeps the original risk covered.",
+      "changes": [
+        "Retitled to state the code-frozen to content-held-out progression.",
+        "Recorded the three-cohort scope.",
+        "Narrowed the stale-term rule to a scoping requirement."
       ]
     }
   ],

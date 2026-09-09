@@ -122,13 +122,26 @@ def build_report() -> dict[str, Any]:
         if re.search(pattern, visible_sections, flags=re.IGNORECASE):
             problems.append(f"unresolved prose placeholder: {pattern}")
 
+    # The manuscript now reports three cohorts, so naming an earlier condition is
+    # legitimate. What must not happen is a bare mention that reads as if it
+    # belonged to the held-out comparison, so these names are allowed only in a
+    # section that has already named the cohort they came from.
+    scoped_patterns = (
+        r"\bR-Approve\b",
+        r"\bR-Disagree\b",
+        r"\bM-Homo-Sol\b",
+    )
+    cohort_named = re.search(r"code-frozen|chemist-authored", visible_sections,
+                             flags=re.IGNORECASE)
+    for pattern in scoped_patterns:
+        if re.search(pattern, visible_sections, flags=re.IGNORECASE) and not cohort_named:
+            problems.append(
+                f"earlier-cohort condition named without naming its cohort: {pattern}")
+
     stale_patterns = (
         r"\bHard30\b",
         r"\bhard100\b",
         r"\bhuman_v1\b",
-        r"\bR-Approve\b",
-        r"\bR-Disagree\b",
-        r"\bM-Homo-Sol\b",
         r"\b26\.5\\?%",
         r"\b38\.6\\?%",
         r"\b10\.68\b",
