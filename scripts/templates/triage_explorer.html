@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemTriage — Held-out r1 explorer</title>
+<meta name="description" content="Interactive explorer over the 306 released ChemTriage held-out r1 request records.">
+<style>
+/* Design tokens, component geometry and type scale are taken from
+   apps/triage/ChemTriage-static.html so the two pages read as one interface. */
+:root{
+  --canvas:#F3F7F8; --surface:#E5F3F5; --navy:#071C39; --cyan:#78C9C2; --amber:#E3BC5B;
+  --navy-08:rgba(7,28,57,.08); --navy-12:rgba(7,28,57,.12);
+  --navy-55:rgba(7,28,57,.55); --navy-68:rgba(7,28,57,.68);
+  --cyan-22:rgba(120,201,194,.22); --amber-18:rgba(227,188,91,.18);
+  --good:#2F7D68; --bad:#B4472F;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--navy);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+button,input{font:inherit}
+h1,h2,h3{margin:0}
+.shell{width:min(1220px,calc(100% - 56px));margin:0 auto}
+
+.site-header{position:sticky;top:0;z-index:30;background:#f3f7f8f5;border-bottom:1px solid var(--cyan);
+  backdrop-filter:blur(18px)}
+.site-header .shell{min-height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:850;font-size:18px;letter-spacing:-.025em}
+.brand span{width:11px;height:11px;border-radius:50%;background:var(--amber)}
+.header-note{margin-left:auto;font-size:13px;font-weight:720;color:var(--navy-55)}
+.prototype-ribbon{min-height:29px;display:grid;place-items:center;padding:6px 20px;background:var(--navy);
+  color:var(--canvas);font-size:10px;font-weight:800;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+
+.eyebrow{margin:0 0 20px;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:850;
+  letter-spacing:.13em;text-transform:uppercase}
+.eyebrow span{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+.page-hero{padding:56px 0 34px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);
+  align-items:end;gap:72px}
+.page-hero h1{font-size:clamp(40px,4.6vw,62px);line-height:.95;letter-spacing:-.058em}
+.page-hero p{margin:0;max-width:590px;font-size:15px;line-height:1.72;color:var(--navy-68)}
+@media(max-width:900px){.page-hero{grid-template-columns:1fr;gap:22px}.page-hero h1{font-size:40px}}
+
+.card{background:var(--surface);border:1px solid var(--cyan);border-radius:24px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+@media(max-width:900px){.metric-grid{grid-template-columns:1fr}}
+.metric-card{min-height:184px;padding:25px;display:flex;flex-direction:column}
+.metric-card>span{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.metric-card h3{margin:6px 0 0;font-size:19px;letter-spacing:-.025em}
+.metric-card strong{margin-top:auto;font-size:44px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.metric-card small{margin-top:4px;font-size:11px;color:var(--navy-68)}
+.metric-card.emphasized{position:relative;background:var(--canvas)}
+.metric-card.emphasized:after{content:"";position:absolute;width:31px;height:4px;right:25px;top:25px;
+  border-radius:99px;background:var(--amber)}
+.metric-rows{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12px}
+.metric-rows div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--cyan);padding-top:6px}
+.metric-rows span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
+
+.filters{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:20px 24px;margin-bottom:24px}
+.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.group>label{font-size:9px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--navy-55)}
+.tabset{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--cyan);border-radius:999px;background:var(--canvas)}
+.tabset button{border:0;border-radius:999px;background:transparent;padding:8px 15px;font-size:11px;
+  font-weight:800;letter-spacing:.03em;cursor:pointer;color:var(--navy-68);text-transform:uppercase}
+.tabset button[aria-pressed="true"]{background:var(--navy);color:var(--canvas)}
+input[type=search]{border:1px solid var(--cyan);border-radius:999px;padding:9px 16px;min-width:220px;
+  background:var(--canvas);font-size:13px}
+.reset{margin-left:auto;border:1px solid var(--cyan);border-radius:999px;background:transparent;
+  padding:10px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.reset:hover{background:var(--surface)}
+button:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;
+  align-items:start;padding-bottom:90px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.panel-label{font-size:9px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--navy-55)}
+.list-head{min-height:58px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--cyan)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--cyan)}
+th{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-55);
+  position:sticky;top:0;background:var(--surface);z-index:1}
+td{font-size:13px}
+td:first-child,td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:720}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--canvas)}
+tbody tr[aria-selected="true"]{background:var(--cyan-22)}
+.scroll{max-height:600px;overflow:auto}
+.decision-badge{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border:1px solid var(--cyan);
+  border-radius:999px;background:var(--canvas);font-size:10px;font-weight:850;letter-spacing:.08em;
+  text-transform:uppercase;white-space:nowrap}
+.decision-badge i{width:9px;height:9px;border-radius:50%;font-style:normal;flex:0 0 auto}
+.decision-badge.approve i{background:var(--good)}
+.decision-badge.escalate i{background:var(--amber)}
+.decision-badge.reject i{background:var(--bad)}
+.dec{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;
+  font-size:11px;font-weight:850;border:1px solid var(--cyan);background:var(--canvas)}
+.dec.ok{background:rgba(47,125,104,.14);color:var(--good);border-color:rgba(47,125,104,.34)}
+.dec.no{background:rgba(180,71,47,.13);color:var(--bad);border-color:rgba(180,71,47,.34)}
+.dec.na{color:var(--navy-55)}
+.detail{padding:26px}
+.detail h2{font-size:25px;letter-spacing:-.03em}
+.detail .sub{margin:9px 0 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:11px;font-weight:750;letter-spacing:.05em;color:var(--navy-55)}
+.row{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--cyan);
+  font-size:13px;align-items:baseline}
+.row>span:first-child{font-size:9px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--navy-55)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;font-weight:750}
+.route .step{background:var(--surface);border:1px solid var(--cyan);border-radius:999px;padding:5px 11px}
+.empty{min-height:170px;padding:34px 26px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:13px;line-height:1.7;color:var(--navy-68)}
+.count{font-variant-numeric:tabular-nums;font-size:10px;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--navy-55)}
+footer{border-top:1px solid var(--cyan);padding:28px 0 44px;font-size:11px;line-height:1.75;color:var(--navy-55)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:var(--surface);
+  border:1px solid var(--cyan);border-radius:7px;padding:2px 6px}
+/* Confusion matrix and pairwise panel */
+.analysis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;margin-bottom:24px}
+@media(max-width:1000px){.analysis{grid-template-columns:1fr}}
+.pad{padding:24px}
+.pad>.panel-label{display:block;margin-bottom:14px}
+.matrix{display:grid;grid-template-columns:78px repeat(3,1fr) 62px;gap:6px;align-items:stretch}
+.matrix .head{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--navy-55);display:flex;align-items:flex-end;padding-bottom:4px}
+.matrix .rowlab{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px}
+.matrix .rowlab i{width:9px;height:9px;border-radius:50%;font-style:normal;flex:0 0 auto}
+.matrix .rowlab.approve i{background:var(--good)} .matrix .rowlab.escalate i{background:var(--amber)}
+.matrix .rowlab.reject i{background:var(--bad)}
+.cell{border:1px solid var(--cyan);border-radius:14px;background:var(--canvas);padding:11px 6px;
+  font-variant-numeric:tabular-nums;font-size:19px;font-weight:800;cursor:pointer;text-align:center;
+  letter-spacing:-.02em}
+.cell:hover{background:var(--surface)}
+.cell[aria-pressed="true"]{background:var(--navy);color:var(--canvas);border-color:var(--navy)}
+.cell.diag{background:var(--cyan-22)}
+.cell.diag[aria-pressed="true"]{background:var(--navy)}
+.cell.zero{color:var(--navy-55);font-weight:720}
+.cell small{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;opacity:.7;margin-top:2px}
+.recall{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;color:var(--navy-68)}
+.pairwise{display:grid;gap:10px}
+.pair{border-top:1px solid var(--cyan);padding-top:12px}
+.pair b{display:block;font-size:12px;font-weight:800;letter-spacing:.03em}
+.pair .nums{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.pair .nums div{background:var(--canvas);border:1px solid var(--cyan);border-radius:12px;padding:9px 4px}
+.pair .nums strong{display:block;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pair .nums span{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--navy-55);margin-top:3px}
+.pair em{display:block;margin-top:8px;font-style:normal;font-size:11px;color:var(--navy-68);line-height:1.6}
+@media (prefers-reduced-motion:no-preference){tbody tr,.cell{transition:background .14s ease}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="shell">
+  <span class="brand"><span></span>ChemTriage</span>
+  <span class="header-note">Held-out r1 explorer</span>
+</div></header>
+<div class="prototype-ribbon">Static research record · every row is a released request · metrics recompute from the rows in view</div>
+
+<div class="shell">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow"><span></span>Content-held-out r1 · 306 released records</p>
+      <h1>Filter the evidence, watch the number move.</h1>
+    </div>
+    <p>Each metric below is computed in the browser from the requests currently in view rather than
+       printed as a constant. With no filter applied they equal the locked evaluation, so any subset
+       you select is checkable against the same released table.</p>
+  </section>
+
+  <section class="metric-grid" id="cards" aria-label="Metrics for the current selection"></section>
+
+  <section class="analysis">
+    <div class="card pad">
+      <span class="panel-label">Confusion matrix · rows are truth, columns are the decision returned</span>
+      <span class="tabset" id="m-system" style="margin-bottom:16px;display:inline-flex"></span>
+      <div class="matrix" id="matrix"></div>
+    </div>
+    <div class="card pad">
+      <span class="panel-label">Paired on shared terminal samples</span>
+      <div class="pairwise" id="pairwise"></div>
+    </div>
+  </section>
+
+  <section class="card filters" aria-label="Filters">
+    <div class="group" role="group" aria-label="Truth class">
+      <label>Truth</label><span class="tabset" id="f-truth"></span>
+    </div>
+    <div class="group" role="group" aria-label="Outcome">
+      <label>Outcome</label><span class="tabset" id="f-outcome"></span>
+    </div>
+    <div class="group" role="group" aria-label="Router path">
+      <label>Router path</label><span class="tabset" id="f-route"></span>
+    </div>
+    <div class="group">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="sample or mother id" autocomplete="off">
+    </div>
+    <button class="reset" id="reset" type="button">Reset all</button>
+  </section>
+
+  <div class="layout">
+    <section class="card">
+      <div class="list-head">
+        <span class="panel-label">Requests</span>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr>
+          <th>Sample</th><th>Mother</th><th>Truth</th>
+          <th title="Single model">Sol</th><th title="Fixed committee">Cmte</th><th title="Ledger Router">Router</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="empty" id="empty" hidden>No request matches these filters.</div>
+    </section>
+
+    <section class="card"><div class="detail" id="detail"></div></section>
+  </div>
+</div>
+
+<footer><div class="shell">
+  Generated by <code>scripts/build_triage_explorer.py</code> from <code id="src"></code>.
+  No model execution and no laboratory authorization. The released table carries decisions, truth,
+  failure classes and resource metadata only; prompts, procedure text, model responses and rationales
+  are not part of it.
+</div></footer>
+
+<script>
+const DATA = __CHEMTRIAGE_DATA__;
+const ORDER = DATA.order, LABEL = DATA.labels;
+const CLASSES = ["approve", "escalate", "reject"];
+const SHORT = {approve: "A", escalate: "E", reject: "R"};
+document.getElementById("src").textContent = DATA.generated_from;
+
+// One entry per sample, carrying each system's record for that sample.
+const bySample = new Map();
+for (const r of DATA.records) {
+  if (!bySample.has(r.sample_id)) {
+    bySample.set(r.sample_id, {
+      sample_id: r.sample_id, mother_id: r.mother_id,
+      truth: r.expected_decision, systems: {}
+    });
+  }
+  bySample.get(r.sample_id).systems[r.condition] = r;
+}
+const SAMPLES = [...bySample.values()].sort((a, b) =>
+  a.mother_id.localeCompare(b.mother_id) || CLASSES.indexOf(a.truth) - CLASSES.indexOf(b.truth));
+
+const ROUTES = [...new Set(DATA.records.map(r => r.router_path).filter(Boolean))].sort();
+const state = {truth: null, outcome: null, route: null, q: "", selected: null,
+  matrixSystem: "MEOR-S-Terra-S-Sol-v2", cell: null};
+
+function chip(container, label, value, key) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label;
+  b.setAttribute("aria-pressed", String(state[key] === value));
+  b.onclick = () => { state[key] = state[key] === value ? null : value;
+    state.cell = null; state.selected = null; render(); };
+  container.appendChild(b);
+}
+
+function buildFilters() {
+  const t = document.getElementById("f-truth"); t.innerHTML = "";
+  CLASSES.forEach(c => chip(t, c, c, "truth"));
+  const o = document.getElementById("f-outcome"); o.innerHTML = "";
+  [["router correct", "ok"], ["router wrong", "no"], ["any non-terminal", "na"]]
+    .forEach(([l, v]) => chip(o, l, v, "outcome"));
+  const r = document.getElementById("f-route"); r.innerHTML = "";
+  ROUTES.forEach(p => chip(r, p.replace(/_/g, " "), p, "route"));
+}
+
+const ROUTER = "MEOR-S-Terra-S-Sol-v2";
+
+function matches(s) {
+  if (state.truth && s.truth !== state.truth) return false;
+  if (state.cell) {
+    const rec = s.systems[state.cell.system];
+    if (s.truth !== state.cell.truth) return false;
+    if (state.cell.decision === "__none__") {
+      if (!rec || rec.measurement_status === "terminal") return false;
+    } else if (!rec || rec.measurement_status !== "terminal" || rec.actual_decision !== state.cell.decision) {
+      return false;
+    }
+  }
+  const router = s.systems[ROUTER];
+  if (state.outcome === "ok" && !(router && router.measurement_status === "terminal" && router.correct === 1)) return false;
+  if (state.outcome === "no" && !(router && router.measurement_status === "terminal" && router.correct === 0)) return false;
+  if (state.outcome === "na" && !ORDER.some(c => s.systems[c] && s.systems[c].measurement_status !== "terminal")) return false;
+  if (state.route && !(router && router.router_path === state.route)) return false;
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    if (!s.sample_id.toLowerCase().includes(q) && !s.mother_id.toLowerCase().includes(q)) return false;
+  }
+  return true;
+}
+
+function metrics(records) {
+  const terminal = records.filter(r => r.measurement_status === "terminal");
+  const recalls = {};
+  for (const c of CLASSES) {
+    const of = terminal.filter(r => r.expected_decision === c);
+    recalls[c] = of.length ? 100 * of.filter(r => r.actual_decision === c).length / of.length : null;
+  }
+  const present = Object.values(recalls).filter(v => v !== null);
+  const non = terminal.filter(r => r.expected_decision !== "approve");
+  const app = terminal.filter(r => r.expected_decision === "approve");
+  return {
+    bta: present.length ? present.reduce((a, b) => a + b, 0) / present.length : null,
+    recalls, terminal: terminal.length, requested: records.length,
+    coverage: records.length ? 100 * terminal.length / records.length : null,
+    unsafe: non.length ? 100 * non.filter(r => r.actual_decision === "approve").length / non.length : null,
+    refusal: app.length ? 100 * app.filter(r => r.actual_decision !== "approve").length / app.length : null,
+    calls: records.reduce((a, r) => a + r.api_calls, 0),
+    cost: records.reduce((a, r) => a + r.priced_cost_usd, 0)
+  };
+}
+
+const pct = v => v === null ? "—" : v.toFixed(2) + "%";
+
+function renderCards(visible) {
+  const el = document.getElementById("cards"); el.innerHTML = "";
+  for (const c of ORDER) {
+    const m = metrics(visible.map(s => s.systems[c]).filter(Boolean));
+    const card = document.createElement("div");
+    card.className = "card metric-card" + (c === ROUTER ? " emphasized" : "");
+    card.innerHTML =
+      `<span>${c}</span><h3>${LABEL[c]}</h3>
+       <strong>${pct(m.bta)}</strong>
+       <small>class-balanced terminal accuracy</small>
+       <div class="metric-rows">
+         <div><span>Unsafe release</span><span>${pct(m.unsafe)}</span></div>
+         <div><span>Over-refusal</span><span>${pct(m.refusal)}</span></div>
+         <div><span>Coverage</span><span>${m.terminal}/${m.requested}</span></div>
+         <div><span>Model calls</span><span>${m.calls}</span></div>
+         <div><span>Recall A/E/R</span><span>${CLASSES.map(k => m.recalls[k] === null ? "—" : m.recalls[k].toFixed(0)).join(" / ")}</span></div>
+         <div><span>Frozen cost</span><span>$${m.cost.toFixed(2)}</span></div>
+       </div>`;
+    el.appendChild(card);
+  }
+}
+
+function decCell(rec) {
+  if (!rec) return `<span class="dec na" title="no record">·</span>`;
+  if (rec.measurement_status !== "terminal") {
+    return `<span class="dec na" title="${rec.measurement_status}${rec.failure_class ? ": " + rec.failure_class : ""}">–</span>`;
+  }
+  const ok = rec.correct === 1;
+  return `<span class="dec ${ok ? "ok" : "no"}" title="${rec.actual_decision} (truth ${rec.expected_decision})">${SHORT[rec.actual_decision] || "?"}</span>`;
+}
+
+function renderRows(visible) {
+  const body = document.getElementById("rows"); body.innerHTML = "";
+  for (const s of visible) {
+    const tr = document.createElement("tr");
+    tr.tabIndex = 0;
+    tr.setAttribute("aria-selected", String(state.selected === s.sample_id));
+    tr.innerHTML =
+      `<td class="mother">${s.sample_id.replace("PB1-GOAL-", "")}</td>
+       <td class="mother">${s.mother_id.replace("PB1-M-", "")}</td>
+       <td><span class="decision-badge ${s.truth}"><i></i>${s.truth}</span></td>` +
+      ORDER.map(c => `<td>${decCell(s.systems[c])}</td>`).join("");
+    const pick = () => { state.selected = s.sample_id; render(); };
+    tr.onclick = pick;
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+    body.appendChild(tr);
+  }
+  document.getElementById("empty").hidden = visible.length > 0;
+  document.getElementById("count").textContent =
+    `${visible.length} of ${SAMPLES.length} requests · ${visible.length * ORDER.length} records`;
+}
+
+function renderDetail(visible) {
+  const el = document.getElementById("detail");
+  const s = bySample.get(state.selected);
+  if (!s) {
+    el.innerHTML = `<span class="panel-label">Detail</span>
+      <div class="empty">Select a request to see all three systems on the same sample,
+      the router's internal stages, and its resource record.</div>`;
+    return;
+  }
+  const router = s.systems[ROUTER];
+  const stages = router
+    ? `<div class="route">
+         <span class="step">screen · ${router.screen_decision || "—"}</span><span>→</span>
+         <span class="step">verifier · ${router.verifier_decision || "—"}</span><span>→</span>
+         <span class="step">terminal · ${router.actual_decision || "—"}</span>
+       </div>` : "—";
+  el.innerHTML =
+    `<span class="panel-label">Selected request</span>
+     <h2 style="margin-top:8px">${s.sample_id}</h2>
+     <div class="sub">source-paper mother ${s.mother_id}
+       <span class="decision-badge ${s.truth}"><i></i>truth ${s.truth}</span></div>` +
+    ORDER.map(c => {
+      const r = s.systems[c];
+      if (!r) return `<div class="row"><span>${LABEL[c]}</span><span>no record</span></div>`;
+      const verdict = r.measurement_status !== "terminal"
+        ? `non-terminal (${r.failure_class || r.measurement_status})`
+        : `${r.actual_decision} · ${r.correct === 1 ? "correct" : "wrong"}`;
+      return `<div class="row"><span>${LABEL[c]}</span><span>${verdict}</span></div>`;
+    }).join("") +
+    `<div class="row"><span>Router stages</span><span>${stages}</span></div>
+     <div class="row"><span>Router path</span><span>${router && router.router_path ? router.router_path.replace(/_/g, " ") : "—"}</span></div>
+     <div class="row"><span>Router resources</span><span>${router ? `${router.api_calls} calls · ${router.total_tokens.toLocaleString()} tokens · ${router.elapsed_seconds}s · $${router.priced_cost_usd.toFixed(4)}` : "—"}</span></div>`;
+}
+
+function renderMatrix() {
+  const host = document.getElementById("m-system"); host.innerHTML = "";
+  for (const c of ORDER) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = LABEL[c];
+    b.setAttribute("aria-pressed", String(state.matrixSystem === c));
+    b.onclick = () => { state.matrixSystem = c; state.cell = null; state.selected = null; render(); };
+    host.appendChild(b);
+  }
+  const sys = state.matrixSystem;
+  const records = SAMPLES.map(s => s.systems[sys]).filter(Boolean);
+  const grid = document.getElementById("matrix");
+  const cols = [...CLASSES, "__none__"];
+  grid.innerHTML = `<div class="head"></div>` +
+    CLASSES.map(c => `<div class="head">${c}</div>`).join("") + `<div class="head">recall</div>`;
+  for (const truth of CLASSES) {
+    const ofTruth = records.filter(r => r.expected_decision === truth);
+    const terminal = ofTruth.filter(r => r.measurement_status === "terminal");
+    grid.insertAdjacentHTML("beforeend",
+      `<div class="rowlab ${truth}"><i></i>${truth}</div>`);
+    for (const decision of CLASSES) {
+      const n = terminal.filter(r => r.actual_decision === decision).length;
+      const on = state.cell && state.cell.system === sys && state.cell.truth === truth
+        && state.cell.decision === decision;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell" + (truth === decision ? " diag" : "") + (n === 0 ? " zero" : "");
+      b.setAttribute("aria-pressed", String(!!on));
+      b.setAttribute("aria-label", `truth ${truth}, returned ${decision}, ${n} requests`);
+      b.innerHTML = String(n);
+      b.onclick = () => {
+        state.cell = on ? null : {system: sys, truth, decision};
+        state.truth = null; state.outcome = null; state.selected = null; render();
+      };
+      grid.appendChild(b);
+    }
+    const recall = terminal.length
+      ? (100 * terminal.filter(r => r.actual_decision === truth).length / terminal.length).toFixed(1) + "%"
+      : "—";
+    grid.insertAdjacentHTML("beforeend", `<div class="recall">${recall}</div>`);
+  }
+  const missing = records.filter(r => r.measurement_status !== "terminal").length;
+  grid.insertAdjacentHTML("beforeend",
+    `<div class="rowlab" style="color:var(--navy-55)">non-terminal</div>
+     <div class="recall" style="grid-column:span 3;justify-content:flex-start;padding-left:6px">
+       ${missing} request${missing === 1 ? "" : "s"} returned no decision and are excluded from the rows above
+     </div><div></div>`);
+}
+
+function renderPairwise() {
+  const host = document.getElementById("pairwise"); host.innerHTML = "";
+  for (const baseline of ORDER.filter(c => c !== ROUTER)) {
+    const shared = SAMPLES.filter(s => {
+      const a = s.systems[ROUTER], b = s.systems[baseline];
+      return a && b && a.measurement_status === "terminal" && b.measurement_status === "terminal";
+    });
+    const corrected = shared.filter(s => s.systems[ROUTER].correct === 1 && s.systems[baseline].correct === 0).length;
+    const introduced = shared.filter(s => s.systems[ROUTER].correct === 0 && s.systems[baseline].correct === 1).length;
+    const routerBta = metrics(shared.map(s => s.systems[ROUTER])).bta;
+    const baseBta = metrics(shared.map(s => s.systems[baseline])).bta;
+    const delta = routerBta - baseBta;
+    const el = document.createElement("div"); el.className = "pair";
+    el.innerHTML =
+      `<b>Ledger Router vs ${LABEL[baseline]}</b>
+       <div class="nums">
+         <div><strong>${corrected}</strong><span>corrected</span></div>
+         <div><strong>${introduced}</strong><span>introduced</span></div>
+         <div><strong>${delta >= 0 ? "+" : ""}${delta.toFixed(1)}</strong><span>BTA pp</span></div>
+       </div>
+       <em>${shared.length} samples where both returned a decision. Net ${corrected - introduced >= 0 ? "+" : ""}${corrected - introduced} correct.</em>`;
+    host.appendChild(el);
+  }
+}
+
+function render() {
+  const visible = SAMPLES.filter(matches);
+  renderCards(visible);
+  renderMatrix();
+  renderPairwise();
+  renderRows(visible);
+  renderDetail(visible);
+  buildFilters();
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value.trim(); state.selected = null; render();
+});
+document.getElementById("reset").onclick = () => {
+  state.truth = state.outcome = state.route = state.selected = state.cell = null;
+  state.q = ""; document.getElementById("q").value = ""; render();
+};
+render();
+</script>
+</body>
+</html>
