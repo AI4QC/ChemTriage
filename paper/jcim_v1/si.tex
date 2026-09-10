@@ -1,22 +1,32 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 
 \usepackage[margin=0.9in]{geometry}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{caption}
-\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
-\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
 \usepackage{xcolor}
-\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakafter={|},fontsize=\footnotesize}
+\DeclareUnicodeCharacter{26A0}{\ensuremath{\triangle}}
+\DeclareUnicodeCharacter{FE0F}{}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
 
 \input{generated/si_numbers.tex}
 \input{generated/numbers.tex}
 
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 
 \title{Supporting Information\\
-ChemTriage: Three-State Review of Chemical Laboratory Plans with Large Language Models}
+ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models}
 \author{Zongmin Zhang \and Kexiang Li \and Xinyi Liu \and Lixue Cheng}
 \date{}
 
@@ -35,8 +45,20 @@ Table~\ref{tab:sources} lists every source against its mother identifier and aga
 
 The \PromptCount{} system prompts below total \PromptCharacters{} characters and are reproduced verbatim from the executed code. They are not transcribed by hand: \texttt{scripts/build\_supporting\_information.py} reads each constant out of its module and writes both this section and a machine-readable release under \texttt{results\_public/prompts/}, so a prompt that is edited without rerunning the benchmark changes a SHA-256 printed here.
 
-Three of the prompts carry the primary comparison. The single-model reviewer used \texttt{SINGLE\_AGENT\_SYSTEM\_PROMPTS['goal']}; the other two entries of that dictionary belong to task types not evaluated in this paper and are included for completeness. The Ledger Router used \texttt{SYSTEM\_PROMPTS['obligation\_router']} for both its screen and its verifier stage, which differ in backend rather than in instruction, together with the obligation-gap resolver prompt. The remaining prompts are the committee role vocabulary; the M-Hetero-Fixed condition reaches a subset of these roles under the assignment given in Methods.
+Three of the prompts carry the primary comparison. The single-model reviewer used \texttt{SINGLE\_\allowbreak AGENT\_\allowbreak SYSTEM\_\allowbreak PROMPTS['goal']}; the other two entries of that dictionary belong to task types not evaluated in this paper and are included for completeness. The Ledger Router used \texttt{SYSTEM\_\allowbreak PROMPTS['obligation\_\allowbreak router']} for both its screen and its verifier stage, which differ in backend rather than in instruction, together with the obligation-gap resolver prompt. The remaining prompts are the committee role vocabulary; the M-Hetero-Fixed condition reaches a subset of these roles under the assignment given in Methods.
 
 \input{generated/si_prompts.tex}
+
+\clearpage
+\begingroup\small
+\input{sections/platform_si}
+\endgroup
+
+\clearpage
+\section{Chemical evidence in the unsafe-release cases}
+\label{sec:case-trace}
+\begingroup\footnotesize
+\input{generated/si_case_trace.tex}
+\endgroup
 
 \end{document}

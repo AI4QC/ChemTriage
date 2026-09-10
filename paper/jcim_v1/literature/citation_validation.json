@@ -1,7 +1,7 @@
 {
   "filepath": "paper/jcim_v1/references.bib",
-  "total_entries": 41,
-  "valid_entries": 41,
+  "total_entries": 35,
+  "valid_entries": 35,
   "errors": [],
   "warnings": [
     {
@@ -28,5 +28,6 @@
     "cited_keys": [],
     "missing_keys": [],
     "unused_keys": []
-  }
+  },
+  "revision_note": "2026-09-10: 35 entries retained from the previously checked 41-entry collection. Three mechanism sources restored after checking their publisher/arXiv pages; six background sources remain separate. Existing online-first warnings retained."
 }

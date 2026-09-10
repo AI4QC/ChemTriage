@@ -5,7 +5,7 @@
 - Confirm author list, affiliations, CRediT roles, funding, conflicts, ethics wording, acknowledgments, and AI-use disclosure.
 - Create a stable public/archival release and replace the Data and Code Availability placeholders with its commit or DOI, license, and access restrictions.
 - Decide whether the data claim remains “source-bound diagnostic evaluation set” or receives independent chemist validation.
-- Convert the approved scientific draft to ACS Fast Format or the current JCIM template and recheck all graphics at final size.
+- Obtain author approval of the ACS Fast Format revision completed on 2026-09-10; key rendered pages were checked locally.
 
 ## Recommended supporting information
 

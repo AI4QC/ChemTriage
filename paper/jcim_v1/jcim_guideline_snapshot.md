@@ -1,33 +1,22 @@
-# JCIM author-guideline snapshot for manuscript v1
+# JCIM format requirements checked 2026-09-10
 
-Accessed: 2026-09-08
-Online guide displayed last updated: 2026-08-27
-Official guide: <https://researcher-resources.acs.org/publish/author_guidelines?coden=jcisd8>
-PDF snapshot endpoint: <https://researcher-resources.acs.org/publish/author_guidelines/pdf?coden=jcisd8>
+Official guide (displayed update: 2026-08-27):
+[JCIM author guidelines](https://researcher-resources.acs.org/publish/author_guidelines?coden=jcisd8).
+[Journal author information](https://pubs.acs.org/jcisd8/pages/info-for-authors).
 
-Only requirements that affect this internal draft are recorded here:
+The guide prefers a title of 12 words or fewer and asks for a concise abstract
+of 3–4 sentences. ACS Fast Format permits an initial research manuscript with
+standard sections, numbered graphics near their discussion, complete references
+including titles, and a separate Supporting Information file. The journal author
+page specifies U.S. Letter and a graphical TOC entry. A production-style ACS
+class is not mandatory for this initial-submission format.
 
-- JCIM covers new computational methods, software and algorithms for chemical problems, chemical data analysis, natural-language interfaces, synthesis design, and related chemical-informatics applications.
-- The working article title should preferably contain no more than 12 words.
-- The abstract should contain 3--4 concise sentences covering the major points.
-- A Table of Contents graphic is required.
-- The guide recommends approximately 8--10 keywords extracted from the manuscript.
-- The manuscript should use U.S. Letter page size for preparation.
-- JCIM points authors to its data and software availability requirements; the exact public release commit and archival location remain author decisions for this draft.
-- Preprint deposition is permitted when disclosed according to the guide.
+Applied: 12-word title (hyphenated Three-State counted as one), four-sentence
+abstract, U.S. Letter, 11-point body, numeric ACS references, nine existing
+keywords, Associated Content/SI description, separate SI with S-prefixed pages,
+and a separate final TOC-graphic page. Font size, section arrangement, and the
+placement of the TOC graphic are editorial choices, not asserted journal mandates.
 
-Applied in the current source:
-
-- 7-word working title when each hyphenated compound is counted as one word: “Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage”.
-- 4-sentence abstract.
-- `letterpaper` document option.
-- ACS numeric bibliography style.
-- explicit Data and Code Availability section.
-- 9 manuscript keywords.
-
-Still pending before submission:
-
-- author-approved names, affiliations, declarations, funding, CRediT roles, and AI-use disclosure;
-- final public repository release and archival identifier;
-- Table of Contents graphic;
-- conversion from the readable internal article layout to the current ACS submission template or Fast Format as chosen by the authors.
+Author affiliations/corresponding-author details, contributions, funding,
+competing interests, ethics applicability, AI-use disclosure, and stable public
+release identifiers remain unresolved. Formatting does not resolve those fields.

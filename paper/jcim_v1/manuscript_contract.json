@@ -412,7 +412,7 @@
       "Table 3: pairwise shared-terminal estimates, intervals, and checks",
       "Table 4: calls, cost, elapsed time, and failure counts"
     ],
-    "platform_screenshot": "A real running-page capture may be included after the canonical manuscript figures; a local fixed-response provider must be disclosed internally if used.",
+    "platform_screenshot": "Supporting Information Figure S1 only; local fixed-response provider and absence of a new chemical validation must be disclosed.",
     "table_of_contents_graphic": "Required by the current JCIM author guide; create from the verified three-state and H3 result narrative without adding a new claim."
   },
   "unresolved_human_fields": {
@@ -503,6 +503,39 @@
       "change": "Added Supporting Information (paper/jcim_v1/si.tex, 15 pages): Table S1 lists the 34 held-out source publications with PMCID, journal, year, CC-BY basis, mother identifier and pivot category; Section S2 reproduces all 19 frozen system prompts verbatim with per-prompt SHA-256. Generated references_sources.bib with 34 entries, all cited in Methods. Released the prompts as individual files with a manifest under results_public/prompts/. Disclosed the three model identities (openai/gpt-5.6-sol, -terra, -luna) and the single-family fact in Methods before any result. Pointed Data and Code Availability at the prompt release, the source list, and the protocol amendment record.",
       "reason": "Three reviews independently flagged that the benchmark could not be repeated: no source paper was cited, no prompt was reproduced, and two of three backends were never identified. The CC-BY attribution obligation for the reused procedure text was also undischarged.",
       "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; artifacts --check current; 5/5 tests pass; main 0 errors 0 overfull 24 pages; SI 0 errors 0 undefined 15 pages; 34/34 generated entries cited."
+    },
+    {
+      "amendment_id": "A20260910_scientific_revision",
+      "date": "2026-09-10",
+      "reason": "User requested chemistry and computing perspectives and moved platform screenshot to SI.",
+      "changes": [
+        "Corrected input-level unsafe-release interpretation using frozen pivot records.",
+        "Added SI S4 case trace; primary data and metrics unchanged.",
+        "Separated structural preservation from semantic validity and screen-only resolver handling.",
+        "Bound literature mechanisms to their original tasks and made prompt-artifact limits explicit."
+      ]
+    },
+    {
+      "amendment_id": "A20260910_jcim_content_upgrade",
+      "date": "2026-09-10",
+      "reason": "User approved the JCIM suitability analysis and requested a content upgrade.",
+      "changes": [
+        "Reframed chemical contribution around applicability of local records to stipulated requirements.",
+        "Centered discussion and conclusions on accuracy, error direction, and resource tradeoffs.",
+        "Made binary template shortcut distinct from full three-state discrimination and source-content separation.",
+        "Condensed external LLM hypotheses; retained nine uncited sources in background literature files.",
+        "Primary data, result macros, figures, and frozen prompts unchanged."
+      ]
+    },
+    {
+      "amendment_id": "A20260910_llm_insights",
+      "date": "2026-09-10",
+      "reason": "User requested explanatory depth, not only empirical reporting.",
+      "changes": [
+        "Expanded five observation-linked LLM and workflow hypotheses with rival accounts and discriminating predictions.",
+        "Restored three directly relevant literature sources and synchronized citation records.",
+        "No new mechanism experiment or causal finding claimed."
+      ]
     }
   ],
   "macro_namespaces": {

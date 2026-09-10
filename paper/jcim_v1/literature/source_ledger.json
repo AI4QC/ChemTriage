@@ -259,17 +259,6 @@
       ]
     },
     {
-      "citation_key": "Kumaran2026biases",
-      "identifier": "10.1038/s42256-026-01217-9",
-      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
-      "verification": "publisher metadata, full article text, and Crossref metadata verified",
-      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
-      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
-      "use_in": [
-        "Discussion"
-      ]
-    },
-    {
       "citation_key": "Kumaran2026confidence",
       "identifier": "10.1038/s42256-026-01293-x",
       "official_url": "https://www.nature.com/articles/s42256-026-01293-x",
@@ -296,88 +285,39 @@
       "identifier": "arXiv:2507.16199",
       "official_url": "https://arxiv.org/abs/2507.16199",
       "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "An explicit third option can raise abstention structurally: replacing the offered label with an unrelated word leaves the rate unchanged.",
+      "locator": "Sections 4.1.3-4.1.4; Appendix F (version 7, 7 September 2026)",
+      "supports": "Extra-option abstention inflation was strongest in true/false questions. This motivates a prompt-format control, not exclusion of artifacts from a positive J.",
       "use_in": [
         "Discussion"
-      ]
+      ],
+      "version_checked": "arXiv:2507.16199v7",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
     },
     {
       "citation_key": "abstentionbench",
       "identifier": "arXiv:2506.09038",
       "official_url": "https://arxiv.org/abs/2506.09038",
       "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Abstention is unsolved and reasoning fine-tuning degrades it; models answer definitively instead of naming the missing premise.",
+      "locator": "Sections 3.3 and 4.3, Figure 6",
+      "supports": "Reasoning-tuned DeepSeek R1 Distill and s1.1 versus their corresponding instruction-tuned baselines; does not establish the effect of training on hosted Sol/Terra/Luna.",
       "use_in": [
         "Discussion"
-      ]
-    },
-    {
-      "citation_key": "minoritysentinel",
-      "identifier": "arXiv:2606.29270",
-      "official_url": "https://arxiv.org/abs/2606.29270",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Majority-style aggregation compresses each reasoning trace to a single answer, letting a flawed majority rationale override a correct minority one.",
-      "use_in": [
-        "Discussion"
-      ]
+      ],
+      "version_checked": "arXiv:2506.09038v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
     },
     {
       "citation_key": "deceptivegrounding",
       "identifier": "arXiv:2607.09349",
       "official_url": "https://arxiv.org/abs/2607.09349",
       "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "A claim citing a real record about the wrong entity is invisible to a check that only verifies the record exists.",
+      "locator": "Sections 3 and 5.4",
+      "supports": "Evidence-to-entity attribution in clinical RAG; a conceptual analogy to evidence applicability, not an explanation of every chemical pivot.",
       "use_in": [
         "Results"
-      ]
-    },
-    {
-      "citation_key": "nondeterminism",
-      "identifier": "arXiv:2506.09501",
-      "official_url": "https://arxiv.org/abs/2506.09501",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Nondeterminism at nominal temperature zero arises largely from batch-size-dependent reduction kernels rather than sampling.",
-      "use_in": [
-        "Discussion"
-      ]
-    },
-    {
-      "citation_key": "decorrelationnotcomplementarity",
-      "identifier": "arXiv:2608.16190",
-      "official_url": "https://arxiv.org/abs/2608.16190",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Skill rather than lineage governs monitor agreement; weak-pool diversity is largely noise.",
-      "use_in": [
-        "Discussion"
-      ]
-    },
-    {
-      "citation_key": "overrefusalsubspace",
-      "identifier": "arXiv:2603.27518",
-      "official_url": "https://arxiv.org/abs/2603.27518",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Over-refusal occupies a higher-dimensional, task-conditioned subspace than harmful refusal.",
-      "use_in": [
-        "Discussion"
-      ]
-    },
-    {
-      "citation_key": "judgereliability",
-      "identifier": "arXiv:2606.19544",
-      "official_url": "https://arxiv.org/abs/2606.19544",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "LLM judges show self-preference, verbosity, and positional bias.",
-      "use_in": [
-        "Discussion"
-      ]
+      ],
+      "version_checked": "arXiv:2607.09349v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
     },
     {
       "citation_key": "chemsafetybench",
@@ -399,17 +339,6 @@
       "supports": "Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.",
       "use_in": [
         "Discussion"
-      ]
-    },
-    {
-      "citation_key": "safesdl",
-      "identifier": "arXiv:2602.15061",
-      "official_url": "https://arxiv.org/abs/2602.15061",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Safety boundaries and control mechanisms for AI-driven self-driving laboratories.",
-      "use_in": [
-        "Introduction"
       ]
     },
     {
@@ -446,28 +375,6 @@
       ]
     },
     {
-      "citation_key": "scientificagents",
-      "identifier": "arXiv:2503.24047",
-      "official_url": "https://arxiv.org/abs/2503.24047",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Survey of LLM-based scientific agents across the experimental lifecycle.",
-      "use_in": [
-        "Introduction"
-      ]
-    },
-    {
-      "citation_key": "agentsafe",
-      "identifier": "arXiv:2506.14697",
-      "official_url": "https://arxiv.org/abs/2506.14697",
-      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
-      "locator": "Abstract",
-      "supports": "Benchmarks embodied agents on hazardous instructions at the instruction level.",
-      "use_in": [
-        "Discussion"
-      ]
-    },
-    {
       "citation_key": "embguard",
       "identifier": "arXiv:2605.30924",
       "official_url": "https://arxiv.org/abs/2605.30924",
@@ -488,6 +395,41 @@
       "use_in": [
         "Discussion"
       ]
+    },
+    {
+      "citation_key": "Kumaran2026biases",
+      "identifier": "10.1038/s42256-026-01217-9",
+      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
+      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "minoritysentinel",
+      "identifier": "arXiv:2606.29270",
+      "official_url": "https://arxiv.org/abs/2606.29270",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Majority-style aggregation compresses each reasoning trace to a single answer, letting a flawed majority rationale override a correct minority one.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "decorrelationnotcomplementarity",
+      "identifier": "arXiv:2608.16190",
+      "official_url": "https://arxiv.org/abs/2608.16190",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Section 3.7",
+      "supports": "Selected monitor panels failed to beat the validation-selected best single monitor out of sample in a code-monitoring task.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2608.16190v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
     }
   ],
   "metadata_corrections": [

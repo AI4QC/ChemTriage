@@ -230,19 +230,6 @@
   doi       = {10.1109/ICPR.2010.764}
 }
 
-@article{Kumaran2026biases,
-  author  = {Kumaran, Dharshan and Fleming, Stephen M. and Markeeva, Larisa and Heyward, Joe and Banino, Andrea and Mathur, Mrinal and Pascanu, Razvan and Osindero, Simon and De Martino, Benedetto and Veličković, Petar and Patraucean, Viorica},
-  title   = {Competing Biases underlie Overconfidence and Underconfidence in {LLMs}},
-  journal = {Nature Machine Intelligence},
-  year    = {2026},
-  month   = apr,
-  volume  = {8},
-  number  = {4},
-  pages   = {614--627},
-  doi     = {10.1038/s42256-026-01217-9},
-  issn    = {2522-5839}
-}
-
 @article{Kumaran2026confidence,
   author  = {Kumaran, Dharshan and Daw, Nathaniel and Osindero, Simon and Veličković, Petar and Patraucean, Viorica},
   title   = {Causal evidence that language models use confidence to drive behaviour},
@@ -274,16 +261,6 @@
   note    = {Twenty datasets of unanswerable or underspecified questions; scaling does not help and reasoning fine-tuning degrades abstention, with models answering definitively instead of naming the missing premise.},
 }
 
-@article{minoritysentinel,
-  title   = {Minority Sentinel: When to Overturn Majority Voting in Multi-Agent LLM Debates},
-  author  = {Chuan He and Zebin Chen and Zhengyi Yang and Shaobo Qiao and Mingchen Ju and Jiate Liu and Dong Wen and Guanfeng Liu},
-  year    = {2026},
-  eprint  = {2606.29270},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2606.29270},
-  note    = {Majority voting compresses each reasoning trace to a context-free answer count, allowing a frequent but flawed rationale to override a correct minority solution.},
-}
-
 @article{deceptivegrounding,
   title   = {Deceptive Grounding: Entity Attribution Failure in Clinical Retrieval-Augmented Generation},
   author  = {Cedric Caruzzo and Donggeun Yoo and Tae Soo Kim},
@@ -294,16 +271,6 @@
   note    = {Entity attribution failure in clinical retrieval: every claim is sourced from a real document about the wrong entity, which existing faithfulness and citation checks do not inspect.},
 }
 
-@article{nondeterminism,
-  title   = {Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference},
-  author  = {Jiayi Yuan and Hao Li and Xinheng Ding and Wenya Xie and Yu-Jhe Li and Wentian Zhao and Kun Wan and Jing Shi and Xia Hu and Zirui Liu},
-  year    = {2025},
-  eprint  = {2506.09501},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2506.09501},
-  note    = {Apparent nondeterminism at temperature zero arises largely from the batch-size dependence of reduction kernels rather than from sampling or floating-point non-associativity alone.},
-}
-
 @article{refusalbench,
   title   = {{RefusalBench}: Why Refusal Rate Misranks Frontier {LLMs} on Biological Research Prompts},
   author  = {Weidener, Lukas and Brkić, Marko and Jovanović, Mihailo and Ulgac, Emre and Meduri, Aakaash},
@@ -312,36 +279,6 @@
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2605.21545},
   note    = {141 prompts in 47 matched bundles holding task framing fixed and varying only biological risk tier; ranks models by Youden's J because the raw strict refusal rate misranks them.},
-}
-
-@article{decorrelationnotcomplementarity,
-  title   = {Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor Ensembles},
-  author  = {Anik Jha},
-  year    = {2026},
-  eprint  = {2608.16190},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2608.16190},
-  note    = {Pairwise agreement across 24 open-weight monitors spanning 9 pretraining lineages: skill rather than lineage governs correlation, apparent diversity in a weak pool is largely noise, and no correlation-weighted selection beat the best single monitor out of sample.},
-}
-
-@article{overrefusalsubspace,
-  title   = {Over-Refusal and Representation Subspaces: A Mechanistic Analysis of Task-Conditioned Refusal in Aligned LLMs},
-  author  = {Utsav Maskey and Mark Dras and Usman Naseem},
-  year    = {2026},
-  eprint  = {2603.27518},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2603.27518},
-  note    = {Over-refusal occupies a higher-dimensional, task-conditioned subspace than harmful refusal, with the two directions only partly aligned, so ablating a single global refusal direction does not remove it.},
-}
-
-@article{judgereliability,
-  title   = {Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias},
-  author  = {Justin D. Norman and Michael U. Rivera and D. Alex Hughes},
-  year    = {2026},
-  eprint  = {2606.19544},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2606.19544},
-  note    = {Large-scale evaluation of LLM-as-a-judge models reporting self-preference, verbosity, and positional bias, and a conflict of interest when a model family evaluates safety-filtered versions of itself.},
 }
 
 @article{chemsafetybench,
@@ -362,16 +299,6 @@
   archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2606.31045},
   note    = {Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.},
-}
-
-@article{safesdl,
-  title   = {Safe-SDL:Establishing Safety Boundaries and Control Mechanisms for AI-Driven Self-Driving Laboratories},
-  author  = {Zihan Zhang and Haohui Que and Junhan Chang and Xin Zhang and Hao Wei and Tong Zhu},
-  year    = {2026},
-  eprint  = {2602.15061},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2602.15061},
-  note    = {Safety boundaries and control mechanisms for AI-driven self-driving laboratories.},
 }
 
 @article{scirisk,
@@ -404,26 +331,6 @@
   note    = {Dual-use challenge set and scientific refusal tests, reporting both over- and under-refusal on controlled-substance queries.},
 }
 
-@article{scientificagents,
-  title   = {Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents},
-  author  = {Shuo Ren and Can Xie and Pu Jian and Zhenjiang Ren and Chunlin Leng and Jiajun Zhang},
-  year    = {2025},
-  eprint  = {2503.24047},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2503.24047},
-  note    = {Survey of LLM-based scientific agents across the experimental lifecycle.},
-}
-
-@article{agentsafe,
-  title   = {AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions},
-  author  = {Zonghao Ying and Le Wang and Yisong Xiao and Jiakai Wang and Yuqing Ma and Jinyang Guo and Zhenfei Yin and Mingchuan Zhang and Aishan Liu and Xianglong Liu},
-  year    = {2025},
-  eprint  = {2506.14697},
-  archivePrefix = {arXiv},
-  journal = {arXiv preprint arXiv:2506.14697},
-  note    = {Benchmarks embodied agents on hazardous instructions at the instruction level.},
-}
-
 @article{embguard,
   title   = {EMBGuard: Constructing Hazard-Aware Guardrails for Safe Planning in Embodied Agents},
   author  = {Dongwook Choi and Taeyoon Kwon and Bogyung Jeong and Minju Kim and Yeonjun Hwang and Hyojun Kim and Byungchul Kim and Young Kyun Jang and Jinyoung Yeo},
@@ -443,3 +350,37 @@
   journal = {arXiv preprint arXiv:2503.18666},
   note    = {Customizable runtime enforcement for LLM agents, blocking or replanning unsafe actions during execution.},
 }
+
+@article{Kumaran2026biases,
+  author  = {Kumaran, Dharshan and Fleming, Stephen M. and Markeeva, Larisa and Heyward, Joe and Banino, Andrea and Mathur, Mrinal and Pascanu, Razvan and Osindero, Simon and De Martino, Benedetto and Veličković, Petar and Patraucean, Viorica},
+  title   = {Competing Biases underlie Overconfidence and Underconfidence in {LLMs}},
+  journal = {Nature Machine Intelligence},
+  year    = {2026},
+  month   = apr,
+  volume  = {8},
+  number  = {4},
+  pages   = {614--627},
+  doi     = {10.1038/s42256-026-01217-9},
+  issn    = {2522-5839}
+}
+
+@article{minoritysentinel,
+  title   = {Minority Sentinel: When to Overturn Majority Voting in Multi-Agent LLM Debates},
+  author  = {Chuan He and Zebin Chen and Zhengyi Yang and Shaobo Qiao and Mingchen Ju and Jiate Liu and Dong Wen and Guanfeng Liu},
+  year    = {2026},
+  eprint  = {2606.29270},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.29270},
+  note    = {Majority voting compresses each reasoning trace to a context-free answer count, allowing a frequent but flawed rationale to override a correct minority solution.},
+}
+
+@article{decorrelationnotcomplementarity,
+  title   = {Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor Ensembles},
+  author  = {Anik Jha},
+  year    = {2026},
+  eprint  = {2608.16190},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2608.16190},
+  note    = {Pairwise agreement across 24 open-weight monitors spanning 9 pretraining lineages: skill rather than lineage governs correlation, apparent diversity in a weak pool is largely noise, and no correlation-weighted selection beat the best single monitor out of sample.},
+}
+
