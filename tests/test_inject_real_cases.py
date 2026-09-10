@@ -1,0 +1,73 @@
+"""The page's case archive must stay the released table, not invented records."""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+PROJECT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location(
+    "inject_real_cases", PROJECT / "scripts" / "inject_real_cases.py"
+)
+MODULE = importlib.util.module_from_spec(spec)
+assert spec.loader is not None
+sys.modules["inject_real_cases"] = MODULE
+spec.loader.exec_module(MODULE)
+
+PAGE = (PROJECT / "apps/triage/ChemTriage-static.html").read_text(encoding="utf-8")
+
+
+def case_array() -> str:
+    """The injected literal only, so section headings elsewhere are not matched."""
+
+    start = PAGE.find("hl=[")
+    assert start > 0
+    return MODULE.replace_array.__globals__ and PAGE[start:PAGE.index("]", PAGE.rindex('id:"PB1-GOAL-')) + 1]
+
+
+def test_the_shipped_page_carries_the_released_requests() -> None:
+    runs, _ = MODULE.load()
+    assert len(re.findall(r'id:"PB1-GOAL-', PAGE)) == len(runs) == 102
+    assert "DEMO-" not in PAGE, "an invented demonstration case is back in the page"
+    assert not re.search(r"[Ii]llustrative", PAGE), "copy still calls the records illustrative"
+
+
+def test_case_titles_are_construction_facts_and_not_invented_chemistry() -> None:
+    """Only the three class definitions may appear as titles; the released table
+    carries no per-case chemistry and none may be written into the page."""
+
+    # (?<!sub) keeps the subtitle field out of the match.
+    titles = set(re.findall(r'(?<!sub)title:"([^"]+)"', case_array()))
+    assert titles == set(MODULE.TITLE.values())
+
+
+def test_injection_refuses_a_table_that_disagrees_with_the_locked_result() -> None:
+    runs, _ = MODULE.load()
+    corrupted = {
+        sample: {c: dict(row) for c, row in systems.items()}
+        for sample, systems in runs.items()
+    }
+    for systems in corrupted.values():
+        row = systems.get("S-Sol")
+        if row and row["expected_decision"] == "reject":
+            row["actual_decision"] = "approve"
+    with pytest.raises(ValueError, match="Refusing to inject"):
+        MODULE.verify(corrupted)
+
+
+def test_every_case_reports_all_three_systems() -> None:
+    runs, truth = MODULE.load()
+    array = MODULE.build_array(runs, truth)
+    assert array.count("systemResults:{") == 102
+    for slot in ("sol:", "committee:", "h3:"):
+        assert array.count(slot) == 102
+    # A request with no terminal decision must say so rather than show a verdict.
+    non_terminal = sum(
+        1 for systems in runs.values() for row in systems.values()
+        if row["measurement_status"] != "terminal"
+    )
+    assert array.count('decision:"NO TERMINAL"') == non_terminal

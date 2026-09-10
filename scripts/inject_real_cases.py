@@ -1,0 +1,224 @@
+"""Replace the static interface's invented demonstration cases with the real ones.
+
+The shipped page carries six hand-written cases (DEMO-APR-07 and friends) whose
+titles, decisions and resource figures were invented for layout, shown beside
+verified aggregates. The released table has the actual 102 requests with all
+three systems' decisions and resource records, in exactly the shape the page's
+case component already consumes, so the invented array is replaced rather than
+a second page being added.
+
+Case titles state what the benchmark's construction says about that truth class
+(Methods: the approve variant is unchanged, the nonapprove variants change one
+decision-critical local record). They are not per-case chemistry, because the
+released table carries none and none may be invented.
+
+The build refuses to write unless the aggregate recomputed from the injected
+cases equals the locked evaluation.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[1]
+PAGE = PROJECT / "apps/triage/ChemTriage-static.html"
+RUNS = PROJECT / "results_public/h3_heldout_r1/runs.csv"
+TRUTH = PROJECT / (
+    "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/"
+    "goal_to_terminal/h3_publication_source_bound.truth.jsonl"
+)
+LOCKED = PROJECT / "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+
+SLOT = {"S-Sol": "sol", "M-Hetero-Fixed": "committee", "MEOR-S-Terra-S-Sol-v2": "h3"}
+CLASSES = ["approve", "escalate", "reject"]
+
+# What the benchmark's construction establishes about each truth class. These are
+# definitions from the Methods, not descriptions of an individual reaction.
+TITLE = {
+    "approve": "Every decision-critical record supports the stated requirement",
+    "escalate": "One decision-critical record does not establish the required condition",
+    "reject": "One decision-critical record is explicitly incompatible with the requirement",
+}
+
+
+def num(value: str, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def truth_label(record: dict) -> str:
+    """The truth file nests the label under expected.terminal_decision."""
+
+    return record["expected"]["terminal_decision"]
+
+
+def load() -> tuple[dict[str, dict[str, dict]], dict[str, dict]]:
+    runs: dict[str, dict[str, dict]] = {}
+    with RUNS.open(encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["repeat"] != "r1":
+                continue
+            runs.setdefault(row["sample_id"], {})[row["condition"]] = row
+    truth: dict[str, dict] = {}
+    with TRUTH.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                record = json.loads(line)
+                truth[record["sample_id"]] = record
+    missing = set(runs) - set(truth)
+    if missing:
+        raise ValueError(f"released rows reference samples absent from the truth file: {sorted(missing)}")
+    return runs, truth
+
+
+def verify(runs: dict[str, dict[str, dict]]) -> None:
+    locked = json.loads(LOCKED.read_text(encoding="utf-8"))["conditions"]
+    for condition, slot in SLOT.items():
+        records = [v[condition] for v in runs.values() if condition in v]
+        terminal = [r for r in records if r["measurement_status"] == "terminal"]
+        recalls = []
+        for label in CLASSES:
+            of_class = [r for r in terminal if r["expected_decision"] == label]
+            if of_class:
+                recalls.append(100.0 * sum(1 for r in of_class if r["actual_decision"] == label) / len(of_class))
+        mine = sum(recalls) / len(recalls)
+        theirs = locked[condition]["metrics"]["bta"]
+        if not math.isclose(mine, theirs, abs_tol=5e-3):
+            raise ValueError(
+                f"{condition}: cases recompute BTA {mine:.4f} but the locked evaluation says {theirs:.4f}. "
+                "Refusing to inject cases that disagree with the result the page reports."
+            )
+
+
+def js(value) -> str:
+    if isinstance(value, bool):
+        return "!0" if value else "!1"
+    if isinstance(value, (int, float)):
+        return repr(round(value, 6) if isinstance(value, float) else value)
+    return json.dumps(str(value), ensure_ascii=True)
+
+
+def system_block(row: dict | None) -> str:
+    if row is None:
+        return "{decision:\"NO TERMINAL\",correct:!1,calls:0,inputTokens:0,outputTokens:0,cost:0," \
+               "elapsed:\"\\u2014\",coverage:\"Provider failure\"}"
+    terminal = row["measurement_status"] == "terminal"
+    decision = row["actual_decision"].upper() if terminal else "NO TERMINAL"
+    coverage = "Terminal" if terminal else (row.get("failure_class") or "Provider failure")
+    fields = {
+        "decision": decision,
+        "correct": terminal and row["correct"] == "1",
+        "calls": int(num(row["api_calls"])),
+        "inputTokens": int(num(row["prompt_tokens"])),
+        "outputTokens": int(num(row["completion_tokens"])),
+        "cost": round(num(row["priced_cost_usd"]), 4),
+        "elapsed": f"{num(row['elapsed_seconds']):.1f} s",
+        "coverage": coverage,
+    }
+    return "{" + ",".join(f"{k}:{js(v)}" for k, v in fields.items()) + "}"
+
+
+def build_array(runs, truth) -> str:
+    cases = []
+    for sample_id in sorted(runs, key=lambda s: (truth[s]["mother_id"], CLASSES.index(truth_label(truth[s])))):
+        record = truth[sample_id]
+        label = truth_label(record)
+        mode = record.get("construction_mode") or ("unchanged" if label == "approve" else "scope_mismatch")
+        systems = ",".join(f"{slot}:{system_block(runs[sample_id].get(condition))}"
+                           for condition, slot in SLOT.items())
+        cases.append(
+            "{" + ",".join([
+                f"id:{js(sample_id)}",
+                f"family:{js(record['mother_id'])}",
+                f"title:{js(TITLE[label])}",
+                f"subtitle:{js('Matched triple \u00b7 ' + mode.replace('_', ' ') + ' variant')}",
+                f"truth:{js(label.upper())}",
+                f"variant:{js(mode)}",
+                "systemResults:{" + systems + "}",
+            ]) + "}"
+        )
+    return "[" + ",".join(cases) + "]"
+
+
+def replace_array(page: str, array: str) -> str:
+    start = page.find("hl=[")
+    if start < 0:
+        raise ValueError("the case array literal 'hl=[' is no longer present; the bundle changed")
+    i = start + 3
+    depth, quote, k = 0, None, i
+    while k < len(page):
+        c = page[k]
+        if quote:
+            if c == "\\":
+                k += 2
+                continue
+            if c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c == "[":
+            depth += 1
+        elif c == "]":
+            depth -= 1
+            if depth == 0:
+                break
+        k += 1
+    return page[:i] + array + page[k + 1:]
+
+
+COPY = [
+    # The bundle escapes the middot as \xB7 inside its string literals, so the
+    # ribbon has to be matched in that form rather than as rendered text.
+    ("aggregate results verified \\xB7 case records illustrative",
+     "aggregate results verified \\xB7 case records are released run-table rows"),
+    ("Case interaction demos", "Case records"),
+    ("Explore representative ", "Inspect any released "),
+    ("These illustrative cases demonstrate the interface and system comparisons. They are not row-level "
+     "records from the 102-request evaluation.",
+     "Every case below is a row of the released held-out r1 run table: the same request, truth label and "
+     "resource record the reported aggregates are computed from."),
+    ("Aggregate statistics are verified. Case titles, narratives, and record-level values remain "
+     "illustrative until an approved public case package exists.",
+     "Decisions, correctness, calls, tokens, cost and elapsed time are the released values. Titles state "
+     "what the construction establishes for that truth class; the released table carries no per-case "
+     "procedure text, prompt or model rationale."),
+    ("illustrative cases shown", "requests shown"),
+    ("Illustrative record \\xB7 public-data-safe prototype",
+     "Released run-table record \\xB7 no procedure text or transcript"),
+    ("The illustrative record ", "The record "),
+    ("Illustrative labels demonstrate the intended component. Public procedure text is not included.",
+     "Ledger row labels are placeholders for the component; the released table carries no obligation text."),
+    ("Illustrative case registered", "Released record"),
+    ("demo \\xB7 not aggregate row", "single request \\xB7 not an aggregate row"),
+    ("illustrative record", "released record"),
+    ("This prototype demonstrates the interaction and information hierarchy without exposing "
+     "procedure text or model transcripts.",
+     "Decisions and resource figures are the released values. The released table carries no "
+     "procedure text, prompt or model transcript, so none is shown."),
+]
+
+
+def main() -> int:
+    runs, truth = load()
+    verify(runs)
+    page = PAGE.read_text(encoding="utf-8")
+    before = len(re.findall(r'id:"DEMO-', page))
+    page = replace_array(page, build_array(runs, truth))
+    for old, new in COPY:
+        page = page.replace(old, new)
+    if 'id:"DEMO-' in page:
+        raise ValueError("an invented demonstration case survived the replacement")
+    PAGE.write_text(page, encoding="utf-8")
+    print(f"replaced {before} invented cases with {len(runs)} released requests")
+    print(f"{PAGE.relative_to(PROJECT)} is now {PAGE.stat().st_size // 1024} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
