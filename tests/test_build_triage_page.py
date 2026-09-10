@@ -11,11 +11,11 @@ import pytest
 
 PROJECT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
-    "inject_real_cases", PROJECT / "scripts" / "inject_real_cases.py"
+    "build_triage_page", PROJECT / "scripts" / "build_triage_page.py"
 )
 MODULE = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
-sys.modules["inject_real_cases"] = MODULE
+sys.modules["build_triage_page"] = MODULE
 spec.loader.exec_module(MODULE)
 
 PAGE = (PROJECT / "apps/triage/ChemTriage-static.html").read_text(encoding="utf-8")
@@ -87,3 +87,36 @@ def test_the_rename_did_not_disturb_the_reported_numbers() -> None:
     # 47.29 is stored as a bare number and gets its percent sign at render time.
     for value in ("71.33%", "59.75%", "47.29", "+11.46 pp", "0.7668", "23.3%"):
         assert value in PAGE, f"{value} disappeared from the page"
+
+
+def test_the_live_panel_ships_with_the_full_run_table() -> None:
+    runs, _ = MODULE.load()
+    payload = MODULE.live_payload(runs)
+    assert len(payload["records"]) == 306
+    assert payload["labels"][payload["router"]] == "Ledger Router"
+    assert '<section id="live"' in PAGE
+    assert "__LIVE_DATA__" not in PAGE, "the data placeholder was never substituted"
+
+
+def test_the_live_panel_carries_no_free_text() -> None:
+    """It recomputes from decisions and resource numbers; nothing else may ride along."""
+
+    runs, _ = MODULE.load()
+    for record in MODULE.live_payload(runs)["records"]:
+        assert set(record) == set(MODULE.LIVE_FIELDS)
+        for value in record.values():
+            assert not (isinstance(value, str) and len(value) > 40)
+
+
+def test_the_panel_lives_outside_the_react_root() -> None:
+    """React re-renders #root, so the panel must be appended after it or it
+    would be wiped on the first tab change."""
+
+    assert PAGE.index('<div id="root">') < PAGE.index('<section id="live"')
+    assert PAGE.index('<section id="live"') < PAGE.index("</body>")
+
+
+def test_rebuilding_a_page_that_already_has_the_panel_is_refused() -> None:
+    runs, _ = MODULE.load()
+    with pytest.raises(ValueError, match="already present"):
+        MODULE.append_live_panel(PAGE, runs)

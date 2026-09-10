@@ -32,6 +32,7 @@ TRUTH = PROJECT / (
     "goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 )
 LOCKED = PROJECT / "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+PANEL = PROJECT / "scripts/templates/triage_live_panel.html"
 
 SLOT = {"S-Sol": "sol", "M-Hetero-Fixed": "committee", "MEOR-S-Terra-S-Sol-v2": "h3"}
 CLASSES = ["approve", "escalate", "reject"]
@@ -250,6 +251,57 @@ COPY = [
 ]
 
 
+LIVE_FIELDS = (
+    "condition sample_id mother_id expected_decision actual_decision measurement_status "
+    "failure_class correct api_calls total_tokens elapsed_seconds priced_cost_usd "
+    "router_path screen_decision verifier_decision"
+).split()
+
+
+def live_payload(runs: dict[str, dict[str, dict]]) -> dict:
+    """The rows the live panel recomputes from, carrying no free text."""
+
+    records = []
+    for systems in runs.values():
+        for condition, row in systems.items():
+            record = {k: row.get(k, "") for k in LIVE_FIELDS}
+            record["api_calls"] = int(num(record["api_calls"]))
+            record["total_tokens"] = int(num(record["total_tokens"]))
+            record["elapsed_seconds"] = round(num(record["elapsed_seconds"]), 2)
+            record["priced_cost_usd"] = round(num(record["priced_cost_usd"]), 6)
+            record["correct"] = int(num(record["correct"]))
+            records.append(record)
+    return {
+        "order": list(SLOT),
+        "router": "MEOR-S-Terra-S-Sol-v2",
+        "labels": {
+            "S-Sol": "Single model",
+            "M-Hetero-Fixed": "Fixed committee",
+            "MEOR-S-Terra-S-Sol-v2": "Ledger Router",
+        },
+        "records": records,
+    }
+
+
+def append_live_panel(page: str, runs: dict[str, dict[str, dict]]) -> str:
+    """Add the live analysis section outside #root.
+
+    React owns #root and re-renders it, so anything appended after it survives.
+    The panel is hidden until its nav entry is used, which keeps the page a
+    single document with one navigation rather than two files.
+    """
+
+    if 'id="live"' in page:
+        raise ValueError("the live panel is already present; rebuild from a clean page")
+    block = PANEL.read_text(encoding="utf-8").replace(
+        "__LIVE_DATA__", json.dumps(live_payload(runs), ensure_ascii=True, separators=(",", ":"))
+    )
+    marker = "</body>"
+    if marker not in page:
+        raise ValueError("no </body> to append the live panel before")
+    return page.replace(marker, block + "\n" + marker, 1)
+
+
 def main() -> int:
     runs, truth = load()
     verify(runs)
@@ -260,6 +312,7 @@ def main() -> int:
         page = page.replace(old, new)
     if 'id:"DEMO-' in page:
         raise ValueError("an invented demonstration case survived the replacement")
+    page = append_live_panel(page, runs)
     if 'short:"H3"' in page:
         raise ValueError("the H3 label survived the rename to Ledger Router")
     leftover = re.findall(r"\bH3\b", page)
@@ -270,6 +323,7 @@ def main() -> int:
         )
     PAGE.write_text(page, encoding="utf-8")
     print(f"replaced {before} invented cases with {len(runs)} released requests")
+    print(f"live panel embeds {sum(len(v) for v in runs.values())} records")
     print(f"{PAGE.relative_to(PROJECT)} is now {PAGE.stat().st_size // 1024} KB")
     return 0
 
