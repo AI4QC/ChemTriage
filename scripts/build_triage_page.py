@@ -292,6 +292,21 @@ COPY = [
      "procedure text or model transcripts.",
      "Decisions and resource figures are the released values. The released table carries no "
      "procedure text, prompt or model transcript, so none is shown."),
+    (
+        "Evidence-preserving routing improved balanced triage accuracy and cost in this held-out comparison.",
+        "The evaluated Ledger Router configuration had higher paired balanced triage accuracy and "
+        "lower frozen-price cost in this held-out comparison.",
+    ),
+    (
+        "H3 cannot be described as safer than S-Sol or as an automatic laboratory "
+        "authorization layer.",
+        "The Ledger Router cannot be described as safer than S-Sol or as an automatic laboratory "
+        "authorization layer. Label-correlated pivot wording also means these scores do not establish "
+        "chemical evidence reasoning.",
+    ),
+    ("PRIMARY CLAIM STATUS", "STRICT SAFETY GATE"),
+    ('children:"7 / 8"', 'children:"NOT MET"'),
+    ("amended checks passed", "zero-margin unsafe-release criterion"),
 ]
 
 
@@ -361,6 +376,15 @@ def main() -> int:
         raise ValueError("the H3 label survived the rename to Ledger Router")
     if 'children:"6 / 6"' in page:
         raise ValueError("the tautological 6 / 6 unsafe-release card is back")
+    for stale_claim in (
+        "Evidence-preserving routing improved",
+        'children:"7 / 8"',
+        "PRIMARY CLAIM STATUS",
+    ):
+        if stale_claim in page:
+            raise ValueError(f"stale result claim survived: {stale_claim}")
+    if "Label-correlated pivot wording" not in page:
+        raise ValueError("the benchmark-construction boundary is missing")
     stale = re.findall(r'children:"[+\u2212-]?\d+\.\d{2}(?:%| pp)"', page)
     if stale:
         raise ValueError(f"two-decimal percentages remain: {sorted(set(stale))}")

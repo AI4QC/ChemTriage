@@ -237,10 +237,14 @@
     var host = $("live-cards"); host.innerHTML = "";
     ORDER.forEach(function (c) {
       var m = metrics(visible.map(function (s) { return s.systems[c]; }).filter(Boolean));
+      var represented = CLASSES.filter(function (k) { return m.recalls[k] !== null; }).length;
+      var metricLabel = represented === 3 ? "class-balanced terminal accuracy" :
+        represented === 1 ? "recall for truth class in view" :
+        "mean recall over truth classes in view";
       var el = document.createElement("article");
       el.className = "mc" + (c === ROUTER ? " em" : "");
       el.innerHTML = '<span>' + c + '</span><h3>' + LABEL[c] + '</h3>' +
-        '<strong>' + pct(m.bta) + '</strong><small>class-balanced terminal accuracy</small>' +
+        '<strong>' + pct(m.bta) + '</strong><small>' + metricLabel + '</small>' +
         '<div class="mrows">' +
         '<div><span>Unsafe release</span><span>' + pct(m.unsafe) + '</span></div>' +
         '<div><span>Over-refusal</span><span>' + pct(m.refusal) + '</span></div>' +

@@ -90,6 +90,20 @@ def test_the_rename_did_not_disturb_the_reported_numbers() -> None:
         assert value in PAGE, f"{value} disappeared from the page"
 
 
+def test_result_claims_keep_configuration_and_benchmark_boundaries() -> None:
+    assert "Evidence-preserving routing improved" not in PAGE
+    assert "The evaluated Ledger Router configuration had higher paired" in PAGE
+    assert 'children:"7 / 8"' not in PAGE
+    assert "STRICT SAFETY GATE" in PAGE
+    assert 'children:"NOT MET"' in PAGE
+    assert "Label-correlated pivot wording" in PAGE
+
+
+def test_filtered_cards_name_the_metric_they_actually_compute() -> None:
+    assert "recall for truth class in view" in PAGE
+    assert "mean recall over truth classes in view" in PAGE
+
+
 def test_the_live_panel_ships_with_the_full_run_table() -> None:
     runs, _ = MODULE.load()
     payload = MODULE.live_payload(runs)
