@@ -10,6 +10,16 @@ from scripts.development_cohort_metrics import bootstrap, build, mother_index
 PROJECT = Path(__file__).resolve().parents[1]
 
 
+def normalize_float_noise(value):
+    if isinstance(value, float):
+        return round(value, 12)
+    if isinstance(value, dict):
+        return {key: normalize_float_noise(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [normalize_float_noise(item) for item in value]
+    return value
+
+
 def test_mother_index_uses_truth_mothers_and_rejects_conflicts(tmp_path: Path) -> None:
     index = mother_index()
     assert index, "no truth records were indexed"
@@ -99,7 +109,8 @@ def test_the_two_cohorts_are_never_pooled_and_artifact_is_current() -> None:
 
     path = PROJECT / "results_public" / "development_cohort_metrics.json"
     assert path.is_file()
-    assert json.loads(path.read_text(encoding="utf-8")) == payload
+    committed = json.loads(path.read_text(encoding="utf-8"))
+    assert normalize_float_noise(committed) == normalize_float_noise(payload)
 
 
 def test_reported_cohort_shapes_match_the_runs_table() -> None:
