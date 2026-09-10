@@ -14,7 +14,7 @@
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
     "confidentiality_boundary": "local repository and public literature only",
     "superseded_working_title": "ChemTriage: Deciding Whether a Published Chemical Procedure Can Proceed, Must Wait for a Missing Record, or Must Not Run Here",
-    "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-reviewed cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from router development as the formal r1 comparison. The released held-out packets contain a template shortcut on the approve-versus-nonapprove axis, so the comparison does not isolate chemical evidence adjudication."
+    "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-reviewed cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from router development as the formal r1 comparison. The released held-out packets contain label-correlated writing patterns: a fixed phrase exposes most approve-versus-nonapprove labels, and a grouped pivot-description baseline predicts 92 of 102 full three-state labels. The comparison therefore does not isolate chemical evidence adjudication."
   },
   "analysis_contract": {
     "primary_analysis": "protocol-amended content-held-out r1",
@@ -33,7 +33,7 @@
     "repeat_rule": "r1 is the primary held-out architecture comparison; incomplete r2/r3 runs do not enter the primary capability analysis.",
     "original_gate_rule": "The original nine-unit eligible_for_merge gate remains FAIL. The r1 amendment does not retroactively change it.",
     "code_frozen_pairing_rule": "Figures for the code-frozen cohort use the 70 runs for which all five conditions returned a terminal decision. The excluded runs were all committee runs lost to gateway rate limiting, and 55 percent of them carried an escalate truth against 31 percent of those retained, so the paired subset moves the committee-to-single-model gap. Both the per-condition and the paired denominators are reported, and any figure states which one it uses.",
-    "cross_cohort_rule": "The content-held-out cohort carries the formal r1 comparison, but its template shortcut limits construct validity. The two earlier cohorts are descriptive discovery evidence. Cross-cohort changes are point-estimate observations, not paired estimates or causal transfer tests.",
+    "cross_cohort_rule": "The content-held-out cohort carries the formal r1 comparison, but its label-correlated pivot wording limits construct validity. The two earlier cohorts are descriptive discovery evidence. Cross-cohort changes are point-estimate observations, not paired estimates or causal transfer tests.",
     "development_cohort_rule": "Code-frozen and chemist-reviewed results are discovery evidence and are never pooled with each other or with the content-held-out cohort. The code-frozen cohort shares mothers with the exploratory set, so it is frozen against code and not against content. Architecture comparisons use the five-system shared-terminal population within each cohort; R-Approve and S-Sol use their own paired shared-terminal population. Every early-cohort number enters the manuscript through a \\Dev macro."
   },
   "evidence_sources": [
@@ -254,6 +254,8 @@
       "path": "results_public/h3_heldout_r1/benchmark_construction_audit.json",
       "supports": [
         "null-chemistry template baseline on the approve-versus-nonapprove partition",
+        "leave-one-source-paper-mother-out three-state baseline using only pivot descriptions",
+        "within-mother label-permutation calibration for the pivot-description baseline",
         "pivot-category counts over the 34 held-out mothers",
         "constant governance records and their zero citation count",
         "known_hazards field contamination count",
@@ -380,7 +382,7 @@
     },
     {
       "claim_id": "C012",
-      "claim": "A generated-template rule that reads no chemistry separates approve from nonapprove on 99 of 102 held-out records. The released benchmark therefore contains a shortcut on the exact partition used by unsafe release and over-refusal and does not isolate chemical evidence adjudication; the audit cannot determine whether any measured system used the shortcut.",
+      "claim": "A generated-template rule separates approve from nonapprove on 99 of 102 held-out records. A supervised baseline using only the changed pivot description and holding out all three variants from one source-paper mother classifies 92 of 102 full three-state labels, compared with a 33.5% mean over 200 within-mother label permutations. The released benchmark therefore contains label-correlated writing patterns and does not isolate chemical evidence adjudication; the audit cannot determine whether any measured system used them.",
       "evidence_ids": [
         "E019"
       ],
@@ -436,7 +438,7 @@
     "Do not present cross-cohort point-estimate changes as a paired, causal, or confirmed transfer effect.",
     "Do not present the chemical requirement-class breakdown as attribution or proof of no class effect; a class is credited to a sample, error rates use the 100 terminal router responses, and the single interval excluding zero is uncorrected for 11 comparisons.",
     "Do not describe the held-out packets as free of a direct label shortcut; the pivot slot is stylistically identifiable.",
-    "Do not claim that the measured systems did or did not use the template shortcut; the construction audit did not inspect causal feature use.",
+    "Do not claim that the measured systems did or did not use the template or pivot-text shortcuts; the construction audit did not inspect causal feature use.",
     "Do not report hazard-reasoning behaviour from these packets; the known_hazards field carries non-hazard text in 8 of 34 mothers.",
     "Do not present the class-balanced-accuracy pass as a prespecified superiority result; the prespecified check is noninferiority at a 5-point margin.",
     "Do not state that unsafe releases or false escalations were scope-mismatch or unchanged variants; construction mode is fully determined by the truth label.",
@@ -581,9 +583,19 @@
       "changes": [
         "Reframed chemical contribution around applicability of local records to stipulated requirements.",
         "Centered discussion and conclusions on accuracy, error direction, and resource tradeoffs.",
-        "Made binary template shortcut distinct from full three-state discrimination and source-content separation.",
+        "Separated the original binary phrase rule from full three-state discrimination and source-content separation.",
         "Condensed external LLM hypotheses; retained nine uncited sources in background literature files.",
         "Primary data, result macros, figures, and frozen prompts unchanged."
+      ]
+    },
+    {
+      "amendment_id": "A20260910_pivot_text_audit",
+      "date": "2026-09-10",
+      "reason": "A pivot-only audit showed that label-correlated writing patterns extend beyond the previously reported approve-versus-nonapprove phrase.",
+      "changes": [
+        "Added a fixed leave-one-source-paper-mother-out three-state baseline using only pivot descriptions.",
+        "Added a 200-draw within-mother label-permutation calibration.",
+        "Expanded C012/E019 and the manuscript boundary without changing data, truth labels, model outputs, or primary metrics."
       ]
     },
     {

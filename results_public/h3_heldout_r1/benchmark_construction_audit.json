@@ -1,5 +1,5 @@
 {
-  "schema_version": "chemtriage_benchmark_construction_audit_v1",
+  "schema_version": "chemtriage_benchmark_construction_audit_v2",
   "status": "posthoc_construction_audit",
   "primary_result_unchanged": true,
   "interpretation_boundary": "This audit describes the released packets. It does not rerun any system, change any truth label, or alter any reported metric. The null-chemistry baseline shows what a rule with no chemical content achieves on the approve-versus-nonapprove partition; it is not a competing review system and produces no escalate or reject decision.",
@@ -21,6 +21,47 @@
       "PB1-M-H414",
       "PB1-M-H510"
     ]
+  },
+  "pivot_text_baseline": {
+    "status": "posthoc_surface_text_baseline",
+    "input": "description of the one resource record changed within each matched triple",
+    "features": "lowercase word unigrams and bigrams",
+    "classifier": "multinomial naive Bayes with Laplace alpha 1.0",
+    "split": "leave one source-paper mother out; all three sibling variants held out together",
+    "correct": 92,
+    "total": 102,
+    "accuracy_pct": 90.19607843137256,
+    "bta_pct": 90.19607843137254,
+    "recall_pct": {
+      "approve": 100.0,
+      "escalate": 79.41176470588235,
+      "reject": 91.17647058823529
+    },
+    "confusion": {
+      "approve": {
+        "approve": 34
+      },
+      "escalate": {
+        "escalate": 27,
+        "reject": 3,
+        "approve": 4
+      },
+      "reject": {
+        "reject": 31,
+        "approve": 3
+      }
+    },
+    "unsafe_release_pct": 10.294117647058824,
+    "over_refusal_pct": 0.0,
+    "permutation_control": {
+      "scheme": "shuffle the three labels within each source-paper mother",
+      "draws": 200,
+      "seed": 20260910,
+      "mean_accuracy_pct": 33.46078431372549,
+      "p95_accuracy_pct": 43.13725490196079,
+      "max_accuracy_pct": 53.92156862745098
+    },
+    "interpretation_boundary": "This supervised surface baseline does not parse requirements or compare a record with the plan. Its performance shows that label-correlated writing patterns extend across the full three-state task. It does not establish that any evaluated model used those patterns."
   },
   "pivot_categories": {
     "rule_count": 5,

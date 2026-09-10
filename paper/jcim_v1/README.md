@@ -19,11 +19,13 @@ numbers, tables, and figures will be written under `generated/` and `figures/`.
 No final manuscript number may be copied from the historical TeX draft.
 
 Current status (2026-09-10): advisor-reviewable manuscript in ACS Fast Format.
-The package is not submission-ready. The released held-out packets contain a
-generated-template shortcut that separates approve from nonapprove without
-chemical reasoning, so the current run records a configuration comparison but
-cannot confirm chemical evidence adjudication. Public release identifiers and
-accountable author declarations also remain unconfirmed.
+The package is not submission-ready. The released held-out packets contain
+label-correlated writing patterns: a fixed phrase separates approve from
+nonapprove, and a grouped surface-text baseline predicts 92 of 102 full
+three-state labels from the changed pivot description alone. The current run
+therefore records a configuration comparison but cannot confirm chemical
+evidence adjudication. Public release identifiers and accountable author
+declarations also remain unconfirmed.
 
 ## Rebuild from the repository root
 
@@ -69,9 +71,10 @@ only those two expected recommended-field warnings.
   configuration. This experiment does not isolate one router component.
 - H3 did not pass the strict no-increase unsafe-release gate against Sol and is
   not described as safer than Sol.
-- A null-chemistry template rule separates approve from nonapprove on 99 of 102
-  held-out records. The manuscript therefore does not attribute the measured
-  differences to chemical evidence adjudication.
+- A fixed template rule separates approve from nonapprove on 99 of 102 held-out
+  records. A leave-one-source-paper-mother-out pivot-description baseline also
+  classifies 92 of 102 full three-state labels. The manuscript therefore does
+  not attribute the measured differences to chemical evidence adjudication.
 - The prompt release is a static source inventory from files matching the
   recorded execution commit. It is not a complete per-call transcript because
   dynamic committee prompts were not retained.
@@ -114,8 +117,9 @@ The primary r1 outcomes remain unchanged. See
 ## JCIM content upgrade
 
 The 10 September content upgrade centers the paper on chemical record
-applicability and the observed accuracy/error/cost tradeoffs. It distinguishes
-the binary template shortcut from three-state discrimination and preserves the
-failed safety check. Extended, uncited LLM background studies remain in
+applicability and the observed accuracy/error/cost tradeoffs. The later
+pivot-text audit shows that construction cues extend across full three-state
+discrimination; the failed safety check remains visible. Extended, uncited LLM
+background studies remain in
 `literature/background_reading_20260910.bib` with their source records.
 See [the content revision record](review/JCIM_CONTENT_UPGRADE_20260910.md).

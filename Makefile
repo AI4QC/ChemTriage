@@ -114,6 +114,7 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 
 paper-jcim-v1: ## 从正式 held-out r1 结果重建 JCIM v1 表、图和 PDF
 	uv run --locked --extra paper python scripts/build_jcim_case_audit.py
+	uv run --locked --extra paper python scripts/benchmark_construction_audit.py
 	uv run --locked --extra paper python scripts/build_supporting_information.py
 	uv run --locked --extra paper python scripts/build_jcim_v1_artifacts.py
 	uv run --locked --extra paper python scripts/plot_jcim_v1_figures.py

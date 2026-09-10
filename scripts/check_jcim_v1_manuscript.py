@@ -344,8 +344,9 @@ def build_report() -> dict[str, Any]:
         "human review does not authorize laboratory execution": r"human-reviewed and signed off.*does not .*authorize laboratory execution",
         "matched variants are not independent chemical sources": r"does not turn .*matched variants into .*independent chemical sources",
         "post-hoc mechanism status": r"post hoc and descriptive",
-        "template shortcut limits construct validity": r"does not isolate chemical evidence adjudication",
-        "template feature use remains unknown": r"do not establish whether .* relied on the same surface cue",
+        "construction shortcuts limit construct validity": r"does not isolate chemical evidence adjudication",
+        "full three-state surface baseline is reported": r"pivot-description baseline .*full three-state",
+        "surface feature use remains unknown": r"do not establish whether .* (?:used|relied on).*surface",
         "platform cannot authorize experiments": r"does not authorize or execute laboratory work",
         "platform has no community backend": r"no login service, shared result database",
     }

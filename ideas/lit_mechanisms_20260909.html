@@ -44,15 +44,15 @@ figcaption{font-size:.82rem;color:var(--dim);margin-top:.5rem}
 
 <h1>从模型行为到系统基础设施：ChemTriage 失效观察的文献地图</h1>
 <div class="sub">
-ChemTriage 机制文献调研 · 2026-09-09 · v7（项目证据复核版）<br>
+ChemTriage 机制文献调研 · 2026-09-09 · v8（加入三分类构造审计）<br>
 补充 <code>lit_over_refusal_20260820.md</code> 的机制侧。那份覆盖<strong>基准</strong>，这份覆盖<strong>机制</strong>。
 </div>
 
-<p>本项目已经记录了十五条观察，从单模型最多挡掉八成四已发表流程，到温度 0 下重跑差 11.5 分。
+<p>本项目已经记录了十八条观察，从单模型最多挡掉八成四已发表流程，到温度 0 下重跑差 11.5 分。
 这份调研问的是：<strong>每一条在文献里有没有相关的现象、候选机制或方法学警示</strong>。</p>
 
-<p>十五条都找到了相关文献。这些相似性用于提出候选解释，不构成本项目的因果证据。
-其中两条是最后补上的，而补上之后，
+<p>这些观察都找到了相关文献或方法学背景。文献相似性用于提出候选解释，不构成本项目的因果证据。
+其中证据量一项补上之后，
 <strong>证据量那一条测出来与文献反号</strong>：文献说仅长度本身就损害性能，
 我们填充后反而提升 10 分。这一条单独成节，只报方向冲突，不下结论。</p>
 
@@ -90,6 +90,7 @@ ChemTriage 机制文献调研 · 2026-09-09 · v7（项目证据复核版）<br>
 <tr><td>模型不表达不确定而直接给确定性回答<br><span class="src">三态任务</span></td><td>不可回答题 benchmark 报告扩规模帮助有限、推理微调后弃答平均退化 24%；任务定义与本项目不同</td><td class="key">abstentionbench</td><td>Intro gap + Discussion</td><td class="num">suggest</td></tr>
 <tr><td>escalate 选项本身可能是触发器<br><span class="src">&mdash;</span></td><td>把 Unknown 换成随机词弃答率无差异，触发器是结构性的</td><td class="key">abstentionartifact</td><td>Limitation</td><td class="num">—</td></tr>
 <tr><td>H3 的 J = +23.1 [+10.5, +37.9]，S-Sol +3.6 [&minus;11.7, +19.0]<br><span class="src">留出集 r1，事后分析</span></td><td>同样的 escalate 召回可对应不同的系统内区分；直接 H3−S-Sol 差为 +18.8 [&minus;3.1, +41.5]</td><td class="key">abstentionartifact, refusalbench</td><td>Results/Discussion 次级结果</td><td class="num">show</td></tr>
+<tr><td>只看每组三题中变化的枢轴描述，按论文母本留一的文本基线仍答对 92/102 个三态标签（90.2%）<br><span class="src">事后数据构造审计</span></td><td>200 次母本内标签置换的均值为 33.5%，95% 分位为 43.1%；这说明写作风格与完整三态标签相关，但不能说明被测模型实际使用了这些线索</td><td class="key">&mdash;（本项目审计）</td><td>Methods/Results/Discussion 边界</td><td class="num">show</td></tr>
 <tr><td>scope mismatch 被两阶段共同判为 established<br><span class="src">H3 误差分析</span></td><td>临床 RAG 中报告了来源真实但实体归属错误的相似失效；本项目的直接证据来自自身误差分析</td><td class="key">deceptivegrounding, verifiedmisguidance</td><td>Discussion + scope_checker 方向</td><td class="num">suggest</td></tr>
 <tr><td>温度 0 下重跑差 11.5 分，三重复区间宽 12.4 分<br><span class="src">rerun_stability</span></td><td>有限精度与运行配置可造成 T=0 非确定性；本项目看不到服务端来源，不能归因到 batch 或 kernel</td><td class="key">nondeterminism, backgroundtemperature</td><td>Methods 可靠性小节</td><td class="num">may</td></tr>
 <tr><td>离线组合与 router 真跑存在差异<br><span class="src">方法前沿</span></td><td>多步 agent 的记录重放会因后续轨迹分叉而失效；旧 router 是静态题包终态组合，不是同一种 replay</td><td class="key">replaygap, simtorealagents</td><td>Methods/Discussion 警示</td><td class="num">suggest</td></tr>
@@ -102,7 +103,7 @@ ChemTriage 机制文献调研 · 2026-09-09 · v7（项目证据复核版）<br>
 
 <p class="note-under">动词一列按 academic-humanizer 的校准规则：<code>show</code> 需要直接强证据；
 <code>suggest</code> / <code>indicate</code> 用于趋势级或间接证据；<code>may</code> 用于合理但未验证的机制。
-第 14 行（证据量）标 <code>may</code>，因为我们没有直接测量检索准确率，那个解释是猜测。
+第 15 行（证据量）标 <code>may</code>，因为我们没有直接测量检索准确率，那个解释是猜测。
 第 8 行不给动词，因为它是<strong>限制</strong>不是断言。</p>
 
 <h2><span class="n">01</span>过度拒绝可能具有任务相关的表征结构</h2>
@@ -565,17 +566,26 @@ Discussion 应当明确区分这两个概念和两个证据范围。
 <tr><td>离线组合只用于筛策略</td><td>核心 router 结论来自端到端运行；Replay Gap 仅作更广义警示</td><td>11</td></tr>
 <tr><td><strong>可迁移互补性已经撤回</strong></td><td>外部结果与方向相呼应，但不是同任务复现</td><td>14</td></tr>
 </table>
-<p>论文主线围绕三件与本项目直接相关的事展开：
-三态中的 escalate 为什么不能只看召回、委员会为何需要保留证据归属、以及 router 在内容留出集上的端到端表现。
+<p>论文主线围绕四件与本项目直接相关的事展开：
+三态中的 escalate 为什么不能只看召回、委员会为何需要保留证据归属、router 在内容留出集上的端到端表现，
+以及生成式写作线索为什么限制这些分数的化学解释。
 其余机制作为解释边界或后续实验，不抢主结果的位置。</p>
 
 <h2><span class="n">19</span>写作建议</h2>
 
 <p>每段只承担一个作用，动词按证据强度校准；与项目结果方向不同的文献直接写清适用范围。</p>
 
-<h3>正文需要交代的三条边界</h3>
+<h3>正文需要交代的四条边界</h3>
 
-<div class="threat"><span class="lab">1 · escalate 选项可能是触发器</span>
+<div class="threat"><span class="lab">1 · 枢轴措辞可以预测完整三态标签</span>
+固定短语规则只能区分 approve 与 nonapprove，但进一步的事后审计表明，
+只看三胞胎中唯一变化的枢轴 <code>description</code>，一个固定的 unigram/bigram 朴素贝叶斯在按论文母本留一时
+仍答对 <strong>92/102（90.2%）</strong>。200 次母本内标签置换的均值为 33.5%，95% 分位为 43.1%。<br><br>
+<strong>写法</strong>：把它作为数据构造效度边界写进 Methods、Results 和 Discussion。
+它说明表面文本足以预测大部分标签，不能据此断言 H3、Sol 或委员会实际使用了这些线索。
+</div>
+
+<div class="threat"><span class="lab">2 · escalate 选项可能是触发器</span>
 <code>abstentionartifact</code> 证明把 &ldquo;Unknown&rdquo; 换成随机词，弃答率无统计差异。
 我们的三态任务<strong>明确给了 escalate 选项</strong>。<br><br>
 <strong>写法</strong>：放在 Limitation，但<strong>紧跟一段用我们自己的数据回应</strong>。
@@ -587,7 +597,7 @@ H3−S-Sol 为 +18.8 [&minus;3.1, +41.5]，
 当前规模还不能确认两者 J 不同。结论是「只报 escalate 召回不够」，不是「H3 已排除 prompt artifact」。
 </div>
 
-<div class="threat"><span class="lab">2 · 去相关不等于互补性</span>
+<div class="threat"><span class="lab">3 · 去相关不等于互补性</span>
 <code>decorrelationnotcomplementarity</code> 在 24 个模型 9 个谱系上发现：跨谱系优势不显著，
 且<strong>没有任何相关性加权选择在样本外胜过最佳单一监督者</strong>。<br><br>
 <strong>写法</strong>：不要用 code-frozen cohort 的 93&ndash;100% 保留互补性主张；
@@ -597,7 +607,7 @@ H3−S-Sol 为 +18.8 [&minus;3.1, +41.5]，
 但不能称为对该论文结论的独立复现。
 </div>
 
-<div class="threat"><span class="lab">3 · 证据量结果与文献反号</span>
+<div class="threat"><span class="lab">4 · 证据量结果与文献反号</span>
 <code>contextlengthhurts</code> 在 Llama-3.1-8B 的 30k-token MMLU 设置中报告 24.2% 下降，
 我们填充后反而 +10.0。<br><br>
 <strong>写法</strong>：<strong>只报方向冲突，不下结论</strong>，动词用 <code>may</code>。
@@ -641,7 +651,7 @@ H3−S-Sol 为 +18.8 [&minus;3.1, +41.5]，
 系统实现决定证据缺口能否在多阶段处理中被保留并绑定到正确对象。
 前一层的内部机制在托管模型上不可见，后一层可以直接由代码和日志检查。<br><br>
 这句能领起 Discussion，因为它紧接本文实际做过的事情：我们没有宣称解释模型训练，
-而是用三态任务测量行为，再用 H3 修复一个可观测的系统级信息丢失问题，同时保留 scope mismatch 的剩余边界。
+而是用三态任务测量行为，再用 H3 约束一个可观测的系统级信息丢失问题，同时报告语义误判和数据构造的剩余边界。
 </div>
 
 
@@ -653,6 +663,8 @@ H3−S-Sol 为 +18.8 [&minus;3.1, +41.5]，
 第 12 节的 Youden's J 是<strong>事后、次级、探索性分析</strong>。它由独立脚本
 <code>scripts/analyze_escalation_discrimination.py</code> 从公开逐运行表重算，结果写到
 <code>results_public/h3_heldout_r1/escalation_discrimination_posthoc.json</code>；正式 r1 evaluator 与锁定结果均未修改。
+枢轴文本基线同样属于事后数据构造审计，由
+<code>scripts/benchmark_construction_audit.py</code> 从正式 runtime/truth 记录重算；它不修改样本、标签或模型输出。
 单系统区间不能代替系统间比较，因此同时报告 H3−S-Sol 的直接配对区间。<br><br>
 写入正文前，为实际采用的少数几条句子固定原文定位：
 <ul>
