@@ -175,7 +175,7 @@
 
   var st = {truth: null, out: null, route: null, q: "", sel: null, sys: ROUTER, cell: null};
   var $ = function (id) { return document.getElementById(id); };
-  var pct = function (v) { return v === null ? "—" : v.toFixed(2) + "%"; };
+  var pct = function (v) { return v === null ? "—" : v.toFixed(1) + "%"; };
 
   function metrics(records) {
     var terminal = records.filter(function (r) { return r.measurement_status === "terminal"; });

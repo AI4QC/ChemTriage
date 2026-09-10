@@ -1,4 +1,8 @@
-"""Replace the static interface's invented demonstration cases with the real ones.
+"""Build the shipped ChemTriage page from the upstream bundle and the released results.
+
+Input is ``ChemTriage-static.base.html``, the bundle exactly as it was built,
+and output is ``ChemTriage-static.html``. Running it twice gives the same file,
+because the transformations always start from the pristine input.
 
 The shipped page carries six hand-written cases (DEMO-APR-07 and friends) whose
 titles, decisions and resource figures were invented for layout, shown beside
@@ -25,6 +29,9 @@ import re
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
+# The upstream bundle as Codex built it, kept as the build input so this script
+# always transforms a pristine page rather than one of its own outputs.
+BASE = PROJECT / "apps/triage/ChemTriage-static.base.html"
 PAGE = PROJECT / "apps/triage/ChemTriage-static.html"
 RUNS = PROJECT / "results_public/h3_heldout_r1/runs.csv"
 TRUTH = PROJECT / (
@@ -219,6 +226,42 @@ RENAME = [
     ("predates the current held-out H3 study", "predates the current held-out Ledger Router study"),
 ]
 
+
+# The unsafe-release card reported "6 / 6 Scope mismatch". Construction mode is
+# fixed by the truth label, so every unsafe release is a scope-mismatch variant
+# for every system on every run; the number cannot come out otherwise and says
+# nothing about behaviour. What varies is the route and the independence of the
+# cases, so the card reports that instead and states why the old label was empty.
+TAUTOLOGY = [
+    ('(0,u.jsx)("span",{children:"UNSAFE RELEASE CLUSTER"}),(0,u.jsx)("strong",{children:"6 / 6"}),'
+     '(0,u.jsx)("h3",{children:"Scope mismatch"}),(0,u.jsx)("p",{children:"Five were jointly approved '
+     'by Terra and Sol; one followed Terra failure and Sol fallback. Every final ledger marked all '
+     'obligations established."})',
+     '(0,u.jsx)("span",{children:"UNSAFE RELEASE ROUTES"}),(0,u.jsx)("strong",{children:"5 / 6"}),'
+     '(0,u.jsx)("h3",{children:"Approved by both stages"}),(0,u.jsx)("p",{children:"The sixth followed '
+     'a screen failure and a Sol fallback approval, and every final ledger marked all obligations '
+     'established. The six come from five source-paper mothers, two of them sibling variants of one '
+     'mother. Construction mode is fixed by the truth label, so calling them scope-mismatch variants '
+     'would restate the definition rather than report a result."})'),
+]
+
+# Percentages and percentage points render at one decimal, matching the
+# manuscript. Ratios keep their own precision because a ratio is not a
+# percentage and the manuscript reports them separately.
+PRECISION = [
+    ("bta:59.75", "bta:59.8"), ("bta:47.29", "bta:47.3"), ("bta:71.33", "bta:71.3"),
+    ('children:"71.33%"', 'children:"71.3%"'),
+    ("vs 59.75% \\xB7 S-Sol", "vs 59.8% \\xB7 S-Sol"),
+    ('children:"6.06 / 84.38"', 'children:"6.1 / 84.4"'),
+    ('children:"29.82 / 48.28"', 'children:"29.8 / 48.3"'),
+    ('children:"9.09 / 61.76"', 'children:"9.1 / 61.8"'),
+    ('children:"+11.46 pp"', 'children:"+11.5 pp"'),
+    ("95% mother-clustered interval: +2.55 to +20.38",
+     "95% mother-clustered interval: +2.5 to +20.4"),
+    ('children:"+3.13 pp"', 'children:"+3.1 pp"'),
+    ("95% interval \\u22126.56 to +14.06.", "95% interval \\u22126.6 to +14.1."),
+]
+
 COPY = [
     # The bundle escapes the middot as \xB7 inside its string literals, so the
     # ribbon has to be matched in that form rather than as rendered text.
@@ -305,16 +348,21 @@ def append_live_panel(page: str, runs: dict[str, dict[str, dict]]) -> str:
 def main() -> int:
     runs, truth = load()
     verify(runs)
-    page = PAGE.read_text(encoding="utf-8")
+    page = BASE.read_text(encoding="utf-8")
     before = len(re.findall(r'id:"DEMO-', page))
     page = replace_array(page, build_array(runs, truth))
-    for old, new in COPY + RENAME:
+    for old, new in COPY + RENAME + TAUTOLOGY + PRECISION:
         page = page.replace(old, new)
     if 'id:"DEMO-' in page:
         raise ValueError("an invented demonstration case survived the replacement")
     page = append_live_panel(page, runs)
     if 'short:"H3"' in page:
         raise ValueError("the H3 label survived the rename to Ledger Router")
+    if 'children:"6 / 6"' in page:
+        raise ValueError("the tautological 6 / 6 unsafe-release card is back")
+    stale = re.findall(r'children:"[+\u2212-]?\d+\.\d{2}(?:%| pp)"', page)
+    if stale:
+        raise ValueError(f"two-decimal percentages remain: {sorted(set(stale))}")
     leftover = re.findall(r"\bH3\b", page)
     if leftover:
         raise ValueError(

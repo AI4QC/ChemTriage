@@ -84,8 +84,9 @@ def test_the_page_calls_the_system_the_ledger_router() -> None:
 
 
 def test_the_rename_did_not_disturb_the_reported_numbers() -> None:
-    # 47.29 is stored as a bare number and gets its percent sign at render time.
-    for value in ("71.33%", "59.75%", "47.29", "+11.46 pp", "0.7668", "23.3%"):
+    # Values now render at one decimal; 47.3 is stored bare and gets its percent
+    # sign at render time, and the cost ratio keeps its own precision.
+    for value in ("71.3%", "59.8%", "47.3", "+11.5 pp", "0.7668", "23.3%"):
         assert value in PAGE, f"{value} disappeared from the page"
 
 
@@ -120,3 +121,34 @@ def test_rebuilding_a_page_that_already_has_the_panel_is_refused() -> None:
     runs, _ = MODULE.load()
     with pytest.raises(ValueError, match="already present"):
         MODULE.append_live_panel(PAGE, runs)
+
+
+def test_the_unsafe_release_card_reports_a_route_not_a_definition() -> None:
+    """Construction mode is fixed by the truth label, so "6 / 6 scope mismatch"
+    holds for every system on every run and reports nothing."""
+
+    assert 'children:"6 / 6"' not in PAGE
+    assert "UNSAFE RELEASE ROUTES" in PAGE
+    assert 'children:"5 / 6"' in PAGE
+    assert "would restate the definition rather than report a result" in PAGE
+
+
+def test_percentages_render_at_one_decimal() -> None:
+    """The manuscript reports percentages and percentage points at one decimal."""
+
+    stale = re.findall(r'children:"[+\u2212-]?\d+\.\d{2}(?:%| pp)"', PAGE)
+    assert not stale, stale
+    for value in ('children:"71.3%"', 'children:"+11.5 pp"', 'children:"+3.1 pp"',
+                  "+2.5 to +20.4", "bta:59.8", "bta:47.3", "bta:71.3"):
+        assert value in PAGE, value
+    # A ratio is not a percentage and keeps the precision the manuscript uses.
+    assert "cost ratio: 0.7668" in PAGE
+
+
+def test_the_build_is_idempotent_from_the_pristine_bundle() -> None:
+    """The script transforms the upstream bundle, never one of its own outputs."""
+
+    base = (PROJECT / "apps/triage/ChemTriage-static.base.html").read_text(encoding="utf-8")
+    assert 'id:"DEMO-APR-07"' in base, "the base file is no longer the upstream bundle"
+    assert '<section id="live"' not in base
+    assert "MEOR-S-Terra-S-Sol-v2" not in base
