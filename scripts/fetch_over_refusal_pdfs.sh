@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fetch the over-refusal literature. PDFs are gitignored: they are public, and
-# 24MB of binaries in git slows every clone for no benefit.
+# About 25MB of binaries in git slows every clone for no benefit.
 #
 #   bash scripts/fetch_over_refusal_pdfs.sh
 #
@@ -18,6 +18,7 @@ while IFS='|' read -r name url; do
   else printf "  FAIL %-34s\n" "$name"; rm -f "$out"; fi
 done <<'LIST'
 survey_agent_safety_taxonomy|https://arxiv.org/pdf/2605.16282
+refusalbench|https://arxiv.org/pdf/2605.21545v1
 orbench|https://arxiv.org/pdf/2405.20947
 falsereject|https://arxiv.org/pdf/2505.08054
 orfuzz|https://arxiv.org/pdf/2508.11222

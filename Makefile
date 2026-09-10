@@ -123,7 +123,7 @@ paper-jcim-v1: ## 从正式 held-out r1 结果重建 JCIM v1 表、图和 PDF
 check-numbers: ## 核对论文里写的数和 tables/ 里重算出来的一致
 	$(PY) scripts/check_paper_numbers.py
 
-check-refs: ## 核对每条引用在 arXiv 上确实存在，且题目和作者没写错
+check-refs: ## 核对 arXiv 引用，并确认非 arXiv 引用有人工来源记录
 	$(PY) scripts/verify_references.py
 
 clean: ## 清理 Docker 资源 (保留模型数据)

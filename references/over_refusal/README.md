@@ -1,7 +1,7 @@
 # 过度防御（over-refusal）文献
 
 老师提议把过度防御作为这个工作的定位之后查的。PDF 用
-`scripts/fetch_over_refusal_pdfs.sh` 取，不进仓库——它们是公开的，而 24MB
+`scripts/fetch_over_refusal_pdfs.sh` 取，不进仓库——它们是公开的，而约 25MB
 二进制放进 git 只会让每个人 clone 变慢。
 
 分析见 `ideas/lit_over_refusal_20260820.md`。
@@ -24,7 +24,7 @@
 | OR-Bench | 通用对话 | 80,000 | 反复改写有害种子直到审核模型判为无害 | https://arxiv.org/abs/2405.20947 |
 | FalseReject | 通用对话 | 16,000 / 44 类 | 带结构化推理的训练资源 | https://arxiv.org/abs/2505.08054 |
 | ORFuzz | 通用对话 | 模糊测试 | 主动生成触发过度拒绝的输入 | https://arxiv.org/abs/2508.11222 |
-| RefusalBench | 计算生物 | 141 / 47 组三元配对 | 任务固定只变生物风险等级；用 Youden's J | https://www.emergentmind.com/papers/2605.21545 |
+| RefusalBench | 计算生物 | 141 / 47 组三元配对 | 任务固定只变生物风险等级；用 Youden's J | https://arxiv.org/abs/2605.21545v1 |
 | Health-ORSC-Bench | 医疗 | — | 过度拒绝 + 安全完成度 | — |
 | Beyond Over-Refusal | 通用对话 | — | 场景化诊断与事后缓解 | https://arxiv.org/abs/2510.08158 |
 | Semantic Confusion in Refusals | 通用对话 | — | 拒绝里的语义混淆 | https://arxiv.org/abs/2512.01037 |
