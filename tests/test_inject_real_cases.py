@@ -71,3 +71,19 @@ def test_every_case_reports_all_three_systems() -> None:
         if row["measurement_status"] != "terminal"
     )
     assert array.count('decision:"NO TERMINAL"') == non_terminal
+
+
+def test_the_page_calls_the_system_the_ledger_router() -> None:
+    """The manuscript renamed H3; a page that still says H3 disagrees with it."""
+
+    assert not re.search(r"\bH3\b", PAGE), "H3 still appears as display text"
+    assert 'short:"Ledger Router"' in PAGE
+    # The lowercase identifier is the object key and the CSS class; renaming it
+    # would break the bundle, so it must survive untouched.
+    assert len(re.findall(r"\bh3\b", PAGE)) > 100
+
+
+def test_the_rename_did_not_disturb_the_reported_numbers() -> None:
+    # 47.29 is stored as a bare number and gets its percent sign at render time.
+    for value in ("71.33%", "59.75%", "47.29", "+11.46 pp", "0.7668", "23.3%"):
+        assert value in PAGE, f"{value} disappeared from the page"

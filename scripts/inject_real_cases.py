@@ -172,6 +172,52 @@ def replace_array(page: str, array: str) -> str:
     return page[:i] + array + page[k + 1:]
 
 
+# The manuscript renamed the system: "Ledger Router" is the prose name and H3 is
+# kept only where it identifies the released artifact. The page rendered "H3"
+# everywhere, and all of it comes from one label object plus one hard-coded
+# sentence, so the rename is two edits rather than a sweep.
+RENAME = [
+    ('h3:{short:"H3",name:"Evidence-preserving router"',
+     'h3:{short:"Ledger Router",name:"Evidence-preserving router"'),
+    ("does not emit an H3-style obligation ledger.",
+     "does not emit an obligation ledger of this kind."),
+    # The safety scatter labels its points with human names.
+    ('"plot-point h3",style:{left:"29%",top:"35%"},children:[(0,u.jsx)("i",{}),(0,u.jsx)("b",{children:"H3"})',
+     '"plot-point h3",style:{left:"29%",top:"35%"},children:[(0,u.jsx)("i",{}),(0,u.jsx)("b",{children:"Router"})'),
+    # The case row shows one compact letter per system beside S and M, where the
+    # full name does not fit; R for Router keeps that column readable.
+    ('c==="sol"?"S":c==="committee"?"M":"H3"',
+     'c==="sol"?"S":c==="committee"?"M":"R"'),
+    # Prose and labels. All-caps card labels take ROUTER so the casing stays
+    # consistent; running sentences take the full name.
+    ('children:"H3 BTA"', 'children:"ROUTER BTA"'),
+    ("H3 vs S-Sol \\xB7 102 requests", "Ledger Router vs S-Sol \\xB7 102 requests"),
+    ("H3 cannot be described as safer than S-Sol",
+     "The Ledger Router cannot be described as safer than S-Sol"),
+    ("S-Sol, M-Hetero-Fixed and H3 each attempt",
+     "S-Sol, M-Hetero-Fixed and the Ledger Router each attempt"),
+    ('explanation:"H3 enumerates every obligation',
+     'explanation:"The Ledger Router enumerates every obligation'),
+    ('"H3 LEDGER"', '"LEDGER ROUTER"'),
+    ("H3 exposes the state used by the deterministic renderer.",
+     "The Ledger Router exposes the state used by the deterministic renderer."),
+    ("does not contain H3-style state for every submitted requirement.",
+     "does not contain per-obligation state for every submitted requirement."),
+    ("H3 returned the highest balanced terminal accuracy.",
+     "The Ledger Router returned the highest balanced terminal accuracy."),
+    ("H3 minus S-Sol BTA on 96 shared terminal samples",
+     "Ledger Router minus S-Sol BTA on 96 shared terminal samples"),
+    ("H3 minus S-Sol unsafe release on 96 shared terminal samples",
+     "Ledger Router minus S-Sol unsafe release on 96 shared terminal samples"),
+    ("does not establish that H3 is worse", "does not establish that the Ledger Router is worse"),
+    ('"H3 cost ratio: 0.7668"', '"Ledger Router cost ratio: 0.7668"'),
+    ("Across all 102 requested samples, H3 cost 23.3% less",
+     "Across all 102 requested samples, the Ledger Router cost 23.3% less"),
+    ("S-SOL \\u2192 H3 TRANSITIONS", "S-SOL \\u2192 ROUTER TRANSITIONS"),
+    ('"H3 TERMINAL ERRORS"', '"ROUTER TERMINAL ERRORS"'),
+    ("predates the current held-out H3 study", "predates the current held-out Ledger Router study"),
+]
+
 COPY = [
     # The bundle escapes the middot as \xB7 inside its string literals, so the
     # ribbon has to be matched in that form rather than as rendered text.
@@ -210,10 +256,18 @@ def main() -> int:
     page = PAGE.read_text(encoding="utf-8")
     before = len(re.findall(r'id:"DEMO-', page))
     page = replace_array(page, build_array(runs, truth))
-    for old, new in COPY:
+    for old, new in COPY + RENAME:
         page = page.replace(old, new)
     if 'id:"DEMO-' in page:
         raise ValueError("an invented demonstration case survived the replacement")
+    if 'short:"H3"' in page:
+        raise ValueError("the H3 label survived the rename to Ledger Router")
+    leftover = re.findall(r"\bH3\b", page)
+    if leftover:
+        raise ValueError(
+            f"{len(leftover)} display occurrence(s) of H3 remain; the manuscript calls the "
+            "system the Ledger Router and the page must match"
+        )
     PAGE.write_text(page, encoding="utf-8")
     print(f"replaced {before} invented cases with {len(runs)} released requests")
     print(f"{PAGE.relative_to(PROJECT)} is now {PAGE.stat().st_size // 1024} KB")
