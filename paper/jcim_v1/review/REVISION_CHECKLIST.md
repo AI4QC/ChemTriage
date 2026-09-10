@@ -4,7 +4,7 @@
 
 - Confirm author list, affiliations, CRediT roles, funding, conflicts, ethics wording, acknowledgments, and AI-use disclosure.
 - Create a stable public/archival release and replace the Data and Code Availability placeholders with its commit or DOI, license, and access restrictions.
-- Decide whether the data claim remains “source-bound diagnostic evaluation set” or receives independent chemist validation.
+- Keep the completed human review and sign-off stated consistently across the manuscript, README, and data provenance.
 - Obtain author approval of the ACS Fast Format revision completed on 2026-09-10; key rendered pages were checked locally.
 
 ## Recommended supporting information
@@ -18,5 +18,5 @@
 - H3 gains are attributed to the complete configuration, not a single isolated component.
 - The strict unsafe-release failure appears beside the favorable BTA, over-refusal, and cost results.
 - System-specific and pairwise shared-terminal populations are kept separate.
-- The author-plus-Codex audit is not called independent human validation.
+- Human review and sign-off are reported without treating matched variants as independent chemical sources or as laboratory authorization.
 - Platform claims stop at the implemented, locally validated test interface.

@@ -2,7 +2,7 @@
 
 Status: author-requested working review, not an editorial decision.
 Scope: methods, statistics, claims, reproducibility, figures, tables, citations, and fit with the JCIM author guide accessed 2026-09-08.
-Competence boundary: independent chemistry/EHS validation and author declarations require human specialists.
+Competence boundary: this internal manuscript review did not repeat the completed human data sign-off, evaluate laboratory EHS practice, or verify author declarations.
 
 # Comments to authors
 
@@ -57,10 +57,10 @@ The manuscript defines approve, escalate, and reject as separate outcomes for re
 ### Major comment M5
 
 - Location: Methods 2.3; Discussion 5.5; Data and Code Availability.
-- Observation: The frozen held-out families received a source-bound author plus Codex audit, not independent human-chemist validation.
-- Evidence or criterion: The dataset provenance and audit records document source and construction checks, but they do not document independent expert adjudication of all 34 held-out mothers.
-- Why it matters: Readers may otherwise interpret a laboratory-safety benchmark as independently expert-validated.
-- Requested action: Keep the current disclosure. Before submission, decide whether to obtain an independent chemist review or consistently describe the artifact as a source-bound diagnostic evaluation set. Manuscript v1 does not require assigning a collaborator merely to repeat a closed audit.
+- Observation: The final formal records and reference labels have completed human review and sign-off. The manuscript's earlier description of the held-out set as only an author-plus-Codex audit is outdated.
+- Evidence or criterion: The current project status supersedes the earlier postbuild audit stage recorded in the repository.
+- Why it matters: Retaining the earlier wording would understate the actual data review and create an internal contradiction.
+- Requested action: State the completed human review consistently. Keep separate the number of human-reviewed variants, the 34 independent source-paper mothers, and the absence of laboratory-execution authorization.
 
 ### Major comment M6
 
@@ -122,29 +122,29 @@ The manuscript defines approve, escalate, and reject as separate outcomes for re
 
 ## Methods, statistics, and reproducibility
 
-The current package contains a dataset and claim contract, generated numeric JSON and LaTeX macros, four reproducible manuscript figures, four reproducible tables, a separately recorded real-page platform screenshot, a TOC graphic, a 22-entry verified bibliography, and a compiled Letter-size PDF. The local manuscript audit rejects stale cohort names and old development numbers, requires the failed unsafe-release and original-gate statements, checks citation/ledger agreement, and confirms that Abstract and Results values enter through generated macros. This establishes internal consistency and replay of the reporting layer. It does not constitute an independent rerun of the model experiment or chemistry validation.
+The current package contains a dataset and claim contract, generated numeric JSON and LaTeX macros, four reproducible manuscript figures, four reproducible tables, a separately recorded real-page platform screenshot, a TOC graphic, a 22-entry verified bibliography, and a compiled Letter-size PDF. The local manuscript audit rejects stale cohort names and old development numbers, requires the failed unsafe-release and original-gate statements, checks citation/ledger agreement, and confirms that Abstract and Results values enter through generated macros. This establishes internal consistency and replay of the reporting layer. It does not constitute an independent rerun of the model experiment or a validation of laboratory execution; the completed human data review is separate provenance supplied by the project.
 
 ## Ethics, transparency, figures, tables, and citations
 
-No unsupported misconduct or ethics concern was identified in the supplied materials. The manuscript keeps the human-validation boundary, model-endpoint drift, fixed-response screenshot provenance, failure accounting, and failed primary gate visible. All 22 citation records passed DOI and required-field checks. The newly published confidence article has no publisher-assigned volume or page range yet, so the bibliography records its advance-online status and the audit permits only those two expected recommended-field warnings. Human authors must still confirm authorship, conflict, funding, ethics-applicability, AI-use, licensing, and public-release statements.
+No unsupported misconduct or ethics concern was identified in the supplied materials. The manuscript keeps the completed human review, model-endpoint drift, fixed-response screenshot provenance, failure accounting, and failed primary gate visible. All 22 citation records passed DOI and required-field checks. The newly published confidence article has no publisher-assigned volume or page range yet, so the bibliography records its advance-online status and the audit permits only those two expected recommended-field warnings. Human authors must still confirm authorship, conflict, funding, ethics-applicability, AI-use, licensing, and public-release statements.
 
 ## Limitations of this review
 
-This internal review assessed the current manuscript, generated tables and figures, frozen result artifacts, bibliography metadata, and local audit outputs. It did not independently reproduce the original model calls, adjudicate the chemistry of all 34 source papers, test laboratory execution, or verify author declarations. Independent chemistry or EHS review is needed if the authors want to make a stronger expert-validation claim than the current source-bound diagnostic framing.
+This internal review assessed the current manuscript, generated tables and figures, frozen result artifacts, bibliography metadata, and local audit outputs. It did not independently reproduce the original model calls, repeat the completed human data sign-off, test laboratory execution, or verify author declarations.
 
 ## Overall assessment
 
-The manuscript is coherent and ready for advisor-level scientific editing. Its defensible contribution is a three-state, source-content-held-out evaluation plus a bounded result for the complete H3 system and a reusable test interface. The current evidence does not support a universal multi-agent conclusion, a safer-than-Sol claim, or autonomous laboratory authorization. Public release details and human-author declarations still block submission, while independent chemistry review remains an author-level choice about the desired strength of the dataset claim.
+The manuscript is coherent and ready for advisor-level scientific editing. Its defensible contribution is a three-state, source-content-held-out evaluation plus a bounded result for the complete H3 system and a reusable test interface. The current evidence does not support a universal multi-agent conclusion, a safer-than-Sol claim, or autonomous laboratory authorization. Public release details and human-author declarations still block submission.
 
 # Confidential comments to editor
 
 ## Reviewer disclosures
 
 - Conflicts and editor clearance: This is an author-requested internal review; no journal editor assigned or cleared the reviewer.
-- Competence limits or specialist review needed: Independent chemistry and EHS adjudication were outside this review and would require qualified human specialists if a stronger validation claim is pursued.
+- Competence limits or specialist review needed: This manuscript review did not repeat the completed human data sign-off or adjudicate laboratory EHS execution.
 - Assistance or tools used and required disclosure: Codex assisted with deterministic structure, citation, numeric-consistency, compilation, and language checks. Any journal-required AI-assistance disclosure remains the authors' responsibility.
 - Confidentiality or retention issue: The review used the local authorized repository and attachments. No manuscript or raw experimental output was sent to an external review service during this review.
 
 ## Editorial-process or integrity concerns
 
-No separate editor-only scientific criticism or substantiated integrity concern was identified. The unresolved items are ordinary author-facing revisions: public release details, accountable declarations, and the optional choice of independent chemistry review if the dataset claim is strengthened.
+No separate editor-only scientific criticism or substantiated integrity concern was identified. The unresolved items are ordinary author-facing revisions: public release details and accountable declarations.

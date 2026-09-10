@@ -209,8 +209,7 @@
       "path": "ideas/meor_h3_publication_source_bound_postbuild_review_20260830.csv",
       "supports": [
         "pre-output source-bound family audit",
-        "pivot-only family construction review",
-        "explicit absence of an independent human-validation claim"
+        "pivot-only family construction review"
       ],
       "verification": "repository review record inspected"
     },

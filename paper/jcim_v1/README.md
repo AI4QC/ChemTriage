@@ -75,8 +75,10 @@ only those two expected recommended-field warnings.
 - The prompt release is a static source inventory from files matching the
   recorded execution commit. It is not a complete per-call transcript because
   dynamic committee prompts were not retained.
-- The held-out set received source-bound author-plus-Codex audit, not
-  independent human-chemist validation.
+- The final held-out records and reference labels received human review and
+  sign-off. The older postbuild audit file records an earlier review stage and
+  does not describe the final status. Human sign-off does not imply laboratory
+  authorization or make 102 matched variants independent chemical sources.
 - The Streamlit artifact is an implemented local test interface. It is not a
   shared community service, a live-model usability study, or laboratory
   authorization software.
