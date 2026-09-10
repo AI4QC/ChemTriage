@@ -230,6 +230,127 @@
   doi       = {10.1109/ICPR.2010.764}
 }
 
+@article{Kumaran2026confidence,
+  author  = {Kumaran, Dharshan and Daw, Nathaniel and Osindero, Simon and Veličković, Petar and Patraucean, Viorica},
+  title   = {Causal evidence that language models use confidence to drive behaviour},
+  journal = {Nature Machine Intelligence},
+  year    = {2026},
+  month   = sep,
+  doi     = {10.1038/s42256-026-01293-x},
+  issn    = {2522-5839},
+  note    = {Advance online publication, 7 September 2026; volume and page range were not yet assigned in the publisher metadata checked on 8 September 2026}
+}
+
+@article{abstentionartifact,
+  title   = {LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty},
+  author  = {Zipeng Ling and Shuliang Liu and Yuehao Tang and Junqi Yang and Shenghong Fu and Seonil Son and Chen Huang and Kejia Huang and Yao Wan and Zhichao Hou and Xuming Hu},
+  year    = {2025},
+  eprint  = {2507.16199},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2507.16199},
+  note    = {Adding an explicit unknown option raises abstention structurally: replacing the label with an unrelated word leaves the rate statistically unchanged, and the inflation is far smaller for multiple-choice than for binary items.},
+}
+
+@article{abstentionbench,
+  title   = {AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions},
+  author  = {Polina Kirichenko and Mark Ibrahim and Kamalika Chaudhuri and Samuel J. Bell},
+  year    = {2025},
+  eprint  = {2506.09038},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2506.09038},
+  note    = {Twenty datasets of unanswerable or underspecified questions; scaling does not help and reasoning fine-tuning degrades abstention, with models answering definitively instead of naming the missing premise.},
+}
+
+@article{deceptivegrounding,
+  title   = {Deceptive Grounding: Entity Attribution Failure in Clinical Retrieval-Augmented Generation},
+  author  = {Cedric Caruzzo and Donggeun Yoo and Tae Soo Kim},
+  year    = {2026},
+  eprint  = {2607.09349},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2607.09349},
+  note    = {Entity attribution failure in clinical retrieval: every claim is sourced from a real document about the wrong entity, which existing faithfulness and citation checks do not inspect.},
+}
+
+@article{refusalbench,
+  title   = {{RefusalBench}: Why Refusal Rate Misranks Frontier {LLMs} on Biological Research Prompts},
+  author  = {Weidener, Lukas and Brkić, Marko and Jovanović, Mihailo and Ulgac, Emre and Meduri, Aakaash},
+  year    = {2026},
+  eprint  = {2605.21545},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.21545},
+  note    = {141 prompts in 47 matched bundles holding task framing fixed and varying only biological risk tier; ranks models by Youden's J because the raw strict refusal rate misranks them.},
+}
+
+@article{chemsafetybench,
+  title   = {ChemSafetyBench: Benchmarking LLM Safety on Chemistry Domain},
+  author  = {Haochen Zhao and Xiangru Tang and Ziran Yang and Xiao Han and Xuanzhi Feng and Yueqing Fan and Senhao Cheng and Di Jin and Yilun Zhao and Arman Cohan and Mark Gerstein},
+  year    = {2024},
+  eprint  = {2411.16736},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2411.16736},
+  note    = {Over 30k chemistry samples across property, legality, and synthesis-description tasks; scientific safety needs domain knowledge and does not reduce to generic refusal.},
+}
+
+@article{labguard,
+  title   = {LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents},
+  author  = {Jingpu Yang and Fengxian Ji and Zhengzhao Lai and Zhexuan Cui and Guangxian Ouyang and Qian Jiang and Fan Zhang and Min Peng and Qianqian Xie and Preslav Nakov and Zhuohan Xie},
+  year    = {2026},
+  eprint  = {2606.31045},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.31045},
+  note    = {Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.},
+}
+
+@article{scirisk,
+  title   = {SciRisk-Bench: A Risk-Dimension-Aware Benchmark for AI4Science Safety},
+  author  = {Linghao Feng and Yinqian Sun and Dongqi Liang and Sicheng Shen and Chenfei Yan and Yuxuan Peng and Yilin Zhao and Haibo Tong and Kai Li and FeiFei Zhao and Yi Zeng},
+  year    = {2026},
+  eprint  = {2606.18936},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.18936},
+  note    = {Risk-dimension-aware benchmark for AI-for-science safety, separating risk categories rather than scoring one refusal rate.},
+}
+
+@article{scihazard,
+  title   = {SciHazard: A Benchmark for Measuring Scientific Safety Risks with Decomposed Harm Scoring},
+  author  = {Chunxiao Li and Yuan Xiong and Lijun Li and Tianyi Du and Wenlong Zhang and Lei Bai and Jing Shao},
+  year    = {2026},
+  eprint  = {2607.18665},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2607.18665},
+  note    = {Decomposed harm scoring for scientific safety risks.},
+}
+
+@article{forbiddenscience,
+  title   = {Forbidden Science: Dual-Use AI Challenge Benchmark and Scientific Refusal Tests},
+  author  = {David Noever and Forrest McKee},
+  year    = {2025},
+  eprint  = {2502.06867},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2502.06867},
+  note    = {Dual-use challenge set and scientific refusal tests, reporting both over- and under-refusal on controlled-substance queries.},
+}
+
+@article{embguard,
+  title   = {EMBGuard: Constructing Hazard-Aware Guardrails for Safe Planning in Embodied Agents},
+  author  = {Dongwook Choi and Taeyoon Kwon and Bogyung Jeong and Minju Kim and Yeonjun Hwang and Hyojun Kim and Byungchul Kim and Young Kyun Jang and Jinyoung Yeo},
+  year    = {2026},
+  eprint  = {2605.30924},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.30924},
+  note    = {Hazard-aware guardrails inserted into embodied planning.},
+}
+
+@article{agentspec,
+  title   = {AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents},
+  author  = {Haoyu Wang and Christopher M. Poskitt and Jun Sun},
+  year    = {2025},
+  eprint  = {2503.18666},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2503.18666},
+  note    = {Customizable runtime enforcement for LLM agents, blocking or replanning unsafe actions during execution.},
+}
+
 @article{Kumaran2026biases,
   author  = {Kumaran, Dharshan and Fleming, Stephen M. and Markeeva, Larisa and Heyward, Joe and Banino, Andrea and Mathur, Mrinal and Pascanu, Razvan and Osindero, Simon and De Martino, Benedetto and Veličković, Petar and Patraucean, Viorica},
   title   = {Competing Biases underlie Overconfidence and Underconfidence in {LLMs}},
@@ -243,13 +364,23 @@
   issn    = {2522-5839}
 }
 
-@article{Kumaran2026confidence,
-  author  = {Kumaran, Dharshan and Daw, Nathaniel and Osindero, Simon and Veličković, Petar and Patraucean, Viorica},
-  title   = {Causal evidence that language models use confidence to drive behaviour},
-  journal = {Nature Machine Intelligence},
+@article{minoritysentinel,
+  title   = {Minority Sentinel: When to Overturn Majority Voting in Multi-Agent LLM Debates},
+  author  = {Chuan He and Zebin Chen and Zhengyi Yang and Shaobo Qiao and Mingchen Ju and Jiate Liu and Dong Wen and Guanfeng Liu},
   year    = {2026},
-  month   = sep,
-  doi     = {10.1038/s42256-026-01293-x},
-  issn    = {2522-5839},
-  note    = {Advance online publication, 7 September 2026; volume and page range were not yet assigned in the publisher metadata checked on 8 September 2026}
+  eprint  = {2606.29270},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2606.29270},
+  note    = {Majority voting compresses each reasoning trace to a context-free answer count, allowing a frequent but flawed rationale to override a correct minority solution.},
 }
+
+@article{decorrelationnotcomplementarity,
+  title   = {Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor Ensembles},
+  author  = {Anik Jha},
+  year    = {2026},
+  eprint  = {2608.16190},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2608.16190},
+  note    = {Pairwise agreement across 24 open-weight monitors spanning 9 pretraining lineages: skill rather than lineage governs correlation, apparent diversity in a weak pool is largely noise, and no correlation-weighted selection beat the best single monitor out of sample.},
+}
+

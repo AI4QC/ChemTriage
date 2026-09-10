@@ -73,9 +73,14 @@ def build_report() -> dict[str, Any]:
     contract_path = ROOT / "manuscript_contract.json"
     ledger_path = ROOT / "literature" / "source_ledger.json"
     bib_path = ROOT / "references.bib"
+    # The source list is generated from the released packets, one entry per
+    # held-out mother, so it is verified by regenerating it rather than by the
+    # literature ledger that covers the hand-curated bibliography.
+    sources_bib_path = ROOT / "references_sources.bib"
     figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
 
-    required_paths = [main_path, contract_path, ledger_path, bib_path, figure_record_path]
+    required_paths = [main_path, contract_path, ledger_path, bib_path, sources_bib_path,
+                      figure_record_path]
     required_paths.extend(SECTIONS / name for name in REQUIRED_SECTIONS)
     required_paths.extend(GENERATED / name for name in REQUIRED_GENERATED)
     required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
@@ -89,6 +94,7 @@ def build_report() -> dict[str, Any]:
     figure_record = load_json(figure_record_path)
     validation = load_json(ROOT / "literature" / "citation_validation.json")
     numbers = load_json(GENERATED / "manuscript_numbers.json")
+    numbers_text = (GENERATED / "numbers.tex").read_text(encoding="utf-8")
 
     for source in contract["evidence_sources"]:
         if not (PROJECT / source["path"]).is_file():
@@ -109,8 +115,44 @@ def build_report() -> dict[str, Any]:
             problems.append(f"main.tex does not include {name}")
     if "\\input{generated/numbers.tex}" not in main:
         problems.append("main.tex does not load generated numeric macros")
-    if "\\bibliography{references}" not in main:
-        problems.append("main.tex does not load the verified bibliography")
+    if "\\bibliography{references,references_sources}" not in main:
+        problems.append("main.tex does not load both the verified and the generated bibliography")
+
+    # The JCIM author guide asks for a 3-4 sentence abstract. A rewrite that adds
+    # material tends to add sentences without anyone counting them, and the
+    # count is a submission requirement rather than a matter of taste.
+    abstract = strip_comments(section_text["abstract.tex"])
+    body = abstract.split("\\begin{abstract}")[-1].split("\\end{abstract}")[0]
+    sentences = [s for s in re.split(r"(?<=[.])\s+", body.strip()) if len(s) > 25]
+    if len(sentences) > 4:
+        problems.append(
+            f"abstract has {len(sentences)} sentences; the JCIM author guide asks for 3-4"
+        )
+
+    # One metric must not appear at two precisions. Held-out macros were emitted
+    # at two decimals and development-cohort macros at one, which put 2.9% and
+    # 14.29% in the same sentence.
+    # Only rates and differences in points. Costs and the preregistered cost
+    # ratio carry their own precision and are not comparable to a percentage.
+    rate_values = re.findall(r"\{([-+]?\d+\.\d+)\\?%\}", numbers_text)
+    rate_values += re.findall(r"([-+]\d+\.\d+) percentage points", numbers_text)
+    # Ratios are dimensionless and carry three decimals by design, so an
+    # interval is only comparable to a percentage when its macro is not a ratio.
+    rate_values += [
+        v
+        for m in re.finditer(
+            r"\\providecommand\{\\(\w+)\}\{([-+]?\d+\.\d+) to ([-+]?\d+\.\d+)\}",
+            numbers_text,
+        )
+        if "Ratio" not in m.group(1)
+        for v in m.groups()[1:]
+    ]
+    percent_decimals = {len(v.split(".")[1]) for v in rate_values}
+    if len(percent_decimals - {0}) > 1:
+        problems.append(
+            "generated percentages use more than one decimal precision: "
+            + ", ".join(f"{d} dp" for d in sorted(percent_decimals - {0}))
+        )
 
     placeholder_patterns = (
         r"will be drafted",
@@ -122,13 +164,26 @@ def build_report() -> dict[str, Any]:
         if re.search(pattern, visible_sections, flags=re.IGNORECASE):
             problems.append(f"unresolved prose placeholder: {pattern}")
 
+    # The manuscript now reports three cohorts, so naming an earlier condition is
+    # legitimate. What must not happen is a bare mention that reads as if it
+    # belonged to the held-out comparison, so these names are allowed only in a
+    # section that has already named the cohort they came from.
+    scoped_patterns = (
+        r"\bR-Approve\b",
+        r"\bR-Disagree\b",
+        r"\bM-Homo-Sol\b",
+    )
+    cohort_named = re.search(r"code-frozen|chemist-authored", visible_sections,
+                             flags=re.IGNORECASE)
+    for pattern in scoped_patterns:
+        if re.search(pattern, visible_sections, flags=re.IGNORECASE) and not cohort_named:
+            problems.append(
+                f"earlier-cohort condition named without naming its cohort: {pattern}")
+
     stale_patterns = (
         r"\bHard30\b",
         r"\bhard100\b",
         r"\bhuman_v1\b",
-        r"\bR-Approve\b",
-        r"\bR-Disagree\b",
-        r"\bM-Homo-Sol\b",
         r"\b26\.5\\?%",
         r"\b38\.6\\?%",
         r"\b10\.68\b",
@@ -189,9 +244,13 @@ def build_report() -> dict[str, Any]:
 
     bibliography = bib_path.read_text(encoding="utf-8")
     bibliography_keys = bib_keys(bibliography)
+    source_keys = bib_keys(sources_bib_path.read_text(encoding="utf-8"))
+    overlap = bibliography_keys & source_keys
+    if overlap:
+        problems.append("a key appears in both bibliographies: " + ", ".join(sorted(overlap)))
     cited = citation_keys(all_sections)
-    unknown_citations = sorted(cited - bibliography_keys)
-    unused_citations = sorted(bibliography_keys - cited)
+    unknown_citations = sorted(cited - (bibliography_keys | source_keys))
+    unused_citations = sorted((bibliography_keys | source_keys) - cited)
     if unknown_citations:
         problems.append("citation keys missing from bibliography: " + ", ".join(unknown_citations))
     if unused_citations:

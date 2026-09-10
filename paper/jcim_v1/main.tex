@@ -1,30 +1,30 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 
 \usepackage[margin=0.78in]{geometry}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{graphicx}
-\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage[super,sort&compress]{natbib}
 \usepackage{placeins}
 \usepackage{threeparttable}
-\usepackage{xcolor}
 
 \graphicspath{{figures/}}
 \captionsetup{font=small,labelfont=bf}
 \hypersetup{
-  pdftitle={Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage},
-  pdfauthor={Author list to be confirmed},
-  pdfkeywords={laboratory-plan review, large language models, agentic AI, selective prediction, human escalation, multi-agent debate, chemical safety, content-held-out evaluation, evidence-preserving routing}
+  pdftitle={ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models},
+  pdfauthor={Zongmin Zhang, Kexiang Li, Xinyi Liu, Lixue Cheng},
+  pdfkeywords={laboratory-plan review, large language models, chemical evidence, selective prediction, human escalation, multi-agent review, chemical safety, content-held-out evaluation, evidence-preserving routing}
 }
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{0pt}
 \input{generated/numbers.tex}
 
-\title{Evidence-Preserving Routing for Content-Held-Out Chemical Plan Triage}
-\author{Author list to be confirmed}
+\title{ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models}
+\author{Zongmin Zhang \and Kexiang Li \and Xinyi Liu \and Lixue Cheng}
 \date{}
 
 \begin{document}
@@ -38,9 +38,9 @@
 \input{sections/discussion}
 \input{sections/conclusion}
 \input{sections/availability}
-\input{sections/toc_graphic}
-
 \bibliographystyle{achemso}
-\bibliography{references}
+\bibliography{references,references_sources}
+\clearpage
+\input{sections/toc_graphic}
 
 \end{document}

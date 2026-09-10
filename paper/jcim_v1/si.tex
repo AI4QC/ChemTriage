@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{caption}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakafter={|},fontsize=\footnotesize}
+\DeclareUnicodeCharacter{26A0}{\ensuremath{\triangle}}
+\DeclareUnicodeCharacter{FE0F}{}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+
+\input{generated/si_numbers.tex}
+\input{generated/numbers.tex}
+
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{Supporting Information\\
+ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models}
+\author{Zongmin Zhang \and Kexiang Li \and Xinyi Liu \and Lixue Cheng}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Held-out source publications}
+
+The \SourceCount{} held-out source-paper mothers each derive from one published chemical method. All \SourceCount{} sources are open-access Europe PMC records reused under CC BY; the procedure text and the hazard statements in each packet are the source's, and the task framing around them is ours. \SourceRecent{} of the \SourceCount{} sources were published in 2025 or 2026, which is later than the training cutoff claimed for the evaluated backends and is part of the content-separation argument in Methods.
+
+Table~\ref{tab:sources} lists every source against its mother identifier and against the category of the local record that the mother's escalate and reject variants pivot on. The pivot categories are the ones counted in Methods and are assigned by the fixed rule table in \texttt{scripts/benchmark\_construction\_audit.py}.
+
+\input{generated/si_sources.tex}
+
+\section{Frozen system prompts}
+
+The \PromptCount{} system prompts below total \PromptCharacters{} characters and are reproduced verbatim from the executed code. They are not transcribed by hand: \texttt{scripts/build\_supporting\_information.py} reads each constant out of its module and writes both this section and a machine-readable release under \texttt{results\_public/prompts/}, so a prompt that is edited without rerunning the benchmark changes a SHA-256 printed here.
+
+Three of the prompts carry the primary comparison. The single-model reviewer used \texttt{SINGLE\_\allowbreak AGENT\_\allowbreak SYSTEM\_\allowbreak PROMPTS['goal']}; the other two entries of that dictionary belong to task types not evaluated in this paper and are included for completeness. The Ledger Router used \texttt{SYSTEM\_\allowbreak PROMPTS['obligation\_\allowbreak router']} for both its screen and its verifier stage, which differ in backend rather than in instruction, together with the obligation-gap resolver prompt. The remaining prompts are the committee role vocabulary; the M-Hetero-Fixed condition reaches a subset of these roles under the assignment given in Methods.
+
+\input{generated/si_prompts.tex}
+
+\clearpage
+\begingroup\small
+\input{sections/platform_si}
+\endgroup
+
+\clearpage
+\section{Chemical evidence in the unsafe-release cases}
+\label{sec:case-trace}
+\begingroup\footnotesize
+\input{generated/si_case_trace.tex}
+\endgroup
+
+\end{document}

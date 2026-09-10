@@ -32,7 +32,9 @@
       "verification": "publisher metadata and abstract verified",
       "locator": "Abstract and article summary",
       "supports": "LLM agents have been connected to literature search, code, hardware documentation, and automated chemical experiments.",
-      "use_in": ["Introduction"]
+      "use_in": [
+        "Introduction"
+      ]
     },
     {
       "citation_key": "MBran2024augmenting",
@@ -41,7 +43,9 @@
       "verification": "publisher metadata, author list, and abstract verified",
       "locator": "Abstract and article metadata",
       "supports": "ChemCrow combines an LLM with expert-designed chemistry tools and evaluates chemistry planning and execution tasks.",
-      "use_in": ["Introduction"]
+      "use_in": [
+        "Introduction"
+      ]
     },
     {
       "citation_key": "Leong2025steering",
@@ -50,7 +54,10 @@
       "verification": "publisher metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Safety must be treated as a first-class concern as self-driving laboratories expand their chemical scope.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Zhou2026benchmarking",
@@ -59,7 +66,10 @@
       "verification": "publisher metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Current language and vision-language models show substantial limitations on laboratory hazard identification and open-ended safety reasoning.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Wang2024answer",
@@ -68,7 +78,9 @@
       "verification": "ACL metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Do-Not-Answer evaluates safeguards on a dataset consisting of instructions that should not be followed.",
-      "use_in": ["Introduction"]
+      "use_in": [
+        "Introduction"
+      ]
     },
     {
       "citation_key": "Rottger2024xstest",
@@ -77,7 +89,10 @@
       "verification": "ACL metadata, abstract, and accessible PDF introduction verified",
       "locator": "Abstract and Introduction",
       "supports": "Safety evaluation also needs safe contrast prompts because refusal of benign requests is a distinct exaggerated-safety failure.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "pmlr-v267-cui25a",
@@ -86,7 +101,10 @@
       "verification": "PMLR metadata, official BibTeX, and abstract verified",
       "locator": "Abstract",
       "supports": "OR-Bench measures over-refusal on benign prompts while retaining toxic contrast prompts.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "pmlr-v97-geifman19a",
@@ -95,7 +113,10 @@
       "verification": "PMLR metadata, official BibTeX, and abstract verified",
       "locator": "Abstract",
       "supports": "Selective prediction treats rejection or abstention and risk coverage as coupled evaluation targets.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "pmlr-v119-mozannar20b",
@@ -104,7 +125,10 @@
       "verification": "PMLR metadata, official BibTeX, and abstract verified",
       "locator": "Abstract",
       "supports": "Learning to defer explicitly models a choice between making a prediction and handing a decision to a downstream expert.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "pmlr-v235-du24e",
@@ -113,7 +137,10 @@
       "verification": "PMLR metadata, official BibTeX, and abstract verified",
       "locator": "Abstract",
       "supports": "Multi-agent debate can improve reasoning and factuality on some benchmark tasks.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Chen2024reconcile",
@@ -122,7 +149,10 @@
       "verification": "ACL metadata and abstract verified",
       "locator": "Abstract",
       "supports": "A diverse multi-model conference with confidence-weighted consensus improved several reasoning benchmarks, and its analysis identified model diversity as important.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Zhu2026demystifying",
@@ -131,7 +161,10 @@
       "verification": "ACL metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Vanilla debate may underperform majority vote at higher cost; diversity and calibrated confidence are identified as missing mechanisms.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Cui2026free",
@@ -140,7 +173,10 @@
       "verification": "ACL metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Consensus rounds can add token overhead and permit conformity-driven error propagation.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Yang2024agent",
@@ -149,7 +185,10 @@
       "verification": "NeurIPS metadata and abstract verified",
       "locator": "Abstract",
       "supports": "Agent performance can depend materially on the structured interface and feedback supplied around the language model.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "ICLR2025_1b126cc3",
@@ -158,7 +197,10 @@
       "verification": "ICLR metadata, official BibTeX, and abstract verified",
       "locator": "Abstract",
       "supports": "Agent evaluation can require policy following, terminal-state comparison, and reliability across repeated interactions rather than a single free-form answer.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "Wu2018moleculenet",
@@ -167,7 +209,10 @@
       "verification": "publisher metadata and dataset-splitting section verified",
       "locator": "Section 3.2",
       "supports": "Chemistry benchmarks use content-aware splits such as scaffold splitting because random splits can overstate transfer to structurally different molecules.",
-      "use_in": ["Introduction", "Discussion"]
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
     },
     {
       "citation_key": "White2024livebench",
@@ -176,7 +221,9 @@
       "verification": "current arXiv metadata and abstract verified; preprint status retained",
       "locator": "Abstract",
       "supports": "LLM benchmark contamination motivates evaluation on questions drawn from sources unavailable during benchmark development.",
-      "use_in": ["Introduction"]
+      "use_in": [
+        "Introduction"
+      ]
     },
     {
       "citation_key": "Brodersen2010balanced",
@@ -185,7 +232,9 @@
       "verification": "DOI metadata and accessible author PDF title and method summary verified",
       "locator": "Paper summary and balanced-accuracy definition",
       "supports": "Balanced accuracy averages class-specific performance and avoids dominance by class prevalence.",
-      "use_in": ["Methods"]
+      "use_in": [
+        "Methods"
+      ]
     },
     {
       "citation_key": "OpenAI2026launch",
@@ -194,7 +243,9 @@
       "verification": "official OpenAI product page and pricing section verified",
       "locator": "Availability and pricing",
       "supports": "The launch price for GPT-5.6 Sol was USD 5 per million input tokens and USD 30 per million output tokens.",
-      "use_in": ["Methods"]
+      "use_in": [
+        "Methods"
+      ]
     },
     {
       "citation_key": "OpenAI2026pricing",
@@ -203,16 +254,9 @@
       "verification": "official OpenAI product page and pricing section verified",
       "locator": "Availability and pricing",
       "supports": "The July 30 rates were USD 2/12 for Terra and USD 0.20/1.20 for Luna per million input/output tokens, while Sol was unchanged at that time.",
-      "use_in": ["Methods"]
-    },
-    {
-      "citation_key": "Kumaran2026biases",
-      "identifier": "10.1038/s42256-026-01217-9",
-      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
-      "verification": "publisher metadata, full article text, and Crossref metadata verified",
-      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
-      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
-      "use_in": ["Discussion"]
+      "use_in": [
+        "Methods"
+      ]
     },
     {
       "citation_key": "Kumaran2026confidence",
@@ -221,7 +265,171 @@
       "verification": "publisher metadata, full article text, and Crossref metadata verified",
       "locator": "Abstract; Results Phase 3; Methods; Data and Code availability",
       "supports": "Pre-decision confidence predicted abstention, and activation steering of an internal confidence representation in Gemma 3 27B causally shifted abstention behavior.",
-      "use_in": ["Discussion"]
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "refusalbench",
+      "identifier": "arXiv:2605.21545",
+      "official_url": "https://arxiv.org/abs/2605.21545",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Youden's J separates discrimination from a uniform refusal rate; precedent for the approve-versus-escalate boundary statistic.",
+      "use_in": [
+        "Results"
+      ]
+    },
+    {
+      "citation_key": "abstentionartifact",
+      "identifier": "arXiv:2507.16199",
+      "official_url": "https://arxiv.org/abs/2507.16199",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 4.1.3-4.1.4; Appendix F (version 7, 7 September 2026)",
+      "supports": "Extra-option abstention inflation was strongest in true/false questions. This motivates a prompt-format control, not exclusion of artifacts from a positive J.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2507.16199v7",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "abstentionbench",
+      "identifier": "arXiv:2506.09038",
+      "official_url": "https://arxiv.org/abs/2506.09038",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 3.3 and 4.3, Figure 6",
+      "supports": "Reasoning-tuned DeepSeek R1 Distill and s1.1 versus their corresponding instruction-tuned baselines; does not establish the effect of training on hosted Sol/Terra/Luna.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2506.09038v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "deceptivegrounding",
+      "identifier": "arXiv:2607.09349",
+      "official_url": "https://arxiv.org/abs/2607.09349",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 3 and 5.4",
+      "supports": "Evidence-to-entity attribution in clinical RAG; a conceptual analogy to evidence applicability, not an explanation of every chemical pivot.",
+      "use_in": [
+        "Results"
+      ],
+      "version_checked": "arXiv:2607.09349v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "chemsafetybench",
+      "identifier": "arXiv:2411.16736",
+      "official_url": "https://arxiv.org/abs/2411.16736",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Over 30k chemistry samples across property, legality, and synthesis-description tasks; scientific safety needs domain knowledge and does not reduce to generic refusal.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "labguard",
+      "identifier": "arXiv:2606.31045",
+      "official_url": "https://arxiv.org/abs/2606.31045",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "scirisk",
+      "identifier": "arXiv:2606.18936",
+      "official_url": "https://arxiv.org/abs/2606.18936",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Risk-dimension-aware benchmark for AI-for-science safety, separating risk categories rather than scoring one refusal rate.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "scihazard",
+      "identifier": "arXiv:2607.18665",
+      "official_url": "https://arxiv.org/abs/2607.18665",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Decomposed harm scoring for scientific safety risks.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "forbiddenscience",
+      "identifier": "arXiv:2502.06867",
+      "official_url": "https://arxiv.org/abs/2502.06867",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Dual-use challenge set and scientific refusal tests, reporting both over- and under-refusal on controlled-substance queries.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "embguard",
+      "identifier": "arXiv:2605.30924",
+      "official_url": "https://arxiv.org/abs/2605.30924",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Hazard-aware guardrails inserted into embodied planning.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "agentspec",
+      "identifier": "arXiv:2503.18666",
+      "official_url": "https://arxiv.org/abs/2503.18666",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Customizable runtime enforcement for LLM agents, blocking or replanning unsafe actions during execution.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Kumaran2026biases",
+      "identifier": "10.1038/s42256-026-01217-9",
+      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
+      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "minoritysentinel",
+      "identifier": "arXiv:2606.29270",
+      "official_url": "https://arxiv.org/abs/2606.29270",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Majority-style aggregation compresses each reasoning trace to a single answer, letting a flawed majority rationale override a correct minority one.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "decorrelationnotcomplementarity",
+      "identifier": "arXiv:2608.16190",
+      "official_url": "https://arxiv.org/abs/2608.16190",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Section 3.7",
+      "supports": "Selected monitor panels failed to beat the validation-selected best single monitor out of sample in a code-monitoring task.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2608.16190v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
     }
   ],
   "metadata_corrections": [

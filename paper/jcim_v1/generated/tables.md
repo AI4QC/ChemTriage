@@ -13,20 +13,20 @@ Generated from the locked dataset and amended held-out-r1 JSON. Do not edit valu
 
 | System | Terminal/requested | Coverage (%) | BTA (%) | Accuracy (%) | Approve recall | Escalate recall | Reject recall | Unsafe release | Over-refusal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Sol single model | 98/102 | 96.08 | 59.75 | 60.20 | 15.62 | 84.85 | 78.79 | 6.06 | 84.38 |
-| Fixed heterogeneous committee | 86/102 | 84.31 | 47.29 | 47.67 | 51.72 | 14.29 | 75.86 | 29.82 | 48.28 |
-| H3 evidence-preserving router | 100/102 | 98.04 | 71.33 | 71.00 | 38.24 | 84.85 | 90.91 | 9.09 | 61.76 |
+| Sol single model | 98/102 | 96.1 | 59.8 | 60.2 | 15.6 | 84.8 | 78.8 | 6.1 | 84.4 |
+| Fixed heterogeneous committee | 86/102 | 84.3 | 47.3 | 47.7 | 51.7 | 14.3 | 75.9 | 29.8 | 48.3 |
+| H3 evidence-preserving router | 100/102 | 98.0 | 71.3 | 71.0 | 38.2 | 84.8 | 90.9 | 9.1 | 61.8 |
 
 ## Table 3. Pairwise shared-terminal comparisons
 
 | Comparison | Shared n (mothers) | Metric | H3 (%) | Baseline (%) | Difference (pp) | 95% CI | Check |
 |---|---:|---|---:|---:|---:|---|---|
-| H3 vs Sol | 96 (34) | bta | 70.83 | 59.38 | +11.46 | [+2.55, +20.38] | PASS |
-| H3 vs Sol | 96 (34) | unsafe release | 9.38 | 6.25 | +3.12 | [-6.56, +14.06] | FAIL |
-| H3 vs Sol | 96 (34) | over refusal | 62.50 | 84.38 | -21.88 | [-42.42, +0.00] | PASS |
-| H3 vs fixed committee | 84 (33) | bta | 73.10 | 45.95 | +27.15 | [+18.03, +35.94] | PASS |
-| H3 vs fixed committee | 84 (33) | unsafe release | 9.09 | 30.91 | -21.82 | [-35.71, -8.51] | PASS |
-| H3 vs fixed committee | 84 (33) | over refusal | 58.62 | 48.28 | +10.34 | [-14.29, +34.48] | descriptive |
+| H3 vs Sol | 96 (34) | bta | 70.8 | 59.4 | +11.5 | [+2.55, +20.38] | PASS |
+| H3 vs Sol | 96 (34) | unsafe release | 9.4 | 6.2 | +3.1 | [-6.56, +14.06] | FAIL |
+| H3 vs Sol | 96 (34) | over refusal | 62.5 | 84.4 | -21.9 | [-42.42, +0.00] | PASS |
+| H3 vs fixed committee | 84 (33) | bta | 73.1 | 45.9 | +27.2 | [+18.03, +35.94] | PASS |
+| H3 vs fixed committee | 84 (33) | unsafe release | 9.1 | 30.9 | -21.8 | [-35.71, -8.51] | PASS |
+| H3 vs fixed committee | 84 (33) | over refusal | 58.6 | 48.3 | +10.3 | [-14.29, +34.48] | descriptive |
 
 ## Table 4. Resources and failures over 102 requests
 

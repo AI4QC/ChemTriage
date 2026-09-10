@@ -1,8 +1,12 @@
+# 当前正稿入口
+
+当前稿件源文件为 [jcim_v1/main.tex](jcim_v1/main.tex)，主文 PDF 为 [jcim_v1/build/main.pdf](jcim_v1/build/main.pdf)，独立 SI 为 [jcim_v1/build_si/si.pdf](jcim_v1/build_si/si.pdf)。2026-09-10 已按 JCIM 的 ACS Fast Format 整理。以下为旧稿边界记录。
+
 # 这里不是正稿
 
 ## 当前写作入口（2026-09-07）
 
-当前论文结构以 [MEOR_JCIM_OUTLINE_20260907.md](MEOR_JCIM_OUTLINE_20260907.md) 为准。正式结果来自协议修订后的 held-out r1 分析：
+9 月 7 日的结构计划见 [MEOR_JCIM_OUTLINE_20260907.md](MEOR_JCIM_OUTLINE_20260907.md)，已由 `jcim_v1/` 正稿承接。正式结果来自协议修订后的 held-out r1 分析：
 
 - 方案修订：`../ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json`
 - 正式结果：`../results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json`
