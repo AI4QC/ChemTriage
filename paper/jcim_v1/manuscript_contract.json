@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "ChemTriage: Three-State Review of Chemical Laboratory Plans with Large Language Models",
+    "working_title": "ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",

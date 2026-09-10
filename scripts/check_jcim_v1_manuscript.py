@@ -84,12 +84,29 @@ def build_report() -> dict[str, Any]:
     # held-out mother, so it is verified by regenerating it rather than by the
     # literature ledger that covers the hand-curated bibliography.
     sources_bib_path = ROOT / "references_sources.bib"
+    source_metadata_path = ROOT / "literature" / "heldout_source_metadata.json"
+    prompt_manifest_path = PROJECT / "results_public" / "prompts" / "manifest.json"
+    si_path = ROOT / "si.tex"
+    si_pdf_path = ROOT / "build_si" / "si.pdf"
     figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
 
-    required_paths = [main_path, contract_path, ledger_path, bib_path, sources_bib_path,
-                      figure_record_path]
+    required_paths = [
+        main_path,
+        si_path,
+        contract_path,
+        ledger_path,
+        bib_path,
+        sources_bib_path,
+        source_metadata_path,
+        prompt_manifest_path,
+        figure_record_path,
+        si_pdf_path,
+    ]
     required_paths.extend(SECTIONS / name for name in REQUIRED_SECTIONS)
     required_paths.extend(GENERATED / name for name in REQUIRED_GENERATED)
+    required_paths.extend(
+        GENERATED / name for name in ("si_numbers.tex", "si_sources.tex", "si_prompts.tex")
+    )
     required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
     missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
     if missing:
@@ -101,6 +118,8 @@ def build_report() -> dict[str, Any]:
     figure_record = load_json(figure_record_path)
     validation = load_json(ROOT / "literature" / "citation_validation.json")
     numbers = load_json(GENERATED / "manuscript_numbers.json")
+    source_metadata = load_json(source_metadata_path)
+    prompt_manifest = load_json(prompt_manifest_path)
     numbers_text = (GENERATED / "numbers.tex").read_text(encoding="utf-8")
 
     for source in contract["evidence_sources"]:
@@ -108,6 +127,7 @@ def build_report() -> dict[str, Any]:
             problems.append(f"contract evidence path is missing: {source['path']}")
 
     main = main_path.read_text(encoding="utf-8")
+    si = si_path.read_text(encoding="utf-8")
     section_text = {
         name: (SECTIONS / name).read_text(encoding="utf-8")
         for name in REQUIRED_SECTIONS
@@ -191,6 +211,35 @@ def build_report() -> dict[str, Any]:
         problems.append("main.tex does not load generated numeric macros")
     if "\\bibliography{references,references_sources}" not in main:
         problems.append("main.tex does not load both the verified and the generated bibliography")
+
+    title = contract["document"]["working_title"]
+    if f"\\title{{{title}}}" not in main:
+        problems.append("main.tex title differs from the manuscript contract")
+    if f"pdftitle={{{title}}}" not in main:
+        problems.append("main.tex PDF title differs from the manuscript contract")
+    if title not in si:
+        problems.append("Supporting Information title differs from the manuscript contract")
+
+    if source_metadata.get("schema_version") != "chemtriage_heldout_source_metadata_v1":
+        problems.append("held-out source metadata has an unexpected schema")
+    source_records = source_metadata.get("records") or {}
+    if len(source_records) != 34:
+        problems.append("held-out source metadata does not contain 34 records")
+    if any(not row.get("authors") or not row.get("doi") for row in source_records.values()):
+        problems.append("held-out source metadata contains a record without authors or DOI")
+
+    if prompt_manifest.get("schema_version") != "chemtriage_prompt_source_inventory_v2":
+        problems.append("prompt-source inventory has an unexpected schema")
+    prompt_rows = prompt_manifest.get("prompts") or []
+    if len(prompt_rows) != 15:
+        problems.append("prompt-source inventory does not contain 15 relevant static sources")
+    dynamic_prompt_rows = prompt_manifest.get("dynamic_prompt_modules_not_reconstructed") or []
+    if len(dynamic_prompt_rows) != 10:
+        problems.append("prompt-source inventory does not disclose 10 dynamic prompt modules")
+    if any("inventory_scope" not in row for row in prompt_rows):
+        problems.append("prompt-source inventory contains an entry without a scope label")
+    if any("sha256" in row for row in prompt_rows):
+        problems.append("prompt-source inventory still carries unused prompt hashes")
 
     # The JCIM author guide asks for a 3-4 sentence abstract. A rewrite that adds
     # material tends to add sentences without anyone counting them, and the
@@ -324,7 +373,14 @@ def build_report() -> dict[str, Any]:
 
     bibliography = bib_path.read_text(encoding="utf-8")
     bibliography_keys = bib_keys(bibliography)
-    source_keys = bib_keys(sources_bib_path.read_text(encoding="utf-8"))
+    source_bib_text = sources_bib_path.read_text(encoding="utf-8")
+    source_keys = bib_keys(source_bib_text)
+    if len(source_keys) != 34:
+        problems.append("generated source bibliography does not contain 34 entries")
+    if len(re.findall(r"^\s*author\s*=", source_bib_text, flags=re.MULTILINE)) != 34:
+        problems.append("generated source bibliography does not contain 34 author lists")
+    if len(re.findall(r"^\s*doi\s*=", source_bib_text, flags=re.MULTILINE)) != 34:
+        problems.append("generated source bibliography does not contain 34 DOIs")
     overlap = bibliography_keys & source_keys
     if overlap:
         problems.append("a key appears in both bibliographies: " + ", ".join(sorted(overlap)))
@@ -371,6 +427,15 @@ def build_report() -> dict[str, Any]:
         for marker in ("Overfull \\hbox", "LaTeX Warning: Citation", "undefined references"):
             if marker in log:
                 problems.append(f"LaTeX build log contains: {marker}")
+
+    si_log = ROOT / "build_si" / "si.log"
+    if not si_log.is_file():
+        problems.append("Supporting Information build log is missing")
+    else:
+        log = si_log.read_text(encoding="utf-8", errors="replace")
+        for marker in ("Overfull \\hbox", "LaTeX Warning: Citation", "undefined references"):
+            if marker in log:
+                problems.append(f"Supporting Information build log contains: {marker}")
 
     required_generated_values = {
         "heldout_mothers": 34,
@@ -421,6 +486,10 @@ def build_report() -> dict[str, Any]:
             "evidence_markers": marked_evidence,
             "headline_values": observed_generated_values,
             "compiled_pdf": str(pdf_path.relative_to(PROJECT)),
+            "compiled_si_pdf": str(si_pdf_path.relative_to(PROJECT)),
+            "heldout_source_metadata_records": len(source_records),
+            "prompt_source_inventory_entries": len(prompt_rows),
+            "dynamic_prompt_modules_not_reconstructed": len(dynamic_prompt_rows),
         },
     }
 

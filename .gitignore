@@ -303,6 +303,12 @@ paper/*.fls
 paper/*.log
 paper/*.out
 paper/main.pdf
+paper/jcim_v1/build_si/*.aux
+paper/jcim_v1/build_si/*.bbl
+paper/jcim_v1/build_si/*.blg
+paper/jcim_v1/build_si/*.fdb_latexmk
+paper/jcim_v1/build_si/*.fls
+paper/jcim_v1/build_si/*.out
 
 # Cost ledger and gap reports are per-run local state, not results.
 .chemconsensus_costs.json

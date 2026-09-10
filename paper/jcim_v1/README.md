@@ -4,22 +4,26 @@ This directory is the canonical source for the new held-out-r1 manuscript. The
 older files in `paper/sections/` describe superseded experiments and are not
 valid sources for this draft.
 
-The manuscript is being built from four repository-controlled evidence roots:
+The manuscript and Supporting Information are built from repository-controlled evidence including:
 
 1. the frozen development/held-out dataset boundary;
 2. the protocol-amended held-out r1 evaluation;
 3. the post-hoc secondary error analysis; and
-4. the implemented and locally validated three-state platform.
+4. the implemented and locally validated three-state platform;
+5. the post-hoc benchmark-construction and chemical-case audits; and
+6. cached Europe PMC attribution metadata and a bounded static prompt-source inventory.
 
 `manuscript_contract.json` records the claim boundary, source files, analysis
 populations, unresolved author declarations, and required displays. Generated
 numbers, tables, and figures will be written under `generated/` and `figures/`.
 No final manuscript number may be copied from the historical TeX draft.
 
-Current status (2026-09-10): advisor-reviewable manuscript in ACS Fast Format. The reporting layer, figures,
-tables, bibliography, internal review, and Letter-size PDF have passed
-the local checks below. The package is not submission-ready because the public
-release identifiers and accountable author declarations are still unconfirmed.
+Current status (2026-09-10): advisor-reviewable manuscript in ACS Fast Format.
+The package is not submission-ready. The released held-out packets contain a
+generated-template shortcut that separates approve from nonapprove without
+chemical reasoning, so the current run records a configuration comparison but
+cannot confirm chemical evidence adjudication. Public release identifiers and
+accountable author declarations also remain unconfirmed.
 
 ## Rebuild from the repository root
 
@@ -27,9 +31,9 @@ release identifiers and accountable author declarations are still unconfirmed.
 make paper-jcim-v1
 ```
 
-The target uses the locked project environment plus the `paper` extra for
-Matplotlib, regenerates every numeric/table/figure artifact, compiles with
-`latexmk`, and runs the manuscript audit. A TeX installation providing
+The target regenerates the chemical-case audit, static prompt-source inventory,
+source bibliography, numeric tables, and figures; compiles both `main.tex` and
+`si.tex`; and runs the manuscript audit. A TeX installation providing
 `latexmk` and `pdflatex` is required.
 
 ## Audit
@@ -65,6 +69,12 @@ only those two expected recommended-field warnings.
   configuration. This experiment does not isolate one router component.
 - H3 did not pass the strict no-increase unsafe-release gate against Sol and is
   not described as safer than Sol.
+- A null-chemistry template rule separates approve from nonapprove on 99 of 102
+  held-out records. The manuscript therefore does not attribute the measured
+  differences to chemical evidence adjudication.
+- The prompt release is a static source inventory from files matching the
+  recorded execution commit. It is not a complete per-call transcript because
+  dynamic committee prompts were not retained.
 - The held-out set received source-bound author-plus-Codex audit, not
   independent human-chemist validation.
 - The Streamlit artifact is an implemented local test interface. It is not a
@@ -86,10 +96,9 @@ To compile SI from this directory after generating its tables and prompts:
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build_si si.tex
 ```
 
-SI requires `array` and `fvextra` for wrapping the source table and prompt text.
-Frozen prompt text files are unchanged; long lines wrap only in the PDF. The
-warning emoji is rendered as a triangle, with its emoji variation selector
-suppressed for pdfLaTeX compatibility.
+SI uses `array` and `listings` to wrap the source table and prompt text. Exact
+Unicode is retained in the released text files; five display glyphs are
+transliterated only in the PDF listings for portable pdfLaTeX compilation.
 
 ## Scientific revision after the format pass
 
