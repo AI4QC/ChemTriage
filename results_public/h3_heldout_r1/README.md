@@ -26,10 +26,16 @@ the package does not support a claim that H3 is safer than S-Sol.
 `escalation_discrimination_posthoc.json` is a separate secondary analysis of
 the terminal rows in `runs.csv`. It reports the escalate rate on truth-escalate
 and truth-approve records, their difference (Youden's J), and 95% percentile
-intervals from 10,000 source-paper-mother bootstrap draws. It also compares H3
-with S-Sol directly on their 96 shared terminal samples. The H3-minus-Sol J
-difference is +18.8 percentage points with a 95% interval of -3.0 to +41.9, so
-the point estimate favors H3 while the direct interval includes zero.
+intervals from 10,000 source-paper-mother bootstrap draws. Reject-truth records
+are removed before the bootstrap cluster population is formed. H3, S-Sol, and
+M-Hetero-Fixed contribute 67, 65, and 57 boundary-terminal records from 34, 33,
+and 33 informative mothers, respectively.
+
+H3 and S-Sol share 96 terminal records across all three truth classes. The
+paired J comparison uses the 64 truth-approve or truth-escalate records among
+them (32 per class) from 33 informative mothers. The H3-minus-Sol J difference
+is +18.8 percentage points with a 95% interval of -3.1 to +41.5. The point
+estimate favors H3; the direct interval includes zero.
 
 Regenerate the JSON and figure with:
 

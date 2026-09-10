@@ -141,8 +141,13 @@ def main() -> int:
                         help="按 arXiv 的真实元数据打印修正后的条目")
     args = parser.parse_args()
 
-    entries = parse(args.bib)
-    print(f"{args.bib.relative_to(PROJECT)}：{len(entries)} 条\n")
+    bib = args.bib.resolve()
+    entries = parse(bib)
+    try:
+        display_path = bib.relative_to(PROJECT)
+    except ValueError:
+        display_path = bib
+    print(f"{display_path}：{len(entries)} 条\n")
 
     arxiv_ids = sorted({item["eprint"] for item in entries if item["eprint"]})
     try:

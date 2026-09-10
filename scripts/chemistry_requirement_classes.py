@@ -36,6 +36,9 @@ TRUTH = PROJECT / (
 SECONDARY = PROJECT / (
     "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json"
 )
+PRIMARY = PROJECT / (
+    "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+)
 OUTPUT = PROJECT / "results_public/h3_heldout_r1/chemistry_requirement_classes.json"
 
 DRAWS = 10000
@@ -83,7 +86,23 @@ def load_truth() -> dict[str, dict[str, Any]]:
     return rows
 
 
-def load_errors() -> tuple[set[str], set[str]]:
+def load_outcomes(truth_ids: set[str]) -> tuple[set[str], set[str], set[str]]:
+    primary = json.loads(PRIMARY.read_text(encoding="utf-8"))
+    execution = primary["conditions"]["MEOR-S-Terra-S-Sol-v2"]["execution"]
+    nonterminal = {
+        sample_id
+        for field in ("provider_failures", "system_failures")
+        for sample_id, _ in execution[field]
+    }
+    if execution["requested_runs"] != len(truth_ids):
+        raise ValueError("primary result request count disagrees with the held-out truth")
+    if execution["terminal_runs"] != len(truth_ids - nonterminal):
+        raise ValueError("primary result terminal count disagrees with its recorded failures")
+    if nonterminal - truth_ids:
+        raise ValueError(
+            f"nonterminal records are absent from the truth file: {sorted(nonterminal - truth_ids)}"
+        )
+
     payload = json.loads(SECONDARY.read_text(encoding="utf-8"))
     if payload.get("status") != "posthoc_secondary_exploratory":
         raise ValueError("secondary error analysis is not labelled post hoc and exploratory")
@@ -95,7 +114,9 @@ def load_errors() -> tuple[set[str], set[str]]:
         raise ValueError("error record count disagrees with the reported terminal-error total")
     if not unsafe <= errors:
         raise ValueError("an unsafe release is missing from the terminal-error records")
-    return errors, unsafe
+    if errors & nonterminal:
+        raise ValueError("a nonterminal sample appears in the terminal-error records")
+    return errors, unsafe, nonterminal
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -109,17 +130,26 @@ def percentile(values: list[float], q: float) -> float:
     return ordered[low] * (1.0 - weight) + ordered[high] * weight
 
 
+def cluster_order(mothers: dict[str, list[str]]) -> list[str]:
+    """Order source-paper clusters by members rather than mutable labels."""
+    return sorted(mothers, key=lambda mother: sorted(mothers[mother]))
+
+
 def build() -> dict[str, Any]:
     truth = load_truth()
-    errors, unsafe = load_errors()
+    errors, unsafe, nonterminal = load_outcomes(set(truth))
     missing = errors - set(truth)
     if missing:
         raise ValueError(f"error records reference samples absent from the truth file: {sorted(missing)}")
 
+    terminal_set = set(truth) - nonterminal
+    terminal_samples = sorted(terminal_set)
     classes_of: dict[str, set[str]] = {}
     requirement_rows: dict[str, int] = defaultdict(int)
     vocabulary: set[str] = set()
     for sample_id, record in truth.items():
+        if sample_id not in terminal_set:
+            continue
         names: set[str] = set()
         for requirement in record.get("critical_requirements") or []:
             raw = requirement.get("requirement_type")
@@ -131,7 +161,8 @@ def build() -> dict[str, Any]:
 
     mothers: dict[str, list[str]] = defaultdict(list)
     for sample_id, record in truth.items():
-        mothers[record["mother_id"]].append(sample_id)
+        if sample_id in terminal_set:
+            mothers[record["mother_id"]].append(sample_id)
 
     ordered = [name for name, _ in CLASS_RULES] + [FALLBACK]
     tail = (100 - CONFIDENCE) / 2.0
@@ -148,11 +179,10 @@ def build() -> dict[str, Any]:
         )
         return out
 
-    all_samples = sorted(truth)
-    observed = rates(all_samples)
+    observed = rates(terminal_samples)
 
     rng = random.Random(SEED)
-    mother_ids = sorted(mothers)
+    mother_ids = cluster_order(mothers)
     draws: dict[str, list[float]] = defaultdict(list)
     retained = 0
     for _ in range(DRAWS):
@@ -168,7 +198,7 @@ def build() -> dict[str, Any]:
 
     per_class = []
     for name in ordered:
-        carrying = [s for s in all_samples if name in classes_of[s]]
+        carrying = [s for s in terminal_samples if name in classes_of[s]]
         if not carrying:
             continue
         delta = draws[name]
@@ -187,27 +217,27 @@ def build() -> dict[str, Any]:
                     percentile(delta, 100 - tail),
                 ],
                 "interval_excludes_zero": not (
-                    percentile(delta, tail) < 0.0 < percentile(delta, 100 - tail)
+                    percentile(delta, tail) <= 0.0 <= percentile(delta, 100 - tail)
                 ),
             }
         )
     per_class.sort(key=lambda row: (-row["samples"], row["class"]))
 
     return {
-        "schema_version": "chemtriage_chemistry_requirement_classes_v1",
+        "schema_version": "chemtriage_chemistry_requirement_classes_v2",
         "status": "posthoc_secondary_exploratory",
         "primary_result_unchanged": True,
         "interpretation_boundary": (
             "A class is credited to a sample when any critical requirement of that sample maps to "
             "it, and an error is credited to every class its sample carries. These are "
             "co-occurrence counts, not attribution: the locked record does not identify which "
-            "requirement the router misread. Denominators are taken over all requested held-out "
-            "samples because the locked artifacts do not identify the two samples on which the "
-            "router returned no terminal decision, so each class denominator is an upper bound by "
-            "at most two samples."
+            "requirement the router misread. Error rates are conditional on a terminal router "
+            "decision. The two nonterminal sample identifiers come from the locked primary "
+            "evaluation and are excluded from every class denominator."
         ),
         "sources": {
             "truth": str(TRUTH.relative_to(PROJECT)),
+            "primary_result": str(PRIMARY.relative_to(PROJECT)),
             "secondary_result": str(SECONDARY.relative_to(PROJECT)),
         },
         "bootstrap": {
@@ -224,11 +254,14 @@ def build() -> dict[str, Any]:
             "fallback_class": FALLBACK,
         },
         "cohort": {
-            "samples": len(truth),
+            "requested_samples": len(truth),
+            "terminal_samples": len(terminal_samples),
+            "terminal_coverage": 100.0 * len(terminal_samples) / len(truth),
+            "nonterminal_samples": sorted(nonterminal),
             "mothers": len(mothers),
             "router_terminal_errors": len(errors),
             "router_unsafe_releases": len(unsafe),
-            "router_error_rate_over_requested": observed["__overall__"],
+            "router_error_rate_over_terminal": observed["__overall__"],
         },
         "classes": per_class,
     }
@@ -243,7 +276,7 @@ def main() -> int:
     print(
         f"{len(payload['classes'])} classes over {payload['vocabulary']['distinct_requirement_types']} "
         f"raw requirement types; error rate {min(spread):.1f}% to {max(spread):.1f}% "
-        f"(overall {payload['cohort']['router_error_rate_over_requested']:.1f}%), "
+        f"(overall {payload['cohort']['router_error_rate_over_terminal']:.1f}%), "
         f"{sum(1 for r in payload['classes'] if r['interval_excludes_zero'])} class interval(s) exclude zero"
     )
     return 0

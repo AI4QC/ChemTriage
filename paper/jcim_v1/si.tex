@@ -11,11 +11,18 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
-\usepackage{fvextra}
-\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakafter={|},fontsize=\footnotesize}
-\DeclareUnicodeCharacter{26A0}{\ensuremath{\triangle}}
-\DeclareUnicodeCharacter{FE0F}{}
-\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\usepackage{listings}
+\lstdefinestyle{promptsource}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
 
 \input{generated/si_numbers.tex}
 \input{generated/numbers.tex}
@@ -35,17 +42,19 @@ ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language
 
 \section{Held-out source publications}
 
-The \SourceCount{} held-out source-paper mothers each derive from one published chemical method. All \SourceCount{} sources are open-access Europe PMC records reused under CC BY; the procedure text and the hazard statements in each packet are the source's, and the task framing around them is ours. \SourceRecent{} of the \SourceCount{} sources were published in 2025 or 2026, which is later than the training cutoff claimed for the evaluated backends and is part of the content-separation argument in Methods.
+The \SourceCount{} held-out source-paper mothers each derive from one published chemical method. All \SourceCount{} sources are open-access Europe PMC records reused under CC BY; procedure text and other source-extracted text in each packet come from the publication, while the task framing is ours. \SourceRecent{} of the \SourceCount{} sources were published in 2025 or 2026. Publication date documents the cohort's recency but does not establish whether a proprietary model encountered that content during pretraining.
 
 Table~\ref{tab:sources} lists every source against its mother identifier and against the category of the local record that the mother's escalate and reject variants pivot on. The pivot categories are the ones counted in Methods and are assigned by the fixed rule table in \texttt{scripts/benchmark\_construction\_audit.py}.
 
 \input{generated/si_sources.tex}
 
-\section{Frozen system prompts}
+\section{Static prompt-source inventory}
 
-The \PromptCount{} system prompts below total \PromptCharacters{} characters and are reproduced verbatim from the executed code. They are not transcribed by hand: \texttt{scripts/build\_supporting\_information.py} reads each constant out of its module and writes both this section and a machine-readable release under \texttt{results\_public/prompts/}, so a prompt that is edited without rerunning the benchmark changes a SHA-256 printed here.
+The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They are read from source files whose contents match the formal run's recorded source commit and are released under \texttt{results\_public/prompts/}. This inventory is not a per-call transcript. The retained formal artifacts do not contain every expanded request message, and \DynamicPromptModules{} frozen-profile modules assemble their system prompts dynamically from runtime context. We therefore label each retained entry as directly used, a conditional source, or a static committee fragment.
 
-Three of the prompts carry the primary comparison. The single-model reviewer used \texttt{SINGLE\_\allowbreak AGENT\_\allowbreak SYSTEM\_\allowbreak PROMPTS['goal']}; the other two entries of that dictionary belong to task types not evaluated in this paper and are included for completeness. The Ledger Router used \texttt{SYSTEM\_\allowbreak PROMPTS['obligation\_\allowbreak router']} for both its screen and its verifier stage, which differ in backend rather than in instruction, together with the obligation-gap resolver prompt. The remaining prompts are the committee role vocabulary; the M-Hetero-Fixed condition reaches a subset of these roles under the assignment given in Methods.
+The individual \texttt{.txt} files preserve the exact Unicode source strings. In the PDF listings only, five non-ASCII display glyphs are transliterated so that long prompt text wraps and compiles portably under pdfLaTeX.
+
+The Sol baseline directly used the \texttt{goal} entry shown first. The Ledger Router directly used the router-ledger entry for its screen and verifier, while the obligation-gap resolver prompt was conditional on route. Prompt variants for other benchmark tasks are excluded. The remaining entries are static fragments found in modules belonging to the frozen committee profile. They do not include all dynamic wrappers or prove that a role was called on every sample. Exact reproduction of the committee's per-call prompts would require request logging that was not retained for this run.
 
 \input{generated/si_prompts.tex}
 

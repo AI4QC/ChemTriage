@@ -1,6 +1,6 @@
 """Fail when a deprecated term from the manuscript terminology ledger appears in prose.
 
-The ledger lives in the manuscript contract. Two terms carried different meanings
+The ledger lives in the manuscript contract. Several labels carried different meanings
 across the two source drafts, so the merged manuscript renames rather than
 reconciles them by context. A deprecated form is allowed only as part of the
 longer canonical form that replaced it.
@@ -17,18 +17,48 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 CONTRACT = PROJECT / "paper" / "jcim_v1" / "manuscript_contract.json"
 
+
 def load_deprecated() -> dict[str, str]:
     ledger = json.loads(CONTRACT.read_text(encoding="utf-8")).get("terminology_ledger", {})
     return {term: spec["replace_with"] for term, spec in ledger.get("deprecated", {}).items()}
 
 
+def visible_tex(text: str) -> str:
+    """Remove unescaped TeX comments without changing line numbers."""
+    visible: list[str] = []
+    for line in text.splitlines(keepends=True):
+        match = re.search(r"(?<!\\)%", line)
+        if match:
+            ending = "\n" if line.endswith("\n") else ""
+            line = line[: match.start()] + ending
+        visible.append(line)
+    return "".join(visible)
+
+
+def canonical_paths() -> list[Path]:
+    generated = [
+        path
+        for path in (PROJECT / "paper" / "jcim_v1" / "generated").glob("*.tex")
+        if path.name != "si_prompts.tex"
+    ]
+    return sorted(
+        list((PROJECT / "paper" / "jcim_v1" / "sections").glob("*.tex"))
+        + generated
+        + [PROJECT / "paper" / "jcim_v1" / "main.tex", PROJECT / "paper" / "jcim_v1" / "si.tex"]
+    )
+
+
+def default_paths() -> list[Path]:
+    return sorted(
+        canonical_paths()
+        + list((PROJECT / "paper" / "sections").glob("*.tex"))
+        + [PROJECT / "paper" / "main.tex"]
+    )
+
+
 def scan(path: Path, deprecated: dict[str, str]) -> list[tuple[int, str, str]]:
     text = path.read_text(encoding="utf-8")
-    # Preserve newlines for line numbers while removing full-line TeX comments.
-    visible = "".join(
-        "\n" if line.lstrip().startswith("%") else line
-        for line in text.splitlines(keepends=True)
-    )
+    visible = visible_tex(text)
     hits: list[tuple[int, str, str]] = []
     for term, replacement in deprecated.items():
         pattern = r"[-\s]+".join(re.escape(part) for part in term.split())
@@ -54,14 +84,10 @@ def scan(path: Path, deprecated: dict[str, str]) -> list[tuple[int, str, str]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("paths", nargs="*", type=Path,
-                        help="TeX files to scan (default: both manuscripts' sections)")
+                        help="TeX files to scan (default: canonical generated/prose files and historical sections)")
     args = parser.parse_args()
 
-    paths = args.paths or sorted(
-        list((PROJECT / "paper" / "jcim_v1" / "sections").glob("*.tex"))
-        + list((PROJECT / "paper" / "sections").glob("*.tex"))
-        + [PROJECT / "paper" / "jcim_v1" / "main.tex", PROJECT / "paper" / "main.tex"]
-    )
+    paths = args.paths or default_paths()
     deprecated = load_deprecated()
     if not deprecated:
         print("no terminology ledger in the contract", file=sys.stderr)

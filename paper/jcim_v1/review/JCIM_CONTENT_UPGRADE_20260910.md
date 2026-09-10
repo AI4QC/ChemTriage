@@ -4,12 +4,12 @@ The user approved the journal-fit analysis and requested revisions to the manusc
 
 ## Argument and section map
 
-Chemical laboratory-plan review requires relating local records to stipulated requirements and distinguishing missing evidence from incompatibility. The tested configurations differ in accuracy, error direction, coverage, and cost. Their comparison is bounded by constructed inputs, a binary template shortcut, and a failed zero-margin unsafe-release check.
+Chemical laboratory-plan review requires relating local records to stipulated requirements and distinguishing missing evidence from incompatibility. The tested configurations differ in accuracy, error direction, coverage, and cost. Their comparison is bounded by constructed inputs with label-correlated pivot wording and a failed zero-margin unsafe-release check.
 
 - Abstract: task, comparison, paired quantitative result, safety and construction boundaries.
 - Introduction: chemical record applicability; prior evaluations; three-state task; system comparison and source-content separation.
 - Methods: clarify that pivot identification and template-based approval classification are separate limitations; preserve the frozen protocol.
-- Results: retain all tables and numerical macros; explicitly distinguish the binary shortcut from full three-class discrimination; call the post-hoc analysis error traces rather than a causal mechanism test.
+- Results: retain all tables and numerical macros; report both the fixed approve/nonapprove phrase rule and the later full three-state pivot-description baseline; call the post-hoc analysis error traces rather than a causal mechanism test.
 - Discussion: chemical evidence; missing versus incompatible facts; structural versus semantic judgment; benchmark validity; implications for review workflows.
 - Conclusions: bounded empirical finding and what benchmark success can establish.
 
@@ -31,7 +31,8 @@ Chemical laboratory-plan review requires relating local records to stipulated re
 | Router/Sol paired BTA difference is +11.5 percentage points | Main Table 3; frozen r1 evaluation | Observed; nominal 95% CI 2.5–20.4; superiority interpretation was not prespecified |
 | Router costs 23.3% less than Sol | Main resource results; frozen rate card | Observed for this execution; more completed calls, not fewer |
 | Router fails the zero-margin unsafe-release check | Main Table 3 | Retained; neither equal risk nor a resolved increase established |
-| Template rule classifies 99/102 approve/nonapprove labels | Main Table 2 and construction audit | Binary shortcut; does not distinguish escalate from reject |
+| Template rule classifies 99/102 approve/nonapprove labels | Main Table 2 and construction audit | Fixed phrase exposes the approval boundary |
+| Pivot-description baseline classifies 92/102 three-state labels | Main Table 2 and construction audit | Post-hoc grouped surface baseline; does not show that evaluated models used the cue |
 | Complete ledgers can approve unsupported records | SI S4 and frozen secondary error analysis | Input and execution-path observation, not internal causal attribution |
 | Router improves escalation discrimination over Sol | Post-hoc paired J interval −3.0 to +41.9 | Not established |
 
@@ -41,7 +42,7 @@ Nine studies formerly used in extended discussion were moved, with their existin
 
 ## Remaining limitations and author inputs
 
-Wording cannot remove the template artifact or establish independent chemical validation. Broader chemical-reasoning and operational-safety claims remain unsupported. Author declarations and public release identifiers still require author completion. Platform details and screenshot remain in SI.
+Wording cannot remove the construction artifact or establish chemical reasoning by the evaluated systems. Broader chemical-reasoning and operational-safety claims remain unsupported. The final formal records and labels have completed human review and sign-off. Author declarations and public release identifiers still require author completion. Platform details and screenshot remain in SI.
 
 ## Validation
 

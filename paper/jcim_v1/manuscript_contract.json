@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "ChemTriage: Three-State Review of Chemical Laboratory Plans with Large Language Models",
+    "working_title": "ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -14,7 +14,7 @@
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
     "confidentiality_boundary": "local repository and public literature only",
     "superseded_working_title": "ChemTriage: Deciding Whether a Published Chemical Procedure Can Proceed, Must Wait for a Missing Record, or Must Not Run Here",
-    "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-authored cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from development as the primary evidence base."
+    "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-reviewed cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from router development as the formal r1 comparison. The released held-out packets contain label-correlated writing patterns: a fixed phrase exposes most approve-versus-nonapprove labels, and a grouped pivot-description baseline predicts 92 of 102 full three-state labels. The comparison therefore does not isolate chemical evidence adjudication."
   },
   "analysis_contract": {
     "primary_analysis": "protocol-amended content-held-out r1",
@@ -33,8 +33,8 @@
     "repeat_rule": "r1 is the primary held-out architecture comparison; incomplete r2/r3 runs do not enter the primary capability analysis.",
     "original_gate_rule": "The original nine-unit eligible_for_merge gate remains FAIL. The r1 amendment does not retroactively change it.",
     "code_frozen_pairing_rule": "Figures for the code-frozen cohort use the 70 runs for which all five conditions returned a terminal decision. The excluded runs were all committee runs lost to gateway rate limiting, and 55 percent of them carried an escalate truth against 31 percent of those retained, so the paired subset moves the committee-to-single-model gap. Both the per-condition and the paired denominators are reported, and any figure states which one it uses.",
-    "cross_cohort_rule": "The content-held-out cohort is the primary evidence base. Router-development-set results are reported as the discovery source and are marked as such. A finding is described as replicated only when it was measured separately in both.",
-    "development_cohort_rule": "Code-frozen and chemist-authored results are discovery evidence and are never pooled with each other or with the content-held-out cohort. The code-frozen cohort shares mothers with the exploratory set, so it is frozen against code and not against content. Every development-cohort number enters the manuscript through a \\Dev macro."
+    "cross_cohort_rule": "The content-held-out cohort carries the formal r1 comparison, but its label-correlated pivot wording limits construct validity. The two earlier cohorts are descriptive discovery evidence. Cross-cohort changes are point-estimate observations, not paired estimates or causal transfer tests.",
+    "development_cohort_rule": "Code-frozen and chemist-reviewed results are discovery evidence and are never pooled with each other or with the content-held-out cohort. The code-frozen cohort shares mothers with the exploratory set, so it is frozen against code and not against content. Architecture comparisons use the five-system shared-terminal population within each cohort; R-Approve and S-Sol use their own paired shared-terminal population. Every early-cohort number enters the manuscript through a \\Dev macro."
   },
   "evidence_sources": [
     {
@@ -209,8 +209,7 @@
       "path": "ideas/meor_h3_publication_source_bound_postbuild_review_20260830.csv",
       "supports": [
         "pre-output source-bound family audit",
-        "pivot-only family construction review",
-        "explicit absence of an independent human-validation claim"
+        "pivot-only family construction review"
       ],
       "verification": "repository review record inspected"
     },
@@ -231,11 +230,12 @@
       "path": "results_public/development_cohort_metrics.json",
       "supports": [
         "code-frozen cohort results",
-        "chemist-authored cohort results",
-        "the two failure directions",
-        "transfer from code freezing to content held out"
+        "chemist-reviewed cohort results",
+        "cohort shapes and pooled-repeat status",
+        "descriptive error directions on five-system shared-terminal populations",
+        "paired R-Approve and S-Sol point estimates within each early cohort"
       ],
-      "verification": "recomputed from the committed runs table; reproduces the previously reported figures, checked by tests/test_development_cohort_metrics.py"
+      "verification": "recomputed from the committed runs table; shapes, historical system-specific estimates, and explicit 70-run, 98-run, 90-run, and 99-run shared populations checked by tests/test_development_cohort_metrics.py"
     },
     {
       "evidence_id": "E018",
@@ -243,10 +243,10 @@
       "path": "results_public/h3_heldout_r1/chemistry_requirement_classes.json",
       "supports": [
         "chemical requirement-class grouping of held-out decision-critical requirements",
-        "per-class router error rates",
-        "mother-clustered intervals against the cohort rate"
+        "per-class router error rates conditional on terminal responses",
+        "mother-clustered intervals against the terminal-sample cohort rate"
       ],
-      "verification": "generated by scripts/chemistry_requirement_classes.py from the locked held-out truth and the locked secondary error analysis; post-hoc descriptive"
+      "verification": "generated by scripts/chemistry_requirement_classes.py from the locked held-out truth, primary failure records, and secondary error analysis; post-hoc descriptive"
     },
     {
       "evidence_id": "E019",
@@ -254,6 +254,8 @@
       "path": "results_public/h3_heldout_r1/benchmark_construction_audit.json",
       "supports": [
         "null-chemistry template baseline on the approve-versus-nonapprove partition",
+        "leave-one-source-paper-mother-out three-state baseline using only pivot descriptions",
+        "within-mother label-permutation calibration for the pivot-description baseline",
         "pivot-category counts over the 34 held-out mothers",
         "constant governance records and their zero citation count",
         "known_hazards field contamination count",
@@ -266,11 +268,11 @@
       "kind": "prompt_release",
       "path": "results_public/prompts/manifest.json",
       "supports": [
-        "verbatim frozen system prompts for all three architectures",
-        "SHA-256 of each prompt string",
-        "source file and symbol of each prompt"
+        "static prompt-source inventory from files matching the execution source commit",
+        "directly used, conditional, and committee-fragment scope labels",
+        "source file and symbol of each static prompt string"
       ],
-      "verification": "generated by scripts/build_supporting_information.py, which reads each constant out of the executed module rather than transcribing it"
+      "verification": "generated by scripts/build_supporting_information.py after comparing prompt source files with the source_commit recorded for every formal r1 run; not a complete per-call transcript"
     }
   ],
   "claim_intents": [
@@ -288,6 +290,7 @@
       "claim": "The primary held-out set contains 34 content-disjoint source-paper mothers and 102 matched variants, balanced across the three terminal states.",
       "evidence_ids": [
         "E001",
+        "E004",
         "E013",
         "E014",
         "E015"
@@ -304,9 +307,10 @@
     },
     {
       "claim_id": "C004",
-      "claim": "On pairwise shared-terminal samples, H3 improved class-balanced terminal accuracy relative to Sol and the fixed heterogeneous committee.",
+      "claim": "On pairwise shared-terminal samples, H3 satisfied the prespecified five-point class-balanced-accuracy noninferiority checks against Sol and the fixed heterogeneous committee; the positive observed differences were not prespecified superiority tests.",
       "evidence_ids": [
-        "E002"
+        "E002",
+        "E003"
       ],
       "analysis_status": "primary r1 paired result"
     },
@@ -340,11 +344,12 @@
     },
     {
       "claim_id": "C008",
-      "claim": "The post-hoc error analysis found that H3 false escalations arose from conservative state accumulation, whereas all terminal unsafe releases involved scope-mismatch variants that the semantic stages failed to mark unresolved or contradicted.",
+      "claim": "The post-hoc error analysis localized 17 false escalations to states preserved from the Terra screen and 4 to the Sol verifier. The 6 unsafe releases came from 5 mothers: 5 were approved by both semantic stages, 1 followed a Terra screen failure and Sol fallback, and every final ledger marked all obligations established.",
       "evidence_ids": [
         "E003",
         "E006",
-        "E007"
+        "E007",
+        "E019"
       ],
       "analysis_status": "post-hoc exploratory mechanism interpretation"
     },
@@ -359,8 +364,16 @@
       "analysis_status": "implemented and locally validated software capability"
     },
     {
+      "claim_id": "C010",
+      "claim": "The code-frozen and chemist-reviewed cohorts provide descriptive discovery evidence: single reviewers and fixed committees showed different error directions on within-cohort shared-terminal populations, while the R-Approve versus Sol point-estimate ordering differed between the two cohorts.",
+      "evidence_ids": [
+        "E017"
+      ],
+      "analysis_status": "descriptive early-cohort result; cohorts differ and no cross-cohort causal transfer test was performed"
+    },
+    {
       "claim_id": "C011",
-      "claim": "The Ledger Router's held-out terminal errors do not concentrate in any chemical requirement class: per-class error rates span 16.7% to 36.7% against a cohort-wide 28.4%, and 10 of 11 class-minus-cohort mother-clustered intervals cover zero.",
+      "claim": "In a post-hoc overlapping-class analysis of the 100 terminal Ledger Router responses, observed class-specific error rates ranged from 16.7% to 36.7% around a 29.0% overall rate; 10 of 11 unadjusted class-minus-overall intervals included zero, so the analysis did not identify a clear class-specific concentration.",
       "evidence_ids": [
         "E018",
         "E003"
@@ -369,11 +382,40 @@
     },
     {
       "claim_id": "C012",
-      "claim": "A rule that reads no chemistry separates approve from nonapprove on 99 of 102 held-out records, so the released benchmark measures adjudication of an already-located pivot record rather than location plus adjudication.",
+      "claim": "A generated-template rule separates approve from nonapprove on 99 of 102 held-out records. A supervised baseline using only the changed pivot description and holding out all three variants from one source-paper mother classifies 92 of 102 full three-state labels, compared with a 33.5% mean over 200 within-mother label permutations. The released benchmark therefore contains label-correlated writing patterns and does not isolate chemical evidence adjudication; the audit cannot determine whether any measured system used them.",
       "evidence_ids": [
         "E019"
       ],
       "analysis_status": "post-hoc construction audit of the released packets; no system was rerun"
+    },
+    {
+      "claim_id": "C013",
+      "claim": "The post-hoc approve-versus-escalate analysis found a positive within-system Youden's J interval for H3, while the paired H3-minus-Sol interval included zero; 64 shared boundary records from 33 mothers entered that comparison.",
+      "evidence_ids": [
+        "E016"
+      ],
+      "analysis_status": "post-hoc descriptive boundary analysis; no confirmed H3-versus-Sol discrimination advantage"
+    },
+    {
+      "claim_id": "C014",
+      "claim": "The compared systems implement a one-path Sol reviewer, an always-on fixed heterogeneous committee, and a Terra-to-Sol Ledger Router with validated obligation coverage and monotone state propagation; model identifiers and a bounded static prompt-source inventory are reported.",
+      "evidence_ids": [
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E020"
+      ],
+      "analysis_status": "implemented and documented system configuration"
+    },
+    {
+      "claim_id": "C015",
+      "claim": "The fixed heterogeneous committee's weakest held-out class was escalate, and its observed errors frequently converted the correct ask-first state into approve or reject.",
+      "evidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "analysis_status": "held-out r1 result and post-hoc descriptive error interpretation"
     }
   ],
   "protected_claim_boundaries": [
@@ -387,17 +429,21 @@
     "Do not describe the current platform as a community platform, safety certification system, or deployed laboratory controller.",
     "Do not use incomplete r2/r3 runs in the primary capability analysis.",
     "Numbers imported from the historical TeX draft enter only through generated macros in the \\Dev* namespace. No number may be transcribed from the historical prose.",
-    "Do not imply that R-Approve and H3 were compared on the same cohort. R-Approve was evaluated on the code-frozen cohort and H3 on the content-held-out cohort; neither was run on the other.",
+    "Do not imply that R-Approve and H3 were compared on the same cohort. R-Approve was evaluated on the two early cohorts and H3 on the content-held-out cohort; they were not run on the same analysis population.",
     "Do not describe the code-frozen cohort as held out. Its mothers also appear in the exploratory cohort.",
     "Do not use a deprecated term from the terminology ledger.",
     "Do not present the approve-versus-escalate discrimination as a confirmed H3 advantage. The within-system interval for H3 excludes zero, but the paired H3-minus-Sol difference does not, and the analysis is post hoc.",
-    "Do not describe the code-frozen cohort as held out, and do not report a figure pooled across the code-frozen, chemist-authored, and content-held-out cohorts.",
-    "Do not present the chemical requirement-class breakdown as attribution; a class is credited to a sample, not to the requirement the router misread, and the single interval excluding zero is uncorrected for 11 comparisons.",
+    "Do not describe the code-frozen cohort as held out, and do not report a figure pooled across the code-frozen, chemist-reviewed, and content-held-out cohorts.",
+    "Do not compare early architectures on different terminal populations. Use the 70-run code-frozen and 98-run chemist-reviewed five-system intersections, and identify the separate 90-run and 99-run R-Approve/S-Sol intersections.",
+    "Do not present cross-cohort point-estimate changes as a paired, causal, or confirmed transfer effect.",
+    "Do not present the chemical requirement-class breakdown as attribution or proof of no class effect; a class is credited to a sample, error rates use the 100 terminal router responses, and the single interval excluding zero is uncorrected for 11 comparisons.",
     "Do not describe the held-out packets as free of a direct label shortcut; the pivot slot is stylistically identifiable.",
+    "Do not claim that the measured systems did or did not use the template or pivot-text shortcuts; the construction audit did not inspect causal feature use.",
     "Do not report hazard-reasoning behaviour from these packets; the known_hazards field carries non-hazard text in 8 of 34 mothers.",
     "Do not present the class-balanced-accuracy pass as a prespecified superiority result; the prespecified check is noninferiority at a 5-point margin.",
     "Do not state that unsafe releases or false escalations were scope-mismatch or unchanged variants; construction mode is fully determined by the truth label.",
-    "Do not describe the code-frozen or chemist-reviewed rates as single executions; both pool three technical repeats."
+    "Do not describe the code-frozen or chemist-reviewed rates as single executions; both pool three technical repeats.",
+    "Do not describe the static prompt-source inventory as all executed prompts or as a complete per-call transcript; dynamic committee wrappers and sample-specific expansions were not retained."
   ],
   "required_displays": {
     "figures": [
@@ -410,7 +456,8 @@
       "Table 1: dataset and split",
       "Table 2: system-specific r1 metrics and return rates",
       "Table 3: pairwise shared-terminal estimates, intervals, and checks",
-      "Table 4: calls, cost, elapsed time, and failure counts"
+      "Table 4: calls, cost, elapsed time, and failure counts",
+      "Table 5: overlapping chemical requirement classes and terminal router error rates"
     ],
     "platform_screenshot": "Supporting Information Figure S1 only; local fixed-response provider and absence of a new chemical validation must be disclosed.",
     "table_of_contents_graphic": "Required by the current JCIM author guide; create from the verified three-state and H3 result narrative without adding a new claim."
@@ -477,32 +524,46 @@
       ]
     },
     {
-      "id": "A003",
+      "amendment_id": "A006",
       "date": "2026-09-09",
-      "change": "Prose renamed H3 to the Ledger Router; Results and Discussion subsection headings converted from declarative sentences to noun phrases; Limitations compressed from seven paragraphs to three.",
-      "reason": "JCIM section headings are noun phrases, and an opaque codename used 68 times was the main source of the manuscript's computer-science register. No number, claim, or claim boundary changed.",
-      "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; latexmk 0 errors, 0 overfull hbox."
+      "reason": "JCIM section headings are noun phrases, and repeated use of an opaque codename gave the prose an unnecessarily computer-science register.",
+      "changes": [
+        "Renamed H3 to the Ledger Router in prose while retaining H3 for released artifacts and interface labels.",
+        "Converted Results and Discussion subsection headings to noun phrases.",
+        "Compressed the Limitations section without changing the numeric evidence."
+      ]
     },
     {
-      "id": "A004",
+      "amendment_id": "A007",
       "date": "2026-09-09",
-      "change": "Added Results subsection grouping held-out decision-critical requirements into 11 chemical classes and reporting per-class router error rates with mother-clustered intervals (claim C011, evidence E018, Table 5). New script scripts/chemistry_requirement_classes.py and generator guard validate_chemistry_classes().",
-      "reason": "The manuscript reported error mechanisms in architecture terms only. A chemistry readership needs to know whether the failures track a kind of chemistry. They do not, which supports the existing scope-binding reading rather than adding a new claim.",
-      "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; latexmk 0 errors, 0 overfull hbox."
+      "reason": "A chemistry-facing manuscript benefits from a descriptive view of which chemical requirement classes co-occur with errors, provided that overlapping classes and the lack of error attribution remain explicit.",
+      "changes": [
+        "Added evidence source E018, claim C011, and Table 5.",
+        "Added a post-hoc overlapping-class analysis conditional on the 100 terminal router responses.",
+        "Added a boundary against treating co-occurrence as attribution or interval overlap as proof of no class effect."
+      ]
     },
     {
-      "id": "A005",
+      "amendment_id": "A008",
       "date": "2026-09-09",
-      "change": "Reviewer-driven revision. Added the null-chemistry template baseline to Table 2 and Results (C012/E019); corrected the Methods claim that the audit excluded a direct label shortcut; replaced the qualitative 'controls most often at issue' sentence with counted pivot categories; disclosed the constant governance records and the known_hazards contamination; stated the shapes of the two earlier cohorts including pooled repeats and the router-development overlap; renamed chemist-authored to chemist-reviewed; separated the prespecified BTA noninferiority pass from the post-hoc superiority reading; added a multiplicity statement; added per-class terminal denominators to Table 2; removed statements whose content is fixed by construction.",
-      "reason": "Three independent JCIM-style reviews. Verified each claim against the released artifacts before acting; the shortcut, the pooled repeats, the tautologies, the zero governance citations and the hazard-field contamination all reproduce.",
-      "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; build_jcim_v1_artifacts --check current; development_cohort_metrics --check current; 5/5 development-cohort tests pass; latexmk 0 errors, 0 overfull hbox, 22 pages."
+      "reason": "Three independent JCIM-style reviews identified a template shortcut, pooled-repeat ambiguity, unsupported construct statements, constant governance rows, and contamination of the known_hazards field; each finding was reproduced from the released artifacts.",
+      "changes": [
+        "Added the null-chemistry template baseline as C012/E019 and bounded it as a construct-validity failure without claiming that measured systems used or ignored the shortcut.",
+        "Recorded the shapes and pooled repeats of both early cohorts and separated shared comparison populations.",
+        "Added counted pivot categories, constant governance records, known_hazards contamination, per-class terminal denominators, and multiplicity language.",
+        "Removed claims whose construction mode was fixed by the truth label."
+      ]
     },
     {
-      "id": "A006",
+      "amendment_id": "A009",
       "date": "2026-09-10",
-      "change": "Added Supporting Information (paper/jcim_v1/si.tex, 15 pages): Table S1 lists the 34 held-out source publications with PMCID, journal, year, CC-BY basis, mother identifier and pivot category; Section S2 reproduces all 19 frozen system prompts verbatim with per-prompt SHA-256. Generated references_sources.bib with 34 entries, all cited in Methods. Released the prompts as individual files with a manifest under results_public/prompts/. Disclosed the three model identities (openai/gpt-5.6-sol, -terra, -luna) and the single-family fact in Methods before any result. Pointed Data and Code Availability at the prompt release, the source list, and the protocol amendment record.",
-      "reason": "Three reviews independently flagged that the benchmark could not be repeated: no source paper was cited, no prompt was reproduced, and two of three backends were never identified. The CC-BY attribution obligation for the reused procedure text was also undischarged.",
-      "checks": "check_jcim_v1_manuscript PASS; check_terminology 0 hits; artifacts --check current; 5/5 tests pass; main 0 errors 0 overfull 24 pages; SI 0 errors 0 undefined 15 pages; 34/34 generated entries cited."
+      "reason": "The benchmark sources, model identities, and prompt material recoverable from the recorded execution commit should be available for attribution and bounded reproduction without overstating per-call capture.",
+      "changes": [
+        "Added Supporting Information Table S1 for the 34 source publications and a bounded static prompt-source inventory in Section S2.",
+        "Added references_sources.bib and cited every held-out source in Methods.",
+        "Reported the three model identifiers and their shared provider family before the results.",
+        "Disclosed that dynamic per-call committee prompts cannot be reconstructed from the retained formal artifacts."
+      ]
     },
     {
       "amendment_id": "A20260910_scientific_revision",
@@ -522,9 +583,19 @@
       "changes": [
         "Reframed chemical contribution around applicability of local records to stipulated requirements.",
         "Centered discussion and conclusions on accuracy, error direction, and resource tradeoffs.",
-        "Made binary template shortcut distinct from full three-state discrimination and source-content separation.",
+        "Separated the original binary phrase rule from full three-state discrimination and source-content separation.",
         "Condensed external LLM hypotheses; retained nine uncited sources in background literature files.",
         "Primary data, result macros, figures, and frozen prompts unchanged."
+      ]
+    },
+    {
+      "amendment_id": "A20260910_pivot_text_audit",
+      "date": "2026-09-10",
+      "reason": "A pivot-only audit showed that label-correlated writing patterns extend beyond the previously reported approve-versus-nonapprove phrase.",
+      "changes": [
+        "Added a fixed leave-one-source-paper-mother-out three-state baseline using only pivot descriptions.",
+        "Added a 200-draw within-mother label-permutation calibration.",
+        "Expanded C012/E019 and the manuscript boundary without changing data, truth labels, model outputs, or primary metrics."
       ]
     },
     {
@@ -541,7 +612,7 @@
   "macro_namespaces": {
     "policy": "Every numeric result in the prose resolves through a generated macro. The namespace prefix records which cohort produced the number, so a cross-cohort comparison cannot be written without being visible.",
     "namespaces": {
-      "\\Dev*": "Numbers from the historical code-frozen and chemist-reviewed cohorts; generated by scripts/paper_tables.py.",
+      "\\Dev*": "Numbers from the code-frozen and chemist-reviewed cohorts; recomputed by scripts/development_cohort_metrics.py and emitted by scripts/build_jcim_v1_artifacts.py.",
       "\\RouterDev*": "Counts from the H3 router-development set; generated by scripts/build_jcim_v1_artifacts.py.",
       "\\Heldout*": "Numbers from the content-held-out cohort; generated by scripts/build_jcim_v1_artifacts.py."
     },
@@ -553,7 +624,7 @@
     ]
   },
   "terminology_ledger": {
-    "policy": "Canonical forms are locked before drafting and reused in every section. A deprecated form may not appear in the manuscript. Two terms carried different meanings across the two source drafts and were renamed rather than reconciled by context.",
+    "policy": "Canonical forms are locked before drafting and reused in every section. A deprecated form may not appear in the manuscript. Terms that carried different meanings or overstated a collaborator's role were renamed rather than reconciled by context.",
     "deprecated": {
       "frozen cohort": {
         "replace_with": "code-frozen cohort",
@@ -570,6 +641,10 @@
       "human cohort": {
         "replace_with": "chemist-reviewed cohort",
         "reason": "'human' is ambiguous between human-written source material and human grading. 'Reviewed' describes the chemist's role without implying that every derived variant was written by that reviewer."
+      },
+      "chemist-authored cohort": {
+        "replace_with": "chemist-reviewed cohort",
+        "reason": "The collaborator reviewed source feasibility and the decision-critical pivot; the published procedures were authored by the source-paper authors."
       }
     },
     "locked": {
@@ -600,7 +675,7 @@
       "systems": {
         "S-Luna, S-Terra, S-Sol": "Single-model reviewers.",
         "M-Hetero-Fixed, M-Homo-Sol": "Fixed expert committees.",
-        "R-Approve": "A four-stage router over (S-Luna, S-Terra, S-Sol, M-Hetero-Fixed) with an any_approve trigger. It selects which arm answers. Evaluated on the code-frozen cohort only.",
+        "R-Approve": "A four-stage router over (S-Luna, S-Terra, S-Sol, M-Hetero-Fixed) with an any_approve trigger. It selects which arm answers. Evaluated on the code-frozen and chemist-reviewed discovery cohorts, not the content-held-out cohort.",
         "H3": "An evidence-preserving router: a Terra screen builds an obligation ledger, states propagate monotonically, and Sol verifies candidate approvals. Evaluated on the content-held-out cohort only."
       },
       "h3_mechanism": {

@@ -2,7 +2,7 @@
   "analysis_scope": "protocol-amended held-out r1 only",
   "figures": {
     "figure1_task_dataset": {
-      "alt_text": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local fact. The third separates 10 development mothers from 34 content-held-out mothers.",
+      "alt_text": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local record so that it establishes, does not establish, or contradicts a required condition. The third separates 10 router-development mothers from 34 content-held-out mothers.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure1_task_dataset.pdf",
@@ -46,7 +46,7 @@
       "uncertainty": "not applicable"
     },
     "toc_graphic": {
-      "alt_text": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out papers and 102 matched plans.",
+      "alt_text": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out source papers and 102 matched variants.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/toc_graphic.pdf",

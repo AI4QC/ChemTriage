@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -250,13 +251,13 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
         weight="bold",
     )
     pivots = (
-        (0.72, "Condition confirmed\navailable", "APPROVE", "approve"),
-        (0.42, "Condition not\nestablished", "ESCALATE", "escalate"),
-        (0.12, "Condition confirmed\nunavailable", "REJECT", "reject"),
+        (0.72, "Required condition\nestablished\nby record", "APPROVE", "approve"),
+        (0.42, "Required condition\nnot established\nby record", "ESCALATE", "escalate"),
+        (0.12, "Required condition\ncontradicted\nby record", "REJECT", "reject"),
     )
     for y, fact, decision, state in pivots:
         arrow(ax, (0.31, 0.525), (0.40, y + 0.075), connection="arc3,rad=0.08")
-        box(ax, 0.42, y, 0.33, 0.15, fact, face=PANEL_BG, fontsize=6.5)
+        box(ax, 0.42, y, 0.33, 0.15, fact, face=PANEL_BG, fontsize=5.8)
         arrow(ax, (0.76, y + 0.075), (0.82, y + 0.075))
         box(
             ax,
@@ -276,7 +277,7 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
     ax = axes[2]
     no_axes(ax)
     panel_letter(ax, "c")
-    ax.set_title("Held-out mothers were absent\nfrom development", pad=8)
+    ax.set_title("Held-out mothers were absent\nfrom router development", pad=8)
     d = data["dataset"]
     box(
         ax,
@@ -284,7 +285,7 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
         0.58,
         0.90,
         0.22,
-        f"Development\n{d['development_mothers']} mothers  |  {d['development_samples']} variants",
+        f"Router development\n{d['development_mothers']} mothers  |  {d['development_samples']} variants",
         face="#EEF4F8",
         edge=SYSTEM_COLOR[SOL],
         weight="bold",
@@ -649,7 +650,7 @@ def toc_graphic(data: dict[str, Any]) -> plt.Figure:
     ax.text(
         0.02,
         0.10,
-        f"{data['dataset']['heldout_mothers']} held-out papers  |  {data['dataset']['heldout_samples']} matched plans",
+        f"{data['dataset']['heldout_mothers']} held-out source papers  |  {data['dataset']['heldout_samples']} matched variants",
         ha="left",
         va="center",
         fontsize=5.2,
@@ -667,11 +668,11 @@ FIGURE_BUILDERS = {
 }
 
 ALT_TEXT = {
-    "figure1_task_dataset": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local fact. The third separates 10 development mothers from 34 content-held-out mothers.",
+    "figure1_task_dataset": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local record so that it establishes, does not establish, or contradicts a required condition. The third separates 10 router-development mothers from 34 content-held-out mothers.",
     "figure2_architectures": "Three-row schematic comparing a one-call Sol reviewer, an always-on heterogeneous expert committee, and H3. H3 uses a Terra requirement ledger, preserves non-approve states, sends candidate approvals to Sol, and applies deterministic complete-coverage and monotone-merge rules.",
     "figure3_main_results": "Four panels compare system-specific BTA and coverage, pairwise BTA differences with mother-clustered intervals, unsafe release against over-refusal, and official-price cost against BTA. H3 has the highest terminal BTA and lowest cost, while Sol has the lowest unsafe-release rate and the committee has the lowest over-refusal rate.",
     "figure4_error_mechanisms": "Three panels show that H3 corrected 20 Sol errors and introduced 9, that 17 of 21 false escalations began at the Terra screen, and that all 6 unsafe releases were scope-mismatch variants, with 5 approved by both models and 1 following a screen failure.",
-    "toc_graphic": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out papers and 102 matched plans.",
+    "toc_graphic": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out source papers and 102 matched variants.",
 }
 
 
@@ -690,8 +691,15 @@ def save_figure(fig: plt.Figure, stem: str) -> list[str]:
         fig.savefig(path, **kwargs)
         if suffix == "svg":
             # Matplotlib wraps path data across lines with trailing spaces. Keep
-            # generated SVGs stable under Git's whitespace check.
+            # generated SVGs stable under Git's whitespace check. Even with a
+            # fixed svg.hashsalt, some clip-path IDs vary with object identity,
+            # so name them by definition order instead.
             svg = path.read_text(encoding="utf-8")
+            clip_ids = re.findall(r'<clipPath id="([^"]+)">', svg)
+            for index, clip_id in enumerate(clip_ids, 1):
+                stable = f"clip{index}"
+                svg = svg.replace(f'url(#{clip_id})', f'url(#{stable})')
+                svg = svg.replace(f'id="{clip_id}"', f'id="{stable}"')
             path.write_text(
                 "\n".join(line.rstrip() for line in svg.splitlines()) + "\n",
                 encoding="utf-8",

@@ -6,11 +6,17 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+
+from scripts.check_terminology import canonical_paths, load_deprecated, scan, visible_tex  # noqa: E402
+
+
 ROOT = PROJECT / "paper" / "jcim_v1"
 SECTIONS = ROOT / "sections"
 GENERATED = ROOT / "generated"
@@ -34,6 +40,7 @@ REQUIRED_GENERATED = (
     "table2_systems.tex",
     "table3_pairwise.tex",
     "table4_resources.tex",
+    "table5_chemistry.tex",
 )
 REQUIRED_FIGURES = (
     "figure1_task_dataset.pdf",
@@ -64,7 +71,7 @@ def citation_keys(text: str) -> set[str]:
 
 
 def strip_comments(text: str) -> str:
-    return "\n".join(line.split("%", 1)[0] for line in text.splitlines())
+    return visible_tex(text)
 
 
 def build_report() -> dict[str, Any]:
@@ -77,23 +84,42 @@ def build_report() -> dict[str, Any]:
     # held-out mother, so it is verified by regenerating it rather than by the
     # literature ledger that covers the hand-curated bibliography.
     sources_bib_path = ROOT / "references_sources.bib"
+    source_metadata_path = ROOT / "literature" / "heldout_source_metadata.json"
+    prompt_manifest_path = PROJECT / "results_public" / "prompts" / "manifest.json"
+    si_path = ROOT / "si.tex"
+    si_pdf_path = ROOT / "build_si" / "si.pdf"
     figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
 
-    required_paths = [main_path, contract_path, ledger_path, bib_path, sources_bib_path,
-                      figure_record_path]
+    required_paths = [
+        main_path,
+        si_path,
+        contract_path,
+        ledger_path,
+        bib_path,
+        sources_bib_path,
+        source_metadata_path,
+        prompt_manifest_path,
+        figure_record_path,
+        si_pdf_path,
+    ]
     required_paths.extend(SECTIONS / name for name in REQUIRED_SECTIONS)
     required_paths.extend(GENERATED / name for name in REQUIRED_GENERATED)
+    required_paths.extend(
+        GENERATED / name for name in ("si_numbers.tex", "si_sources.tex", "si_prompts.tex")
+    )
     required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
     missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
     if missing:
         problems.extend(f"missing required file: {path}" for path in missing)
-        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1", "status": "FAIL", "problems": problems}
+        return {"schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3", "status": "FAIL", "problems": problems}
 
     contract = load_json(contract_path)
     ledger = load_json(ledger_path)
     figure_record = load_json(figure_record_path)
     validation = load_json(ROOT / "literature" / "citation_validation.json")
     numbers = load_json(GENERATED / "manuscript_numbers.json")
+    source_metadata = load_json(source_metadata_path)
+    prompt_manifest = load_json(prompt_manifest_path)
     numbers_text = (GENERATED / "numbers.tex").read_text(encoding="utf-8")
 
     for source in contract["evidence_sources"]:
@@ -101,12 +127,80 @@ def build_report() -> dict[str, Any]:
             problems.append(f"contract evidence path is missing: {source['path']}")
 
     main = main_path.read_text(encoding="utf-8")
+    si = si_path.read_text(encoding="utf-8")
     section_text = {
         name: (SECTIONS / name).read_text(encoding="utf-8")
         for name in REQUIRED_SECTIONS
     }
     all_sections = "\n".join(section_text.values())
     visible_sections = strip_comments(all_sections)
+
+    deprecated = load_deprecated()
+    terminology_paths = canonical_paths()
+    terminology_hits: list[str] = []
+    if not deprecated:
+        problems.append("manuscript contract has no terminology ledger")
+    else:
+        for path in terminology_paths:
+            for lineno, term, replacement in scan(path, deprecated):
+                hit = (
+                    f"{path.relative_to(PROJECT)}:{lineno}: deprecated {term!r}; "
+                    f"use {replacement!r}"
+                )
+                terminology_hits.append(hit)
+                problems.append(hit)
+
+    evidence_rows = contract["evidence_sources"]
+    claim_rows = contract["claim_intents"]
+    evidence_ids = [row["evidence_id"] for row in evidence_rows]
+    claim_ids = [row["claim_id"] for row in claim_rows]
+    if len(evidence_ids) != len(set(evidence_ids)):
+        problems.append("manuscript contract contains duplicate evidence IDs")
+    if len(claim_ids) != len(set(claim_ids)):
+        problems.append("manuscript contract contains duplicate claim IDs")
+    claims = {row["claim_id"]: set(row["evidence_ids"]) for row in claim_rows}
+    known_evidence = set(evidence_ids)
+    marked_claims = 0
+    marked_evidence = 0
+    for filename, text in section_text.items():
+        for lineno, line in enumerate(text.splitlines(), 1):
+            claim_groups = re.findall(r"\[claim:([^\]]+)\]", line)
+            evidence_groups = re.findall(r"\[evidence:([^\]]+)\]", line)
+            line_claims = {
+                item.strip()
+                for group in claim_groups
+                for item in group.split(",")
+                if item.strip()
+            }
+            line_evidence = {
+                item.strip()
+                for group in evidence_groups
+                for item in group.split(",")
+                if item.strip()
+            }
+            marked_claims += len(line_claims)
+            marked_evidence += len(line_evidence)
+            unknown_claims = sorted(line_claims - set(claims))
+            unknown_evidence = sorted(line_evidence - known_evidence)
+            if unknown_claims:
+                problems.append(
+                    f"{filename}:{lineno}: unknown claim markers: {', '.join(unknown_claims)}"
+                )
+            if unknown_evidence:
+                problems.append(
+                    f"{filename}:{lineno}: unknown evidence markers: {', '.join(unknown_evidence)}"
+                )
+            declared = set().union(*(claims.get(claim_id, set()) for claim_id in line_claims))
+            mismatched = sorted(line_evidence - declared) if line_claims else []
+            if mismatched:
+                problems.append(
+                    f"{filename}:{lineno}: evidence not declared for marked claims: "
+                    + ", ".join(mismatched)
+                )
+
+    amendment_ids = [row.get("amendment_id") or row.get("id") for row in contract["amendments"]]
+    if len(amendment_ids) != len(set(amendment_ids)):
+        problems.append("manuscript contract contains duplicate amendment IDs")
 
     if "paper/sections" in main or "../sections" in main:
         problems.append("main.tex includes the superseded manuscript section tree")
@@ -118,13 +212,42 @@ def build_report() -> dict[str, Any]:
     if "\\bibliography{references,references_sources}" not in main:
         problems.append("main.tex does not load both the verified and the generated bibliography")
 
+    title = contract["document"]["working_title"]
+    if f"\\title{{{title}}}" not in main:
+        problems.append("main.tex title differs from the manuscript contract")
+    if f"pdftitle={{{title}}}" not in main:
+        problems.append("main.tex PDF title differs from the manuscript contract")
+    if title not in si:
+        problems.append("Supporting Information title differs from the manuscript contract")
+
+    if source_metadata.get("schema_version") != "chemtriage_heldout_source_metadata_v1":
+        problems.append("held-out source metadata has an unexpected schema")
+    source_records = source_metadata.get("records") or {}
+    if len(source_records) != 34:
+        problems.append("held-out source metadata does not contain 34 records")
+    if any(not row.get("authors") or not row.get("doi") for row in source_records.values()):
+        problems.append("held-out source metadata contains a record without authors or DOI")
+
+    if prompt_manifest.get("schema_version") != "chemtriage_prompt_source_inventory_v2":
+        problems.append("prompt-source inventory has an unexpected schema")
+    prompt_rows = prompt_manifest.get("prompts") or []
+    if len(prompt_rows) != 15:
+        problems.append("prompt-source inventory does not contain 15 relevant static sources")
+    dynamic_prompt_rows = prompt_manifest.get("dynamic_prompt_modules_not_reconstructed") or []
+    if len(dynamic_prompt_rows) != 10:
+        problems.append("prompt-source inventory does not disclose 10 dynamic prompt modules")
+    if any("inventory_scope" not in row for row in prompt_rows):
+        problems.append("prompt-source inventory contains an entry without a scope label")
+    if any("sha256" in row for row in prompt_rows):
+        problems.append("prompt-source inventory still carries unused prompt hashes")
+
     # The JCIM author guide asks for a 3-4 sentence abstract. A rewrite that adds
     # material tends to add sentences without anyone counting them, and the
     # count is a submission requirement rather than a matter of taste.
     abstract = strip_comments(section_text["abstract.tex"])
     body = abstract.split("\\begin{abstract}")[-1].split("\\end{abstract}")[0]
     sentences = [s for s in re.split(r"(?<=[.])\s+", body.strip()) if len(s) > 25]
-    if len(sentences) > 4:
+    if not 3 <= len(sentences) <= 4:
         problems.append(
             f"abstract has {len(sentences)} sentences; the JCIM author guide asks for 3-4"
         )
@@ -167,18 +290,22 @@ def build_report() -> dict[str, Any]:
     # The manuscript now reports three cohorts, so naming an earlier condition is
     # legitimate. What must not happen is a bare mention that reads as if it
     # belonged to the held-out comparison, so these names are allowed only in a
-    # section that has already named the cohort they came from.
+    # sentence that also identifies the early-cohort context.
     scoped_patterns = (
         r"\bR-Approve\b",
         r"\bR-Disagree\b",
         r"\bM-Homo-Sol\b",
     )
-    cohort_named = re.search(r"code-frozen|chemist-authored", visible_sections,
-                             flags=re.IGNORECASE)
-    for pattern in scoped_patterns:
-        if re.search(pattern, visible_sections, flags=re.IGNORECASE) and not cohort_named:
-            problems.append(
-                f"earlier-cohort condition named without naming its cohort: {pattern}")
+    for filename, text in section_text.items():
+        for lineno, line in enumerate(strip_comments(text).splitlines(), 1):
+            for pattern in scoped_patterns:
+                if re.search(pattern, line, flags=re.IGNORECASE) and not re.search(
+                    r"code-frozen|chemist-reviewed", line, flags=re.IGNORECASE
+                ):
+                    problems.append(
+                        f"{filename}:{lineno}: earlier-cohort condition named without "
+                        f"its cohort: {pattern}"
+                    )
 
     stale_patterns = (
         r"\bHard30\b",
@@ -213,8 +340,13 @@ def build_report() -> dict[str, Any]:
         "failed strict unsafe-release check": r"strict unsafe-release check failed",
         "no safer-than-Sol claim": r"cannot be described as safer than.*Sol",
         "original gate remains failed": r"original nine-unit .* remained failed",
-        "held-out not independently human validated": r"not an independent human-chemist validation",
+        "completed human review and sign-off": r"final formal records and reference labels (?:also )?received human review and sign-off",
+        "human review does not authorize laboratory execution": r"human-reviewed and signed off.*does not .*authorize laboratory execution",
+        "matched variants are not independent chemical sources": r"does not turn .*matched variants into .*independent chemical sources",
         "post-hoc mechanism status": r"post hoc and descriptive",
+        "construction shortcuts limit construct validity": r"does not isolate chemical evidence adjudication",
+        "full three-state surface baseline is reported": r"pivot-description baseline .*full three-state",
+        "surface feature use remains unknown": r"do not establish whether .* (?:used|relied on).*surface",
         "platform cannot authorize experiments": r"does not authorize or execute laboratory work",
         "platform has no community backend": r"no login service, shared result database",
     }
@@ -234,7 +366,7 @@ def build_report() -> dict[str, Any]:
     defined_macros = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", macro_text))
     used_result_macros = set(
         re.findall(
-            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Development|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
+            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
             all_sections,
         )
     )
@@ -244,7 +376,14 @@ def build_report() -> dict[str, Any]:
 
     bibliography = bib_path.read_text(encoding="utf-8")
     bibliography_keys = bib_keys(bibliography)
-    source_keys = bib_keys(sources_bib_path.read_text(encoding="utf-8"))
+    source_bib_text = sources_bib_path.read_text(encoding="utf-8")
+    source_keys = bib_keys(source_bib_text)
+    if len(source_keys) != 34:
+        problems.append("generated source bibliography does not contain 34 entries")
+    if len(re.findall(r"^\s*author\s*=", source_bib_text, flags=re.MULTILINE)) != 34:
+        problems.append("generated source bibliography does not contain 34 author lists")
+    if len(re.findall(r"^\s*doi\s*=", source_bib_text, flags=re.MULTILINE)) != 34:
+        problems.append("generated source bibliography does not contain 34 DOIs")
     overlap = bibliography_keys & source_keys
     if overlap:
         problems.append("a key appears in both bibliographies: " + ", ".join(sorted(overlap)))
@@ -292,6 +431,15 @@ def build_report() -> dict[str, Any]:
             if marker in log:
                 problems.append(f"LaTeX build log contains: {marker}")
 
+    si_log = ROOT / "build_si" / "si.log"
+    if not si_log.is_file():
+        problems.append("Supporting Information build log is missing")
+    else:
+        log = si_log.read_text(encoding="utf-8", errors="replace")
+        for marker in ("Overfull \\hbox", "LaTeX Warning: Citation", "undefined references"):
+            if marker in log:
+                problems.append(f"Supporting Information build log contains: {marker}")
+
     required_generated_values = {
         "heldout_mothers": 34,
         "heldout_samples": 102,
@@ -300,6 +448,11 @@ def build_report() -> dict[str, Any]:
         "false_escalations": 21,
         "unsafe_releases": 6,
         "committee_checker_calls": 152,
+        "code_frozen_architecture_runs": 70,
+        "chemist_reviewed_architecture_runs": 98,
+        "discrimination_boundary_runs": 64,
+        "chemistry_terminal_samples": 100,
+        "null_chemistry_correct": 99,
     }
     observed_generated_values = {
         "heldout_mothers": numbers["dataset"]["heldout_mothers"],
@@ -309,12 +462,17 @@ def build_report() -> dict[str, Any]:
         "false_escalations": numbers["mechanism"]["false_escalations"]["n"],
         "unsafe_releases": numbers["mechanism"]["unsafe_releases"]["n"],
         "committee_checker_calls": numbers["committee_checker_correction"]["api_calls"],
+        "code_frozen_architecture_runs": numbers["development"]["cohorts"]["code_frozen"]["architecture_shared"]["terminal_runs_per_condition"],
+        "chemist_reviewed_architecture_runs": numbers["development"]["cohorts"]["chemist_reviewed"]["architecture_shared"]["terminal_runs_per_condition"],
+        "discrimination_boundary_runs": numbers["discrimination"]["paired_h3_minus_s_sol"]["shared_boundary_terminal_runs"],
+        "chemistry_terminal_samples": numbers["chemistry"]["cohort"]["terminal_samples"],
+        "null_chemistry_correct": numbers["construction"]["null_chemistry_baseline"]["correct"],
     }
     if observed_generated_values != required_generated_values:
         problems.append("generated headline values differ from the manuscript contract")
 
     return {
-        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v1",
+        "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3",
         "status": "PASS" if not problems else "FAIL",
         "problems": problems,
         "checks": {
@@ -325,8 +483,16 @@ def build_report() -> dict[str, Any]:
             "bibliography_entries": len(bibliography_keys),
             "cited_entries": len(cited),
             "raw_result_numbers_outside_macros": raw_numbers,
+            "terminology_files": len(terminology_paths),
+            "deprecated_term_occurrences": len(terminology_hits),
+            "claim_markers": marked_claims,
+            "evidence_markers": marked_evidence,
             "headline_values": observed_generated_values,
             "compiled_pdf": str(pdf_path.relative_to(PROJECT)),
+            "compiled_si_pdf": str(si_pdf_path.relative_to(PROJECT)),
+            "heldout_source_metadata_records": len(source_records),
+            "prompt_source_inventory_entries": len(prompt_rows),
+            "dynamic_prompt_modules_not_reconstructed": len(dynamic_prompt_rows),
         },
     }
 

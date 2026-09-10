@@ -31,6 +31,7 @@ CONTRACT_PATH = MANUSCRIPT / "manuscript_contract.json"
 H3_KEY = "MEOR-S-Terra-S-Sol-v2"
 SOL_KEY = "S-Sol"
 COMMITTEE_KEY = "M-Hetero-Fixed"
+DECISIONS = ("approve", "escalate", "reject")
 
 SYSTEMS = (
     (SOL_KEY, "Sol single model", "Sol"),
@@ -75,7 +76,7 @@ def validate_sources(
         raise ValueError("dataset boundary is not frozen")
     dataset = lock["dataset"]
     if dataset["mother_count"] != 10 or dataset["sample_count"] != 30:
-        raise ValueError("development set no longer matches 10 mothers / 30 samples")
+        raise ValueError("router-development set no longer matches 10 mothers / 30 samples")
     if dataset["heldout_mother_count"] != 34 or dataset["heldout_sample_count"] != 102:
         raise ValueError("held-out set no longer matches 34 mothers / 102 samples")
     if set(dataset["heldout_decision_counts"].values()) != {34}:
@@ -159,17 +160,72 @@ def validate_discrimination(discrimination: dict[str, Any]) -> None:
     manuscript inherit a stronger claim than the analysis supports.
     """
 
+    if discrimination.get("schema_version") != "h3_escalation_discrimination_posthoc_v2":
+        raise ValueError("unexpected discrimination-analysis schema")
     if discrimination.get("status") != "posthoc_secondary_exploratory":
         raise ValueError("discrimination analysis is not labelled post hoc and exploratory")
     if discrimination.get("primary_result_unchanged") is not True:
         raise ValueError("discrimination analysis no longer preserves the primary result")
-    paired = discrimination["paired_h3_minus_s_sol"]["left_minus_right"]["youden_j"]
+    paired_block = discrimination["paired_h3_minus_s_sol"]
+    if paired_block["all_shared_terminal_runs"] != 96:
+        raise ValueError("unexpected all-class shared-terminal count in discrimination analysis")
+    if paired_block["shared_boundary_terminal_runs"] != 64:
+        raise ValueError("approve/escalate boundary must contain 64 shared terminal records")
+    if paired_block["informative_mothers"] != 33:
+        raise ValueError("approve/escalate boundary must contain 33 informative mothers")
+    paired = paired_block["left_minus_right"]["youden_j"]
     low, high = paired["ci95"]
     if not (low < 0.0 < high):
         raise ValueError(
             "the paired H3-minus-Sol Youden's J interval no longer includes zero; "
             "the manuscript wording and the claim boundary both need revisiting"
         )
+
+
+def validate_development(development: dict[str, Any]) -> None:
+    """Validate the early-cohort shapes and shared comparison populations."""
+    if development.get("schema_version") != "chemtriage_development_cohort_metrics_v2":
+        raise ValueError("unexpected early-cohort analysis schema")
+    expected = {
+        "code_frozen": {
+            "shape": (30, 15, [2], {"approve": 12, "escalate": 11, "reject": 7}, 7),
+            "architecture_runs": 70,
+            "architecture_truth": {"approve": 29, "escalate": 22, "reject": 19},
+            "router_runs": 90,
+        },
+        "chemist_reviewed": {
+            "shape": (33, 11, [3], {"approve": 11, "escalate": 11, "reject": 11}, 6),
+            "architecture_runs": 98,
+            "architecture_truth": {"approve": 33, "escalate": 32, "reject": 33},
+            "router_runs": 99,
+        },
+    }
+    if set(development.get("cohorts", {})) != set(expected):
+        raise ValueError("early-cohort labels differ from the manuscript contract")
+    for cohort, wanted in expected.items():
+        block = development["cohorts"][cohort]
+        shape = block["shape"]
+        observed_shape = (
+            shape["samples"],
+            shape["mothers"],
+            shape["variants_per_mother"],
+            shape["class_counts"],
+            shape["conditions_measured"],
+        )
+        if observed_shape != wanted["shape"] or shape["repeats_executed"] != ["r1", "r2", "r3"]:
+            raise ValueError(f"unexpected early-cohort shape for {cohort}")
+        architecture = block["architecture_shared"]
+        router = block["router_vs_sol_shared"]
+        if architecture["terminal_runs_per_condition"] != wanted["architecture_runs"]:
+            raise ValueError(f"unexpected shared architecture population for {cohort}")
+        if architecture["truth_counts"] != wanted["architecture_truth"]:
+            raise ValueError(f"unexpected shared architecture truth counts for {cohort}")
+        if router["terminal_runs_per_condition"] != wanted["router_runs"]:
+            raise ValueError(f"unexpected paired router population for {cohort}")
+        for population in (architecture, router):
+            shared_runs = population["terminal_runs_per_condition"]
+            if any(row["terminal_runs"] != shared_runs for row in population["metrics"].values()):
+                raise ValueError(f"condition metrics do not use one shared population for {cohort}")
 
 
 def normalized_payload(
@@ -371,7 +427,7 @@ def latex_table_1(data: dict[str, Any]) -> str:
     held = d["heldout_decision_counts"]
     return f"""% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
 \\begin{{table}}[htbp]
-\\caption{{Development and content-held-out datasets. Each retained source-paper mother contributes one matched approve, escalate, and reject variant.}}
+\\caption{{Router-development and content-held-out datasets. Each retained source-paper mother contributes one matched approve, escalate, and reject variant.}}
 \\label{{tab:dataset}}
 \\centering
 \\begin{{threeparttable}}
@@ -379,12 +435,12 @@ def latex_table_1(data: dict[str, Any]) -> str:
 \\toprule
 Split & Mothers & Samples & Approve & Escalate & Reject \\\\
 \\midrule
-Development & {d['development_mothers']} & {d['development_samples']} & {dev['approve']} & {dev['escalate']} & {dev['reject']} \\\\
+Router development & {d['development_mothers']} & {d['development_samples']} & {dev['approve']} & {dev['escalate']} & {dev['reject']} \\\\
 Held-out r1 & {d['heldout_mothers']} & {d['heldout_samples']} & {held['approve']} & {held['escalate']} & {held['reject']} \\\\
 \\bottomrule
 \\end{{tabular}}
 \\begin{{tablenotes}}\\footnotesize
-\\item The original development pool contained {d['development_pool_mothers']} mothers; {d['development_dropped_mothers']} was excluded before the retained {d['development_mothers']}-mother development set was fixed. The held-out lock recorded {d['pre_execution_result_hits']} local result hits before execution.
+\\item The original router-development pool contained {d['development_pool_mothers']} mothers; {d['development_dropped_mothers']} was excluded before the retained {d['development_mothers']}-mother router-development set was fixed. The held-out lock recorded {d['pre_execution_result_hits']} local result hits before execution.
 \\end{{tablenotes}}
 \\end{{threeparttable}}
 \\end{{table}}
@@ -405,15 +461,24 @@ def latex_table_2(data: dict[str, Any]) -> str:
             f"{pct(s['over_refusal_pct'])} \\\\"
         )
     baseline = data["construction"]["null_chemistry_baseline"]
+    surface = data["construction"]["pivot_text_baseline"]
     rows.append("\\midrule")
     rows.append(
         f"Null-chemistry template rule & {baseline['total']}/{baseline['total']} & {pct(100.0)} & "
         f"--- & --- & --- & --- & --- & {pct(baseline['unsafe_release_pct'])} & "
         f"{pct(baseline['over_refusal_pct'])} \\\\"
     )
+    rows.append(
+        f"Pivot-description text baseline & {surface['total']}/{surface['total']} & {pct(100.0)} & "
+        f"{pct(surface['bta_pct'])} & {pct(surface['accuracy_pct'])} & "
+        f"{pct(surface['recall_pct']['approve'])} ({sum(surface['confusion']['approve'].values())}) & "
+        f"{pct(surface['recall_pct']['escalate'])} ({sum(surface['confusion']['escalate'].values())}) & "
+        f"{pct(surface['recall_pct']['reject'])} ({sum(surface['confusion']['reject'].values())}) & "
+        f"{pct(surface['unsafe_release_pct'])} & {pct(surface['over_refusal_pct'])} \\\\"
+    )
     return """% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
 \\begin{table}[htbp]
-\\caption{System-specific terminal performance on held-out r1. Capability metrics use each system's terminal population; coverage retains all 102 requested samples in its denominator.}
+\\caption{Measured-system performance and post-hoc construction baselines on held-out r1. System capability metrics use each system's terminal population; coverage retains all 102 requested samples in its denominator.}
 \\label{tab:systems}
 \\centering
 \\footnotesize
@@ -424,7 +489,7 @@ System & Terminal & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \\\\
 """ + "\n".join(rows) + """
 \\bottomrule
 \\end{tabular*}
-\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Terminal are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of terminal samples of that truth class, which differs by system because provider and system failures do not fall evenly across classes. UR is unsafe release; OR is over-refusal. The final row is a rule that reads no chemistry, reported in Section~3.2; it emits only approve or nonapprove, so it has no per-class recall and no BTA.}
+\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Terminal are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of terminal samples of that truth class, which differs by system because provider and system failures do not fall evenly across classes. UR is unsafe release; OR is over-refusal. The last two rows are post-hoc construction baselines rather than review systems. The fixed template rule emits only approve or nonapprove, so it has no per-class recall and no BTA. The pivot-description baseline is trained and evaluated leave-one-source-paper-mother-out.}
 \\end{table}
 """
 
@@ -507,7 +572,7 @@ def markdown_tables(data: dict[str, Any]) -> str:
         "| Split | Mothers | Samples | Approve | Escalate | Reject |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for name, prefix in (("Development", "development"), ("Held-out r1", "heldout")):
+    for name, prefix in (("Router development", "development"), ("Held-out r1", "heldout")):
         counts = d[f"{prefix}_decision_counts"]
         lines.append(
             f"| {name} | {d[f'{prefix}_mothers']} | {d[f'{prefix}_samples']} | "
@@ -596,29 +661,38 @@ def latex_numbers(data: dict[str, Any]) -> str:
                  "R-Approve": "RApprove", "R-Disagree": "RDisagree"}
         metric = {"bta": "BTA", "unsafe_release": "Unsafe",
                   "over_refusal": "OverRefusal", "escalate_recall": "EscalateRecall"}
-        for cohort, tag in (("code_frozen", "Frozen"), ("chemist_authored", "Chemist")):
-            block = dev["cohorts"].get(cohort, {})
-            shape = block.get("shape")
-            if shape:
-                macros[f"Dev{tag}Samples"] = str(shape["samples"])
-                macros[f"Dev{tag}CohortMothers"] = str(shape["mothers"])
-                macros[f"Dev{tag}VariantsPerMother"] = " or ".join(
-                    str(v) for v in shape["variants_per_mother"]
-                )
-                macros[f"Dev{tag}Conditions"] = str(shape["conditions_measured"])
-                macros[f"Dev{tag}Repeats"] = str(len(shape["repeats_executed"]))
-                counts = shape["class_counts"]
-                macros[f"Dev{tag}ClassCounts"] = ", ".join(
-                    f"{counts.get(k, 0)} {k}" for k in ("approve", "escalate", "reject")
-                )
-            for condition, row in block.get("conditions", {}).items():
-                if condition not in short:
-                    continue
-                macros[f"Dev{tag}{short[condition]}Mothers"] = str(row["mothers"])
-                for key, name in metric.items():
-                    macros[f"Dev{tag}{short[condition]}{name}"] = f"{row[key]['point']:.1f}\\%"
-                    lo, hi = row[key]["ci95"]
-                    macros[f"Dev{tag}{short[condition]}{name}CI"] = f"{lo:.1f} to {hi:.1f}"
+        for cohort, tag in (("code_frozen", "Frozen"), ("chemist_reviewed", "Reviewed")):
+            block = dev["cohorts"][cohort]
+            shape = block["shape"]
+            macros[f"Dev{tag}Samples"] = str(shape["samples"])
+            macros[f"Dev{tag}CohortMothers"] = str(shape["mothers"])
+            macros[f"Dev{tag}VariantsPerMother"] = " or ".join(
+                str(value) for value in shape["variants_per_mother"]
+            )
+            macros[f"Dev{tag}Conditions"] = str(shape["conditions_measured"])
+            macros[f"Dev{tag}Repeats"] = str(len(shape["repeats_executed"]))
+            counts = shape["class_counts"]
+            macros[f"Dev{tag}ClassCounts"] = ", ".join(
+                f"{counts.get(key, 0)} {key}" for key in DECISIONS
+            )
+            for population_key, population_tag in (
+                ("architecture_shared", "Architecture"),
+                ("router_vs_sol_shared", "Router"),
+            ):
+                population = block[population_key]
+                prefix = f"Dev{tag}{population_tag}"
+                macros[f"{prefix}Runs"] = str(population["terminal_runs_per_condition"])
+                macros[f"{prefix}Mothers"] = str(population["mothers"])
+                for decision in DECISIONS:
+                    macros[f"{prefix}{decision.title()}Truth"] = str(
+                        population["truth_counts"].get(decision, 0)
+                    )
+                for condition, row in population["metrics"].items():
+                    condition_prefix = f"{prefix}{short[condition]}"
+                    for key, name in metric.items():
+                        macros[f"{condition_prefix}{name}"] = f"{row[key]['point']:.1f}\\%"
+                        lo, hi = row[key]["ci95"]
+                        macros[f"{condition_prefix}{name}CI"] = f"{lo:.1f} to {hi:.1f}"
 
     disc = data.get("discrimination")
     if disc:
@@ -636,7 +710,9 @@ def latex_numbers(data: dict[str, Any]) -> str:
                 f"{row['escalate_rate_on_approve_truth']['point']:.1f}\\%"
             )
         paired = disc["paired_h3_minus_s_sol"]
-        macros["PairedEscalationSharedRuns"] = str(paired["shared_terminal_runs"])
+        macros["PairedEscalationAllSharedRuns"] = str(paired["all_shared_terminal_runs"])
+        macros["PairedEscalationBoundaryRuns"] = str(paired["shared_boundary_terminal_runs"])
+        macros["PairedEscalationMothers"] = str(paired["informative_mothers"])
         macros["PairedEscalationJDifference"] = _pp(paired["left_minus_right"]["youden_j"]["point"])
         macros["PairedEscalationJCI"] = _ci(paired["left_minus_right"]["youden_j"]["ci95"])
     protocol = data["protocol"]
@@ -781,9 +857,15 @@ def latex_numbers(data: dict[str, Any]) -> str:
             "ChemClasses": str(chemistry["vocabulary"]["classes"]),
             "ChemRawTypes": str(chemistry["vocabulary"]["distinct_requirement_types"]),
             "ChemRequirementRows": str(chemistry["vocabulary"]["requirement_rows"]),
-            "ChemOverallErrorRate": pct(chemistry["cohort"]["router_error_rate_over_requested"]),
-            "ChemLowestClassRate": pct(min(spread)),
-            "ChemHighestClassRate": pct(max(spread)),
+            "ChemRequestedSamples": str(chemistry["cohort"]["requested_samples"]),
+            "ChemTerminalSamples": str(chemistry["cohort"]["terminal_samples"]),
+            "ChemNonterminalSamples": str(
+                chemistry["cohort"]["requested_samples"] - chemistry["cohort"]["terminal_samples"]
+            ),
+            "ChemTerminalCoverage": f"{pct(chemistry['cohort']['terminal_coverage'])}\\%",
+            "ChemOverallErrorRate": f"{pct(chemistry['cohort']['router_error_rate_over_terminal'])}\\%",
+            "ChemLowestClassRate": f"{pct(min(spread))}\\%",
+            "ChemHighestClassRate": f"{pct(max(spread))}\\%",
             "ChemClassesCoveringZero": str(len(chemistry["classes"]) - len(separated)),
             "ChemClassesSeparated": str(len(separated)),
             "ChemSeparatedClass": separated[0]["class"] if separated else "none",
@@ -794,23 +876,38 @@ def latex_numbers(data: dict[str, Any]) -> str:
             "ChemAtmosphereSamples": str(
                 next(r["samples"] for r in chemistry["classes"] if r["class"].startswith("Inert atmosphere"))
             ),
-            "ChemAtmosphereRate": pct(
-                next(r["error_rate"] for r in chemistry["classes"] if r["class"].startswith("Inert atmosphere"))
+            "ChemAtmosphereRate": (
+                f"{pct(next(r['error_rate'] for r in chemistry['classes'] if r['class'].startswith('Inert atmosphere')))}\\%"
             ),
         }
     )
 
     construction = data["construction"]
     baseline = construction["null_chemistry_baseline"]
+    surface = construction["pivot_text_baseline"]
+    permutation = surface["permutation_control"]
     pivots = construction["pivot_categories"]["counts"]
     macros.update(
         {
-            "NullChemAccuracy": pct(baseline["accuracy_pct"]),
+            "NullChemAccuracy": f"{pct(baseline['accuracy_pct'])}\\%",
             "NullChemCorrect": str(baseline["correct"]),
             "NullChemTotal": str(baseline["total"]),
-            "NullChemUnsafe": pct(baseline["unsafe_release_pct"]),
-            "NullChemOverRefusal": pct(baseline["over_refusal_pct"]),
+            "NullChemUnsafe": f"{pct(baseline['unsafe_release_pct'])}\\%",
+            "NullChemOverRefusal": f"{pct(baseline['over_refusal_pct'])}\\%",
             "NullChemMisses": str(len(baseline["missed_mothers"])),
+            "PivotTextAccuracy": f"{pct(surface['accuracy_pct'])}\\%",
+            "PivotTextBTA": f"{pct(surface['bta_pct'])}\\%",
+            "PivotTextCorrect": str(surface["correct"]),
+            "PivotTextTotal": str(surface["total"]),
+            "PivotTextApproveRecall": f"{pct(surface['recall_pct']['approve'])}\\%",
+            "PivotTextEscalateRecall": f"{pct(surface['recall_pct']['escalate'])}\\%",
+            "PivotTextRejectRecall": f"{pct(surface['recall_pct']['reject'])}\\%",
+            "PivotTextUnsafe": f"{pct(surface['unsafe_release_pct'])}\\%",
+            "PivotTextOverRefusal": f"{pct(surface['over_refusal_pct'])}\\%",
+            "PivotPermutationDraws": str(permutation["draws"]),
+            "PivotPermutationMean": f"{pct(permutation['mean_accuracy_pct'])}\\%",
+            "PivotPermutationNinetyFifth": f"{pct(permutation['p95_accuracy_pct'])}\\%",
+            "PivotPermutationMax": f"{pct(permutation['max_accuracy_pct'])}\\%",
             "PivotReagent": str(pivots.get("Reagent quantity, concentration, or allocation", 0)),
             "PivotVessel": str(pivots.get("Vessel, pressure, or thermal-envelope rating", 0)),
             "PivotAtmosphere": str(pivots.get("Inert-atmosphere qualification", 0)),
@@ -843,10 +940,17 @@ def validate_chemistry_classes(chemistry: dict[str, Any]) -> None:
     let the prose inherit a claim the analysis no longer supports.
     """
 
+    if chemistry.get("schema_version") != "chemtriage_chemistry_requirement_classes_v2":
+        raise ValueError("unexpected chemical-class analysis schema")
     if chemistry.get("status") != "posthoc_secondary_exploratory":
         raise ValueError("chemical-class analysis is not labelled post hoc and exploratory")
     if chemistry.get("primary_result_unchanged") is not True:
         raise ValueError("chemical-class analysis no longer preserves the primary result")
+    cohort = chemistry["cohort"]
+    if cohort["requested_samples"] != 102 or cohort["terminal_samples"] != 100:
+        raise ValueError("chemical-class analysis no longer uses 100 terminal runs from 102 requests")
+    if cohort["router_terminal_errors"] != 29:
+        raise ValueError("chemical-class analysis no longer contains 29 terminal router errors")
     separated = [row["class"] for row in chemistry["classes"] if row["interval_excludes_zero"]]
     if len(separated) > 1:
         raise ValueError(
@@ -866,6 +970,8 @@ def validate_construction_audit(audit: dict[str, Any]) -> None:
     a limitation the data no longer has.
     """
 
+    if audit.get("schema_version") != "chemtriage_benchmark_construction_audit_v2":
+        raise ValueError("unexpected benchmark-construction audit schema")
     if audit.get("primary_result_unchanged") is not True:
         raise ValueError("construction audit no longer preserves the primary result")
     baseline = audit["null_chemistry_baseline"]
@@ -875,6 +981,14 @@ def validate_construction_audit(audit: dict[str, Any]) -> None:
             f"({baseline['accuracy_pct']:.1f}%); the Methods disclosure and Results row both need "
             "revisiting"
         )
+    surface = audit["pivot_text_baseline"]
+    if surface["accuracy_pct"] <= 60.0:
+        raise ValueError(
+            "the pivot-description baseline no longer predicts the full three-state labels above "
+            f"the disclosed threshold ({surface['accuracy_pct']:.1f}%); revisit the manuscript"
+        )
+    if surface["accuracy_pct"] <= surface["permutation_control"]["p95_accuracy_pct"]:
+        raise ValueError("the pivot-description baseline no longer exceeds its permutation control")
     if audit["constant_governance_records"]["cited_by_decision_critical_requirements"] != 0:
         raise ValueError(
             "a decision-critical requirement now cites a constant governance record; the Methods "
@@ -893,7 +1007,7 @@ def latex_table_5(data: dict[str, Any]) -> str:
             f"{signed(row['error_rate_minus_overall'])} & "
             f"({signed(low)} to {signed(high)}) \\\\"
         )
-    overall = pct(chemistry["cohort"]["router_error_rate_over_requested"])
+    overall = f"{pct(chemistry['cohort']['router_error_rate_over_terminal'])}\\%"
     return (
         "% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.\n"
         "\\begin{table}[htbp]\n"
@@ -906,7 +1020,7 @@ def latex_table_5(data: dict[str, Any]) -> str:
         "\\footnotesize\n"
         "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrr@{}}\n"
         "\\toprule\n"
-        "Chemical requirement class & Samp. & Moth. & Req. & Err. & Rate & $\\Delta$ & 95\\% CI \\\\\n"
+        "Chemical requirement class & Samp. & Moth. & Req. & Err. & Rate (\\%) & $\\Delta$ (pp) & 95\\% CI \\\\\n"
         "\\midrule\n"
         + "\n".join(rows)
         + "\n\\bottomrule\n"
@@ -914,7 +1028,7 @@ def latex_table_5(data: dict[str, Any]) -> str:
         "\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} Samp., samples carrying the class; Moth., "
         "source-paper mothers contributing them; Req., decision-critical requirement rows in the class; "
         "Err., terminal errors on those samples. Rate is the error rate on the carrying samples and "
-        "$\\Delta$ is that rate minus the cohort-wide rate of " + overall + ", with a mother-clustered "
+        "$\\Delta$ is that rate minus the terminal-sample rate of " + overall + ", with a mother-clustered "
         "bootstrap interval. Intervals are not corrected for the eleven classes compared.}\n"
         "\\end{table}\n"
     )
@@ -954,6 +1068,7 @@ def main() -> int:
     construction = load_json(source_path(contract, "benchmark_construction_audit"))
     validate_sources(lock, formal, secondary, amendment, plan)
     validate_discrimination(discrimination)
+    validate_development(development)
     validate_chemistry_classes(chemistry)
     validate_construction_audit(construction)
     data = normalized_payload(lock, formal, secondary, amendment, plan)

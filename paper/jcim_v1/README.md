@@ -4,22 +4,28 @@ This directory is the canonical source for the new held-out-r1 manuscript. The
 older files in `paper/sections/` describe superseded experiments and are not
 valid sources for this draft.
 
-The manuscript is being built from four repository-controlled evidence roots:
+The manuscript and Supporting Information are built from repository-controlled evidence including:
 
 1. the frozen development/held-out dataset boundary;
 2. the protocol-amended held-out r1 evaluation;
 3. the post-hoc secondary error analysis; and
-4. the implemented and locally validated three-state platform.
+4. the implemented and locally validated three-state platform;
+5. the post-hoc benchmark-construction and chemical-case audits; and
+6. cached Europe PMC attribution metadata and a bounded static prompt-source inventory.
 
 `manuscript_contract.json` records the claim boundary, source files, analysis
 populations, unresolved author declarations, and required displays. Generated
 numbers, tables, and figures will be written under `generated/` and `figures/`.
 No final manuscript number may be copied from the historical TeX draft.
 
-Current status (2026-09-10): advisor-reviewable manuscript in ACS Fast Format. The reporting layer, figures,
-tables, bibliography, internal review, and Letter-size PDF have passed
-the local checks below. The package is not submission-ready because the public
-release identifiers and accountable author declarations are still unconfirmed.
+Current status (2026-09-10): advisor-reviewable manuscript in ACS Fast Format.
+The package is not submission-ready. The released held-out packets contain
+label-correlated writing patterns: a fixed phrase separates approve from
+nonapprove, and a grouped surface-text baseline predicts 92 of 102 full
+three-state labels from the changed pivot description alone. The current run
+therefore records a configuration comparison but cannot confirm chemical
+evidence adjudication. Public release identifiers and accountable author
+declarations also remain unconfirmed.
 
 ## Rebuild from the repository root
 
@@ -27,9 +33,9 @@ release identifiers and accountable author declarations are still unconfirmed.
 make paper-jcim-v1
 ```
 
-The target uses the locked project environment plus the `paper` extra for
-Matplotlib, regenerates every numeric/table/figure artifact, compiles with
-`latexmk`, and runs the manuscript audit. A TeX installation providing
+The target regenerates the chemical-case audit, static prompt-source inventory,
+source bibliography, numeric tables, and figures; compiles both `main.tex` and
+`si.tex`; and runs the manuscript audit. A TeX installation providing
 `latexmk` and `pdflatex` is required.
 
 ## Audit
@@ -60,8 +66,17 @@ only those two expected recommended-field warnings.
   configuration. This experiment does not isolate one router component.
 - H3 did not pass the strict no-increase unsafe-release gate against Sol and is
   not described as safer than Sol.
-- The held-out set received source-bound author-plus-Codex audit, not
-  independent human-chemist validation.
+- A fixed template rule separates approve from nonapprove on 99 of 102 held-out
+  records. A leave-one-source-paper-mother-out pivot-description baseline also
+  classifies 92 of 102 full three-state labels. The manuscript therefore does
+  not attribute the measured differences to chemical evidence adjudication.
+- The prompt release is a static source inventory from files matching the
+  recorded execution commit. It is not a complete per-call transcript because
+  dynamic committee prompts were not retained.
+- The final held-out records and reference labels received human review and
+  sign-off. The older postbuild audit file records an earlier review stage and
+  does not describe the final status. Human sign-off does not imply laboratory
+  authorization or make 102 matched variants independent chemical sources.
 - The Streamlit artifact is an implemented local test interface. It is not a
   shared community service, a live-model usability study, or laboratory
   authorization software.
@@ -81,10 +96,9 @@ To compile SI from this directory after generating its tables and prompts:
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build_si si.tex
 ```
 
-SI requires `array` and `fvextra` for wrapping the source table and prompt text.
-Frozen prompt text files are unchanged; long lines wrap only in the PDF. The
-warning emoji is rendered as a triangle, with its emoji variation selector
-suppressed for pdfLaTeX compatibility.
+SI uses `array` and `listings` to wrap the source table and prompt text. Exact
+Unicode is retained in the released text files; five display glyphs are
+transliterated only in the PDF listings for portable pdfLaTeX compilation.
 
 ## Scientific revision after the format pass
 
@@ -98,8 +112,9 @@ The primary r1 outcomes remain unchanged. See
 ## JCIM content upgrade
 
 The 10 September content upgrade centers the paper on chemical record
-applicability and the observed accuracy/error/cost tradeoffs. It distinguishes
-the binary template shortcut from three-state discrimination and preserves the
-failed safety check. Extended, uncited LLM background studies remain in
+applicability and the observed accuracy/error/cost tradeoffs. The later
+pivot-text audit shows that construction cues extend across full three-state
+discrimination; the failed safety check remains visible. Extended, uncited LLM
+background studies remain in
 `literature/background_reading_20260910.bib` with their source records.
 See [the content revision record](review/JCIM_CONTENT_UPGRADE_20260910.md).
