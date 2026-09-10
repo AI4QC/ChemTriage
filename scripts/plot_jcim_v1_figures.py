@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -690,8 +691,15 @@ def save_figure(fig: plt.Figure, stem: str) -> list[str]:
         fig.savefig(path, **kwargs)
         if suffix == "svg":
             # Matplotlib wraps path data across lines with trailing spaces. Keep
-            # generated SVGs stable under Git's whitespace check.
+            # generated SVGs stable under Git's whitespace check. Even with a
+            # fixed svg.hashsalt, some clip-path IDs vary with object identity,
+            # so name them by definition order instead.
             svg = path.read_text(encoding="utf-8")
+            clip_ids = re.findall(r'<clipPath id="([^"]+)">', svg)
+            for index, clip_id in enumerate(clip_ids, 1):
+                stable = f"clip{index}"
+                svg = svg.replace(f'url(#{clip_id})', f'url(#{stable})')
+                svg = svg.replace(f'id="{clip_id}"', f'id="{stable}"')
             path.write_text(
                 "\n".join(line.rstrip() for line in svg.splitlines()) + "\n",
                 encoding="utf-8",
