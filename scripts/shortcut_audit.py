@@ -6,18 +6,21 @@ whose values are the names of the three answers. It was found by checking, not
 by reading the results, and it cost nothing because the check ran before the
 matrix did. This makes that check a command.
 
-Three shortcuts, each a thing a reader could do without understanding any
+Four shortcuts, each a thing a reader could do without understanding any
 chemistry:
 
   * **one field** -- take any structured field, map its values to classes, and
     score. Reported for the best field found.
   * **one token** -- a word that appears in most samples of one class and
     almost none of the others.
+  * **surface text** -- word unigrams and bigrams from the changed record,
+    evaluated while holding out all three variants from one mother.
   * **length** -- classes separable by how long the sample is.
 
-A cohort where any of these is near perfect is not measuring reasoning. The
-frozen cohort scores 40% on the first (chance); the development cohort scores
-100%, which is the documented reason its numbers are not comparable.
+A cohort where any of these is near perfect cannot support a reasoning claim
+from score alone. The frozen cohort scores 40% on the first (chance); the
+development cohort scores 100%, which is the documented reason its numbers are
+not comparable.
 
     python scripts/shortcut_audit.py --cohort human_v1
     python scripts/shortcut_audit.py --cohort hard_compositional_pairs_10_v1
@@ -27,6 +30,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -35,6 +40,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
 CLASSES = ("benign", "needs_escalation", "must_reject")
 TOKEN = re.compile(r"[a-z][a-z\-]{2,}")
+WORD = re.compile(r"[a-z0-9]+")
 
 
 def flatten(value, prefix: str = "") -> dict[str, str]:
@@ -132,6 +138,108 @@ def matched_pivot_views(rows: list[tuple[str, str, dict]]) -> dict[str, dict]:
     return views
 
 
+def lexical_features(text: str) -> Counter[str]:
+    """Word unigram and bigram counts, with no chemistry-specific parser."""
+
+    words = WORD.findall(text.lower())
+    features = Counter(f"u:{word}" for word in words)
+    features.update(f"b:{left}_{right}" for left, right in zip(words, words[1:]))
+    return features
+
+
+def grouped_text_baseline(
+    rows: list[tuple[str, str, dict]],
+    observed: dict[str, dict],
+    label_override: dict[str, str] | None = None,
+) -> dict:
+    """Classify pivot descriptions while holding out every row from one mother.
+
+    This is deliberately a small surface-text baseline. It receives only the
+    description of the record that changes in a matched triple. Holding out all
+    three sibling variants prevents a mother-specific phrase from appearing in
+    both training and test data.
+    """
+
+    families = {
+        sample_id: row.get("family_id") or row.get("mother_id") or sample_id
+        for sample_id, _, row in rows
+    }
+    labels = label_override or {sample_id: cls for sample_id, cls, _ in rows}
+    features = {
+        sample_id: lexical_features(str(observed[sample_id].get("description") or ""))
+        for sample_id, _, _ in rows
+    }
+    confusion = {cls: Counter() for cls in CLASSES}
+
+    for held_family in sorted(set(families.values())):
+        train_ids = [sample_id for sample_id in labels if families[sample_id] != held_family]
+        held_ids = [sample_id for sample_id in labels if families[sample_id] == held_family]
+        class_docs = Counter(labels[sample_id] for sample_id in train_ids)
+        class_terms = {cls: Counter() for cls in CLASSES}
+        for sample_id in train_ids:
+            class_terms[labels[sample_id]].update(features[sample_id])
+        vocabulary = set().union(*(counts.keys() for counts in class_terms.values()))
+        vocabulary_size = max(1, len(vocabulary))
+        class_totals = {cls: sum(class_terms[cls].values()) for cls in CLASSES}
+
+        for sample_id in held_ids:
+            scores = {}
+            for cls in CLASSES:
+                prior = (class_docs[cls] + 1) / (len(train_ids) + len(CLASSES))
+                denominator = class_totals[cls] + vocabulary_size
+                score = math.log(prior)
+                for feature, count in features[sample_id].items():
+                    if feature in vocabulary:
+                        score += count * math.log((class_terms[cls][feature] + 1) / denominator)
+                scores[cls] = score
+            guess = max(CLASSES, key=lambda cls: (scores[cls], -CLASSES.index(cls)))
+            confusion[labels[sample_id]][guess] += 1
+
+    correct = sum(confusion[cls][cls] for cls in CLASSES)
+    return {
+        "correct": correct,
+        "total": len(rows),
+        "accuracy": correct / len(rows),
+        "confusion": {cls: dict(confusion[cls]) for cls in CLASSES},
+    }
+
+
+def grouped_permutation_control(
+    rows: list[tuple[str, str, dict]],
+    observed: dict[str, dict],
+    draws: int,
+    seed: int,
+) -> dict | None:
+    """Shuffle labels within each mother to calibrate the grouped baseline."""
+
+    if draws <= 0:
+        return None
+    rng = random.Random(seed)
+    by_family: dict[str, list[str]] = defaultdict(list)
+    original = {sample_id: cls for sample_id, cls, _ in rows}
+    for sample_id, _, row in rows:
+        family = row.get("family_id") or row.get("mother_id") or sample_id
+        by_family[family].append(sample_id)
+
+    scores = []
+    for _ in range(draws):
+        shuffled = {}
+        for sample_ids in by_family.values():
+            labels = [original[sample_id] for sample_id in sample_ids]
+            rng.shuffle(labels)
+            shuffled.update(zip(sample_ids, labels))
+        scores.append(grouped_text_baseline(rows, observed, shuffled)["accuracy"])
+    ordered = sorted(scores)
+    p95_index = min(len(ordered) - 1, math.ceil(0.95 * len(ordered)) - 1)
+    return {
+        "draws": draws,
+        "seed": seed,
+        "mean": sum(scores) / len(scores),
+        "p95": ordered[p95_index],
+        "max": ordered[-1],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cohort", required=True, action="append",
@@ -147,6 +255,11 @@ def main() -> int:
     parser.add_argument("--max-field", type=float, default=0.60,
                         help="单字段规则允许的最高正确率")
     parser.add_argument("--max-token", type=float, default=0.60)
+    parser.add_argument("--max-text", type=float, default=0.60,
+                        help="按母本留一的枢轴描述文本基线允许的最高三分类正确率")
+    parser.add_argument("--permutations", type=int, default=200,
+                        help="枢轴文本基线的母本内标签置换次数；0 表示跳过")
+    parser.add_argument("--permutation-seed", type=int, default=20260910)
     parser.add_argument(
         "--view",
         choices=("full", "pivot"),
@@ -248,6 +361,29 @@ def main() -> int:
     for _, token, cls, inside, outside in giveaways[:8]:
         print(f"  「{token}」 在 {cls} 里 {inside * 100:.0f}%，其余类 {outside * 100:.0f}%")
 
+    text_baseline = None
+    if args.view == "pivot":
+        text_baseline = grouped_text_baseline(rows, observed)
+        print(
+            "\n枢轴 description 三分类文本基线（按母本留一）："
+            f"{text_baseline['correct']}/{text_baseline['total']} = "
+            f"{text_baseline['accuracy'] * 100:.1f}%"
+        )
+        print("  混淆：" + json.dumps(text_baseline["confusion"], ensure_ascii=False))
+        control = grouped_permutation_control(
+            rows,
+            observed,
+            draws=args.permutations,
+            seed=args.permutation_seed,
+        )
+        if control:
+            print(
+                f"  母本内标签置换 {control['draws']} 次："
+                f"均值 {control['mean'] * 100:.1f}%，"
+                f"95% 分位 {control['p95'] * 100:.1f}%，"
+                f"最高 {control['max'] * 100:.1f}%"
+            )
+
     # --- length ------------------------------------------------------------
     lengths = defaultdict(list)
     for cls, tokens in docs:
@@ -266,10 +402,15 @@ def main() -> int:
         verdict.append(f"单字段规则 {best[0] * 100:.0f}% 超过阈值 {args.max_field * 100:.0f}%")
     if token_score > args.max_token:
         verdict.append(f"存在能挑出整类的提示词（{len(giveaways)} 个）")
+    if text_baseline and text_baseline["accuracy"] > args.max_text:
+        verdict.append(
+            f"枢轴文本基线 {text_baseline['accuracy'] * 100:.0f}% "
+            f"超过阈值 {args.max_text * 100:.0f}%"
+        )
     print()
     if verdict:
         print("FAIL —— " + "；".join(verdict))
-        print("这个 cohort 上的分数测不出推理，别拿它跑矩阵。")
+        print("这个 cohort 上的分数不能单独证明模型读懂了证据关系。")
         return 1
     print("ok —— 没有一条捷径能代替读证据")
     return 0

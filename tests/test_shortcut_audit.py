@@ -59,4 +59,6 @@ def test_pivot_view_exposes_heldout_template_leakage(monkeypatch, capsys):
     assert shortcut_audit.main() == 1
     output = capsys.readouterr().out
     assert "「this」" in output
+    assert "92/102 = 90.2%" in output
+    assert "母本内标签置换 200 次" in output
     assert "FAIL" in output
