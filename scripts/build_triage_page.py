@@ -138,6 +138,7 @@ def build_array(runs, truth) -> str:
         record = truth[sample_id]
         label = truth_label(record)
         mode = record.get("construction_mode") or ("unchanged" if label == "approve" else "scope_mismatch")
+        subtitle = "Matched triple \u00b7 " + mode.replace("_", " ") + " variant"
         systems = ",".join(f"{slot}:{system_block(runs[sample_id].get(condition))}"
                            for condition, slot in SLOT.items())
         cases.append(
@@ -145,7 +146,7 @@ def build_array(runs, truth) -> str:
                 f"id:{js(sample_id)}",
                 f"family:{js(record['mother_id'])}",
                 f"title:{js(TITLE[label])}",
-                f"subtitle:{js('Matched triple \u00b7 ' + mode.replace('_', ' ') + ' variant')}",
+                f"subtitle:{js(subtitle)}",
                 f"truth:{js(label.upper())}",
                 f"variant:{js(mode)}",
                 "systemResults:{" + systems + "}",
