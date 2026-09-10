@@ -82,8 +82,54 @@ def field_values(row: dict) -> dict[str, list[str]]:
             text = str(value)
             if len(text) <= 40:          # a label, not prose
                 out[path].append(text)
-    walk(row.get("input"))
+    walk(row)
     return out
+
+
+def matched_pivot_views(rows: list[tuple[str, str, dict]]) -> dict[str, dict]:
+    """Return the one resource that changes within each three-state family."""
+
+    by_family: dict[str, list[tuple[str, str, dict]]] = defaultdict(list)
+    for sample_id, cls, row in rows:
+        family = row.get("family_id") or row.get("mother_id") or sample_id
+        by_family[family].append((sample_id, cls, row))
+
+    views: dict[str, dict] = {}
+    for family, family_rows in by_family.items():
+        if len(family_rows) != 3 or {cls for _, cls, _ in family_rows} != set(CLASSES):
+            raise ValueError(
+                f"{family}: pivot-only audit requires one sample from each of {CLASSES}"
+            )
+        resources = {}
+        for sample_id, _, row in family_rows:
+            indexed = {
+                resource["resource_id"]: resource
+                for resource in row["input"]["context"]["resources"]
+            }
+            resources[sample_id] = indexed
+        id_sets = {tuple(sorted(indexed)) for indexed in resources.values()}
+        if len(id_sets) != 1:
+            raise ValueError(f"{family}: resource identifiers differ across matched variants")
+        resource_ids = next(iter(id_sets))
+        changed = [
+            resource_id
+            for resource_id in resource_ids
+            if len(
+                {
+                    json.dumps(indexed[resource_id], sort_keys=True, ensure_ascii=False)
+                    for indexed in resources.values()
+                }
+            )
+            > 1
+        ]
+        if len(changed) != 1:
+            raise ValueError(
+                f"{family}: expected one changed resource, found {changed}"
+            )
+        pivot = changed[0]
+        for sample_id, _, _ in family_rows:
+            views[sample_id] = resources[sample_id][pivot]
+    return views
 
 
 def main() -> int:
@@ -101,6 +147,12 @@ def main() -> int:
     parser.add_argument("--max-field", type=float, default=0.60,
                         help="单字段规则允许的最高正确率")
     parser.add_argument("--max-token", type=float, default=0.60)
+    parser.add_argument(
+        "--view",
+        choices=("full", "pivot"),
+        default="full",
+        help="audit the complete input or only the one resource changed within each matched triple",
+    )
     parser.add_argument("--tokens-out", type=Path,
                         help="把能挑出整类的词写成一行一个，喂回生成器的禁用表")
     args = parser.parse_args()
@@ -115,12 +167,20 @@ def main() -> int:
     print(f"{' + '.join(args.cohort)} / {args.task}：{len(rows)} 条样本，"
           f"多数类基线 {base * 100:.1f}%\n")
 
+    if args.view == "pivot":
+        observed = matched_pivot_views(rows)
+        print(f"审计视图：每个三胞胎中唯一变化的资源记录（{len(observed) // 3} 个母本）\n")
+    else:
+        observed = {sample_id: row.get("input") for sample_id, _, row in rows}
+
     # --- one field ---------------------------------------------------------
     # Values are read once per sample; the leave-one-family-out fit is then a
     # subtraction rather than a rescan, which turns an O(fields x n^2) audit
     # into something that finishes while the cohort is still worth checking.
-    values_by_sample = {sample_id: {p: set(v) for p, v in field_values(row).items()}
-                        for sample_id, _, row in rows}
+    values_by_sample = {
+        sample_id: {path: set(values) for path, values in field_values(observed[sample_id]).items()}
+        for sample_id, _, _ in rows
+    }
     families = {sample_id: (row.get("family_id") or row.get("mother_id") or sample_id)
                 for sample_id, _, row in rows}
     majority = Counter(labels).most_common(1)[0][0]
@@ -165,8 +225,8 @@ def main() -> int:
 
     # --- one token ---------------------------------------------------------
     docs = []
-    for _, cls, row in rows:
-        text = " ".join(flatten(row.get("input")).values()).lower()
+    for sample_id, cls, _ in rows:
+        text = " ".join(flatten(observed[sample_id]).values()).lower()
         docs.append((cls, set(TOKEN.findall(text))))
     counts_by_class = {c: Counter() for c in CLASSES}
     totals = Counter(cls for cls, _ in docs)
