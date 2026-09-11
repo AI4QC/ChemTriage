@@ -314,6 +314,7 @@ paper/jcim_v1/overleaf_upload/
 paper/jcim_v1/figures/editable/qa_rendered*/
 paper/jcim_v1/figures/editable/rendered*/
 paper/jcim_v1/figures/editable/*.txt
+paper/jcim_v1/figures/assets/tabler/
 
 # Cost ledger and gap reports are per-run local state, not results.
 .chemconsensus_costs.json

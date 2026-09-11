@@ -2,18 +2,18 @@
   "analysis_scope": "protocol-amended held-out r1 only",
   "figures": {
     "figure1_task_dataset": {
-      "alt_text": "Three-panel schematic. The first panel maps established, unresolved, and contradicted requirements to approve, escalate, and reject. The second shows three matched variants created from one source-paper method by changing one local record so that it establishes, does not establish, or contradicts a required condition. The third separates 10 router-development mothers from 34 content-held-out mothers.",
+      "alt_text": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and proceeds, a missing measured value is unresolved and asks, and 0.20 M contradicts the requirement and stops. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure1_task_dataset.pdf",
         "paper/jcim_v1/figures/figure1_task_dataset.svg",
         "paper/jcim_v1/figures/figure1_task_dataset.png"
       ],
-      "source_scope": "dataset lock and task contract",
+      "source_scope": "dataset lock, task contract, and frozen H518 matched triple",
       "uncertainty": "not applicable"
     },
     "figure2_architectures": {
-      "alt_text": "Three-row schematic comparing a one-call Sol reviewer, an always-on heterogeneous expert committee, and H3. H3 uses a Terra requirement ledger, preserves non-approve states, sends candidate approvals to Sol, and applies deterministic complete-coverage and monotone-merge rules.",
+      "alt_text": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure2_architectures.pdf",
@@ -24,7 +24,7 @@
       "uncertainty": "not applicable"
     },
     "figure3_main_results": {
-      "alt_text": "Four panels compare system-specific BTA and coverage, pairwise BTA differences with mother-clustered intervals, unsafe release against over-refusal, and official-price cost against BTA. H3 has the highest terminal BTA and lowest cost, while Sol has the lowest unsafe-release rate and the committee has the lowest over-refusal rate.",
+      "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger-Router effects versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
       "missingness": "terminal coverage is shown separately; capability points use each system's terminal population",
       "outputs": [
         "paper/jcim_v1/figures/figure3_main_results.pdf",
@@ -32,21 +32,21 @@
         "paper/jcim_v1/figures/figure3_main_results.png"
       ],
       "source_scope": "formal held-out-r1 result",
-      "uncertainty": "pairwise BTA intervals use 10,000 mother-clustered bootstrap draws"
+      "uncertainty": "paired capability effects and resource ratios use 10,000 source-paper-clustered bootstrap draws"
     },
     "figure4_error_mechanisms": {
-      "alt_text": "Three panels show that H3 corrected 20 Sol errors and introduced 9, that 17 of 21 false escalations began at the Terra screen, and that all 6 unsafe releases were scope-mismatch variants, with 5 approved by both models and 1 following a screen failure.",
+      "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure4_error_mechanisms.pdf",
         "paper/jcim_v1/figures/figure4_error_mechanisms.svg",
         "paper/jcim_v1/figures/figure4_error_mechanisms.png"
       ],
-      "source_scope": "post-hoc secondary error analysis",
+      "source_scope": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
       "uncertainty": "not applicable"
     },
     "toc_graphic": {
-      "alt_text": "Compact workflow graphic showing a chemical plan and local records entering a Terra evidence ledger. Non-approval states are preserved, candidate approvals are verified by Sol, and the workflow returns approve, escalate, or reject. The footer states that the evaluation used 34 held-out source papers and 102 matched variants.",
+      "alt_text": "A flask and local-record document are inspected against a required condition. Established evidence leads to proceed, missing evidence leads to ask, and conflicting evidence leads to stop.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/toc_graphic.pdf",
