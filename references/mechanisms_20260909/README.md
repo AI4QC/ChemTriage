@@ -3,7 +3,7 @@
 This directory indexes the public full text used to review
 `ideas/lit_mechanisms_20260909.html`.
 
-The 32 PDFs are cached locally under `pdf/`; extracted text is cached under
+The 34 PDFs are cached locally under `pdf/`; extracted text is cached under
 `text/`. Both are intentionally excluded from Git. Their repository-relative
 locations are `references/mechanisms_20260909/pdf/` and
 `references/mechanisms_20260909/text/`.

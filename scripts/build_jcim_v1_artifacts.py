@@ -768,6 +768,24 @@ def latex_numbers(data: dict[str, Any]) -> str:
             }
         )
 
+    formal_system_rows = [data["systems"][key] for key, _, _ in SYSTEMS]
+    macros.update(
+        {
+            "HeldoutRequestedEvaluations": str(
+                sum(row["requested"] for row in formal_system_rows)
+            ),
+            "HeldoutTerminalDecisions": str(
+                sum(row["terminal"] for row in formal_system_rows)
+            ),
+            "HeldoutProviderFailures": str(
+                sum(row["provider_failures"] for row in formal_system_rows)
+            ),
+            "HeldoutSystemFailures": str(
+                sum(row["system_failures"] for row in formal_system_rows)
+            ),
+        }
+    )
+
     for comparison_key, macro in (("vs_s_sol", "HThreeVsSol"), ("vs_m_hetero_fixed", "HThreeVsCommittee")):
         comparison = data["pairwise"][comparison_key]
         macros[f"{macro}SharedSamples"] = str(comparison["shared_samples"])
