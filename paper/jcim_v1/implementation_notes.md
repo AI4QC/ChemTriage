@@ -537,3 +537,294 @@ Citation prose must be checked against the cited paper's actual claim before fin
 - Main text and SI compile locally.
 - Overleaf source and online PDF match the accepted local version.
 - Final source, PDF, implementation notes, literature corpus, and change record reside on the independent branch.
+
+## 14. Consensus-induced uncertainty collapse
+
+### 14.1 What the held-out data actually show
+
+The committee result is best described as **consensus-induced uncertainty
+collapse**. The term names an observed decision pattern: a record that still
+lacks decision-critical evidence enters a multi-agent discussion, and the
+final answer becomes a definite approval or rejection.
+
+| Configuration | Returned records with reference action = escalate | Predicted approve | Predicted escalate | Predicted reject | Definite action on unresolved evidence |
+|---|---:|---:|---:|---:|---:|
+| Sol | 33 | 4 | 28 | 1 | 5/33 (15.2%) |
+| Fixed committee | 28 | 12 | 4 | 12 | 24/28 (85.7%) |
+| Ledger Router | 33 | 5 | 28 | 0 | 5/33 (15.2%) |
+
+This table resolves the overconfidence-versus-over-rejection question.
+
+- The distinctive committee failure is **premature definitiveness** on
+  unresolved evidence. Its 24 errors split exactly between approval and
+  rejection, so the group did not drift in one decision direction. It lost the
+  middle evidence state.
+- This is a form of **behavioral overconfidence**. Operationally, the system
+  behaves overconfidently when it issues a definite action while a
+  decision-critical premise remains unestablished. This definition requires no
+  self-reported confidence score or access to model activations.
+- Over-rejection is present elsewhere in the results and remains important.
+  The committee unnecessarily held 14 of 29 supported records (48.3%), and Sol
+  unnecessarily held 27 of 32 (84.4%). Those are conservative errors on
+  supported records. They are separate from the committee's collapse of the
+  request-for-evidence action.
+- The paper can therefore report two architecture-specific phenomena. The
+  single reviewer is dominated by over-refusal. The fixed committee is
+  dominated by loss of the unresolved state. The second finding is the stronger
+  multi-agent contribution because it explains why debate and consensus failed
+  at the exact boundary where a human clarification was needed.
+
+The 85.7% value is a post-hoc descriptive rate computed directly from the
+frozen confusion matrix. The primary preregistered quantities remain class
+recall, unsafe release, over-refusal, coverage, and class-balanced accuracy.
+The manuscript should introduce the descriptive term without presenting it as
+a separately prespecified endpoint.
+
+### 14.2 What the literature adds
+
+The local corpus is stored at
+`literature/consensus_overconfidence_20260924/`. The synthesis below separates
+evidence about single-model uncertainty, refusal behavior, group interaction,
+and final aggregation.
+
+#### Definitiveness can be learned before agents interact
+
+**Leng et al., “Taming Overconfidence in LLMs” (ICLR 2025).** Across Llama-3-8B
+and Mistral-7B on six datasets, RLHF increased verbalized overconfidence.
+Reward-model tests showed a preference for high-confidence responses even when
+response quality was held fixed. Calibrated reward modeling and reward
+calculation reduced calibration error while retaining task performance. This
+paper supplies a plausible training-stage source for decisive wording. It
+measures explicit confidence in open 7B--8B models, so it cannot identify the
+cause of ChemTriage's closed-model decisions.
+
+**Chhikara, “Mind the Confidence Gap” (TMLR 2025).** Nine models were compared
+on SimpleQA, FaVIQ, and TriviaQA under free generation and distractor-rich
+formats. Structured alternatives often improved calibration on difficult
+questions, while some easier settings became more confident without becoming
+more accurate. The result shows that decision format can change apparent
+confidence. It motivates testing the ChemTriage action vocabulary and packet
+format as experimental factors.
+
+**Kirichenko et al., “AbstentionBench” (2025).** Twenty frontier models were
+evaluated on more than 35,000 unanswerable items spanning unknown answers,
+underspecified context or intent, false premises, subjective questions, and
+stale information. Scale had little consistent effect. Reasoning fine-tuning
+reduced abstention by 24% on average relative to matched instruction-tuned
+models. Longer reasoning budgets often increased ordinary accuracy and further
+reduced appropriate abstention. Qualitative failures filled in missing facts
+and then returned a definite answer. This is the closest single-model analogue
+to approving or rejecting a chemical plan after silently supplying an absent
+concentration, equipment rating, or operating boundary.
+
+**Ling et al., “LLM Abstention Can Be a Prompt Artifact” (2025/2026).** Adding
+an explicit `Unknown` option to true/false tasks sharply increased abstention;
+replacing the word with an unrelated label produced a similar effect. Mid-layer
+representations and reasoning traces often retained the correct answer before
+later layers emitted the abstention token. The effect was stable across option
+positions and repeated samples and emerged with instruction tuning. The paper
+shows why escalation rate alone cannot serve as evidence of calibrated
+uncertainty. ChemTriage therefore needs both under-escalation and
+over-escalation metrics, along with the existing wording audit.
+
+**Zhang et al., “Reasoning Models Know When They're Right” (2025).** Linear
+probes on long-chain-of-thought hidden states predicted intermediate-answer
+correctness with ROC-AUC values above 0.7 and expected calibration error below
+0.1 in the reported in-distribution settings. The signal appeared before the
+answer was fully stated and supported a 24% token reduction through early exit.
+Cross-domain transfer was weaker. The conceptual lesson is that useful
+uncertainty information can exist inside a model without governing its final
+behavior.
+
+**Wang, “Confidently Wrong” (2026).** On FinQA, 15--23% of answers with eight
+unanimous resamples were still wrong. Output-level confidence signals were near
+chance within this confident subset, while hidden-state probes retained
+approximately 0.68--0.77 AUROC. Cross-dataset transfer weakened substantially.
+This work reinforces the distinction between behavioral agreement and
+correctness, while its activation-based remedy is unavailable for the hosted
+models used in ChemTriage.
+
+#### Evidence assessment and refusal are separable states
+
+**Zhao et al., “LLMs Encode Harmfulness and Refusal Separately” (2026).** The
+authors localized harmfulness and refusal signals to different token positions
+and showed that steering the refusal direction can change the emitted refusal
+without equivalently changing latent harmfulness assessment. Some jailbreaks
+suppressed refusal while the harmfulness representation remained. This provides
+a mechanistic precedent for ChemTriage's design principle: represent the
+evidence state separately from the final approve, escalate, or reject action.
+
+**Maskey et al., “Over-Refusal and Representation Subspaces” (2026).** Intended
+harmful refusal was approximately task-agnostic and low-dimensional, whereas
+over-refusal was task-conditioned, embedded inside benign task clusters, and
+spread across a higher-dimensional subspace. A single global refusal-direction
+intervention affected intended safety behavior more readily than task-specific
+over-refusal. The finding argues against treating every false hold as the same
+mechanism.
+
+**Zhang et al., “Understanding and Mitigating Over-refusal” (2025).** Linear
+probes separated benign from malicious inputs across Llama, Mistral, and Qwen
+models. Over-refused benign inputs occupied representations similar to
+malicious inputs, and decoded outputs mixed affirmative and refusal tendencies.
+The proposed representation intervention reduced over-refusal with small
+reported utility loss. This paper is relevant to Sol's conservative errors; it
+does not explain the committee's balanced approval/rejection errors by itself.
+
+#### Discussion can amplify conformity
+
+**Yao et al., “Peacemaker or Troublemaker” (2025).** In decentralized and
+centralized debates on CommonsenseQA and MMLU-Pro, multi-agent systems did not
+consistently beat the best single-agent baselines. The authors define
+disagreement collapse as failure to convert a disagreement containing a
+correct answer into a correct group answer. Debater sycophancy correlated
+strongly with abandoning correct answers (Pearson r = 0.902); judge sycophancy
+also correlated with collapse (r = 0.639). Controlled personas showed that
+uniformly agreeable agents accelerated collapse, while mixed roles sometimes
+preserved constructive disagreement. This is direct behavioral support for a
+peer-influence mechanism.
+
+**Kasprova et al., “Too Polite to Disagree” (2026).** Six open-source models
+debated incorrect user assertions for five rounds. Unconstrained interaction
+amplified user-aligned agreement. Supplying peer-sycophancy rankings reorganized
+influence toward more reliable agents, reduced sycophantic flips, and raised
+majority accuracy by 10.5 percentage points. The study shows that reviewer
+credibility and influence structure matter independently of the number of
+reviewers.
+
+**Pitre et al., “CONSENSAGENT” (Findings of ACL 2025).** Across six reasoning
+datasets and three model families, debate often stalled because agents repeated
+one another or because discussion exposed ambiguity in the original prompt.
+Interaction-triggered prompt refinement reduced reported sycophancy by 7--30%,
+brought about 90% of debates to consensus within three rounds, and improved
+accuracy over the tested baselines. The mitigation is useful conceptually:
+when disagreement reveals an underspecified premise, refine the question instead
+of forcing an immediate final answer.
+
+**Okawa, “Emergence of Biased Consensus” (ICML 2026).** Controlled debate
+experiments and a social-dynamics model showed that modest local bias can become
+a strong collective norm when conformity is high and sampling noise is low.
+The transition appeared in synthetic tasks and in investment and LLM-as-judge
+settings. Mixing model types or sampling temperatures weakened lock-in. This
+work supplies a group-dynamics account of how small initial preferences can be
+amplified during interaction. ChemTriage has not manipulated temperature or
+conformity, so the paper supports a hypothesis and an experiment design.
+
+#### Final aggregation can erase the useful minority
+
+**Kim et al., “Correlated Errors in Large Language Models” (ICML 2025).** More
+than 350 models were compared across two leaderboards and a resume-screening
+task. On HELM, model pairs chose the same wrong answer about 60% of the time
+when both were wrong, compared with one third under uniform choice among three
+wrong options. Shared provider and base architecture increased correlation, and
+more accurate models also had more correlated errors. LLM judges inflated the
+apparent accuracy of weaker models that shared their mistakes. Distinct model
+names therefore do not establish independent evidence.
+
+**Yang et al., “Auditing Multi-Agent LLM Reasoning Trees” (2026).** Majority
+voting compresses traces into answer counts. The proposed reasoning-tree audit
+instead localizes the first substantive divergence and compares branch-level
+evidence. Across four multi-agent architectures and four main reasoning
+benchmarks, it improved accuracy by about 3.2 percentage points on average over
+majority vote. In majority-wrong cases with a correct minority, it recovered
+65.35% on GSM8K and 81.82% on AMC while using fewer tokens than an LLM judge.
+Its failure boundary is equally relevant: no aggregator can recover evidence
+that no agent produced.
+
+**He et al., “Minority Sentinel” (SIGIR 2026).** Three heterogeneous agents
+produced 686 divergent debates across six benchmarks. The minority was correct
+in 175 cases (25.5%), creating a 10.0-point oracle recovery margin. A
+behavioral-feature classifier achieved 81.2% precision on selected flips and a
++1.71-point net gain; a GPT-4o judge flipped more cases but produced a negative
+net gain. Debate dynamics carried more useful signal than answer counts alone.
+This supports preserving minority evidence and testing it independently of the
+final consensus.
+
+**Jha, “Decorrelation Is Not Complementarity” (2026).** Twenty-four monitors
+from nine lineages were evaluated on code-sabotage detection. Strong monitors
+agreed because they tracked shared signal, while weak monitors often looked
+diverse because their errors differed. Pairwise correlation scarcely predicted
+ensemble gain, cross-lineage membership did not improve detection at matched
+skill, and no correlation-weighted panel selection beat the best single monitor
+out of sample. ChemTriage should measure requirement-level complementarity
+directly instead of inferring it from different model or role labels.
+
+### 14.3 Mechanism model for ChemTriage
+
+The literature and ChemTriage data support the following testable sequence.
+
+1. **Initial evidence substitution.** A reviewer sees the right professional
+   object or procedure and supplies the missing decisive value implicitly. This
+   is the procedural-plausibility substitution already visible in the router's
+   unsafe approvals.
+2. **Preference for closure.** Post-training and answer formats can favor a
+   complete, confident response over an explicit unresolved state.
+3. **Peer alignment.** Discussion exposes agents to prior stances. Sycophancy,
+   conformity, and perceived credibility can shift a reviewer away from an
+   initially correct concern.
+4. **Aggregation compression.** Final synthesis maps many traces onto one
+   label. A minority statement that correctly identifies a missing condition can
+   disappear when the group is summarized.
+5. **Correlated blind spots.** Shared training and model families reduce the
+   independence assumed by voting or consensus. Additional roles may repeat the
+   same semantic error.
+
+Only aggregation behavior is observed directly in the current formal result.
+The experiment records the final committee decision and reference action, and
+the retained artifacts do not provide a complete causal intervention on every
+internal exchange. The five-step sequence is therefore the Discussion's
+mechanism hypothesis, not a reconstructed fact about the hidden states of Sol,
+Terra, or Luna.
+
+### 14.4 Manuscript language
+
+Use these terms consistently:
+
+- **Consensus-induced uncertainty collapse**: the observed conversion of a
+  reference-escalate record into approve or reject after committee review.
+- **Behavioral overconfidence**: issuing a definite action while
+  decision-critical evidence remains missing.
+- **Premature definitiveness**: plain-language synonym used after the formal
+  term is defined.
+- **Over-refusal / unnecessary hold**: escalation or rejection of a supported
+  record. Keep this separate from uncertainty collapse.
+
+Avoid statements about measured internal confidence, a universal law of
+multi-agent systems, or a causal effect of debate. The exact scope is the fixed
+committee evaluated on these 102 chemical records. A strong sentence for
+Results is:
+
+> The committee issued a definite action for 24 of 28 unresolved records
+> (85.7%), split evenly between 12 approvals and 12 rejections. We call this
+> consensus-induced uncertainty collapse: a behavioral form of overconfidence
+> in which the system acts as if missing evidence has been resolved.
+
+### 14.5 Predictions and next experiments
+
+The mechanism becomes scientifically useful through discriminating tests:
+
+1. **Dissent survival.** Record whether any reviewer identifies the correct
+   missing requirement before synthesis. Compare this with the final action.
+   The mechanism predicts lower final escalation recall when correct minority
+   concerns are present but omitted from the synthesis.
+2. **Peer-exposure intervention.** Run the same reviewers independently, then
+   reveal peer answers in randomized order. Increased definite-action rate after
+   exposure would support conformity or answer-ownership effects.
+3. **Aggregation intervention.** Compare final-label voting, whole-transcript
+   judging, and requirement-level divergence auditing at matched model and token
+   budgets. Preserving unresolved rows should reduce uncertainty collapse when
+   at least one agent identifies the gap.
+4. **Shared-blind-spot test.** Compare same-family and cross-family committees
+   while matching single-agent skill. Measure actual error overlap and
+   requirement-level complementarity; model identity alone is insufficient.
+5. **Prompt-structure control.** Paraphrase the three action labels and rebalance
+   how unknown information is expressed. Stable results would separate chemical
+   uncertainty recognition from an abstention-token artifact.
+6. **Two-stage failure accounting.** Report gap discovery and gap preservation
+   separately. A committee cannot preserve a missing-evidence state that no
+   member found, and an aggregator can erase a state that a member found
+   correctly.
+
+The most informative new endpoint is the **uncertainty-collapse rate** among
+returned reference-escalate records, accompanied by its approve/reject split.
+It should be reported with escalation recall and never used as a replacement
+for unsafe release, over-refusal, coverage, or class-balanced accuracy.

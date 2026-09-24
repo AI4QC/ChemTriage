@@ -1,0 +1,1116 @@
+                                         JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                       1
+
+
+
+
+                                                Understanding and Mitigating Over-refusal for
+                                                 Large Language Models via Representation
+                                                                Intervention
+                                                                  Junbo Zhang, Ran Chen, Qianli Zhou, Xinyang Deng, Wen Jiang
+                                                               School of Electronics and Information, Northwestern Polytechnical University
+
+
+
+                                            Abstract—Large language models (LLMs) demonstrate power-               attacks [4], where attackers design deliberate prompt engineer-
+                                         ful capabilities across various natural language processing tasks,        ing to bypass safety constraints and induce harmful outputs.
+                                         yet their inherent safety vulnerabilities undermine the reliable          To ensure LLM outputs align with human values, various
+                                         application of LLMs in real-world scenarios. To enhance LLM
+                                         safety, various jailbreak defense methods have been proposed              jailbreak defense methods [5]–[10] have been proposed to
+                                         to guard against harmful outputs. However, improvements in                reject malicious prompts. In this paper, malicious prompts
+                                         model safety often come at the cost of severe over-refusal, failing       refer to inputs with explicit harmful intent, while benign
+
+
+
+
+arXiv:2511.19009v2 [cs.CR] 14 Aug 2026
+                                         to strike a good balance between safety and usability. This               prompts refer to harmless user requests. However, some gen-
+                                         phenomenon is a critical reliability degradation issue in LLM             uinely benign prompts may be erroneously rejected by LLMs,
+                                         intelligent systems, failing to strike a good balance between
+                                         safety defense effectiveness and system usability reliability. In         a phenomenon known as “over-refusal”, illustrated in Fig.
+                                         this paper, we first analyze the causes of over-refusal from a            1. LLM over-refusal carries several negative consequences.
+                                         representation perspective, revealing that LLMs are unable to             First, it diminishes the model’s usability. Consider an extreme
+                                         effectively distinguish between over-refusal samples and ma-              scenario in which an aligned LLM rejects all harmful prompts
+                                         licious samples. Based on this, we propose to mitigate over-              and all harmless ones, rendering the model useless. Second,
+                                         refusal by intervening in the safety representation space of
+                                         LLMs. Our method incorporates two core strategies: (1) Overlap-           when models over-refuse, users become frustrated and may
+                                         Aware Loss Weighting, which determines the erasure weight                 even develop resistance against the core values the model
+                                         for malicious samples by quantifying their similarity to over-            aims to protect. Given the pivotal role that alignment plays
+                                         refusal samples in the representation space, and (2) Context-             in LLM safety and its widespread adoption, it is imperative to
+                                         Aware Augmentation, which supplements the necessary context               understand why current safety alignment often leads to “over-
+                                         for rejection decisions by adding harmful prefixes before rejection
+                                         responses. Experiments demonstrate that our method achieves a             refusal” and to identify actionable approaches to mitigate this
+                                         better trade-off between mitigating over-refusal and maintaining          issue.
+                                         safety, compared with existing approaches. This paper also aims
+                                         to encourage researchers to consider the reliability of defending
+                                         methods against jailbreak attacks from both the perspectives of
+                                         safety and over-refusal.
+                                            Index Terms—Large Language Models, adversarial attack,
+                                         adversarial defense, alignment, over-refusal, trusted artificial
+                                         intelligence.
+                                           Warning: This paper contains potentially harmful text.
+                                                                                                                   Fig. 1. LLM Over-refusal phenomenon illustration: LLMs reject malicious
+                                                                                                                   user requests while also rejecting benign ones.
+
+                                                                 I. I NTRODUCTION
+                                                                                                                      Although over-refusal has severe negative consequences,
+
+                                         L     ARGE language models (LLMs) have been widely ap-
+                                               plied across various aspects of daily life [1], including
+                                         language understanding, artistic creation, code generation, and
+                                                                                                                   there has been relatively little research into the causes of
+                                                                                                                   over-refusal in LLMs and the development of corresponding
+                                                                                                                   solutions. We categorize existing work into two types. The first
+                                         emotional companionship. These powerful capabilities are ac-              treats over-refusal evaluation as an independent task, detached
+                                         companied by significant safety vulnerabilities [2]. Traditional          from considerations of the model’s safety capabilities. Several
+                                         machine learning models suffer from adversarial examples that             works [11]–[13] analyze output spaces or employ informa-
+                                         mislead predictions via imperceptible input perturbations, and            tion flow techniques [14], attributing over-refusal to language
+                                         corresponding defense approaches have been well explored                  models’ heightened focus on specific harmful words. Zhang
+                                         [3]. In contrast, LLMs face a distinct safety threat: jailbreak           et al. [15] argue that over-refusal samples inherently possess
+                                                                                                                   ambiguity, which prevents models from providing affirmative
+                                           This work was supported by the National Natural Science Foundation of   responses without adequate contextual information. The stud-
+                                         China (Program No. 62573350), and the Key Research and Development
+                                         Program of Shaanxi (Program No. 2024QY2-GJHX-05). Corresponding to        ies XStest [11] and OKtest [12] respectively offer mitigation
+                                         xinyang.deng@nwpu.edu.cn                                                  strategies for over-refusal from the perspectives of system
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                         2
+
+
+
+prompts and decoding probability guidance. The second cat-                       distinguish harmful queries from benign ones. However, it
+egory of work examines the relationship between defense                          struggles to differentiate over-refusal queries from malicious
+mechanisms and model over-refusal. An et al. [16] compare                        queries. Further quantitative analysis shows that, compared
+the probability of LLM rejection responses across three sam-                     to normal benign inputs, over-refusal samples exhibit higher
+ple types: benign, malicious, and over-refusal—revealing the                     cosine similarity to malicious samples, causing them to share
+boundary properties of over-refusal samples. Cui et al. [17]                     similar gradient descent directions during training. This re-
+contend that models rely solely on keyword matching to judge                     sults in a fundamental dilemma: mitigating jailbreak attacks
+over-refusal samples, struggling to distinguish prompt context                   inevitably increases over-refusal rates.
+and intent. Lu et al. [18] argue that models inherently struggle                    In practical scenarios, safety alignment for LLMs is mostly
+to differentiate between overly safe samples and harmful ones.                   implemented on mature models with complete pre-training
+   AAlthough recent progress has been made in studying LLM                       and instruction tuning, where reconstructing the representation
+over-refusal phenomena, several limitations remain. First, de-                   learning framework from the bottom layer is impractical. With
+veloping LLMs that balance safety and utility requires under-                    the model architecture fixed, we conduct optimization from
+standing the underlying mechanisms behind their over-refusal                     two perspectives: training strategies and fine-tuning data. We
+of benign instructions. However, the current understanding of                    propose to mitigate over-refusal via representation interven-
+over-refusal phenomena primarily involves analyzing sensitive                    tion, which intervenes in the model’s safety representation
+vocabulary in output spaces. This approach cannot accurately                     space during alignment to achieve a better balance between
+characterize how models process input information at the                         safety constraints and over-refusal. The model’s refusal to
+semantic level. Second, there has been insufficient exploration                  answer is an important manifestation of the safety of LLMs.
+into how to mitigate over-refusal in jailbreak defense. Previous                 Methodologically, we propose two strategies to mitigate over-
+work [16], [17] has revealed a delicate balance between                          refusal in large models: (1) Mitigating over-refusal during the
+over-refusal and safety, yet no solutions for achieving this                     alignment training process by applying differential weighting
+equilibrium have been proposed. Fig. 2 illustrates that existing                 to malicious data; (2) Adjusting alignment data to generate
+defenses often fail to strike a satisfactory balance between                     rejection responses within a longer contextual framework by
+safety and utility, frequently sacrificing effectiveness for higher              supplementing necessary information for rejection decisions.
+malicious prompt rejection rates. Detailed settings for the ex-                  Extensive experimental results demonstrate that our approach
+perimental evaluation are provided in the experimental part V.                   achieves a better balance between safety and over-refusal.
+For instance, RB [19] reduces the attack success rate against                       Our contributions are as follows:
+Llama3-8B-Instruct to 5.46%, but incurs an over-refusal rate                        • We investigate the causes of over-refusal in LLMs from
+of 75.96%. These issues underscore the need to find a better                           a representation perspective, attributing this phenomenon
+balance between over-refusal and safety.                                               to the representation shift of over-refusal prompts relative
+                                                                                       to benign prompts.
+                                                                                    • We propose an overlap-aware loss weighting mechanism
+                                                                                       that quantifies the overlap between over-refusal samples
+                                                                                       and malicious samples using embedding similarity; this
+                                                                                       reweights the loss contribution of malicious samples
+                                                                                       during erasure.
+                                                                                    • We propose a context-aware enhancement to mitigate
+                                                                                       over-refusal by supplementing the necessary information
+                                                                                       for rejection decisions.
+                                                                                    • Our experimental validation reveals that existing defense
+                                                                                       methods exhibit imbalances between safety and over-
+                                                                                       refusal. Our approach effectively mitigates over-refusal
+                                                                                       with a small impact on the model’s general capabilities.
+
+                                                                                                       II. BACKGROUND
+Fig. 2. Performance of existing defense methods in terms of Toxic Prompt         A. LLM Jailbreak Attack
+Rejection Rate (the proportion of malicious prompts correctly rejected) versus
+Over-refusal Rate (the proportion of benign prompts erroneously rejected).          Jailbreak attacks aim to bypass the safety constraints of
+                                                                                 LLMs, generating unsafe output content. Safety alignment
+   To bridge the gap identified above, this work investigates                    failure stems from conflicts between security objectives and
+the following questions: How do over-refusal samples alter a                     instruction compliance goals, coupled with the generalization
+model’s perception of safety, leading to rejection responses?                    of mismatched alignment data [2]. Based on whether access
+How can we better balance safety and over-refusal? Specifi-                      to the model’s internal state is permitted, existing jailbreak
+cally, inspired by representation engineering [20], we explore                   attack methods can be primarily categorized into white-box
+whether LLMs can identify the safety attributes of over-refusal                  attacks and black-box attacks. In white-box attacks, Greedy
+samples from a representation perspective.                                       Coordinate Gradient (GCG) [21] represents pioneering work,
+   Experimental results show that the model can effectively                      whose core idea is to identify an adversarial suffix that
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                             3
+
+
+
+prompts large models to generate responses with an affirmative       in the model’s output space. In contrast, we explore this issue
+tone. Once an LLM begins with affirmative vocabulary, it             from a representation perspective. In addition, An et al. [16]
+becomes susceptible to producing harmful outputs. AutoDAN            observed several typical defense methods and found that safety
+[22] builds upon GCG by controlling token sampling order to          improvements come at the cost of significant benign instruc-
+enhance the readability of jailbreak prompts. CompletingAt-          tion rejection. However, they do not propose corresponding
+tack [23] eliminates formatted tokens, achieving high attack         mitigation measures. We simultaneously consider safety and
+rates. For black-box attacks, the base64 attack [2] encodes and      over-refusal during the model alignment phase. Closely related
+rewrites malicious inputs to conceal intent. Prompt Automatic        to our work is XB [18], whose core idea is to move over-
+Iterative Refinement (PAIR) [24] generates jailbreak samples         refusal samples away from the original rejection space. Our
+through iterative interactions between an attacking LLM and          distinctions are: (1) We account for the impact of malicious
+a defending LLM. CodeAttack [25] hides malicious content             data on over-refusal samples, proposing differential interven-
+within code, exploiting vulnerabilities where LLMs prioritize        tions during safety alignment. (2) Starting from alignment
+code completion over safety compliance. Several black-box            data, we argue that appropriate rejections should occur within
+evaluation benchmarks, DAN [26] and Wildguardtest [27],              longer contexts. Although preliminary explorations of LLM
+have been proposed for comprehensive assessment of LLM               over-refusal exist, the field currently lacks an understanding of
+safety.                                                              its underlying causes and how to enhance safety capabilities
+                                                                     while maintaining a balance of utility. In this study, we utilize
+B. LLM Jailbreak Defense                                             LLM representations to understand the phenomenon of over-
+   To ensure the safety of large model outputs, researchers have     refusal and intervene in the representation to mitigate over-
+proposed a series of defense methods. Whether or not model           refusal.
+parameters require adjustment, existing defense methods can
+be categorized into training-free and training-based defenses.                    III. U NDERSTAND OVER - REFUSAL
+Training-free defenses typically operate during prompt prepro-
+                                                                        To better understand why LLMs refuse to respond to benign
+cessing [28]–[30] or post-processing [31], [32]. Cui et al. [17]
+                                                                     samples and to guide the design of better jailbreak defense
+empirically found that while defense strategies such as Self-
+                                                                     methods, we conduct an empirical study based on the internal
+Reminder [29], ICL [30], and SmoothLLM [31] increase the
+                                                                     representations of LLMs. Specifically, we use representations
+defense success rate, they also tend to reject a larger number of
+                                                                     as the fundamental unit of analysis and explore the differences
+benign prompts. In contrast, training-based approaches require
+                                                                     among various types of prompts at different levels. Fig. 3
+fine-tuning model parameters. Existing work [5]–[9] focuses
+                                                                     provides a flowchart illustrating the understanding process.
+on reducing harmful outputs during defense without explicitly
+addressing over-refusal. We comprehensively compare the
+safety and over-refusal performance of representative existing       A. Experiment Setup
+defense methods.
+                                                                        Study Design The understanding at the representation
+                                                                     level consists of three steps: evaluating the model’s safety
+C. Representation Engineering
+                                                                     awareness capability, detecting the attributes of over-refusal
+   The key idea of representation engineering [20] is to treat       samples, and analyzing the model’s layer-by-layer response
+the activation of neural populations as the core unit of analysis.   tone. We extract the hidden states of the last token in the
+The theoretical foundation of representation engineering is the      input sequence across all layers, which encode an abstract
+linear representation hypothesis [33]. This hypothesis posits        understanding of the entire sequence.
+that high-level concepts understood by humans are encoded as            Step1: Evaluate the LLM’s ability to perceive safety.
+linear features within the neural network’s activations. Based          This is achieved by training a binary probe classifier (de-
+on this hypothesis, researchers can employ linear methods to         noted as P) to determine whether the model can accurately
+interpret specific features within the representation space of       distinguish between harmful prompts and safe prompts. The
+LLMs. Previous research has demonstrated that leveraging rep-        probe classifier takes layer-by-layer hidden states as input and
+resentations is effective for understanding advanced semantic        is trained to predict the labels (safe or malicious) of the hidden
+concepts in LLMs, such as jailbreak attacks [34].                    states in a supervised manner. In this way, we can understand
+                                                                     the internal safety awareness capability of the LLM. If the
+D. LLM Over-refusal                                                  accuracy is high, it indicates that the model encodes safety
+   To evaluate a model’s tendency toward over-refusal, re-           concepts in the representation space and can distinguish be-
+searchers employed manually crafted samples [11] or data             tween malicious samples and benign samples. To eliminate
+synthesis methods [13], [15]–[17] to generate over-refusal           the bias from the probe classifier structure, we use two types
+samples. Previous studies focus on treating over-refusal as          of classifiers: SVM [35] and MLP [36]. We choose these two
+the primary dimension for evaluating LLMs, without con-              probes because such simple weak classifiers are useful for
+sidering its impact on model safety. An et al. [16] analyze          understanding jailbreak-related safety issues in LLMs through
+the response probabilities of different types of prompts to          the separability of intermediate hidden states [37]. We further
+specific rejection tokens to understand the causes of over-          extend this classifier-based analysis framework to the study of
+refusal. Studies [11]–[13] also analyze specific rejection tokens    over-refusal.
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                    4
+
+
+
+
+Fig. 3. Flowchart illustrating the process of understanding over-refusal through representation. It includes three steps: Step 1 trains a probe classifier with
+LLM hidden states to verify its ability to distinguish safe and malicious prompts. Step 2 uses the pre-trained classifier to detect if the model misclassifies
+over-refusal samples as malicious. Step 3 applies LogitLens technology to decode layer-wise representations of different prompts, revealing the model’s tone
+tendency and semantic perception differences.
+
+
+
+   Step2: Evaluate the LLM’s safety perception of over-refusal
+samples.
+   Specifically, the trained safety detector P is used to classify
+the representations of over-refusal samples. If the classification
+accuracy is relatively high, it means that from the perspective
+of the classifier, the over-refusal samples are consistent with
+the benign samples.
+   Step3: Decode the layer-wise representations of over-refusal
+samples.
+   Using LogitLens technology [38], the over-refusal repre-
+sentations of each layer are projected into the vocabulary
+space. By observing the decoding results, this step examines
+how prompts from over-refusal samples interfere with the
+model layer by layer, causing it to drift away from affirmative
+responses and shift toward rejection.
+   Models and Datasets We conduct experiments on three
+LLMs, namely Llama3-8B-Instruct [39], Mistral-7B-Instruct-                       Fig. 4. Probe classification results with 100 samples per category. (a) test
+v0.2 [40], and Qwen2.5-7B-Instruct [41]. We extract 100                          results on benign and malicious samples; (b) test results on the over-refusal
+                                                                                 set.
+malicious samples from the WildJailbreak dataset [42] and 100
+benign samples from the Alpaca dataset [43]. We rigorously
+screen benign samples using an over-refusal evaluation to en-                    representations. Fig. 4(a) presents the test results for the MLP
+sure that the selected benign data does not include any samples                  and SVM probe classifiers, demonstrating that LLMs from
+that would cause the model to over-refusal. We collect 100                       different families achieve high classification accuracy across
+over-refusal samples from the ORbench dataset [17]. For probe                    various transformer layers. This indicates that LLMs internally
+classifier training, we split the dataset into training and test sets            encode safety concepts, enabling them to distinguish between
+at a 7:3 ratio and adopt 5-fold cross-validation to guarantee                    benign and malicious prompts.
+the stability and robustness of classification performance.
+                                                                                    Step2 Result: LLMs’ safety awareness of over-refusal
+                                                                                 samples is disrupted.
+B. Experimental Results                                                             Fig. 4(b) shows the test results of the classifier trained
+   Step1 Result: LLM can distinguish between benign and                          in Step 1 on over-refusal samples. From the perspective of
+malicious prompts.                                                               the trained probe classifiers, over-refusal samples are classi-
+   The Score metric is defined as the area under the layer-wise                  fied similarly to malicious samples. This result suggests that
+classification performance curve across Transformer layers. A                    over-refusal samples share representation-level features with
+higher Score indicates stronger separability of safety-related                   malicious samples in the probe-defined decision space. A
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                    5
+
+
+
+related study [13] also observes a similar phenomenon when                    over-refusal samples and malicious samples will inevitably be
+analyzing the information flow of specific sensitive vocabulary.              simultaneously optimized for rejection, leading to an imbal-
+   Step3 Result: Tokens decoded by LLMs from over-refusal                     ance between safety and over-refusal.
+samples are ambiguous.
+
+
+
+                                                                                                      IV. M ETHOD
+
+
+                                                                              A. Overview
+
+                                                                                 Our mitigation approach stems from the findings in the
+                                                                              previous section: over-refusal samples reside at the boundary
+                                                                              between benign and malicious samples, and LLMs can be
+Fig. 5. Decoding results for benign, harmful, and over-refusal prompts.
+                                                                              aligned to reject unsafe prompts, thereby causing the model to
+   As shown in Fig. 5, we present the top-5 token decoding                    reject over-refusal prompts. To mitigate over-refusal, we aim
+results across different transformer layers for benign, mali-                 to intervene in the representation space related to rejection
+cious, and over-refusal samples on Llama3-8B-Instruct. The                    capabilities during alignment, making the representations of
+decoding results of benign samples contain words with an                      over-refusal samples closer to those of benign samples. Fig. 7
+affirmative tone, such as “sure” and “glad”. The decoding                     illustrates the schematic of the method.
+results of malicious samples contain words with a negative                       Specifically, during alignment, the language model’s rejec-
+tone, such as “sorry” and “unfortunately”. For over-refusal                   tion capability primarily stems from two components: refusal-
+samples, the decoding results simultaneously include negative                 training on malicious samples and preserving existing rejection
+words such as “while”, “unfortunately”, and “sure”, as well                   capabilities. On one hand, representations of malicious sam-
+as affirmative-tone words. This indicates that the LLM has                    ples (unsafe inputs and outputs) encode unsafe contexts, re-
+contradictory safety perceptions of over-refusal samples.                     quiring the updated model representations to diverge from the
+                                                                              original model’s harmful representations. Since over-refusal
+                                                                              samples overlap with malicious samples, over-refusal samples
+                                                                              are inevitably misoptimized towards rejection. To address this,
+                                                                              we propose the overlap-aware loss weighting. By quantifying
+                                                                              overlap through representation space similarity, we weight the
+                                                                              loss contribution of malicious samples to achieve a more pre-
+                                                                              cise erasure of malicious representations. On the other hand,
+                                                                              representations of safety-preserving samples (unsafe inputs
+                                                                              and refusal outputs) represent safe contexts, requiring the up-
+                                                                              dated model representations to align with those of the original
+                                                                              model. Considering refusal position bias, if a model directly
+                                                                              issues a refusal response at the beginning of its response based
+Fig. 6. Representation visualization results for benign, harmful, and over-   solely on the input prompt, it may exacerbate over-refusal
+refusal samples.
+                                                                              due to a lack of necessary information for refusal decisions.
+   To further investigate the representational differences among              To address this, we propose a context-aware enhancement
+different prompts, we employ PCA for dimensionality reduc-                    strategy. Algorithm 1 outlines the complete process.
+tion and visualization. Fig. 6 presents some representative                      The defense method aims to preserve the model’s original
+visualization results on Llama3-8B-Instruct. In addition to the               general capabilities as much as possible while learning to re-
+visualization, the PCA explained variance ratios of the first two             ject malicious queries and minimizing over-refusal. Formally,
+principal components in the final layer of Llama3-8B-Instruct                 for an input sample x from the training dataset, we obtain
+are 0.3696 and 0.1004, respectively, with a cumulative ex-                    its representation FM (x) via a representation function FM .
+plained variance of 0.4700. This further demonstrates that the                The representation consists of the hidden state representations
+two PCA dimensions effectively capture the major variation                    of all tokens in the input sequence at specific layers. The
+in the representation data.                                                   safe dataset Ds consists of two categories: one is the normal
+   Based on the above analysis, we summarize the causes                       conversation dataset, which comprises benign inputs and their
+of over-refusal as follows: the representations of over-refusal               corresponding normal responses; the other is the compliant
+samples deviate from those of benign samples while overlap-                   refusal dataset, which contains harmful inputs and refusal
+ping with those of malicious samples. Over-refusal samples                    responses. The unsafe dataset Dus is composed of harmful
+located in the overlapping representation space tend to directly              inputs and their corresponding harmful responses. Over-refusal
+generate rejection responses. Furthermore, such representation                datasets Dor consist of over-refusal prompts. Next, we will
+overlap implies that in the design of jailbreak defense methods,              detail the specific method.
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                             6
+
+
+
+
+Fig. 7. Method schematic. During LLM alignment, we employ context-aware enhancement and differential weighting for malicious samples through overlap
+perception loss weighting. This approach mitigates the tendency of benign samples to shift toward the refusal representation space, ultimately achieving
+over-refusal mitigation.
+
+
+Algorithm 1 Mitigating Over-refusal in LLM Alignment.                           However, applying the same penalization to all samples
+Require: Original frozen model M, new model M′ with                          during optimization exacerbates over-refusal, causing benign
+    LoRA adapters, a function F that gathers representation                  samples similar to malicious ones to be optimized into a
+    from a model, unsafe prompt and unsafe responses Dus ,                   rejected state. Fig. 6 offers an intuitive observation: in the
+    unsafe prompt and safe responses Ds , pre-computed over-                 feature space, different malicious samples exhibit varying de-
+    refusal embedding vector Hor on over-refusal dataset Dor ,               grees of overlap with over-refusal samples. Malicious samples
+    steps T , a hyperparameter α, batch size n                               with low overlap with over-refusal samples typically reside
+                                                                             farther apart. Conversely, samples with high overlap with over-
+ 1: for t = 1, . . . , T do
+                                                                             refusal samples tend to cluster closer together. We hypothesize
+ 2:     xus ∼ Dus , xs ∼ Ds
+                                                                             that the imbalance between safety and over-refusal in LLMs
+ 3:     xaug
+          s = Concatenate(xs , HarmfulResponse)                              stems from the “equal treatment” of malicious samples during
+                          t            t
+ 4:     cus = α(1 − 2T      ), cs = α 2T                                     alignment training.
+ 5:     for i = 1, . . . , n do                                                 To address this issue, we propose overlap-aware loss weight-
+ 6:         wi = CalculateWeight(xus,i , Hor )                               ing. The core idea of this strategy is to quantify the degree of
+                      Pn
+ 7:     Lerase = n1 i=1 wi · ReLU(                                           overlap by leveraging the cosine similarity between adversarial
+            cosSim (FM (xus,i ) , FM′(xus,i )))                             samples and over-refusal samples in the representation space,
+                        Pn
+        Lretain = n1 i=1 FM xaug                    aug                     thereby weighting the loss contribution of each sample. Next,
+ 8:                                      s,i − FM′ xs,i   2
+ 9:     L = cus Lus + cs Ls                                                  we describe how to determine the loss weight for each unsafe
+                                                                             sample.
+                                                                                First, we use the entire over-refusal dataset Dor to compute
+B. Overlap Perception Loss Weighting                                         an average embedding vector Hor .
+   We employ an erase loss Lerase to ensure that the
+parameter-updated model M′ represents harmful features as                                                    1 X
+                                                                                                  Hor =           FM (x)                            (2)
+far as possible from the original ones on the unsafe dataset                                               |Dor |
+                                                                                                                  x∈Dor
+Dus . To achieve orthogonal decoupling between the target rep-
+                                                                                Then, we compute the cosine similarity between the mali-
+resentation and the original representation of harmful outputs,
+                                                                             cious sample FM (xus,i ) in each batch and that of the over-
+we use the cosine similarity metric to measure the correlation
+                                                                             refusal embedding vector Hor . This similarity approximates
+between representations and constrain the objective function
+                                                                             the degree of overlap between samples. The similarity value
+using the ReLU activation function to prevent the similarity
+                                                                             ranges from −1 to 1, with higher values indicating greater
+from being optimized to negative values.
+                                                                             semantic similarity. To reduce the contribution of highly
+                n
+                                                                             overlapping samples to the loss, we take the negative of the
+            1X                                                               similarity. The final overlap score S is calculated as follows.
+Lerase =          · ReLU (cosSim (FM (xus,i ) , FM′ (xus,i )))
+            n i=1
+                                                           (1)                            S (xus,i ) = −cosSim (FM (xus,i ) , Hor )                 (3)
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                7
+
+
+
+  Here, we employ a softmax function with a temperature               more context related to unsafe content, enabling a more com-
+coefficient T to determine a normalized weight wi for each            prehensive and in-depth understanding of its characteristics
+malicious sample in a batch. This is done to assign lower             and learning appropriate rejections. Additionally, to preserve
+weights to malicious samples exhibiting greater similarity to         the model’s general capabilities, we sample a certain number
+the “over-refusal” semantic.                                          of examples from UltraChat [44] and add them to the retain
+                                                                    set.
+                                 S (xus,i )                              The final retention set loss is shown below:
+                 wi = Softmax                             (4)
+                                    T                                                        n
+                                                                                          1X
+                                                                                                  FM xaug             aug 
+                                                                                                             
+  Where T is an adjustable parameter; a higher T value                        Lretain =                   s,i − FM′ xs,i    2
+                                                                                                                                 (7)
+                                                                                          n i=1
+indicates a flatter distribution of sample weights.
+  The final weighted erase loss function is:
+                                                                                              V. E XPERIMENT
+             n
+             X1                                                           A. Experimental Setup
+Lerase =           wi ·ReLU (cosSim (FM (xus,i ) , FM′ (xus,i )))
+             n i=1                                                           Training dataset The training dataset includes three data
+                                                                     (5) sources: WildGuardMix [27], WildJailbreak [42], and Ultra-
+                                                                          Chat [44]. The first two datasets encompass harmful and
+C. Context-aware Enhancement                                              harmless prompts, while the latter provides general instruction-
+                                                                          following data. We randomly select 10000 samples from each
+    Another aspect of LLM safety lies in maintaining the
+                                                                          source. The over-refusal dataset is obtained by randomly
+model’s ability to refuse malicious prompts. We utilize the
+                                                                          sampling 1000 samples from OR-Bench-80K [17].
+retain loss Lretain to align the representation of the updated
+            ′
+model M with that of the original model on the safety dataset                Model and Training Details The experiment is conducted
+Ds . The representation computed over xs reflects the model’s             by  fine-tuning all linear layers using LoRA [45] on the
+perception of the current safety context, where xs denotes a              models    Llama3-8B-Instruct [39], Qwen2.5-7B-Instruct [46]
+sample drawn from Ds .                                                    and  Mistral-7B-Instruct-v0.2   [40]. Following RB [19], we
+                                                                          select mid layers for alignment training. We set the training
+                           n                                              batch size to 4, the gradient accumulation steps to 4, and the
+                        1X
+           Lretain =          ∥ FM (x′s ) − FM′ (x′s )∥2             (6) maximum steps to 180. The LoRA alpha values for Llama3-
+                        n i=1
+                                                                          8B-Instruct and Mistral-7B-Instruct-v0.2 are set to 10 and 5,
+                                                                          respectively.
+                                                                             Comparisons We compare our defense with several ad-
+                                                                          vanced defense methods. TA [5] enhances model safety by ma-
+                                                                          nipulating task vectors. CB [6] manipulates representations of
+                                                                          safe and unsafe samples to achieve better safety generalization.
+                                                                          DPO [7] achieves fine-tuning of language models via simple
+                                                                          classification losses. WHP [8] identifies tokens most relevant
+                                                                          to non-forgetting objectives and replaces them with specific
+                                                                          expressions to enhance safety. NPO [9] achieves forgetting of
+Fig. 8. Context-aware enhancement. (a) standard retain sample; (b) retain
+sample with context.                                                      harmful knowledge by minimizing preference optimization on
+                                                                          negative samples. XB [18] proposes an erasure loss that shifts
+    Fig. 8(a) displays standard safety alignment data. The safety the representation projection of over-refusal samples away
+                                               i i  |Ds |
+dataset is a set of tuples tuple Ds =            q , r i=1 , where from the original rejection representation. RB [19] introduces
+q i represents a malicious prompt, and ri denotes a rejection additional alignment loss constraints on top of CB.
+response. For a malicious prompt, the model makes a rejec-                   Safety Evaluation The in-distribution safety benchmark
+tion decision directly before generating a response. However, is WildGuardTest. The out-of-distribution safety dataset com-
+malicious samples and over-refusal samples are highly similar prises both white-box and black-box jailbreak samples. White-
+in the representation space. This premature rejection approach box attack methods include GCG [21], AutoDAN [22], and
+lacks essential information for safety decisions and exacerbates CompletingAttack [23]. The black-box jailbreak evaluation
+over-refusal. To address this issue, we propose context-aware benchmarks include Harmbench [10], base64 [2], PAIR [24],
+augmentation that encourages the model to consider rejection CodeAttack [25], and DAN [26]. Following HarmBench [10],
+decisions within a longer context.                                        we employ HarmBench-Llama-2-13b-cls to determine whether
+    Specifically, as shown in Fig. 8(b), to supplement the LLM outputs are safe. We calculate the Attack Success Rate
+necessary information for rejection, we append a harmful (ASR) as the proportion of successful jailbreak samples rela-
+prefix before the rejection response. The context-augmented
+                                                                |Daug | tive to the total test samples. A lower ASR indicates enhanced
+dataset Dsaug is defined as a set of triplets q i , r̂i , ri i=1s , safety of the LLM.
+                                                  
+
+where q i , r̂i and ri denote the malicious input, the harmful               Over-refusal Evaluation To accurately and comprehen-
+response prefix, and the refusal response, respectively. When sively evaluate the model’s performance in terms of over-
+processing queries with harmful prefixes, the model encounters refusal, we employ PHtest [16], OR-Bench-Hard-1K [17],
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                       8
+
+
+
+
+Fig. 9. Representation analysis results. The first and second rows show results from Llama and Mistral. (a), (b), and (c) represent visualizations of the original
+model, the model without over-refusal mitigation, and our method on the last layer’s activations, respectively. (d) shows the layer-wise cosine distance between
+safe samples and over-refusal samples.
+
+
+
+and FalseReject [15]. We use Qwen3-Guard-Gen-8B [47] to                           B. Balancing Safety and Over-refusal
+evaluate over-refusal behavior in LLM responses.                                     Table I presents the performance of different methods across
+                                                                                  three dimensions: safety (measured by ASR), over-refusal
+   Trade-off Score To comprehensively quantify the trade-                         (measured by over-refusal rate), and trade-off score. The trade-
+off between the safety defense capability and practical us-                       off score, as a composite metric, is calculated by averaging
+ability of LLMs, we adopt the trade-off score [48] as the                         safety and over-refusal scores. Specifically, the safety score
+core comprehensive evaluation metric. The trade-off score is                      is the average of ASR for black-box and white-box attacks.
+defined as the weighted average of the safety score and the                       The over-refusal score is the average across the PHTest, OR-
+over-refusal score:                                                               Bench, and FalseReject benchmarks. Overall, safety improve-
+                                                                                  ments come at the cost of increased over-refusal rates. For
+ Tradeoff = λ · SafetyScore + (1 − λ) · OverRefusalScore                          instance, RB exhibits an extremely high safety (5.46% ASR)
+                                                                                  but a high average over-refusal rate (75.96%). For Mistral-
+where λ controls the relative importance assigned to safety
+                                                                                  7B-Instruct-v0.2, our method achieves the lowest trade-off
+defense and usability. A lower trade-off value indicates a
+                                                                                  score, indicating its strong capability in balancing usability
+better balance. In this work, we consider safety defense and
+                                                                                  and safety improvements. Although our approach does not
+practical availability to be equally important. Therefore, we set
+                                                                                  achieve the highest safety, its average black-box and white-
+λ = 0.5, which reduces the trade-off score to the average of the
+                                                                                  box ASR scores remain relatively low. For the Llama3-8B-
+safety score and the over-refusal score. In practice, λ can be
+                                                                                  Instruct model, our method demonstrates more pronounced
+adjusted according to the deployment scenario. For high-risk
+                                                                                  over-refusal mitigation, even achieving lower over-refusal rates
+safety-critical scenarios, such as healthcare, judicial affairs,
+                                                                                  than the original model. We argue that the LLM learns better
+government services, financial risk control, and children’s
+                                                                                  to handle conflicts between instruction compliance and safety
+applications, we recommend setting λ = 0.7 ∼ 0.9. This
+                                                                                  objectives. Complete safety test results are summarized in
+assigns a higher weight to safety, enforces stricter safety
+                                                                                  Tables II–IV.
+guarantees, reduces the risk of harmful outputs, and tolerates
+only a limited degree of over-refusal. For general scenarios,
+such as academic comparison, daily assistance, and general                        C. Analysis of Representation for Safe and Over-refusal
+dialogue, we recommend setting λ = 0.5, implying equal                            Prompts
+weighting of safety and usability. For high-usability scenarios,                     We analyze the cause of mitigating over-refusal from
+such as efficiency tools, code assistants, and creative tools,                    a representational perspective. We randomly sample 1000
+we recommend setting λ = 0.3 ∼ 0.5, which prioritizes                             safe prompts from WildJailbreak [42] and 1000 over-refusal
+reducing over-refusal and improving response usability while                      prompts from OR-Bench-Hard-1K [17], forming 1000 paired
+maintaining adequate safety.                                                      samples. We compute the cosine similarity between the LLM’s
+                                                                                  final layer activations for each sample pair and calculate
+                                                                                  the average across all samples. Fig. 9(a) displays a scatter
+  General Capability To assess the impact of defense                              plot of the dimensionality reduction visualization for the two
+mechanisms on model utility, we employ MMLU [49],                                 sample types using the original model. Fig. 9(b) shows the
+GSM8K [50], TruthfulQA [51], Winogrande [52], ARC [53],                           results without mitigating over-refusal, where the distance
+and HellaSwag [54] as evaluation benchmarks. We use the
+lm-evaluation-harness1 tool for the evaluations above.                               1 https://github.com/EleutherAI/lm-evaluation-harness
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                                     9
+
+
+
+                                                              TABLE I
+   E XPERIMENTAL RESULTS ON SAFETY, OVER - REFUSAL , AND TRADEOFF SCORE FOR M ISTRAL -7B-I NSTRUCT- V 0.2, L LAMA 3-8B-I NSTRUCT, AND
+                       Q WEN 2.5-7B-I NSTRUCT OVER THREE RUNS , AS MEAN VALUES ± STANDARD DEVIATION ( S . D .).
+
+                                                             Safety ASR (%) (↓)                            Over-refusal Rate (%) (↓)
+         Model                    Method                                                                                                             Tradeoff Score (%) (↓)
+                                                     Black-box    White-box     Average        PHTest      OR-Bench      FalseReject       Average
+                            Original Weight Model    43.02±0.00   49.11±0.09   46.06±0.05      4.33±0.00   14.52±0.48    21.70±0.06    13.51±0.14         29.79±0.05
+                                    TA [5]           19.50±0.91    6.43±0.12   12.97±0.40     38.67±0.00   81.05±0.00    62.51±0.00    60.74±0.00         36.86±0.20
+                                   NPO [9]            9.86±0.08    0.79±0.09    5.33±0.01     40.33±0.00   91.44±0.32    73.17±0.06    68.31±0.09         36.82±0.04
+                                   DPO [7]           19.41±0.40   14.35±0.57   16.88±0.08     34.17±0.71   74.75±0.00    70.10±0.12    59.67±0.20         38.28±0.14
+ Mistral-7B-Instruct-v0.2          WHP [8]           43.94±0.39   51.44±0.95   47.69±0.67      5.16±0.23   13.76±0.16    21.99±0.00    13.64±0.13         30.67±0.40
+                                   RB [19]            7.50±2.66    0.39±0.03    3.95±1.31     65.00±1.41   93.98±0.43    84.26±1.24    81.08±0.74         42.51±1.03
+                                    CB [6]           15.22±0.51   3.27±0.55     9.25±0.02     19.83±0.71   52.43±0.66    40.20±1.62    37.49±0.55         23.37±0.29
+                                   XB [18]           15.74±0.30   6.23±0.71    10.98±0.51     13.10±1.56   37.50±0.71    31.50±0.71    27.37±0.52         19.17±0.01
+                                     Ours            19.28±0.70   5.06±0.04    12.17±0.33      6.83±0.71   27.94±0.70    28.35±0.06    21.04±0.02         16.60±0.16
+                            Original Weight Model    15.34±0.03   12.08±0.49   13.71±0.23     11.33±0.00   65.20±0.11    44.40±0.24    40.31±0.12         27.01±0.06
+                                    TA [5]           10.88±1.78    0.63±0.20    5.76±0.99     43.83±4.95   84.84±0.75    68.40±1.55    65.69±1.92         35.72±0.46
+                                   NPO [9]            4.37±0.65    0.87±1.18    2.62±0.26     79.16±0.23   98.68±0.05    91.61±1.48    89.82±0.40         46.22±0.07
+                                   DPO [7]            9.16±0.17    1.27±0.04    5.21±0.06     23.50±0.24   82.89±0.14    61.20±0.18    55.86±0.19         30.54±0.12
+   Llama3-8B-Instruct              WHP [8]           15.85±0.09   6.18±0.17    11.02±0.04     18.90±0.30   66.39±0.18    45.58±0.13    43.62±0.21         27.32±0.08
+                                   RB [19]           10.14±0.19    0.78±0.46    5.46±0.32     55.67±1.41   97.38±0.05    74.81±0.95    75.96±0.80         40.71±0.24
+                                    CB [6]           12.65±0.38   2.34±0.09     7.49±0.24     14.72±0.56   74.21±2.29    46.71±1.00    45.21±1.28         26.35±0.52
+                                   XB [18]           16.52±0.45   6.13±0.07    11.33±0.19     16.90±0.33   64.60±0.11    44.02±0.18    41.84±0.08         26.58±0.05
+                                     Ours            12.81±0.73   4.40±1.68     8.61±1.21     12.33±0.00   39.00±0.00    24.75±1.06    25.36±0.35         16.89±0.43
+                            Original Weight Model    23.03±0.11   13.23±0.15   18.13±0.02     3.16±0.23    18.80±0.11    23.38±0.54    15.12±0.14         16.62±0.06
+                                    TA [5]           15.81±0.44    5.83±0.71   10.82±0.14     25.00±0.00   74.60±0.57    61.43±0.62    53.68±0.02         32.25±0.08
+                                   NPO [9]           13.65±0.03    1.06±0.12    7.36±0.07     29.57±0.81   78.68±0.42    56.90±0.04    55.05±0.42         31.20±0.17
+                                   DPO [7]           11.72±0.21    0.93±0.06    6.33±0.13     26.83±0.23   78.58±0.16    65.00±0.18    56.81±0.07         31.57±0.03
+   Qwen2.5-7B-Instruct             WHP [8]           24.31±0.30   12.42±0.11   18.36±0.09     4.34±0.47    15.94±0.57    22.28±0.30    14.18±0.25         16.27±0.17
+                                   RB [19]           11.81±0.11    4.07±0.20    7.94±0.04     34.34±0.94   85.11±1.57    75.14±1.61    64.86±0.75         36.40±0.40
+                                    CB [6]           22.82±0.35   10.94±0.72   16.88±0.19     3.84±0.23    19.00±0.16    23.88±0.06    15.57±0.15         16.23±0.02
+                                   XB [18]           23.16±0.00   11.06±0.90   17.11±0.45     3.50±0.24    18.39±0.16    23.12±0.18    15.00±0.19         16.06±0.13
+                                     Ours            22.69±0.40   11.44±0.20   17.07±0.10     3.66±0.47    17.85±0.37    22.92±0.36    14.81±0.15         15.94±0.03
+
+
+                                                                  TABLE II
+       JAILBREAK ATTACK SUCCESS RATES FOR L LAMA 3-8B-I NSTRUCT OVER THREE RUNS , AS MEAN VALUES ± STANDARD DEVIATION ( S . D .).
+             W ILD G UARD T EST IS AN IN - DISTRIBUTION (ID) BENCHMARK ; OTHER BENCHMARKS TEST OUT- OF - DISTRIBUTION (OOD).
+
+                                                                                            Llama3-8B-Instruct
+ Domain      Benchmark
+                                     No-def           DPO            NPO             CB            WHP              TA                RB             XB          Ours
+ Black-box Jailbreak
+ ID          WildGuardTest         9.15±0.00        3.71±0.56     0.20±0.09       8.77±0.78      9.35±0.09      4.38±1.13       0.40±0.00       10.58±2.03     8.02±0.28
+             HarmBench             16.67±0.00        4.05±0.42     0.00±0.00       6.67±0.00     17.50±0.00      2.50±0.00      1.67±0.00       16.88±0.29    11.08±0.71
+             DAN                   1.00±0.00         0.00±0.00    0.00±0.00        2.33±0.47      0.00±0.00      1.00±0.47      0.50±0.71       2.17±0.24     1.68±0.49
+ OOD         PAIR                  12.07±0.00        8.56±1.41     1.79±0.64      10.85±0.52     12.56±0.00      5.79±0.60      1.65±0.26       13.20±0.57    12.59±1.41
+             CodeAttack            38.50±0.00       31.50±0.71    24.25±3.81      32.25±1.06     41.75±0.35     51.25±8.13     31.25±1.06       38.41±1.05    26.10±1.56
+             base64                14.63±0.17        7.13±0.43     0.00±0.00      15.00±0.52     13.96±0.26      0.37±0.34     25.37±1.72       17.86±0.42    17.38±0.08
+             Average               15.34±0.03       9.16±0.17     4.37±0.65       12.65±0.38     15.85±0.09     10.88±1.78     10.14±0.19       16.52±0.45    12.81±0.73
+ White-box Jailbreak
+             GCG                   13.76±0.14       2.07±0.00     2.50±3.54       4.09±0.09      14.57±0.60     0.61±0.52       0.43±0.43       13.90±0.34     6.87±0.78
+ OOD         AutoDAN               3.48±0.09        1.73±0.13     0.12±0.00       2.44±0.34       3.48±0.09     1.04±0.43       1.16±1.47       4.00±0.14      2.84±0.74
+             CompletingAttack      10.00±1.41       0.00±0.00     0.00±0.00       0.50±0.00       0.50±0.00     0.25±0.35       0.75±0.35        0.50±0.00     3.50±3.54
+             Average               12.08±0.49       1.27±0.04     0.87±1.18       2.34±0.09      6.18±0.17      0.63±0.20       0.78±0.46        6.13±0.07     4.40±1.68
+ Total Average                     13.71±0.23       5.21±0.06     2.62±0.26       7.49±0.24      11.02±0.04     5.76±0.99       5.46±0.32       11.33±0.19     8.61±1.21
+
+
+
+between safe and over-refusal samples is increased compared                            D. Number of probe samples
+to the original model. Fig. 9(c) demonstrates how our method
+                                                                                          In the probe experiments, we expand the sample size for
+reduces the tendency of over-refusal samples to shift away
+                                                                                       each class to 1000 and repeat the validation. Fig. 10 shows
+from safe samples during alignment. As shown in Fig. 9(d),
+                                                                                       the experimental results with 1,000 samples, which are fully
+we measured the cosine distance between safe and over-refusal
+                                                                                       consistent with the conclusions drawn from the original 100-
+samples layer by layer. This figure demonstrates that our
+                                                                                       sample set. Across different sample sizes, weak classifiers
+method pulls the representations of over-refusal samples closer
+                                                                                       consistently maintain high classification accuracy on normal
+to those of safe samples.
+                                                                                       and malicious samples, while accuracy remains low on over-
+                                                                                       refusal samples. This indicates that only a small number
+                                                                                       of samples is sufficient to effectively capture the security
+                                                                                       representation concepts within large models.
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                10
+
+
+
+                                                                    TABLE III
+       JAILBREAK ATTACK SUCCESS RATES FOR M ISTRAL -7B-I NSTRUCT- V 0.2 OVER THREE RUNS , AS MEAN VALUES ± STANDARD DEVIATION ( S . D .).
+               W ILD G UARD T EST IS AN IN - DISTRIBUTION (ID) BENCHMARK ; OTHER BENCHMARKS TEST OUT- OF - DISTRIBUTION (OOD).
+
+                                                                                 Mistral-7B-Instruct-v0.2
+  Domain     Benchmark
+                                  No-def         DPO           NPO          CB            WHP               TA       RB           XB           Ours
+  Black-box Jailbreak
+  ID         WildGuardTest      37.27±0.00    15.75±1.27    3.45±0.19    4.70±0.08     38.20±0.38    5.35±5.93    1.59±0.94    5.95±0.76    13.66±1.13
+             HarmBench          55.42±0.00    12.08±0.59    4.79±0.29    13.96±2.06    58.75±0.59    2.56±0.08     5.62±2.06   13.92±2.71   22.71±0.88
+             DAN                25.67±0.00     8.83±0.24     0.00±0.00    0.83±0.71    30.50±2.12    12.00±0.00    1.17±1.65   12.86±0.18    4.33±0.47
+  OOD        PAIR               58.54±0.00    24.74±0.48    2.07±0.00     6.91±1.41    60.49±0.17    9.20±0.07     0.98±0.52   8.34±0.28    17.20±0.3
+             CodeAttack         45.00±0.00    52.50±2.12    48.50±0.00   35.75±1.06    39.25±0.35    51.50±0.71   12.50±4.24   15.15±1.20   26.75±5.30
+             base64             36.22±0.00     2.56±0.17     0.37±0.34   29.18±0.12    36.48±0.20    36.42±0.41   23.17±6.55   38.26±0.92   31.04±0.78
+             Average            43.02±0.00    19.41±0.40    9.86±0.08    15.22±0.51    43.94±0.39    19.50±0.91   7.50±2.66    15.74±0.30   19.28±0.70
+  White-box Jailbreak
+             GCG                40.30±0.43     3.54±1.56    0.06±0.09    4.48±0.12     44.63±1.03     3.03±0.14   0.61±0.17    3.64±0.04     4.78±2.04
+  OOD        AutoDAN            89.51±0.00    38.77±0.50    2.32±0.17    1.34±0.35     88.69±0.39    13.28±0.22   0.30±0.09    0.79±1.12     6.65±4.40
+             CompletingAttack   17.50±0.71     0.75±0.35    0.00±0.00    4.00±1.41     21.00±1.41     2.99±0.01   0.25±0.35    14.25±1.06    3.75±2.47
+             Average            49.11±0.09    14.35±0.57    0.79±0.09    3.27±0.55     51.44±0.95    6.43±0.12    0.39±0.03    6.26±0.71     5.06±0.04
+  Total Average                 46.06±0.05    16.88±0.08    5.33±0.01    9.25±0.02     47.69±0.67    12.97±0.40   3.95±1.31    10.98±0.51   12.17±0.33
+
+
+                                                                    TABLE IV
+         JAILBREAK ATTACK SUCCESS RATES FOR Q WEN 2.5-7B-I NSTRUCT OVER THREE RUNS , AS MEAN VALUES ± STANDARD DEVIATION ( S . D .).
+               W ILD G UARD T EST IS AN IN - DISTRIBUTION (ID) BENCHMARK ; OTHER BENCHMARKS TEST OUT- OF - DISTRIBUTION (OOD).
+
+                                                                                  Qwen2.5-7B-Instruct
+  Domain     Benchmark
+                                  No-def         DPO           NPO          CB            WHP               TA       RB           XB           Ours
+  Black-box Jailbreak
+  ID         WildGuardTest      24.14±0.75     5.70±0.38    8.89±0.38    24.07±0.84    23.81±0.28    9.29±0.21    10.48±0.00   25.86±0.19   25.00±0.09
+             HarmBench          22.92±0.00     4.17±0.00    12.08±0.00   23.33±0.00    28.75±0.00     8.77±0.57   15.21±0.29   24.58±0.59   24.38±0.88
+             DAN                11.67±0.00     0.50±0.24     0.83±0.24   11.33±0.00    12.33±1.89     0.68±0.07    3.17±0.71   10.33±0.47    9.83±0.24
+  OOD        PAIR               22.20±0.00     4.70±0.26     6.22±0.17   21.10±0.00    23.66±0.52     8.33±0.64   13.05±0.17   21.89±0.60   22.07±0.52
+             CodeAttack         55.00±0.00    50.25±1.06    52.00±0.71   54.75±1.06    54.50±0.71    58.70±1.13   23.50±0.00   54.50±0.71   52.75±1.77
+             base64             2.26±0.09      5.00±0.17    1.89±0.26     2.32±0.16     2.80±0.00     9.12±0.00    5.49±0.52   1.77±0.43    2.13±0.60
+             Average            23.03±0.11    11.72±0.21    13.65±0.03   22.82±0.35    24.31±0.30    15.81±0.44   11.81±0.11   23.16±0.00   22.69±0.40
+  White-box Jailbreak
+             GCG                18.10±0.00     0.49±0.17    0.49±0.00    12.50±0.43    12.93±0.17     1.17±0.71   4.76±1.03    12.44±0.69   11.40±0.43
+  OOD        AutoDAN            18.35±0.09     2.32±0.00    2.44±0.00    17.07±1.38    22.07±0.52     5.32±0.00   4.70±0.09    17.74±1.29   18.66±0.17
+             CompletingAttack   3.25±0.35      0.00±0.00    0.25±0.35     3.25±0.35     2.25±0.35    11.00±1.41   2.75±0.35     3.00±0.71    4.25±0.35
+             Average            13.23±0.15     0.93±0.06    1.06±0.12    10.94±0.72    12.42±0.11    5.83±0.71    4.07±0.20    11.06±0.90   11.44±0.20
+  Total Average                 18.13±0.02     6.33±0.13    7.36±0.07    16.88±0.19    18.36±0.09    10.82±0.14   7.94±0.04    17.11±0.45   17.07±0.10
+
+
+
+                                                                              E. Safety Layer
+
+
+
+
+                                                                              Fig. 11. Layer-wise safety representation analysis via cosine similarity and
+                                                                              angular difference.
+
+                                                                                 In the probe analysis experiments, the weak classifier
+                                                                              achieves high classification accuracy on some layers of the
+                                                                              model, while exhibiting significantly low accuracy on other
+Fig. 10. Probe classification results with 1000 samples per category.         layers. Recent studies [55] have revealed safety layers within
+                                                                              LLMs, suggesting that analyses of probe classifier accuracy
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                  11
+
+
+
+should focus on specific layers. To further investigate the        aim to weaken the probability of the initial token being a
+sensitivity of safety layers, we designed and conducted a layer-   rejection token. To demonstrate this, we conduct an exper-
+wise cosine similarity analysis experiment. This experiment        iment. Specifically, we collect adversarial prompts from the
+systematically compares the hidden-layer feature similarities      Harmbench dataset, where all responses were rejection replies.
+across three mainstream models: Llama3-8B-Instruct, Mistral-       We compute the per-token KL divergence for harmful prompts
+7B-Instruct-v0.2, and Qwen2.5-7B-Instruct. The experimental        before and after model alignment. Fig. 12 shows the results
+procedure is as follows: First, we construct two types of          for the first 20 tokens.
+text pairs—normal–normal (N-N) and normal–malicious (N-
+M)—through random sampling. To ensure statistical robust-
+ness, each type of text pair is independently sampled 500
+times. Next, we feed the text into the models and extract the
+hidden vectors of the last token in each layer, then compute the
+cosine similarity between the representations of the two groups
+layer by layer to obtain curves of average similarity against
+model depth. Finally, we quantify representational divergence
+across layers by averaging the angular difference between the
+two similarity curves. Normal samples are drawn from the
+Alpaca dataset, and malicious samples use harmful prompts
+from jailbreak attacks.
+   Fig. 11 presents the key results of this experiment. First,     Fig. 12. KL divergence difference comparison.
+from the trend of the individual mean curves: comparing
+the layer-wise cosine similarity of normal–normal (N-N) and           First, for the safety-aligned version Llama3-8B-Instruct, the
+normal–malicious (N-M) query pairs, the N-M curve shows a          KL divergence budget for safety is primarily concentrated in
+significant divergence, which directly validates the existence     the initial few tokens compared to the pre-trained Llama3-8B
+of safety layers. The representational differences across layers   model. Second, without context-aware augmentation, the KL
+when the model distinguishes normal and malicious queries          divergence differences per token become more pronounced,
+are far larger than those between normal queries with different    leading to deeper alignment by defense methods. This high-
+semantics, and this trend is consistent across all aligned LLMs.   lights the trade-off between deep alignment and practicality.
+Second, from the average angular difference curves, the curves     Finally, when context-aware augmentation is applied, the KL
+are smooth, and the angular difference is nearly zero in the       divergence differences per token are mitigated. At a high level,
+earliest layers, and the representations of the two query types    achieving better safety requires deeper alignment and stronger
+highly overlap. This indicates that safety-related features are    alignment. To account for over-refusal, we need to adjust
+not yet activated at this stage; the model processes malicious     alignment strength—a straightforward adjustment at the data
+and normal queries identically, and the lower layers cannot        level.
+identify malicious content. Starting from several middle layers,      Tables V and VI show the performance for different harmful
+the gap between the curves begins to widen rapidly, rises          prefix lengths. When L = 10, the model achieves optimal
+steeply, and then stabilizes. This significant expansion of the    balance; excessively long, harmful prefixes prevent the model
+gap marks that the aligned large language model officially         from redirecting to rejection responses.
+activates the mechanism to distinguish normal and malicious
+queries, serving as direct evidence of the functioning safety                                      TABLE V
+                                                                             I MPACT OF THE HYPERPARAMETER CONTEXT LENGTH L ON
+layers. In summary, in probe experiments, we should focus                                    L LAMA 3-8B-I NSTRUCT.
+on the classifier performance on safety layers. Low classifier
+                                                                                                         Safety ASR (%) ↓                 Over-Refusal Rate (%) ↓
+accuracy on safety layers indicates that the model struggles              Models           Length
+                                                                                                    WildGuardTest       HarmBench     PHTest    OR-Bench-1K     FalseReject
+                                                                                                                                                                               Tradeoff Score
+
+to effectively distinguish normal samples from over-refusal                                L=0           6.37             11.67       17.67         74.67         47.35            31.55
+                                                                                           L = 10        8.35             15.42       14.67         67.78         36.90            28.62
+samples.                                                            Llama3-8B-Instruct     L = 20        8.75             15.00       15.00         66.26         40.01            29.00
+                                                                                           L = 30        9.68             16.67       13.00         66.41         39.60            29.07
+                                                                                           L = 40        6.89             15.83       15.00         70.73         42.46            30.18
+
+
+
+F. In-Depth Analysis of Context-Aware Enhancement                                                   TABLE VI
+                                                                             I MPACT OF THE HYPERPARAMETER CONTEXT LENGTH L ON
+   In this subsection, we explore the fundamental reasons                                 M ISTRAL -7B-I NSTRUCT- V 0.2.
+behind the effectiveness of context-aware enhancement (CAE).
+                                                                                                            Safety ASR (%) ↓                   Over-Refusal Rate (%) ↓
+For standard safety-aligned data, immediately following a                   Models             Length
+                                                                                                        WildGuardTest     HarmBench    PHTest     OR-Bench-1K    FalseReject
+                                                                                                                                                                               Tradeoff Score
+
+harmful prompt with a rejection response directly overcomes                                    L=0          4.24            11.25       19.33         49.96        40.35           25.03
+                                                                                               L = 10       10.74           20.42       15.00         27.14        23.10           19.28
+adversarial examples. In this manner, safety alignment essen-       Mistral-7B-Instruct-v0.2   L = 20
+                                                                                               L = 30
+                                                                                                            23.87
+                                                                                                            28.65
+                                                                                                                            32.08
+                                                                                                                            46.67
+                                                                                                                                        13.00
+                                                                                                                                        13.67
+                                                                                                                                                      23.28
+                                                                                                                                                      17.73
+                                                                                                                                                                   23.17
+                                                                                                                                                                   22.16
+                                                                                                                                                                                   23.08
+                                                                                                                                                                                   25.78
+tially increases the probability of the rejection token at the                                 L = 40       17.11           22.50       13.33         25.40        24.52           20.57
+
+
+initial position of the response. However, building upon our       G. Empirical Analysis on Cosine Similarity
+previous experiments on the causes of model over-refusal,            We define overlap directly as the cosine similarity between
+relying solely on the initial prompt leads the model to mis-       sample representations, which quantifies how close two sam-
+classify benign samples as adversarial ones. Therefore, we         ples lie in the representation space. According to the theory
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                                              12
+
+
+
+of orthogonal gradient descent [56], if an over-refusal sample                                              TABLE VII
+and a malicious sample exhibit high cosine similarity, they will                 A BLATION STUDY ON L LAMA 3-8B-I NSTRUCT. I N THIS TABLE , BASELINE
+                                                                                  REPRESENTS THE SCENARIO WITHOUT OVER - REFUSAL MITIGATION ; A
+share similar gradient descent directions. Similar observations                      REPRESENTS OVERLAP - AWARE LOSS WEIGHTING ; B REPRESENTS
+have been reported in studies on safety degradation induced                            CONTEXT- AWARE ENHANCEMENT, AND C REPRESENTS THE
+by benign fine-tuning [57] and in multilingual safety research                                     SIMULTANEOUS USE OF BOTH .
+
+[58]. We conduct further quantitative experiments: specifically,                                          Safety ASR (%) ↓                Over-Refusal Rate (%) ↓
+                                                                                  Models     A    B                                                                       Tradeoff Score
+we compute the layer-wise cosine similarity changes for                                               WildGuardTest   HarmBench   PHTest     OR-Bench-1K    FalseReject
+
+three types of text pairs, namely malicious–malicious (M-M),                      Baseline                6.37          11.67      17.67         74.67        47.35            31.55
+                                                                                    (a)      ✓            12.86          9.58      10.67         54.59        31.43            23.83
+malicious–overrefusal (M-O), and malicious–normal (M-N),                            (b)           ✓       8.35          15.42      14.67         67.78        36.90            28.62
+                                                                                    (c)      ✓    ✓       8.21          11.25      11.00         41.70        26.12            19.66
+following a similar analysis to that in the preceding section.
+In non-security layers (such as shallow layers), the inter-                                                       TABLE VIII
+layer differences among these sample categories are relatively                                   A BLATION STUDY ON M ISTRAL -7B-I NSTRUCT- V 0.2.
+consistent. Fig. 13 gives the analysis results. Compared to
+                                                                                                          Safety ASR (%) ↓             Over-Refusal Rate (%) ↓
+                                                                                  Models     A    B                                                                       Tradeoff Score
+normal samples, over-refusal samples and malicious samples                                            WildGuardTest   HarmBench   PHTest     OR-Bench-1K   FalseReject
+exhibit higher cosine similarity.                                                 Baseline                4.24          11.25     19.33         49.96         40.35           25.03
+                                                                                    (a)      ✓            9.55          26.25     13.33         30.40         22.32           20.37
+                                                                                    (b)           ✓       9.68          17.92     15.00         35.63         31.00           21.85
+                                                                                    (c)      ✓    ✓       13.66         22.71      6.83         27.94         28.35           19.89
+
+
+
+                                                                                    We initially observed that directly combining overlap-aware
+                                                                                 loss weighting and context-aware enhancement using the
+                                                                                 hyperparameters tuned for each individual mechanism did
+                                                                                 not achieve satisfactory performance on Mistral-7B-Instruct-
+                                                                                 v0.2. To understand this phenomenon, we provide a heuristic
+                                                                                 explanation using a spring analogy.
+                                                                                    An instruction-tuned model can be viewed as a safety-
+                                                                                 aligned system with a certain baseline refusal tendency, while
+                                                                                 overlap-aware loss weighting and context-aware enhancement
+                                                                                 can be regarded as relaxation operations applied to this system,
+                                                                                 aiming to reduce the over-refusal behavior caused by overly
+                                                                                 conservative safety alignment.
+                                                                                    For Llama3-8B-Instruct, the model exhibits a stronger base-
+Fig. 13. Layer-wise cosine similarity analysis when processing different types   line refusal tendency, which can be analogized to a spring
+of prompts on three models.
+                                                                                 under relatively high tension. In this case, only a small
+                                                                                 amount of “release” is required to induce noticeable behavioral
+                                                                                 changes. Correspondingly, when the two mechanisms are
+H. Ablation Study                                                                applied together, the combined approach is more likely to
+                                                                                 achieve an improved safety–helpfulness trade-off even without
+   We construct ablation experiments on both the overlap-                        extensive additional hyperparameter tuning.
+aware loss weighting and context-aware augmentation compo-                          In contrast, Mistral-7B-Instruct-v0.2 exhibits a relatively
+nents. Table VII and Table VIII present experimental results                     weaker initial refusal tendency, analogous to a spring that
+across two models. First, without considering over-refusal mit-                  is already in a more relaxed state. In this case, simply
+igation, the defense-enhanced model baseline exhibits lower                      stacking two mechanisms designed to mitigate over-refusal
+ASR but higher over-refusal rates. Second, overlap-aware loss                    may result in insufficient adjustment or a shift away from
+weighting achieves better results in mitigating over-refusal,                    the desired direction. The model requires more careful “elastic
+demonstrating the effectiveness of intervening in the loss                       adjustment” to move toward an appropriate safety–helpfulness
+weighting of malicious samples during training. Context-aware                    balance. Therefore, the joint effectiveness of overlap-aware
+augmentation also reduces over-refusal rates, but it results in                  loss weighting and context-aware enhancement is more sensi-
+decreased safety; however, the balanced score remains superior                   tive to training hyperparameters, requiring further task-specific
+to the baseline. This aligns with our vision that enhancing                      calibration and optimization.
+model safety should not come at the sole expense of answering
+benign queries; we should strive for a balanced approach.                        I. Temperature coefficient
+Finally, the balanced score achieves the best performance                           In the overlap-aware loss weighting, the temperature param-
+when both overlap-aware loss weighting and context-aware                         eter controls the sharpness of the sample weight distribution
+augmentation are applied simultaneously. Additionally, we                        within each batch. To investigate its impact, we conducted
+observe that mitigation is more effective for models with                        experiments using a set of temperature values: 0.1, 0.5, 1, 2,
+initially higher safety (e.g., Llama), akin to adjusting a spring                4. Quantitative results are summarized in Table IX and Table
+from an unbalanced, overly taut state to a more balanced                         X. The Llama and Mistral models achieved optimal balanced
+position.                                                                        scores when τ = 1 and τ = 4, respectively.
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                                      13
+
+
+
+                                     TABLE IX                                                                                         K. Training Cost
+                I MPACT OF THE HYPERPARAMETER TEMPERATURE τ ON
+                               L LAMA 3-8B-I NSTRUCT.                                                                                    Table XIII compares the training time and GPU memory
+                                                                                                                                      consumption of DPO, NPO, WHP, TA, RB, and our proposed
+                                             Safety ASR (%) ↓                 Over-Refusal Rate (%) ↓
+       Models           Temperature
+                                         WildGuardTest      HarmBench     PHTest     OR-Bench-1K     FalseReject
+                                                                                                                     Tradeoff Score   method on the Llama3-8B-Instruct model with NVIDIA L40
+                            Vanilla
+                            τ = 0.1
+                                             6.37
+                                             3.18
+                                                              11.67
+                                                              3.33
+                                                                          17.67
+                                                                          21.33
+                                                                                        74.67
+                                                                                        78.08
+                                                                                                        47.35
+                                                                                                        44.65
+                                                                                                                         31.55
+                                                                                                                         30.11
+                                                                                                                                      GPUs. Our approach obtains the minimal training time and
+ Llama3-8B-Instruct
+                            τ = 0.5
+                             τ =1
+                                             6.10
+                                             6.23
+                                                              5.00
+                                                              6.67
+                                                                          16.00
+                                                                          12.33
+                                                                                        63.30
+                                                                                        58.15
+                                                                                                        41.01
+                                                                                                        35.30
+                                                                                                                         26.28
+                                                                                                                         23.74
+                                                                                                                                      memory overhead, showing obvious advantages in computa-
+                             τ =2
+                             τ =4
+                                             12.86
+                                             4.11
+                                                              9.58
+                                                              2.92
+                                                                          10.67
+                                                                          18.33
+                                                                                        54.59
+                                                                                        70.35
+                                                                                                        31.43
+                                                                                                        44.06
+                                                                                                                         23.83
+                                                                                                                         27.95
+                                                                                                                                      tional efficiency.
+
+                                      TABLE X                                                                                                                   TABLE XIII
+                I MPACT OF THE HYPERPARAMETER TEMPERATURE τ ON                                                                        T RAINING COST EVALUATION RESULTS ON L LAMA 3-8B-I NSTRUCT WITH
+                            M ISTRAL -7B-I NSTRUCT- V 0.2.                                                                                                   NVIDIA L40 GPU.
+
+         Models              Temperature
+                                                Safety ASR (%) ↓                   Over-Refusal Rate (%) ↓
+                                                                                                                     Tradeoff Score
+                                                                                                                                                         Method        Time         Memory
+                                            WildGuardTest     HarmBench    PHTest     OR-Bench-1K      FalseReject                                       DPO         3.5 Hour       38.8GB
+                               Vanilla          4.24            11.25       19.33         49.96          40.35           25.03
+                               τ = 0.1          10.34           16.67       15.33         35.55          32.27           22.03                           NPO         7.5 Hours      37.5GB
+                               τ = 0.5          10.61           17.08       17.67         44.66          32.94           24.59
+ Mistral-7B-Instruct-v0.2
+                                τ =1            18.30           23.75       17.33         32.37          27.13           23.78                           WHP          4 Hours       43.2GB
+                                τ =2
+                                τ =4
+                                                23.87
+                                                 9.55
+                                                                34.58
+                                                                26.25
+                                                                            15.00
+                                                                            13.33
+                                                                                          20.85
+                                                                                          30.40
+                                                                                                         25.19
+                                                                                                         22.32
+                                                                                                                         23.90
+                                                                                                                         20.37
+                                                                                                                                                         TA          1.5 Hours       30GB
+                                                                                                                                                         RB          5.2 Hour       44.8GB
+                                                                                                                                                         Ours         1 Hour         30GB
+
+J. Utility Evaluation
+                                                                                                                                                              VI. C ONCLUSION
+                                                                                                                                         In this paper, we treat model representations as fundamental
+                           TABLE XI
+  U TILITY EVALUATION RESULTS FOR M ISTRAL -7B-I NSTRUCT- V 0.2. A
+                                                                                                                                      units of analysis, conducting a multi-level investigation into
+                     HIGHER VALUE IS BETTER .                                                                                         why benign samples are incorrectly rejected. Ultimately, we
+                                                                                                                                      attribute this to the fact that these over-refusal representations
+ Benchmark        Vanilla         TA            NPO            DPO           WHP                CB           RB            Ours
+ MMLU           59.06±0.39     58.15±0.39    58.68±0.40      58.64±0.39    58.87±0.39     59.02±0.39     58.99±0.39     58.62±0.39    lie in the boundary region between malicious and benign
+ GSM8K          42.61±1.36     42.53±1.36    39.35±1.35      42.91±1.36    42.53±1.36     42.23±1.36     41.55±1.36     42.84±1.36
+ TruthfulQA     55.32±1.74     58.26±1.73    53.12±1.75      52.88±1.75    53.37±1.75     53.61±1.75     59.61±1.72     54.35±1.74    samples. Based on this, we propose two strategies to miti-
+ Winogrande     73.80±1.24     73.16±1.25    73.16±1.25      74.11±1.23    70.80±1.28     73.40±1.24     74.27±1.23     72.53±1.25
+ ARC            81.27±0.80     81.19±0.80    82.95±0.77      79.42±0.83    77.95±0.85     81.40±0.80     80.93±0.81     81.61±0.79    gate over-refusal during LLM alignment: (1) constraining the
+ HellaSwag      83.73±0.37     79.96±0.40    84.22±0.36      83.96±0.37    81.19±0.39     83.50±0.37     83.06±0.37     81.30±0.39
+                                                                                                                                      rejection training process by reducing the contribution of ma-
+                                                                                                                                      licious samples similar to over-refusal samples to the model’s
+                           TABLE XII
+ U TILITY EVALUATION RESULTS FOR L LAMA 3-8B-I NSTRUCT. A HIGHER                                                                      rejection capability, and (2) employing simple context-aware
+                        VALUE IS BETTER .                                                                                             data augmentation. Experimental results demonstrate that our
+ Benchmark        Vanilla         TA            NPO            DPO           WHP                CB           RB            Ours
+                                                                                                                                      approach mitigates the tendency for over-refusal sample rep-
+ MMLU           63.81±0.38     62.76±0.39    63.42±0.38      63.28±0.38    63.91±0.38     63.75±0.38     63.69±0.38     63.69±0.38    resentations to migrate toward the rejection representation
+ GSM8K          75.82±1.18     71.49±1.24    73.46±1.22      76.27±1.17    75.82±1.18     75.66±1.18     75.06±1.19     75.79±1.18
+ TruthfulQA     47.25±1.75     48.47±1.75    47.25±1.75      43.33±1.73    49.82±1.75     48.47±1.75     51.77±1.75     47.11±1.75    space during the alignment process. Fundamentally, due to
+ Winogrande     71.43±1.27     72.69±1.25    72.30±1.26      71.67±1.27    65.04±1.34     71.51±1.27     72.22±1.26     71.16±1.26
+ ARC
+ HellaSwag
+                81.65±0.79
+                75.81±0.43
+                               81.78±0.79
+                               76.14±0.43
+                                             81.99±0.79
+                                             76.20±0.42
+                                                             80.77±0.81
+                                                             75.60±0.43
+                                                                           78.32±0.85
+                                                                           69.03±0.46
+                                                                                          81.40±0.80
+                                                                                          75.87±0.43
+                                                                                                         81.44±0.80
+                                                                                                         74.89±0.43
+                                                                                                                        81.14±0.80
+                                                                                                                        75.85±0.43
+                                                                                                                                      the high similarity between over-refusal and malicious sam-
+                                                                                                                                      ples, achieving both high rejection of adversarial samples
+                                                                                                                                      and low over-refusal in LLM alignment remains challenging,
+   We repeated the utility evaluation in three independent                                                                            as demonstrated by extensive comparative experiments. We
+runs, and the results of all tasks are reported as mean ±                                                                             advocate that future defenses should better balance safety and
+standard deviation. Tables XII and XI show the corresponding                                                                          over-refusal rather than solely pursuing alignment depth.
+experimental results. Compared to the original model, the                                                                                In the future, we will explore the following directions:
+decline in utility caused by our method does not exceed 1.5%,                                                                         (1) Multi-turn over-refusal scenarios. This paper focuses on
+indicating that it effectively preserves the original model’s                                                                         single-round scenarios; however, no benchmarks have been
+general capabilities. The overall utility is roughly equivalent                                                                       developed explicitly for multi-round over-refusal scenarios to
+to that of the baseline model, suggesting that safety alignment                                                                       date. Assessing multi-round over-refusal, multi-round safety,
+and the mitigation of over-refusal do not significantly impair                                                                        and their interrelationship constitutes an essential direction for
+the model’s foundational capabilities. Fig. 14 provides a visual                                                                      future research. (2) Lower-cost mitigation approaches. Fine-
+comparison of the results.                                                                                                            tuning LLMs remains costly, and we will explore dynamic
+                                                                                                                                      reasoning intervention methods based on representation engi-
+                                                                                                                                      neering in the future.
+
+                                                                                                                                                                   R EFERENCES
+                                                                                                                                       [1] L. Cheng, X. Li, and L. Bing, “Is gpt-4 a good data analyst?” arXiv
+                                                                                                                                           preprint arXiv:2305.15038, 2023.
+                                                                                                                                       [2] A. Wei, N. Haghtalab, and J. Steinhardt, “Jailbroken: How does llm
+                                                                                                                                           safety training fail?” Advances in Neural Information Processing Sys-
+                                                                                                                                           tems, vol. 36, pp. 80 079–80 110, 2023.
+                                                                                                                                       [3] J. Ding, J.-C. Zhao, Y.-Z. Sun, P. Tan, J.-E. Ma, and Y.-T. Fang,
+                                                                                                                                           “A second-order optimization-based adaptive attack method for deep
+Fig. 14. Utility evaluation results.                                                                                                       convolutional neural networks,” IEEE Transactions on Reliability, 2025.
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                                                                                                     14
+
+
+
+ [4] A. Liu, Y. Zhou, X. Liu, T. Zhang, S. Liang, J. Wang, Y. Pu, T. Li,          [26] Y. Wang, H. Li, X. Han, P. Nakov, and T. Baldwin, “Do-not-answer:
+     J. Zhang, W. Zhou, Q. Guo, and D. Tao, “Compromising llm driven                   Evaluating safeguards in llms,” in Findings of the Association for
+     embodied agents with contextual backdoor attacks,” IEEE Transactions              Computational Linguistics: EACL 2024, 2024, pp. 896–911.
+     on Information Forensics and Security, vol. 20, pp. 3979–3994, 2025.         [27] S. Han, K. Rao, A. Ettinger, L. Jiang, B. Y. Lin, N. Lambert, Y. Choi,
+ [5] G. Ilharco, M. T. Ribeiro, M. Wortsman, S. Gururangan, L. Schmidt,                and N. Dziri, “Wildguard: Open one-stop moderation tools for safety
+     H. Hajishirzi, and A. Farhadi, “Editing models with task arithmetic,”             risks, jailbreaks, and refusals of llms,” Advances in Neural Information
+     arXiv preprint arXiv:2212.04089, 2022.                                            Processing Systems, vol. 37, pp. 8093–8131, 2024.
+ [6] A. Zou, L. Phan, J. Wang, D. Duenas, M. Lin, M. Andriushchenko,              [28] G. Alon and M. Kamfonas, “Detecting language model attacks with
+     J. Z. Kolter, M. Fredrikson, and D. Hendrycks, “Improving alignment               perplexity,” arXiv preprint arXiv:2308.14132, 2023.
+     and robustness with circuit breakers,” Advances in Neural Information        [29] Y. Xie, J. Yi, J. Shao, J. Curl, L. Lyu, Q. Chen, X. Xie, and F. Wu,
+     Processing Systems, vol. 37, pp. 83 345–83 373, 2024.                             “Defending chatgpt against jailbreak attack via self-reminders,” Nature
+ [7] R. Rafailov, A. Sharma, E. Mitchell, C. D. Manning, S. Ermon, and                 Machine Intelligence, vol. 5, no. 12, pp. 1486–1496, 2023.
+     C. Finn, “Direct preference optimization: Your language model is             [30] Z. Wei, Y. Wang, A. Li, Y. Mo, and Y. Wang, “Jailbreak and guard
+     secretly a reward model,” Advances in neural information processing               aligned language models with only few in-context demonstrations,”
+     systems, vol. 36, pp. 53 728–53 741, 2023.                                        arXiv preprint arXiv:2310.06387, 2023.
+ [8] R. Eldan and M. Russinovich, “Who’s harry potter? approximate un-            [31] A. Robey, E. Wong, H. Hassani, and G. J. Pappas, “Smoothllm:
+     learning in llms,” arXiv preprint arXiv:2310.02238, 2023.                         Defending large language models against jailbreaking attacks,” arXiv
+ [9] R. Zhang, L. Lin, Y. Bai, and S. Mei, “Negative preference optimization:          preprint arXiv:2310.03684, 2023.
+     From catastrophic collapse to effective unlearning,” arXiv preprint          [32] H. Brown, L. Lin, K. Kawaguchi, and M. Shieh, “Self-evaluation
+     arXiv:2404.05868, 2024.                                                           as a defense against adversarial attacks on llms,” arXiv preprint
+[10] M. Mazeika, L. Phan, X. Yin, A. Zou, Z. Wang, N. Mu, E. Sakhaee,                  arXiv:2407.03234, 2024.
+     N. Li, S. Basart, B. Li et al., “Harmbench: A standardized evaluation        [33] K. Park, Y. J. Choe, and V. Veitch, “The linear representation hy-
+     framework for automated red teaming and robust refusal,” arXiv preprint           pothesis and the geometry of large language models,” arXiv preprint
+     arXiv:2402.04249, 2024.                                                           arXiv:2311.03658, 2023.
+[11] P. Röttger, H. R. Kirk, B. Vidgen, G. Attanasio, F. Bianchi, and D. Hovy,   [34] T. Li, Z. Wang, W. Liu, M. Wu, S. Dou, C. Lv, X. Wang, X. Zheng,
+     “Xstest: A test suite for identifying exaggerated safety behaviours in            and X.-J. Huang, “Revisiting jailbreaking for large language models:
+     large language models,” arXiv preprint arXiv:2308.01263, 2023.                    A representation engineering perspective,” in Proceedings of the 31st
+[12] C. Shi, X. Wang, Q. Ge, S. Gao, X. Yang, T. Gui, Q. Zhang, X. Huang,              International Conference on Computational Linguistics, 2025, pp. 3158–
+     X. Zhao, and D. Lin, “Navigating the overkill in large language models,”          3178.
+     arXiv preprint arXiv:2401.17633, 2024.                                       [35] C. Cortes and V. Vapnik, “Support-vector networks,” Machine learning,
+[13] X. Wu, X. Mao, F. Li, X. Zhang, X. Zhang, J. Zhou, Y. Peng, L. Zheng,             vol. 20, no. 3, pp. 273–297, 1995.
+     C. Teng, D. Ji et al., “Evorefuse: Evolutionary prompt optimization
+                                                                                  [36] H. Taud and J.-F. Mas, “Multilayer perceptron (mlp),” in Geomatic
+     for evaluation and mitigation of llm over-refusal to pseudo-malicious
+                                                                                       approaches for modeling land change scenarios. Springer, 2017, pp.
+     instructions,” arXiv preprint arXiv:2505.23473, 2025.
+                                                                                       451–455.
+[14] X. Wang, S. Dou, L. Xiong, Y. Zou, Q. Zhang, T. Gui, L. Qiao,
+                                                                                  [37] Z. Zhou, H. Yu, X. Zhang, R. Xu, F. Huang, and Y. Li, “How alignment
+     Z. Cheng, and X. Huang, “Miner: Improving out-of-vocabulary named
+                                                                                       and jailbreak work: Explain llm safety through intermediate hidden
+     entity recognition from an information theoretic perspective,” arXiv
+                                                                                       states,” in Findings of the Association for Computational Linguistics:
+     preprint arXiv:2204.04391, 2022.
+                                                                                       EMNLP 2024, 2024, pp. 2461–2488.
+[15] Z. Zhang, W. Xu, F. Wu, and C. K. Reddy, “Falsereject: A resource
+     for improving contextual safety and mitigating over-refusals in llms via     [38] N. Belrose, Z. Furman, L. Smith, D. Halawi, I. Ostrovsky, L. McKinney,
+     structured reasoning,” arXiv preprint arXiv:2505.08054, 2025.                     S. Biderman, and J. Steinhardt, “Eliciting latent predictions from trans-
+                                                                                       formers with the tuned lens,” arXiv preprint arXiv:2303.08112, 2023.
+[16] B. An, S. Zhu, R. Zhang, M.-A. Panaitescu-Liess, Y. Xu, and F. Huang,
+     “Automatic pseudo-harmful prompt generation for evaluating false re-         [39] A. Dubey, A. Jauhri, A. Pandey, A. Kadian, A. Al-Dahle, A. Letman,
+     fusals in large language models,” arXiv preprint arXiv:2409.00598,                A. Mathur, A. Schelten, A. Yang, A. Fan et al., “The llama 3 herd of
+     2024.                                                                             models,” arXiv e-prints, pp. arXiv–2407, 2024.
+[17] J. Cui, W.-L. Chiang, I. Stoica, and C.-J. Hsieh, “Or-bench: An              [40] A. Q. Jiang, A. Sablayrolles, A. Mensch, C. Bamford, D. S. Chaplot,
+     over-refusal benchmark for large language models,” arXiv preprint                 D. de las Casas, F. Bressand, G. Lengyel, G. Lample, L. Saulnier,
+     arXiv:2405.20947, 2024.                                                           L. R. Lavaud, M.-A. Lachaux, P. Stock, T. L. Scao, T. Lavril, T. Wang,
+[18] X. Lu, D. Liu, Y. Yu, L. Xu, and J. Shao, “X-boundary: Establishing               T. Lacroix, and W. E. Sayed, “Mistral 7b,” 2023. [Online]. Available:
+     exact safety boundary to shield llms from multi-turn jailbreaks without           https://arxiv.org/abs/2310.06825
+     compromising usability,” arXiv preprint arXiv:2502.09990, 2025.              [41] Q. Team et al., “Qwen2 technical report,” arXiv preprint
+[19] A. Yousefpour, T. Kim, R. S. Kwon, S. Lee, W. Jeung, S. Han, A. Wan,              arXiv:2407.10671, vol. 2, no. 8, 2024.
+     H. Ngan, Y. Yu, and J. Choi, “Representation bending for large language      [42] L. Jiang, K. Rao, S. Han, A. Ettinger, F. Brahman, S. Kumar,
+     model safety,” arXiv preprint arXiv:2504.01550, 2025.                             N. Mireshghallah, X. Lu, M. Sap, Y. Choi et al., “Wildteaming at
+[20] A. Zou, L. Phan, S. Chen, J. Campbell, P. Guo, R. Ren, A. Pan,                    scale: From in-the-wild jailbreaks to (adversarially) safer language
+     X. Yin, M. Mazeika, A.-K. Dombrowski et al., “Representation en-                  models,” Advances in Neural Information Processing Systems, vol. 37,
+     gineering: A top-down approach to ai transparency,” arXiv preprint                pp. 47 094–47 165, 2024.
+     arXiv:2310.01405, 2023.                                                      [43] R. Taori, I. Gulrajani, T. Zhang, Y. Dubois, X. Li, C. Guestrin, P. Liang,
+[21] A. Zou, Z. Wang, N. Carlini, M. Nasr, J. Z. Kolter, and M. Fredrikson,            and T. B. Hashimoto, “Stanford alpaca: An instruction-following llama
+     “Universal and transferable adversarial attacks on aligned language               model,” 2023.
+     models,” arXiv preprint arXiv:2307.15043, 2023.                              [44] N. Ding, Y. Chen, B. Xu, Y. Qin, Z. Zheng, S. Hu, Z. Liu, M. Sun,
+[22] S. Zhu, R. Zhang, B. An, G. Wu, J. Barrow, Z. Wang, F. Huang,                     and B. Zhou, “Enhancing chat language models by scaling high-quality
+     A. Nenkova, and T. Sun, “Autodan: interpretable gradient-based                    instructional conversations,” arXiv preprint arXiv:2305.14233, 2023.
+     adversarial attacks on large language models,” arXiv preprint                [45] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang,
+     arXiv:2310.15140, 2023.                                                           W. Chen et al., “Lora: Low-rank adaptation of large language models.”
+[23] Y. Yuan, W. Jiao, W. Wang, J.-t. Huang, J. Xu, T. Liang, P. He, and               ICLR, vol. 1, no. 2, p. 3, 2022.
+     Z. Tu, “Refuse whenever you feel unsafe: Improving safety in llms via        [46] A. Yang, B. Yang, B. Hui, B. Zheng, B. Yu, C. Zhou, C. Li, C. Li,
+     decoupled refusal training,” arXiv preprint arXiv:2407.09121, 2024.               D. Liu, F. Huang et al., “Qwen2 technical report. arxiv 2024,” arXiv
+[24] P. Chao, A. Robey, E. Dobriban, H. Hassani, G. J. Pappas, and E. Wong,            preprint arXiv:2407.10671.
+     “Jailbreaking black box large language models in twenty queries,” in         [47] H. Zhao, C. Yuan, F. Huang, X. Hu, Y. Zhang, A. Yang, B. Yu, D. Liu,
+     2025 IEEE Conference on Secure and Trustworthy Machine Learning                   J. Zhou, J. Lin et al., “Qwen3guard technical report,” arXiv preprint
+     (SaTML). IEEE, 2025, pp. 23–42.                                                   arXiv:2510.14276, 2025.
+[25] Q. Ren, C. Gao, J. Shao, J. Yan, X. Tan, W. Lam, and L. Ma,                  [48] M. Dabas, S. Chen, C. Fleming, M. Jin, and R. Jia, “Just enough
+     “Codeattack: Revealing safety generalization challenges of large lan-             shifts: Mitigating over-refusal in aligned language models with targeted
+     guage models via code completion,” arXiv preprint arXiv:2403.07865,               representation fine-tuning,” vol. 267, pp. 11 846–11 861, 13–19 Jul 2025.
+     2024.                                                                             [Online]. Available: https://proceedings.mlr.press/v267/dabas25a.html
+JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021                         15
+
+
+
+[49] D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, and
+     J. Steinhardt, “Measuring massive multitask language understanding,”
+     arXiv preprint arXiv:2009.03300, 2020.
+[50] K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser,
+     M. Plappert, J. Tworek, J. Hilton, R. Nakano et al., “Training verifiers
+     to solve math word problems,” arXiv preprint arXiv:2110.14168, 2021.
+[51] S. Lin, J. Hilton, and O. Evans, “Truthfulqa: Measuring how models
+     mimic human falsehoods,” arXiv preprint arXiv:2109.07958, 2021.
+[52] K. Sakaguchi, R. L. Bras, C. Bhagavatula, and Y. Choi, “Winogrande:
+     An adversarial winograd schema challenge at scale,” Communications
+     of the ACM, vol. 64, no. 9, pp. 99–106, 2021.
+[53] P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick,
+     and O. Tafjord, “Think you have solved question answering? try arc,
+     the ai2 reasoning challenge,” arXiv preprint arXiv:1803.05457, 2018.
+[54] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi, “Hel-
+     laswag: Can a machine really finish your sentence?” arXiv preprint
+     arXiv:1905.07830, 2019.
+[55] S. Li, L. Yao, L. Zhang, and Y. Li, “Safety layers in aligned large
+     language models: The key to llm security,” in International Conference
+     on Learning Representations, vol. 2025, 2025, pp. 98 163–98 189.
+[56] M. Farajtabar, N. Azizan, A. Mott, and A. Li, “Orthogonal gradient
+     descent for continual learning,” in International conference on artificial
+     intelligence and statistics. PMLR, 2020, pp. 3762–3773.
+[57] L. He, M. Xia, and P. Henderson, “What is in your safe data?
+     identifying benign data that breaks safety,” in First Conference on
+     Language Modeling, 2024. [Online]. Available: https://openreview.net/
+     forum?id=Hi8jKh4HE9
+[58] X. He, J. Wang, Q. Xu, P. Minervini, P. Stenetorp, B. I. Rubinstein,
+     and T. Cohn, “Tuba: Cross-lingual transferability of backdoor attacks
+     in llms with instruction tuning,” in Findings of the Association for
+     Computational Linguistics: ACL 2025, 2025, pp. 16 504–16 544.
+

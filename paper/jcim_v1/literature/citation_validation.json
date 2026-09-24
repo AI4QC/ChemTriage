@@ -1,7 +1,7 @@
 {
   "filepath": "paper/jcim_v1/references.bib",
-  "total_entries": 35,
-  "valid_entries": 35,
+  "total_entries": 48,
+  "valid_entries": 48,
   "errors": [],
   "warnings": [
     {
@@ -29,5 +29,5 @@
     "missing_keys": [],
     "unused_keys": []
   },
-  "revision_note": "2026-09-10: 35 entries retained from the previously checked 41-entry collection. Three mechanism sources restored after checking their publisher/arXiv pages; six background sources remain separate. Existing online-first warnings retained."
+  "revision_note": "2026-09-24: 13 consensus, abstention, calibration, and aggregation sources added after full-PDF reading and primary metadata checks against arXiv, PMLR, ACL Anthology, OpenReview, or the proceedings version printed in the paper. The local BibTeX validator reports 48 parseable entries with zero errors and zero duplicates. Missing volume, pages, and DOI fields on arXiv preprints are treated as inapplicable; the two documented Nature Machine Intelligence online-first warnings remain."
 }
