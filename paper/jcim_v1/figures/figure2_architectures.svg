@@ -224,7 +224,7 @@ L 41.933284 197.185763
     <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="146.003292" y="193.623705" transform="rotate(-0 146.003292 193.623705)">label</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #66747c" x="89.85041" y="244.01883" transform="rotate(-0 89.85041 244.01883)">Both comparison systems return one terminal decision</text>
+    <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #66747c" x="89.85041" y="244.01883" transform="rotate(-0 89.85041 244.01883)">Both comparison systems return one final action</text>
    </g>
    <g id="text_11">
     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="22.466951" y="10.448047" transform="rotate(-0 22.466951 10.448047)">Baselines return one label</text>

@@ -1,0 +1,18 @@
+\section{Complete performance and resource results}
+\label{sec:results-si}
+
+Table~\ref{tab:systems} gives every returned-decision metric and the two construction diagnostics. Coverage differs because Sol returned \SolTerminal{} decisions, the fixed committee returned \CommitteeTerminal{}, and the Ledger Router returned \HThreeTerminal{} from 102 requested records per configuration. The remaining requests comprise \SolProviderFailures{} Sol provider failures; \CommitteeProviderFailures{} committee provider failures and \CommitteeSystemFailures{} local committee failure; and \HThreeProviderFailures{} router provider failure and \HThreeSystemFailures{} local router failure. % [claim:C003,C007] [evidence:E002]
+
+\input{generated/table2_systems.tex}
+\FloatBarrier
+
+Table~\ref{tab:pairwise} reports comparisons on shared returned decisions. The Ledger Router and Sol share \HThreeVsSolSharedSamples{} records from \HThreeVsSolSharedMothers{} source publications. The Ledger Router and committee share \HThreeVsCommitteeSharedSamples{} records from \HThreeVsCommitteeSharedMothers{} publications. Each interval resamples complete source publications. % [claim:C004,C005] [evidence:E002]
+
+\input{generated/table3_pairwise.tex}
+\FloatBarrier
+
+Table~\ref{tab:resources} reports completed calls, frozen-price token cost, mean elapsed time, and incomplete executions over every requested record. Elapsed time reflects the provider availability and concurrency of this execution. Token cost follows the fixed rate card and recorded usage. % [claim:C006,C007] [evidence:E002,E009]
+
+\input{generated/table4_resources.tex}
+\FloatBarrier
+

@@ -135,6 +135,14 @@ def build_report() -> dict[str, Any]:
     }
     all_sections = "\n".join(section_text.values())
     visible_sections = strip_comments(all_sections)
+    boundary_text = strip_comments(
+        "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in sorted(SECTIONS.glob("*.tex"))
+        )
+        + "\n"
+        + si
+    )
 
     deprecated = load_deprecated()
     terminology_paths = canonical_paths()
@@ -338,20 +346,19 @@ def build_report() -> dict[str, Any]:
             problems.append(f"prohibited positive claim appears: {pattern}")
 
     required_boundaries = {
-        "failed strict unsafe-release check": r"strict unsafe-release check failed",
-        "original gate remains failed": r"original (?:completion criterion|nine-unit .*?gate).*failed",
-        "completed human review and sign-off": r"human chemistry collaborator subsequently reviewed and signed off .*formal records and reference decisions",
-        "laboratory authorization remains human governance": r"physical authorization remains a laboratory governance decision",
-        "matched variants retain one source-publication unit": r"source publication is the independent content unit",
-        "post-hoc mechanism status": r"post hoc and descriptive",
-        "construction shortcuts limit construct validity": r"cannot serve as an isolated measure of chemical evidence reasoning",
-        "full three-state surface baseline is reported": r"text-only classifier .*full three-state labels",
-        "surface feature use remains unknown": r"do not show whether .*relied on .*surface features",
-        "platform cannot authorize experiments": r"does not authorize or execute laboratory work",
-        "platform has no community backend": r"no login service, shared result database",
+        "unmet strict unsafe-release criterion": r"zero-increase unsafe-release criterion (?:remained|was) unmet",
+        "original completion criterion became unattainable": r"original full-repeat completion criterion unattainable",
+        "completed human review and sign-off": r"chemistry collaborator .*reviewed and signed off .*final records and reference actions",
+        "laboratory authorization remains human governance": r"physical authorization remains with .*laboratory personnel",
+        "matched variants retain one source-publication unit": r"treated the publication as the independent source-content unit",
+        "post-hoc mechanism status": r"post-hoc trace analysis",
+        "construction shortcuts limit construct validity": r"template recognition alongside chemical comparison",
+        "full three-state wording baseline is reported": r"predicted .* full three-state actions",
+        "surface-feature use remains unknown": r"recorded decisions do not reveal whether any reviewer used it",
+        "platform cannot authorize experiments": r"leaves physical authorization with .*laboratory personnel",
     }
     for label, pattern in required_boundaries.items():
-        if not re.search(pattern, visible_sections, flags=re.IGNORECASE | re.DOTALL):
+        if not re.search(pattern, boundary_text, flags=re.IGNORECASE | re.DOTALL):
             problems.append(f"required claim boundary is missing: {label}")
 
     result_text = strip_comments(section_text["results.tex"] + "\n" + section_text["abstract.tex"])

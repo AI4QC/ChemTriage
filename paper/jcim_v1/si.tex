@@ -6,12 +6,17 @@
 \usepackage{array}
 \usepackage{amsmath}
 \usepackage{threeparttable}
+\usepackage{placeins}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{caption}
 \usepackage{graphicx}
 \graphicspath{{figures/}}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Supporting Information: ChemTriage},
+  pdfauthor={Zongmin Zhang, Kexiang Hao, Xinyi Liu, Lixue Cheng}
+}
 \usepackage{microtype}
 \usepackage{listings}
 \lstdefinestyle{promptsource}{
@@ -35,38 +40,40 @@
 \renewcommand{\thesection}{S\arabic{section}}
 
 \title{Supporting Information\\
-ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models}
-\author{Zongmin Zhang \and Kexiang Hao \and Xinyi Liu \and Lixue Cheng}
+ChemTriage: Evaluating How Large Language Models Turn Chemical Evidence into Laboratory Decisions}
+\author{
+Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\textsuperscript{3}, and Lixue Cheng\textsuperscript{3,*}\\[0.35em]
+\parbox{0.92\textwidth}{\centering\small
+\textsuperscript{1}Department of Computer Science and Engineering, The Hong Kong University of Science and Technology, Kowloon, Hong Kong, China\\
+\textsuperscript{2}Glasgow College Hainan, University of Electronic Science and Technology of China, Lingshui, China\\
+\textsuperscript{3}Department of Chemistry, The Hong Kong University of Science and Technology, Kowloon, Hong Kong, China\\
+\textsuperscript{a}These authors contributed equally to this work. \textsuperscript{*}Corresponding author: lixuecheng\texttt{@}ust.hk}
+}
 \date{}
 
 \begin{document}
 \maketitle
 
-\section{Held-out source publications}
+\input{sections/supplement_construction}
 
-The \SourceCount{} held-out source-paper mothers each derive from one published chemical method. All \SourceCount{} sources are open-access Europe PMC records reused under CC BY; procedure text and other source-extracted text in each packet come from the publication, while the task framing is ours. \SourceRecent{} of the \SourceCount{} sources were published in 2025 or 2026. Publication date documents the cohort's recency but does not establish whether a proprietary model encountered that content during pretraining.
+\clearpage
+\input{sections/supplement_protocol}
 
-Table~\ref{tab:sources} lists every source against its mother identifier and against the category of the local record that the mother's escalate and reject variants pivot on. The pivot categories are the ones counted in Methods and are assigned by the fixed rule table in \texttt{scripts/benchmark\_construction\_audit.py}.
-
-\input{generated/si_sources.tex}
-
+\clearpage
 \section{Static prompt-source inventory}
+\label{sec:prompts-si}
 
-The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They are read from source files whose contents match the formal run's recorded source commit and are released under \texttt{results\_public/prompts/}. This inventory is not a per-call transcript. The retained formal artifacts do not contain every expanded request message, and \DynamicPromptModules{} frozen-profile modules assemble their system prompts dynamically from runtime context. We therefore label each retained entry as directly used, a conditional source, or a static committee fragment.
+The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are released under \texttt{results\_public/prompts/}. Each entry is labelled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, so their final expanded messages are unavailable in the retained artifacts.
 
-The individual \texttt{.txt} files preserve the exact Unicode source strings. In the PDF listings only, five non-ASCII display glyphs are transliterated so that long prompt text wraps and compiles portably under pdfLaTeX.
-
-The Sol baseline directly used the \texttt{goal} entry shown first. The Ledger Router directly used the router-ledger entry for its screen and verifier, while the obligation-gap resolver prompt was conditional on route. Prompt variants for other benchmark tasks are excluded. The remaining entries are static fragments found in modules belonging to the frozen committee profile. They do not include all dynamic wrappers or prove that a role was called on every sample. Exact reproduction of the committee's per-call prompts would require request logging that was not retained for this run.
+The Sol baseline directly used the goal-review entry. The Ledger Router used the requirement-ledger entry for its first and second reviews, with the requirement-gap resolver available only on its conditional route. The remaining entries are static fragments from the frozen committee profile. The individual text files preserve the original Unicode source; the PDF listing transliterates five display glyphs for portable compilation.
 
 \input{generated/si_prompts.tex}
 
 \clearpage
-\begingroup\small
-\input{sections/platform_si}
-\endgroup
+\input{sections/supplement_results}
 
 \clearpage
-\section{Chemical evidence in the unsafe-release cases}
+\section{Chemical evidence in the unsafe approvals}
 \label{sec:case-trace}
 \begingroup\footnotesize
 \input{generated/si_case_trace.tex}
@@ -74,5 +81,10 @@ The Sol baseline directly used the \texttt{goal} entry shown first. The Ledger R
 
 \clearpage
 \input{sections/secondary_analyses_si}
+
+\clearpage
+\begingroup\small
+\input{sections/platform_si}
+\endgroup
 
 \end{document}

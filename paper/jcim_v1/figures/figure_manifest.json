@@ -1,5 +1,5 @@
 {
-  "analysis_scope": "protocol-amended held-out r1 only",
+  "analysis_scope": "primary held-out evaluation",
   "figures": {
     "figure1_task_dataset": {
       "alt_text": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and proceeds, a missing measured value is unresolved and asks, and 0.20 M contradicts the requirement and stops. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
@@ -13,7 +13,7 @@
       "uncertainty": "not applicable"
     },
     "figure2_architectures": {
-      "alt_text": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
+      "alt_text": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one final action. The larger Ledger Router panel shows a requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure2_architectures.pdf",
@@ -24,18 +24,18 @@
       "uncertainty": "not applicable"
     },
     "figure3_main_results": {
-      "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger-Router effects versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
-      "missingness": "terminal coverage is shown separately; capability points use each system's terminal population",
+      "alt_text": "Three-panel quantitative figure. Panel a gives decision coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router effects versus Sol and the fixed committee with source-publication-clustered confidence intervals; the Router-versus-Sol unsafe-release criterion is marked unmet. Panel c gives Router-to-comparator ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+      "missingness": "decision coverage is shown separately; capability points use each configuration's returned decisions",
       "outputs": [
         "paper/jcim_v1/figures/figure3_main_results.pdf",
         "paper/jcim_v1/figures/figure3_main_results.svg",
         "paper/jcim_v1/figures/figure3_main_results.png"
       ],
-      "source_scope": "formal held-out-r1 result",
-      "uncertainty": "paired capability effects and resource ratios use 10,000 source-paper-clustered bootstrap draws"
+      "source_scope": "primary held-out evaluation",
+      "uncertainty": "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
     },
     "figure4_error_mechanisms": {
-      "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
+      "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router errors by reference-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances while both model stages approved it. Panel c shows the full distribution of 200 within-source-publication label-permutation accuracies, far below the observed 92-of-102 changed-record text baseline.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/figure4_error_mechanisms.pdf",
@@ -53,7 +53,7 @@
         "paper/jcim_v1/figures/toc_graphic.svg",
         "paper/jcim_v1/figures/toc_graphic.png"
       ],
-      "source_scope": "dataset lock and current H3 implementation",
+      "source_scope": "dataset lock and current Ledger Router implementation",
       "uncertainty": "not applicable"
     }
   },

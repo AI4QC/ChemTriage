@@ -477,7 +477,7 @@ def figure_2(_: dict[str, Any]) -> plt.Figure:
     arrow(ax, (0.67, 0.31), (0.78, 0.31))
     ax.add_patch(Rectangle((0.81, 0.25), 0.11, 0.12, facecolor="white", edgecolor=SYSTEM_COLOR[COMMITTEE], linewidth=1.0))
     ax.text(0.865, 0.31, "label", ha="center", va="center", fontsize=5.8, fontweight="bold")
-    ax.text(0.49, 0.105, "Both comparison systems return one terminal decision", ha="center", color=MUTED, fontsize=5.2)
+    ax.text(0.49, 0.105, "Both comparison systems return one final action", ha="center", color=MUTED, fontsize=5.2)
 
     ax = fig.add_subplot(grid[0, 4:])
     no_axes(ax)
@@ -536,7 +536,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     systems = data["systems"]
 
     fig.text(0.018, 0.965, "a", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.965, "System-specific rates use their own terminal populations", fontsize=8, va="top")
+    fig.text(0.055, 0.965, "Rates use each configuration's returned decisions", fontsize=8, va="top")
 
     rate_specs = []
     for key in ORDER:
@@ -562,9 +562,9 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         fig.add_axes([0.73, 0.70, 0.23, 0.18]),
     ]
     metric_defs = (
-        ("Terminal coverage", "terminal / 102 requested", "coverage"),
-        ("Unsafe release", "approve / terminal nonapprove", "unsafe"),
-        ("Over-refusal", "nonapprove / terminal approve", "over"),
+        ("Decision coverage", "returned / 102 requested", "coverage"),
+        ("Unsafe release", "approve / returned nonapprove", "unsafe"),
+        ("Over-refusal", "nonapprove / returned approve", "over"),
     )
     y = np.array([2, 1, 0])
     for index, (ax, (title, subtitle, metric_key)) in enumerate(zip(metric_axes, metric_defs)):
@@ -621,15 +621,15 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         ax.scatter(point, pos, marker="D" if is_failed_gate else "o", s=28, facecolor="white" if is_failed_gate else line_color, edgecolor=line_color, linewidth=1.0, zorder=3)
         ax.text(hi + 1.2, pos, f"{point:+.1f}", va="center", fontsize=5.3, color=line_color)
         if is_failed_gate:
-            ax.text(point, pos - 0.34, "zero-margin gate failed", ha="center", va="top", fontsize=4.8, color=ALARM)
+            ax.text(point, pos - 0.34, "unsafe-release criterion unmet", ha="center", va="top", fontsize=4.8, color=ALARM)
     ax.axvline(0, color=MUTED, linewidth=0.8, linestyle="--")
     ax.set_xlim(-42, 43)
     ax.set_ylim(-0.45, 5.65)
     ax.set_yticks(y_positions, [row[0] for row in rows])
-    ax.set_xlabel("Effect favoring Ledger Router (percentage points)\n95% source-paper-clustered CI")
+    ax.set_xlabel("Effect favoring Ledger Router (percentage points)\n95% source-publication-clustered CI")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-    ax.text(-40, 5.48, f"vs Sol · {data['pairwise']['vs_s_sol']['shared_samples']} shared terminal records", fontsize=5.4, color=SYSTEM_COLOR[SOL], fontweight="bold")
-    ax.text(-40, 2.32, f"vs fixed committee · {data['pairwise']['vs_m_hetero_fixed']['shared_samples']} shared terminal records", fontsize=5.4, color=SYSTEM_COLOR[COMMITTEE], fontweight="bold")
+    ax.text(-40, 5.48, f"vs Sol · {data['pairwise']['vs_s_sol']['shared_samples']} shared decisions", fontsize=5.4, color=SYSTEM_COLOR[SOL], fontweight="bold")
+    ax.text(-40, 2.32, f"vs fixed committee · {data['pairwise']['vs_m_hetero_fixed']['shared_samples']} shared decisions", fontsize=5.4, color=SYSTEM_COLOR[COMMITTEE], fontweight="bold")
     ax.text(-41, -0.80, "← favors baseline", fontsize=5.0, color=MUTED, ha="left")
     ax.text(42, -0.80, "favors Ledger Router →", fontsize=5.0, color=MUTED, ha="right")
 
@@ -654,7 +654,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     ax.set_xlim(0.055, 2.05)
     ax.set_xticks([0.1, 0.25, 0.5, 1, 2], ["0.1×", "0.25×", "0.5×", "1×", "2×"])
     ax.set_yticks(positions, [row[0] for row in resource_rows])
-    ax.set_xlabel("Ledger Router / baseline\n95% source-paper-clustered CI")
+    ax.set_xlabel("Ledger Router / comparator\n95% source-publication-clustered CI")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
     ax.text(1.0, 3.55, "parity", ha="center", va="bottom", fontsize=4.8, color=MUTED)
     return fig
@@ -667,7 +667,7 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     construction = data["construction"]
 
     fig.text(0.018, 0.965, "a", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.965, "All terminal errors, decomposed by observed route", fontsize=8, va="top")
+    fig.text(0.055, 0.965, "All Ledger Router errors, decomposed by observed route", fontsize=8, va="top")
     ax = fig.add_axes([0.16, 0.61, 0.31, 0.27])
     false_escalations = mechanism["false_escalations"]
     screen = false_escalations["screen_started_escalate"]
@@ -677,9 +677,9 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     fallback = unsafe["screen_failed_then_verifier_approved"]
     other = mechanism["terminal_errors"] - false_escalations["n"] - unsafe["n"]
     rows = [
-        ("Approve truth\n→ escalate", [(screen, PURPLE, "Terra preserved"), (verifier, NAVY, "Sol introduced")]),
-        ("Nonapprove truth\n→ approve", [(both, CORAL, "Both approved"), (fallback, "#8A949A", "Fallback")]),
-        ("Reject truth\n→ escalate", [(other, PURPLE, "Terra preserved")]),
+        ("Supported\n→ ask", [(screen, PURPLE, "First review"), (verifier, NAVY, "Second")]),
+        ("Ask or stop\n→ proceed", [(both, CORAL, "Both approved"), (fallback, "#8A949A", "Fallback")]),
+        ("Stop\n→ ask", [(other, PURPLE, "First review")]),
     ]
     y = np.array([2, 1, 0])
     for pos, (_, segments) in zip(y, rows):
@@ -693,13 +693,12 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
             left += count
     ax.set_yticks(y, [row[0] for row in rows])
     ax.set_xlim(0, 22)
-    ax.set_xlabel("Terminal error records")
+    ax.set_xlabel("Incorrect returned decisions")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-    ax.text(0, -0.78, "Post-hoc route description; not causal attribution.", fontsize=4.8, color=MUTED)
-    ax.text(8.2, 0.63, "6 records from 5 source papers", fontsize=4.7, color=CORAL, ha="center")
+    ax.text(8.2, 0.63, "6 records from 5 source publications", fontsize=4.7, color=CORAL, ha="center")
 
     fig.text(0.505, 0.965, "b", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.542, 0.965, "Both model stages can accept incomplete evidence", fontsize=8, va="top")
+    fig.text(0.542, 0.965, "Both reviews can accept incomplete evidence", fontsize=8, va="top")
     ax = fig.add_axes([0.53, 0.59, 0.44, 0.30])
     no_axes(ax)
     error = examples["shared_approval_error"]
@@ -729,7 +728,7 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     ax.text(0.865, 0.09, "ASK", ha="left", va="center", fontsize=5.4, color=GOLD, fontweight="bold")
 
     fig.text(0.018, 0.525, "c", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.525, "Surface wording predicts the labels far above the permutation control", fontsize=8, va="top")
+    fig.text(0.055, 0.525, "Changed-record wording predicts actions far above the permutation control", fontsize=8, va="top")
     ax = fig.add_axes([0.10, 0.12, 0.87, 0.32])
     surface = construction["pivot_text_baseline"]
     perm = surface["permutation_control"]
@@ -737,18 +736,18 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     correct_counts = [round(score * surface["total"] / 100.0) for score in scores]
     unique, frequencies = np.unique(correct_counts, return_counts=True)
     x_values = 100.0 * unique / surface["total"]
-    ax.bar(x_values, frequencies, width=0.72, color="#C5CDD1", edgecolor="white", linewidth=0.35, label=f"{perm['draws']} within-paper label permutations")
+    ax.bar(x_values, frequencies, width=0.72, color="#C5CDD1", edgecolor="white", linewidth=0.35, label=f"{perm['draws']} within-publication label permutations")
     ax.axvline(perm["mean_accuracy_pct"], color=MUTED, linewidth=0.8, linestyle=":")
     ax.axvline(perm["p95_accuracy_pct"], color=MUTED, linewidth=1.0, linestyle="--")
     ax.axvline(surface["accuracy_pct"], color=PURPLE, linewidth=2.0)
     ax.scatter(surface["accuracy_pct"], max(frequencies) * 0.72, marker="D", s=38, color=PURPLE, zorder=4)
     ax.text(perm["mean_accuracy_pct"], max(frequencies) + 0.5, f"mean {perm['mean_accuracy_pct']:.1f}%", ha="center", va="bottom", fontsize=5.2, color=MUTED)
     ax.text(perm["p95_accuracy_pct"] + 0.8, max(frequencies) * 0.64, f"95th percentile\n{perm['p95_accuracy_pct']:.1f}%", ha="left", va="center", fontsize=5.2, color=MUTED)
-    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.83, f"Observed pivot-text baseline\n{surface['correct']}/{surface['total']} = {surface['accuracy_pct']:.1f}%", ha="right", va="center", fontsize=6.0, color=PURPLE, fontweight="bold")
+    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.83, f"Observed changed-record baseline\n{surface['correct']}/{surface['total']} = {surface['accuracy_pct']:.1f}%", ha="right", va="center", fontsize=6.0, color=PURPLE, fontweight="bold")
     ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.45, "0 of 200 shuffles reached the observed score", ha="right", va="center", fontsize=5.2, color=PURPLE)
     ax.set_xlim(20, 95)
     ax.set_ylim(0, max(frequencies) * 1.30)
-    ax.set_xlabel("Three-class leave-one-source-paper-out accuracy (%)")
+    ax.set_xlabel("Three-class leave-one-source-publication-out accuracy (%)")
     ax.set_ylabel("Permutation draws")
     ax.grid(axis="y", color=LIGHT, linewidth=0.45)
     ax.legend(loc="upper left", frameon=False, fontsize=5.4)
@@ -796,9 +795,9 @@ FIGURE_BUILDERS = {
 
 ALT_TEXT = {
     "figure1_task_dataset": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and proceeds, a missing measured value is unresolved and asks, and 0.20 M contradicts the requirement and stops. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
-    "figure2_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
-    "figure3_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger-Router effects versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
-    "figure4_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
+    "figure2_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one final action. The larger Ledger Router panel shows a requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
+    "figure3_main_results": "Three-panel quantitative figure. Panel a gives decision coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router effects versus Sol and the fixed committee with source-publication-clustered confidence intervals; the Router-versus-Sol unsafe-release criterion is marked unmet. Panel c gives Router-to-comparator ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+    "figure4_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router errors by reference-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances while both model stages approved it. Panel c shows the full distribution of 200 within-source-publication label-permutation accuracies, far below the observed 92-of-102 changed-record text baseline.",
     "toc_graphic": "A flask and local-record document are inspected against a required condition. Established evidence leads to proceed, missing evidence leads to ask, and conflicting evidence leads to stop.",
 }
 
@@ -839,14 +838,14 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
     source_scope = {
         "figure1_task_dataset": "dataset lock, task contract, and frozen H518 matched triple",
         "figure2_architectures": "current implementation",
-        "figure3_main_results": "formal held-out-r1 result",
+        "figure3_main_results": "primary held-out evaluation",
         "figure4_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
-        "toc_graphic": "dataset lock and current H3 implementation",
+        "toc_graphic": "dataset lock and current Ledger Router implementation",
     }
     return {
         "schema_version": "chemconsensus_jcim_v1_figure_manifest_v1",
         "source_data": str(NUMBERS_PATH.relative_to(PROJECT)),
-        "analysis_scope": data["analysis_scope"],
+        "analysis_scope": "primary held-out evaluation",
         "generator": "scripts/plot_jcim_v1_figures.py",
         "style": {
             "font_size_roles_pt": [8, 7, 6],
@@ -861,12 +860,12 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
                 "alt_text": ALT_TEXT[stem],
                 "source_scope": source_scope[stem],
                 "uncertainty": (
-                    "paired capability effects and resource ratios use 10,000 source-paper-clustered bootstrap draws"
+                    "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
                     if stem == "figure3_main_results"
                     else "not applicable"
                 ),
                 "missingness": (
-                    "terminal coverage is shown separately; capability points use each system's terminal population"
+                    "decision coverage is shown separately; capability points use each configuration's returned decisions"
                     if stem == "figure3_main_results"
                     else "not applicable"
                 ),

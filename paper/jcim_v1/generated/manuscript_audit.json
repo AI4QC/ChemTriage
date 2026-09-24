@@ -1,16 +1,16 @@
 {
   "checks": {
     "bibliography_entries": 35,
-    "cited_entries": 29,
-    "claim_markers": 43,
+    "cited_entries": 28,
+    "claim_markers": 41,
     "compiled_pdf": "paper/jcim_v1/build/main.pdf",
     "compiled_si_pdf": "paper/jcim_v1/build_si/si.pdf",
     "deprecated_term_occurrences": 0,
     "dynamic_prompt_modules_not_reconstructed": 10,
-    "evidence_markers": 79,
+    "evidence_markers": 67,
     "evidence_sources": 20,
     "generated_numeric_macros_defined": 361,
-    "generated_numeric_macros_used": 121,
+    "generated_numeric_macros_used": 89,
     "headline_values": {
       "chemist_reviewed_architecture_runs": 98,
       "chemistry_terminal_samples": 100,
@@ -29,7 +29,7 @@
     "prompt_source_inventory_entries": 15,
     "raw_result_numbers_outside_macros": [],
     "required_files": 37,
-    "terminology_files": 22
+    "terminology_files": 25
   },
   "problems": [],
   "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3",

@@ -203,8 +203,8 @@ z
     <text style="font-weight: 700; font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7a5195" x="197.774682" y="89.267154" transform="rotate(-0 197.774682 89.267154)">100/102</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(88.128 29.255625)">Terminal coverage</text>
-    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(88.128 36.312)">terminal / 102 requested</text>
+    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(88.128 29.255625)">Decision coverage</text>
+    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(88.128 36.312)">returned / 102 requested</text>
    </g>
   </g>
   <g id="axes_2">
@@ -338,7 +338,7 @@ L 352.512 98.28
    </g>
    <g id="text_23">
     <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(233.28 29.908078)">Unsafe release</text>
-    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(233.28 36.312)">approve / terminal nonapprove</text>
+    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(233.28 36.312)">approve / returned nonapprove</text>
    </g>
   </g>
   <g id="axes_3">
@@ -472,7 +472,7 @@ L 497.664 98.28
    </g>
    <g id="text_33">
     <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(378.432 29.910016)">Over-refusal</text>
-    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(378.432 36.312)">nonapprove / terminal approve</text>
+    <text style="font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(378.432 36.312)">nonapprove / returned approve</text>
    </g>
   </g>
   <g id="axes_4">
@@ -622,7 +622,7 @@ L 308.356518 153.972
     </g>
     <g id="text_43">
      <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(117.01925 307.566687)">Effect favoring Ledger Router (percentage points)</text>
-     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(149.412375 316.273875)">95% source-paper-clustered CI</text>
+     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(140.518 316.273875)">95% source-publication-clustered CI</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">
@@ -775,7 +775,7 @@ z
     <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c44e52" x="223.800429" y="187.566533" transform="rotate(-0 223.800429 187.566533)">-3.1</text>
    </g>
    <g id="text_52">
-    <text style="font-size: 4.8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c44e52" x="195.261459" y="196.993351" transform="rotate(-0 195.261459 196.993351)">zero-margin gate failed</text>
+    <text style="font-size: 4.8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c44e52" x="195.261459" y="196.993351" transform="rotate(-0 195.261459 196.993351)">unsafe-release criterion unmet</text>
    </g>
    <g id="PathCollection_12">
     <g clip-path="url(#clip4)">
@@ -823,10 +823,10 @@ z
     <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e39c39" x="244.067948" y="273.494402" transform="rotate(-0 244.067948 273.494402)">-10.3</text>
    </g>
    <g id="text_57">
-    <text style="font-weight: 700; font-size: 5.4px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4c78a8" x="98.556988" y="157.623934" transform="rotate(-0 98.556988 157.623934)">vs Sol · 96 shared terminal records</text>
+    <text style="font-weight: 700; font-size: 5.4px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4c78a8" x="98.556988" y="157.623934" transform="rotate(-0 98.556988 157.623934)">vs Sol · 96 shared decisions</text>
    </g>
    <g id="text_58">
-    <text style="font-weight: 700; font-size: 5.4px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e39c39" x="98.556988" y="225.506951" transform="rotate(-0 98.556988 225.506951)">vs fixed committee · 84 shared terminal records</text>
+    <text style="font-weight: 700; font-size: 5.4px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e39c39" x="98.556988" y="225.506951" transform="rotate(-0 98.556988 225.506951)">vs fixed committee · 84 shared decisions</text>
    </g>
    <g id="text_59">
     <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #66747c" x="95.934494" y="292.530689" transform="rotate(-0 95.934494 292.530689)">← favors baseline</text>
@@ -1003,8 +1003,8 @@ L 0 2
      </g>
     </g>
     <g id="text_66">
-     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(389.060875 307.566687)">Ledger Router / baseline</text>
-     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(377.508375 316.273875)">95% source-paper-clustered CI</text>
+     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(383.7315 307.566687)">Ledger Router / comparator</text>
+     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(368.614 316.273875)">95% source-publication-clustered CI</text>
     </g>
    </g>
    <g id="matplotlib.axis_10">
@@ -1140,7 +1140,7 @@ z
    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="9.3312" y="18.746273" transform="rotate(-0 9.3312 18.746273)">a</text>
   </g>
   <g id="text_77">
-   <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="28.512" y="17.290219" transform="rotate(-0 28.512 17.290219)">System-specific rates use their own terminal populations</text>
+   <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="28.512" y="17.290219" transform="rotate(-0 28.512 17.290219)">Rates use each configuration's returned decisions</text>
   </g>
   <g id="text_78">
    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="9.3312" y="146.510273" transform="rotate(-0 9.3312 146.510273)">b</text>

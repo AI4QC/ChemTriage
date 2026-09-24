@@ -1,10 +1,11 @@
 {
   "schema_version": "chemconsensus_platform_screenshot_record_v1",
-  "captured_on": "2026-09-08",
+  "captured_on": "2026-09-24",
   "screenshot": "paper/jcim_v1/figures/figure5_platform.png",
   "application": "apps/triage/app.py",
   "platform_validation": "docs/TRIAGE_PLATFORM_VALIDATION_20260908.md",
-  "platform_head_before_manuscript_changes": "3356a3c",
+  "source_base_commit": "1f77dba59f89f0fdfd879b4a21fe69c4f0935486",
+  "capture_source_state": "codex/jcim-scientific-story-rewrite working tree",
   "browser": "Playwright CLI",
   "viewport_css_pixels": {
     "width": 1200,
@@ -18,7 +19,7 @@
     "response_role": "interface structure and wiring demonstration only"
   },
   "visible_example": {
-    "system": "H3 evidence-preserving router",
+    "system": "Ledger Router",
     "terminal_decision": "escalate",
     "requirement_states": [
       "unresolved",
