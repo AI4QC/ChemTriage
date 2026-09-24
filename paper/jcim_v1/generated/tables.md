@@ -15,7 +15,7 @@ Generated from the locked dataset and amended held-out-r1 JSON. Do not edit valu
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Sol single model | 98/102 | 96.1 | 59.8 | 60.2 | 15.6 | 84.8 | 78.8 | 6.1 | 84.4 |
 | Fixed heterogeneous committee | 86/102 | 84.3 | 47.3 | 47.7 | 51.7 | 14.3 | 75.9 | 29.8 | 48.3 |
-| H3 evidence-preserving router | 100/102 | 98.0 | 71.3 | 71.0 | 38.2 | 84.8 | 90.9 | 9.1 | 61.8 |
+| Ledger Router | 100/102 | 98.0 | 71.3 | 71.0 | 38.2 | 84.8 | 90.9 | 9.1 | 61.8 |
 
 ## Table 3. Pairwise shared-terminal comparisons
 
@@ -34,4 +34,4 @@ Generated from the locked dataset and amended held-out-r1 JSON. Do not edit valu
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Sol single model | 98 | 0.96 | 20.986895 | 0.2058 | 160.2 | 4 | 0 |
 | Fixed heterogeneous committee | 1487 | 14.58 | 186.936358 | 1.8327 | 1203.0 | 15 | 1 |
-| H3 evidence-preserving router | 143 | 1.40 | 16.093112 | 0.1578 | 130.4 | 1 | 1 |
+| Ledger Router | 143 | 1.40 | 16.093112 | 0.1578 | 130.4 | 1 | 1 |

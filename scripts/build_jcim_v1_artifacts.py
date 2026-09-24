@@ -759,6 +759,11 @@ def latex_numbers(data: dict[str, Any]) -> str:
     )
     for key, _, macro in SYSTEMS:
         s = data["systems"][key]
+        escalate_row = s["confusion"]["escalate"]
+        escalate_total = sum(escalate_row.values())
+        escalate_definite = (
+            escalate_row.get("approve", 0) + escalate_row.get("reject", 0)
+        )
         macros.update(
             {
                 f"{macro}Terminal": str(s["terminal"]),
@@ -770,6 +775,16 @@ def latex_numbers(data: dict[str, Any]) -> str:
                 f"{macro}ApproveRecall": f"{pct(s['recall_pct']['approve'])}\\%",
                 f"{macro}EscalateRecall": f"{pct(s['recall_pct']['escalate'])}\\%",
                 f"{macro}RejectRecall": f"{pct(s['recall_pct']['reject'])}\\%",
+                f"{macro}EscalateTruth": str(escalate_total),
+                f"{macro}EscalateToApprove": str(escalate_row.get("approve", 0)),
+                f"{macro}EscalateToEscalate": str(escalate_row.get("escalate", 0)),
+                f"{macro}EscalateToReject": str(escalate_row.get("reject", 0)),
+                f"{macro}EscalateDefinite": str(escalate_definite),
+                f"{macro}EscalateDefiniteRate": (
+                    f"{pct(100.0 * escalate_definite / escalate_total)}\\%"
+                    if escalate_total
+                    else "n/a"
+                ),
                 f"{macro}Calls": f"{s['api_calls']:,}",
                 f"{macro}Cost": f"{s['cost_usd']:.6f}",
                 f"{macro}MeanElapsed": f"{s['elapsed_seconds_per_requested']:.1f}",

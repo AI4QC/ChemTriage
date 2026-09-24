@@ -354,7 +354,7 @@ def build_report() -> dict[str, Any]:
         "post-hoc mechanism status": r"post-hoc trace analysis",
         "construction shortcuts limit construct validity": r"template recognition alongside chemical comparison",
         "full three-state wording baseline is reported": r"predicted .* full three-state actions",
-        "surface-feature use remains unknown": r"recorded decisions do not reveal whether any reviewer used it",
+        "surface-feature use requires a causal test": r"determining whether a reviewer used it requires a causal wording intervention",
         "platform cannot authorize experiments": r"leaves physical authorization with .*laboratory personnel",
     }
     for label, pattern in required_boundaries.items():

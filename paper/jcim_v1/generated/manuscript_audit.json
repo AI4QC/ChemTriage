@@ -1,16 +1,16 @@
 {
   "checks": {
-    "bibliography_entries": 35,
-    "cited_entries": 28,
-    "claim_markers": 41,
+    "bibliography_entries": 48,
+    "cited_entries": 35,
+    "claim_markers": 42,
     "compiled_pdf": "paper/jcim_v1/build/main.pdf",
     "compiled_si_pdf": "paper/jcim_v1/build_si/si.pdf",
     "deprecated_term_occurrences": 0,
     "dynamic_prompt_modules_not_reconstructed": 10,
     "evidence_markers": 67,
     "evidence_sources": 20,
-    "generated_numeric_macros_defined": 361,
-    "generated_numeric_macros_used": 89,
+    "generated_numeric_macros_defined": 378,
+    "generated_numeric_macros_used": 95,
     "headline_values": {
       "chemist_reviewed_architecture_runs": 98,
       "chemistry_terminal_samples": 100,

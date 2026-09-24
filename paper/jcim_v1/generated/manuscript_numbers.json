@@ -1984,7 +1984,7 @@
       "cost_usd_per_requested": 0.15777560784313727,
       "coverage_pct": 98.03921568627452,
       "elapsed_seconds_per_requested": 130.4370431865764,
-      "label": "H3 evidence-preserving router",
+      "label": "Ledger Router",
       "macro_prefix": "HThree",
       "over_refusal_pct": 61.76470588235294,
       "provider_failures": 1,
