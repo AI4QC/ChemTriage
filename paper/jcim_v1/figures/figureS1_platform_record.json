@@ -1,7 +1,7 @@
 {
   "schema_version": "chemconsensus_platform_screenshot_record_v1",
   "captured_on": "2026-09-08",
-  "screenshot": "paper/jcim_v1/figures/figure5_platform.png",
+  "screenshot": "paper/jcim_v1/figures/figureS1_platform.png",
   "application": "apps/triage/app.py",
   "platform_validation": "docs/TRIAGE_PLATFORM_VALIDATION_20260908.md",
   "platform_head_before_manuscript_changes": "3356a3c",
