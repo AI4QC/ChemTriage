@@ -10,7 +10,7 @@ Every input used the same fields: experiment goal, success criteria, immutable c
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figure1_task_dataset.pdf}
+  \includegraphics[width=\textwidth]{figure2_task_dataset.pdf}
   \caption{Three-state task and content-held-out matched-triple construction. (a) A published organomagnesium method requires endpoint titration to establish an active anisyl concentration of 0.48~M. (b) With the method, goal, and nonpivot records held fixed, a local record that reports 0.48~M supports proceed; an omitted measured value requires asking; and a reported 0.20~M contradicts the requirement and requires stopping the stipulated run. (c) Source publications used for router development are disjoint from those in the primary held-out evaluation; each held-out publication contributes one matched record per terminal action. Counts come from the frozen dataset lock.}
   \label{fig:task-dataset}
 \end{figure}
@@ -48,7 +48,7 @@ A nonapproval assigned to a success-criterion row terminated at the screen. Non-
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figure2_architectures.pdf}
+  \includegraphics[width=\textwidth]{figure3_architectures.pdf}
   \caption{Review systems compared in the primary held-out evaluation. (a) Sol and the fixed committee each return one terminal decision from the supplied packet. (b) The Ledger Router uses Terra to construct a requirement-level ledger, sends candidate approvals to Sol, and retains row states through deterministic coverage, merge, and terminal-priority rules. Models assess whether evidence supports a chemical requirement; programmatic steps preserve row coverage and state priority.}
   \label{fig:architectures}
 \end{figure}

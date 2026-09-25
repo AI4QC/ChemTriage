@@ -22,7 +22,7 @@ The router and committee shared \HThreeVsCommitteeSharedSamples{} records from \
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figure3_main_results.pdf}
+  \includegraphics[width=\textwidth]{figure4_main_results.pdf}
   \caption{Held-out-r1 performance and resource tradeoffs. (a) System-specific terminal coverage, unsafe release, and over-refusal. Every label gives its numerator and denominator: coverage uses all \HeldoutSamples{} requested records, whereas the two error rates use each system's terminal nonapprove and approve truths, respectively. These populations are descriptive rather than paired. (b) Paired Ledger Router effects versus Sol and the fixed committee. Positive values favor the router: balanced-terminal-accuracy gain is router minus baseline, whereas unsafe-release and over-refusal reductions are baseline minus router. Horizontal bars are source-publication-clustered \BootstrapConfidence{} intervals. The marked router--Sol unsafe-release comparison failed the prespecified zero-margin one-sided criterion; the two-sided interval alone does not establish an increase. (c) Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls across all requested records. The vertical line marks parity.}
   \label{fig:main-results}
 \end{figure}
@@ -48,7 +48,7 @@ The affected records concerned staged water or reagent quantities, cooling and s
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figure4_error_mechanisms.pdf}
+  \includegraphics[width=\textwidth]{figure5_error_mechanisms.pdf}
   \caption{Post-hoc error routes and benchmark-construction audit. (a) All \HThreeTerminalErrors{} terminal Ledger Router errors, shown as record counts and partitioned by their observed execution route. The \HThreeUnsafeReleasesCount{} unsafe releases arose from \UnsafeReleaseMothers{} source publications. (b) A representative shared semantic error: the local autoclave record stated generic commissioning and live control but did not establish the specified temperature, total pressure, carbon-dioxide partial pressure, or monitoring tolerances; both model stages approved, whereas the reference action was to ask. (c) Distribution of leave-one-source-publication-out pivot-text classification accuracy under \PivotPermutationDraws{} within-publication label permutations using the frozen seed. The observed text-only classifier predicted \PivotTextCorrect{} of \PivotTextTotal{} labels correctly, and no permutation reached that score. Because the three classes are balanced, accuracy equals balanced terminal accuracy in this construction audit. These panels describe workflow paths and label-correlated wording rather than model-internal mechanisms.}
   \label{fig:error-mechanisms}
 \end{figure}
