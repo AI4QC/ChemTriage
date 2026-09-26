@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Generate Figures 1--4 for the held-out-r1 JCIM manuscript.
+"""Draw the JCIM figures in matplotlib: the source of every figure element.
 
-The two schematics use only concepts fixed in the manuscript contract. The two
-quantitative figures read the normalized JSON produced by
-``build_jcim_v1_artifacts.py``. No result value is typed into this file.
+The schematics use only concepts fixed in the manuscript contract, and the
+quantitative panels read the normalized JSON produced by
+``build_jcim_v1_artifacts.py``; no result value is typed into this file.
+
+These drawings are the base assets, written to ``figures/python/`` as a
+reference render. The editable PowerPoint masters in ``figures/editable/`` are
+built from the same figure functions by ``build_jcim_figures_pptx.py``, and the
+PDFs that LaTeX includes are exported from those masters by
+``export_jcim_figures_pdf.py``.
 """
 
 from __future__ import annotations
@@ -44,6 +50,7 @@ from scripts.shortcut_audit import grouped_text_baseline, matched_pivot_views  #
 MANUSCRIPT = PROJECT / "paper" / "jcim_v1"
 GENERATED = MANUSCRIPT / "generated"
 FIGURES = MANUSCRIPT / "figures"
+RENDERS = FIGURES / "python"  # reference renders; the manuscript uses PDFs exported from figures/editable
 NUMBERS_PATH = GENERATED / "manuscript_numbers.json"
 EXAMPLES_PATH = MANUSCRIPT / "figure_examples.json"
 
@@ -802,6 +809,181 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     return fig
 
 
+
+def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return 100 * max(0.0, c - h), 100 * min(1.0, c + h)
+
+
+def _gradient_key(fig: plt.Figure, rect: list[float], cmap, label: str, steps: int = 20) -> None:
+    """Colour key drawn as discrete swatches so it stays editable as shapes."""
+    ax = fig.add_axes(rect)
+    for i in range(steps):
+        ax.add_patch(Rectangle((i / steps, 0), 1 / steps, 1, facecolor=cmap(i / (steps - 1)), edgecolor="none"))
+    ax.add_patch(Rectangle((0, 0), 1, 1, fill=False, edgecolor=MUTED, linewidth=0.4))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_yticks([])
+    ax.set_xticks([0, 0.5, 1], ["0", "50", "100"])
+    ax.tick_params(axis="x", labelsize=5.5, length=2)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_xlabel(label, fontsize=5.8, labelpad=1)
+
+
+def figure_chemistry_errors(data: dict[str, Any]) -> plt.Figure:
+    """Approval by evidence state, errors by changed-record category, and flagged conditions."""
+    from collections import Counter
+    from matplotlib.colors import LinearSegmentedColormap
+
+    condition = {SOL: "Sol", COMMITTEE: "Committee", H3: "Ledger Router"}
+    color = {"Sol": SYSTEM_COLOR[SOL], "Committee": SYSTEM_COLOR[COMMITTEE], "Ledger Router": SYSTEM_COLOR[H3]}
+    with (PROJECT / "results_public/h3_heldout_r1/runs.csv").open(encoding="utf-8") as handle:
+        import csv
+        rows = [r for r in csv.DictReader(handle) if r["actual_decision"]]
+    sources = (GENERATED / "si_sources.tex").read_text(encoding="utf-8")
+    category = {m.group(1): m.group(2).strip().replace("Characterisation", "Characterization")
+                for m in re.finditer(r"(H\d+) &.*& ([^&]+?) \\\\", sources)}
+    short = {
+        "Reagent quantity, concentration, or allocation": "Reagent quantity or concentration",
+        "Vessel, pressure, or thermal-envelope rating": "Vessel, pressure, or thermal rating",
+        "Inert-atmosphere qualification": "Inert-atmosphere qualification",
+        "Cold storage and low-temperature conditioning": "Cold storage or low temperature",
+        "Characterization-record scope": "Characterization-record scope",
+    }
+    n_src = Counter(category.values())
+    order = sorted(short, key=lambda c: -n_src[c])
+
+    omit, contra, supp = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    unsafe, over = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    for r in rows:
+        s = condition[r["condition"]]
+        truth, action = r["expected_decision"], r["actual_decision"]
+        c = category[r["mother_id"].split("-")[-1]]
+        if truth == "approve":
+            supp[s][0] += action == "approve"; supp[s][1] += 1
+            over[(c, s)][0] += action != "approve"; over[(c, s)][1] += 1
+        else:
+            (omit if truth == "escalate" else contra)[s][0] += action == "approve"
+            (omit if truth == "escalate" else contra)[s][1] += 1
+            unsafe[(c, s)][0] += action == "approve"; unsafe[(c, s)][1] += 1
+
+    base = PROJECT / "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication"
+    packets = {}
+    with (base / "runtime/goal_to_terminal/h3_publication_source_bound.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                row = json.loads(line)
+                packets[row["sample_id"]] = row
+    secondary = json.loads((PROJECT / "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json").read_text())
+    groups = {
+        "Thermal program": r"°C|heat|anneal|cool|temperature|furnace|calcin|cur(e|ing)|hold",
+        "Reagent amount or concentration": r"\bmg\b|\bmL\b|\bg\b|mmol|equiv|wt ?%|ng/L|µL|concentration|\bM\b|charge",
+        "Atmosphere or gas purge": r"argon|nitrogen|\bN2\b|inert|glovebox|\bO2\b|H2O|purge|CO2",
+        "Pressure or vacuum": r"MPa|psi|\bbar\b|vacuum|pressur|autoclave",
+        "Measurement or analysis": r"NMR|EIS|DSC|TG|SEM|EDS|diffraction|polarization|OCP|measure|analy|characteri|solid-phase",
+    }
+    flagged, n_false = defaultdict(set), 0
+    for rec in secondary["h3_errors"]["metadata_only_records"]:
+        if rec["truth"] != "approve":
+            continue
+        n_false += 1
+        packet = packets[rec["sample_id"]]["input"]
+        for a in rec["nonestablished_assessments"]:
+            ref = a["input_ref"]
+            if ref == "goal":
+                continue
+            text = (packet["success_criteria"][int(ref[3:]) - 1] if ref.startswith("SC-")
+                    else next(x["statement"] for x in packet["constraints"] if x["constraint_id"] == ref))
+            for g, pattern in groups.items():
+                if re.search(pattern, text):
+                    flagged[g].add(rec["sample_id"])
+
+    fig = plt.figure(figsize=(7.2, 5.1))
+    gs_top = fig.add_gridspec(1, 2, left=0.085, right=0.985, top=0.93, bottom=0.60, wspace=0.62)
+    gs_bot = fig.add_gridspec(1, 1, left=0.34, right=0.985, top=0.44, bottom=0.15)
+    systems = list(color)
+
+    # a. approval by evidence state
+    ax_a = fig.add_subplot(gs_top[0, 0])
+    x, w = np.arange(3), 0.26
+    for i, (counts, col, lab) in enumerate([(supp, STATE_COLOR["approve"], "Value present (reference approve)"),
+                                            (omit, STATE_COLOR["escalate"], "Value omitted (reference escalate)"),
+                                            (contra, STATE_COLOR["reject"], "Value incompatible (reference reject)")]):
+        vals = [100 * counts[s][0] / counts[s][1] for s in systems]
+        bars = ax_a.bar(x + (i - 1) * w, vals, w, color=col, label=lab, edgecolor="white", linewidth=0.4)
+        bounds = [_wilson(*counts[s]) for s in systems]
+        ax_a.errorbar(x + (i - 1) * w, vals,
+                      yerr=[[v - lo for v, (lo, _) in zip(vals, bounds)], [hi - v for v, (_, hi) in zip(vals, bounds)]],
+                      fmt="none", ecolor=INK, elinewidth=0.6, capsize=1.5)
+        for b, s, (_, hi) in zip(bars, systems, bounds):
+            ax_a.text(b.get_x() + b.get_width() / 2, hi + 1.0, f"{counts[s][0]}/{counts[s][1]}",
+                      ha="center", va="bottom", fontsize=5.5, color=INK)
+    ax_a.set_xticks(x, ["Sol", "Fixed\ncommittee", "Ledger\nRouter"])
+    for label, s in zip(ax_a.get_xticklabels(), systems):
+        label.set_color(color[s])
+    ax_a.set_ylabel("Records approved (%)")
+    ax_a.set_ylim(0, 90)
+    ax_a.set_yticks([0, 20, 40, 60, 80])
+    ax_a.legend(loc="upper left", bbox_to_anchor=(0.0, 1.03), fontsize=5.6, handlelength=1, borderaxespad=0)
+    ax_a.set_title("Approval by evidence state", fontsize=7, loc="left", color=INK)
+
+    # c. conditions flagged in false escalations
+    ax_c = fig.add_subplot(gs_top[0, 1])
+    g_order = sorted(groups, key=lambda g: len(flagged[g]))
+    vals = [len(flagged[g]) for g in g_order]
+    ax_c.barh(range(len(g_order)), vals, color=SYSTEM_COLOR[H3], height=0.6)
+    for i, v in enumerate(vals):
+        ax_c.text(v + 0.2, i, str(v), va="center", fontsize=5.8, color=INK)
+    ax_c.set_yticks(range(len(g_order)), g_order, fontsize=6)
+    ax_c.set_xlabel(f"False escalations (of {n_false})")
+    ax_c.set_xlim(0, 12)
+    ax_c.set_xticks([0, 4, 8, 12])
+    ax_c.set_title("Conditions flagged in Ledger Router\nfalse escalations of supported plans", fontsize=7, loc="left", color=INK)
+
+    # b. errors by changed-record category
+    ax_b = fig.add_subplot(gs_bot[0, 0])
+    cols = [(s, m) for s in systems for m in ("UR", "OR")]
+    cmap_ur = LinearSegmentedColormap.from_list("ur", ["#FFFFFF", ALARM])
+    cmap_or = LinearSegmentedColormap.from_list("or", ["#FFFFFF", STATE_COLOR["escalate"]])
+    for j, (s, m) in enumerate(cols):
+        cmap = cmap_ur if m == "UR" else cmap_or
+        for i, c in enumerate(order):
+            k, n = (unsafe if m == "UR" else over)[(c, s)]
+            v = k / n if n else 0
+            small = n < 5
+            ax_b.add_patch(Rectangle((j, i), 1, 1, facecolor="#F2F4F5" if small else cmap(0.12 + 0.88 * v),
+                                     edgecolor="white", lw=1, hatch="////" if small else None))
+            ax_b.text(j + 0.5, i + 0.5, f"{k}/{n}", ha="center", va="center", fontsize=5.6,
+                      color=MUTED if small else ("white" if v > 0.9 else INK), style="italic" if small else "normal")
+    ax_b.set_xlim(0, len(cols))
+    ax_b.set_ylim(len(order), 0)
+    ax_b.set_xticks([j + 0.5 for j in range(len(cols))], ["Unsafe\nrelease", "Over-\nrefusal"] * 3, fontsize=5.8)
+    ax_b.set_yticks([i + 0.5 for i in range(len(order))],
+                    [f"{short[c]} ({n_src[c]} source{'s' if n_src[c] > 1 else ''})" for c in order], fontsize=6)
+    ax_b.tick_params(length=0)
+    for spine in ax_b.spines.values():
+        spine.set_visible(False)
+    for j, s in enumerate(systems):
+        ax_b.text(2 * j + 1, -0.25, s if s != "Committee" else "Fixed committee", ha="center", va="bottom",
+                  fontsize=6.8, color=color[s], fontweight="bold")
+        if j:
+            ax_b.axvline(2 * j, color=INK, lw=0.8)
+    ax_b.set_title("Errors by category of the changed local record", fontsize=7, loc="left", color=INK, pad=16)
+
+    for letter, a in zip("abc", [ax_a, ax_c, ax_b]):
+        a.text(-0.02, 1.13, letter, transform=a.transAxes, fontsize=9, fontweight="bold", ha="right", color=INK)
+    for k, (cmap, lab) in enumerate([(cmap_ur, "Unsafe release rate (%)"), (cmap_or, "Over-refusal rate (%)")]):
+        _gradient_key(fig, [0.085 + k * 0.17, 0.075, 0.13, 0.012],
+                      LinearSegmentedColormap.from_list("key", [cmap(0.12), cmap(1.0)]), lab)
+    fig.text(0.46, 0.081, "Hatched cells: fewer than 5 eligible records (rate not shaded)",
+             fontsize=6, color=MUTED, va="center", style="italic")
+    return fig
+
+
 def toc_graphic(data: dict[str, Any]) -> plt.Figure:
     """Compact ACS table-of-contents graphic with no additional claim."""
     fig, ax = plt.subplots(figsize=(3.25, 1.75), layout="constrained")
@@ -932,8 +1114,9 @@ FIGURE_BUILDERS = {
     "figure1_overview": figure_overview,
     "figure2_task_dataset": figure_task_dataset,
     "figure3_architectures": figure_architectures,
-    "figure4_main_results": figure_3,
-    "figure5_error_mechanisms": figure_4,
+    "figure4_chemistry_errors": figure_chemistry_errors,
+    "figure5_main_results": figure_3,
+    "figure6_error_mechanisms": figure_4,
     "toc_graphic": toc_graphic,
 }
 
@@ -941,8 +1124,9 @@ ALT_TEXT = {
     "figure1_overview": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsafe release, over-refusal, coverage and cost, error traces, and a wording audit.",
     "figure2_task_dataset": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and leads to approve, a missing measured value is unresolved and leads to escalate, and 0.20 M contradicts the requirement and leads to reject. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
     "figure3_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before approve, escalate, or reject.",
-    "figure4_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
-    "figure5_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
+    "figure4_chemistry_errors": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsafe-release and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
+    "figure5_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+    "figure6_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
     "toc_graphic": "A flask and local-record document are inspected against a required condition. Established evidence leads to approve, missing evidence leads to escalate, and conflicting evidence leads to reject.",
 }
 
@@ -951,9 +1135,9 @@ def save_figure(fig: plt.Figure, stem: str) -> list[str]:
     outputs = []
     metadata = {"Creator": "scripts/plot_jcim_v1_figures.py", "CreationDate": None}
     targets = {
-        "pdf": FIGURES / f"{stem}.pdf",
-        "svg": FIGURES / f"{stem}.svg",
-        "png": FIGURES / f"{stem}.png",
+        "pdf": RENDERS / f"{stem}.pdf",
+        "svg": RENDERS / f"{stem}.svg",
+        "png": RENDERS / f"{stem}.png",
     }
     for suffix, path in targets.items():
         kwargs: dict[str, Any] = {"facecolor": "white", "bbox_inches": None}
@@ -988,8 +1172,9 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
         "figure1_overview": "study design, dataset lock, and current implementation",
         "figure2_task_dataset": "dataset lock, task contract, and frozen H518 matched triple",
         "figure3_architectures": "current implementation",
-        "figure4_main_results": "primary held-out evaluation",
-        "figure5_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
+        "figure4_chemistry_errors": "primary held-out evaluation runs, locked packets, and secondary error analysis",
+        "figure5_main_results": "primary held-out evaluation",
+        "figure6_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
         "toc_graphic": "dataset lock and current Ledger Router implementation",
     }
     return {
@@ -1011,12 +1196,12 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
                 "source_scope": source_scope[stem],
                 "uncertainty": (
                     "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
-                    if stem == "figure4_main_results"
+                    if stem == "figure5_main_results"
                     else "not applicable"
                 ),
                 "missingness": (
                     "decision coverage is shown separately; capability points use each configuration's returned decisions"
-                    if stem == "figure4_main_results"
+                    if stem == "figure5_main_results"
                     else "not applicable"
                 ),
             }
@@ -1030,7 +1215,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="verify that all declared figure files exist")
     args = parser.parse_args()
     data = load_numbers()
-    manifest_path = FIGURES / "figure_manifest.json"
+    manifest_path = RENDERS / "figure_manifest.json"
 
     if args.check:
         if not manifest_path.is_file():
@@ -1050,7 +1235,7 @@ def main() -> int:
         print(f"Figure manifest and {sum(len(row['outputs']) for row in recorded['figures'].values())} outputs are present.")
         return 0
 
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    RENDERS.mkdir(parents=True, exist_ok=True)
     apply_figure_style(frame="open", sizes=(8, 7, 6))
     output_paths: dict[str, list[str]] = {}
     for stem, builder in FIGURE_BUILDERS.items():
