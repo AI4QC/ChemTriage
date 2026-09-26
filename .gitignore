@@ -322,3 +322,9 @@ gaps.json
 
 # ORD 原始分片：1 GB 的 protobuf，脚本能按需重下，不进库
 data/human_candidates/ord_cache/
+
+# Full-text literature corpora used while writing the JCIM draft. Kept locally,
+# not tracked: large PDFs and extracted text that the manuscript build does not
+# need. The ledger, validation report, and bibliographies stay tracked.
+paper/jcim_v1/literature/song_cheng_coauthored_20260924/
+paper/jcim_v1/literature/consensus_overconfidence_20260924/
