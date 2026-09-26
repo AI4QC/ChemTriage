@@ -372,6 +372,9 @@ class _Converter:
         if not artist.get_visible():
             return
         if isinstance(artist, Text):
+            box = artist.get_bbox_patch()
+            if box is not None and box.get_visible() and artist.get_text().strip():
+                self.patch(container, box)  # background box drawn behind the text
             self.text(container, artist)
         elif isinstance(artist, Spine):
             if artist.get_visible() and artist.get_linewidth() > 0:
