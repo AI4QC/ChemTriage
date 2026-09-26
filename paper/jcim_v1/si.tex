@@ -35,6 +35,8 @@
 \colorlet{claudecolor}{blue!70!black}
 \newenvironment{claudeblock}{\par\color{claudecolor}}{\par}
 \newcommand{\claudedraft}[1]{{\color{claudecolor}#1}}
+\newcommand{\codexdraft}[1]{{\color{claudecolor}#1}}
+\pdfstringdefDisableCommands{\def\codexdraft#1{#1}}
 \newcommand{\authorinput}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_INPUT\_NEEDED: #1]}}}
 
 \input{generated/si_numbers.tex}
@@ -61,7 +63,7 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \maketitle
 
 % [Claude-drafted] reviewer note; remove before submission
-\begin{claudeblock}\noindent\small\textit{Drafting note (remove before submission).} Text in this color was drafted by Claude (Anthropic) from the project repository and awaits author verification. Red items marked \authorinput{\dots} need an author answer, confirmation, or decision.\end{claudeblock}
+\begin{claudeblock}\noindent\small\textit{Drafting note (remove before submission).} Blue text contains AI-assisted drafts and revisions by Claude (Anthropic) and Codex (OpenAI) and awaits author verification. Red author-input notes identify facts, interpretations, or validation decisions requiring human review.\end{claudeblock}
 
 \input{sections/supplement_construction}
 
@@ -72,7 +74,7 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \section{Static prompt-source inventory}
 \label{sec:prompts-si}
 
-The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are released under \texttt{results\_public/prompts/}. Each entry is labeled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, so their final expanded messages are unavailable in the retained artifacts.
+\codexdraft{The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are included in the release materials under \texttt{results\_public/prompts/}. Each entry is labeled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, and their final expanded messages were not retained. Static source code therefore documents the workflow but does not reconstruct every message seen by the committee. Recomputing metrics from recorded decisions and replaying the original model requests are separate reproducibility tasks; the latter is limited by these missing messages and by access to the hosted models.} \authorinput{SI-REPLAY: confirm which raw requests, responses, runtime configurations, code versions, and dynamic messages are available to reviewers; provide the archive or reviewer-access URL and distinguish retained artifacts from material planned for release}.
 
 The Sol baseline directly used the goal-review entry. The Ledger Router used the requirement-ledger entry for its first and second reviews, with the requirement-gap resolver available only on its conditional route. The remaining entries are static fragments from the frozen committee profile. The individual text files preserve the original Unicode source; the PDF listing transliterates five display glyphs for portable compilation.
 
@@ -82,7 +84,7 @@ The Sol baseline directly used the goal-review entry. The Ledger Router used the
 \input{sections/supplement_results}
 
 \clearpage
-\section{Chemical evidence in the unsafe approvals}
+\section{\codexdraft{Chemical evidence in the unsupported approvals}}
 \label{sec:case-trace}
 \begingroup\footnotesize
 \input{generated/si_case_trace.tex}

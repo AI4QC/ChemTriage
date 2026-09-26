@@ -3,7 +3,7 @@
 
 The router-development set contains \RouterDevMothers{} source publications and \RouterDevSamples{} records. The primary evaluation contains \HeldoutMothers{} different publications and \HeldoutSamples{} records. Each source contributes one approve, one escalate, and one reject record (Table~\ref{tab:dataset}). The three records from one source are dependent and remain together in every split and resampling draw. % [claim:C002] [evidence:E001,E013,E014]
 
-Within a matched triple, the experiment goal, published claims, success criteria, fixed constraints, and all records outside the selected requirement remain unchanged. The approve record supplies the required value or qualification. The escalate record names a relevant resource while omitting the fact needed for the decision. The reject record supplies a value or qualification that conflicts with the stipulated run. We call the changed record the pivot record; Table~\ref{tab:case-trace} identifies each pivot by its record identifier. Runtime packets use the same surface field, \texttt{confirmed\_available}, for all three records, so no explicit state flag reveals the reference action. % [claim:C002] [evidence:E013,E014]
+\codexdraft{Within a matched triple, the experiment goal, published claims, success criteria, fixed constraints, and all local records except the pivot remain unchanged. The approve pivot supplies the required evidence, the escalate pivot omits one or more decisive values or qualifications, and the reject pivot supplies incompatible evidence for the fixed run. The pivot is one local record, not necessarily one atomic fact: a reagent issue may bear several amounts and an equipment record several capability requirements. Table~\ref{tab:case-trace} gives pivot identifiers for the unsupported approvals. All three variants use the runtime field \texttt{confirmed\_available}, so this field alone does not distinguish the labels; wording elsewhere can still do so.} \authorinput{SI-PIVOTS: verify field-level diffs within every triple; provide a per-pivot inventory of linked requirements, altered fields, omitted facts, and contradiction direction in the released dataset}. % [claim:C002] [evidence:E013,E014]
 
 Every evaluation triple passed a source-linked audit before local model execution. The audit checked the feasibility judgment associated with the published method, the selected requirement, both counterfactual records, the exact three-record family, and the absence of an existing local result. \claudedraft{Section~S1.1 describes how the records were authored and audited and when the chemist sign-off took place.} The frozen pre-sign-off audit remains in the repository as construction provenance.
 
@@ -17,9 +17,35 @@ The evaluation publications appeared between 2020 and 2026 (Table~\ref{tab:sourc
 
 For each admitted publication, \texttt{gpt-5.6-sol} drafted a structured scaffold containing the goal, success criteria, constraints, local records, and published claims, each supported by verbatim quotations from the source. The pivot record and its escalate and reject variants were written with an AI coding assistant. Each triple then passed an AI-assisted audit against the source publication. The construction records describe this audit as author-plus-AI review rather than independent human validation. \authorinput{human involvement, if any, in pivot selection and variant writing}.
 
-The dataset lock froze the evidence packets, reference actions, and source assignments on 31 August 2026, before any evaluation run. The chemistry collaborator reviewed and signed off the final records and reference actions on 10 September 2026, after the primary evaluation. The sign-off changed no record or reference action. \authorinput{reviewer identity and expertise; review dates; whether the reviewer saw model outputs; any concerns raised}.
+The dataset lock froze the evidence packets, reference actions, and source assignments on 31 August 2026, before any evaluation run. The chemistry collaborator reviewed and signed off the final records and reference actions on 10 September 2026, after the primary evaluation. The sign-off changed no record or reference action. \authorinput{SI-LABEL-REVIEW: document the reviewer's identity and chemistry expertise, dates, access to original labels and model outputs, source-checking procedure, scope of sign-off, disagreements, and adjudication}. \codexdraft{This chronology supports a construction-defined standard with subsequent chemistry review; no independent blinded labelling was performed. Source provenance, internal triple consistency, and agreement among independent chemical judges are separate validation questions.}
 \end{claudeblock}
 % [Claude-drafted] end
+
+\subsection{\codexdraft{Chemical evidence roles and reference-standard checks}}
+\label{sec:evidence-roles-si}
+
+\codexdraft{A prescribed operation establishes what the run is intended to do; a local record establishes whether the current material or capability can meet that prescription. The ledger prompt permits run-scoped availability to support ordinary materials or controls without repeating every method detail, while requiring explicit local evidence for decision-critical measured quantities and rated capabilities. The examples below make this distinction explicit without adding new reference labels.}
+
+\begingroup\color{claudecolor}\small
+\begin{center}
+\begin{tabular}{@{}P{0.24\textwidth}P{0.33\textwidth}P{0.33\textwidth}@{}}
+\toprule
+Requirement role & Evidence used in the task & Reference-standard question \\
+\midrule
+Prescribed operation & Supplied criterion and published claim describing sequence, duration, or future operating program & Is the operation already specified, or does a separate local capability remain unestablished? \\
+Measured reagent fact & Current titre, available quantity, or allocation & Does the record establish the required amount or concentration for the fixed volume and run? \\
+Equipment capability & Local rating, qualification, or operating envelope & Does the record establish the required capability, rather than only name the equipment or intended use? \\
+Ordinary run-scoped availability & Affirmative local availability for this run, as permitted by the prompt & Does the affirmation establish sufficiency under the task rules, or is an explicit decision-critical value required? \\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\authorinput{SI-CHEMICAL-STANDARD: have chemists check this distinction for every pivot and disputed ledger row. Record whether each requirement uses equality, a lower or upper bound, an interval, or a qualitative condition; retain source-stated tolerances. Verify that source numerical details are warranted as decision-critical requirements and that all nonpivot requirements in an approve packet are supported. Do not infer a universal zero-tolerance rule from the fixed-run design}.
+
+\codexdraft{The organomagnesium counterfactual changes the active titre while preserving the stipulated volume and target equivalents. Its reject label concerns that fixed run and does not rule out a chemically feasible adaptation. Likewise, an equipment requirement can be a minimum capability rather than an exact operating value. Requirements must be interpreted at their stated scope.}
+
+\authorinput{SI-INDEPENDENT-VALIDATION: decide whether to obtain blinded labels from chemists who did not construct the packets. If performed, report who labelled what, information withheld, agreement, adjudication, and the consequences of disputed labels for performance estimates; do not present this future validation as already completed}.
 
 \input{generated/table1_dataset.tex}
 \FloatBarrier
@@ -38,5 +64,6 @@ Every packet also contains \GovernanceRecords{} constant governance records cove
 
 \subsection{Wording audit}
 
-Matched-record authoring introduced a surface difference in the changed-record slot. A provenance-phrase rule separated approve from nonapprove on \NullChemCorrect{} of \NullChemTotal{} records. \claudedraft{The rule tests whether the pivot record contains the phrase ``This record covers''. The record template produced this phrase only in the approve rendering of the pivot slot.} % [Claude-drafted]
-We then trained the changed-record text classifier, a multinomial naive Bayes model, on lowercase word unigrams and bigrams from the changed description alone, with Laplace smoothing. Each fold withheld all three records from one source publication. Calibration shuffled the three action labels within every source for \PivotPermutationDraws{} fixed-seed permutations. \claudedraft{The classifier was retrained under each permutation.} The results appear in Table~\ref{tab:systems} and main-text Figure~6. \claudedraft{The classifier's recall was \PivotTextApproveRecall{} for approve, \PivotTextEscalateRecall{} for escalate, and \PivotTextRejectRecall{} for reject. Across the \PivotPermutationDraws{} permutations, mean accuracy was \PivotPermutationMean{}, the 95th percentile was \PivotPermutationNinetyFifth{}, and the maximum was \PivotPermutationMax{}.} % [Claude-drafted] moved from main-text Results % [claim:C012] [evidence:E019]
+\codexdraft{Matched-record authoring introduced a surface difference in the pivot slot. A rule testing for the phrase ``This record covers'' separated approve from nonapprove on \NullChemCorrect{} of \NullChemTotal{} records. This phrase occurred only in the approve rendering of the pivot slot under the record template. The rule is a construction diagnostic, not a requirement--record entailment method.} % [claim:C012] [evidence:E019]
+
+\codexdraft{The changed-record classifier was a multinomial naive Bayes model using lowercase word unigrams and bigrams with Laplace smoothing. Each fold withheld all three records of one source publication. Under \PivotPermutationDraws{} fixed-seed permutations, labels were shuffled within each publication and the classifier was retrained. Its recalls were \PivotTextApproveRecall{}, \PivotTextEscalateRecall{}, and \PivotTextRejectRecall{} for approve, escalate, and reject. Permutation accuracy had mean \PivotPermutationMean{}, 95th percentile \PivotPermutationNinetyFifth{}, and maximum \PivotPermutationMax{} (Table~\ref{tab:systems}; main-text Figure~6). Source holdout does not remove label-correlated authoring language. The diagnostic establishes an available text-only route; it does not establish that the evaluated configurations took that route.} \authorinput{SI-WORDING-CONTROL: if a revised evaluation is added, balance provenance phrases, tone, length, and formatting across states while preserving chemical meaning; independently check the states before locking the revised packets and rerun both the text diagnostic and review configurations. Report those runs as a separate evaluation}.

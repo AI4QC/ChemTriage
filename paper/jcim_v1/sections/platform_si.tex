@@ -1,7 +1,7 @@
 \section{Interactive review platform}
 \label{sec:platform-si}
 
-The evaluation software is also available through a Streamlit interface that applies the same three-state contract to new evidence packets. Users enter the experiment goal, success criteria, fixed constraints, known hazards, task scope, local resource or control records, and claims from the published method. The interface performs no external retrieval during review, so an omitted decision-critical fact remains unresolved. % [claim:C009] [evidence:E010,E011,E012]
+\codexdraft{The evaluation software is also available through a Streamlit interface that applies the same three-state output contract to new evidence packets. Users enter the experiment goal, success criteria, fixed constraints, known hazards, task scope, local records, and published-method claims. The interface performs no external retrieval. Under the task contract, an omitted decision-critical fact calls for escalation; this is the intended evidence rule rather than a guarantee that the model will detect every omission.} % [claim:C009] [evidence:E010,E011,E012]
 
 The interface offers a single reviewer, a configurable expert committee, and the Ledger Router. The single-review path accepts one model identifier. The router accepts separate first-review and verification models. The committee accepts a default model, optional role-specific overrides, and a concurrency setting. \claudedraft{Connection settings support the provider route used in this study and locally run open models.} New interface runs remain separate from the frozen manuscript results. % [claim:C009] [evidence:E010,E011]
 

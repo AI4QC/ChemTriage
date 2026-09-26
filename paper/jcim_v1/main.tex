@@ -26,6 +26,8 @@
 % Claude-drafted additions are shown in blue; set claudecolor to black to hide.
 \colorlet{claudecolor}{blue!70!black}
 \newcommand{\claudedraft}[1]{{\color{claudecolor}#1}}
+\newcommand{\codexdraft}[1]{{\color{claudecolor}#1}}
+\pdfstringdefDisableCommands{\def\codexdraft#1{#1}}
 \newcommand{\authorinput}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_INPUT\_NEEDED: #1]}}}
 
 % [Claude-drafted] 12-word title for the JCIM guideline; previous title: "ChemTriage: A Matched-Record Evaluation of How Large Language Models Turn Chemical Evidence into Laboratory Decisions"
@@ -44,7 +46,7 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \maketitle
 
 % [Claude-drafted] reviewer note; remove before submission
-{\noindent\small\color{claudecolor}\textit{Drafting note (remove before submission).} Blue text was drafted by Claude (Anthropic) and awaits author verification. Red items marked \authorinput{\dots} need an author answer, confirmation, or decision.\par}
+{\noindent\small\color{claudecolor}\textit{Drafting note (remove before submission).} Blue text contains AI-assisted drafts and revisions by Claude (Anthropic) and Codex (OpenAI) and awaits author verification. Red author-input notes identify facts, interpretations, or validation decisions requiring human review.\par}
 
 \input{sections/abstract}
 \input{sections/introduction}
