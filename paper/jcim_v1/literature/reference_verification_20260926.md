@@ -12,10 +12,12 @@ whether each source supports its citing sentence is recorded as pending in
 
 | Status | Count | Entries |
 |---|---|---|
-| Verified | 16 | Jablonka2024predictive, Ramos2025review, White2023future, Geirhos2020shortcut, Gururangan2018artifacts, McCoy2019right, Kaushik2020counterfactual, Sainz2023contamination, Xiong2024uncertainty, Wen2025abstention, Field2007bootstrap, Youden1950index, Berger1982iut, McCallum1998nb, Liang2024mad, Wilson1927inference |
-| Fixed (critical) | 8 | Mirza2025chembench, Tom2024sdl, Burger2020mobile, Szymanski2023alab, Tang2025safeguard, Ferguson2021europepmc, Cemri2025mas, Sharma2024sycophancy |
+| Verified | 16 | Jablonka2024predictive†, Ramos2025review, White2023future†, Geirhos2020shortcut, Gururangan2018artifacts, McCoy2019right, Kaushik2020counterfactual, Sainz2023contamination, Xiong2024uncertainty†, Wen2025abstention, Field2007bootstrap, Youden1950index†, Berger1982iut†, McCallum1998nb, Liang2024mad, Wilson1927inference |
+| Fixed (critical) | 8 | Mirza2025chembench, Tom2024sdl, Burger2020mobile, Szymanski2023alab†, Tang2025safeguard, Ferguson2021europepmc, Cemri2025mas, Sharma2024sycophancy |
 | Fixed (improvement) | 1 | Guo2023chemllmbench |
 | Kept after review (warning) | 2 | Subasinghe2025safetyofficer, Ferguson2021europepmc (year) |
+
+† Uncited; removed from the bibliography and ledger on 26 September (see below).
 
 ## Critical fixes
 
@@ -45,7 +47,7 @@ the proceedings PDF includes him, so the list was copied from the PDF.
 
 ## Not cited
 
-Six verified entries are not cited anywhere in the manuscript or Supporting
-Information and therefore do not appear in the reference list:
+Six verified entries were not cited anywhere in the manuscript or Supporting
+Information and were removed from the bibliography and ledger on 26 September:
 Jablonka2024predictive, White2023future, Szymanski2023alab,
 Xiong2024uncertainty, Youden1950index, Berger1982iut.

@@ -1,7 +1,7 @@
 {
   "filepath": "paper/jcim_v1/references.bib",
-  "total_entries": 74,
-  "valid_entries": 74,
+  "total_entries": 68,
+  "valid_entries": 68,
   "errors": [],
   "warnings": [
     {
@@ -29,5 +29,5 @@
     "missing_keys": [],
     "unused_keys": []
   },
-  "revision_note": "2026-09-24: 13 consensus, abstention, calibration, and aggregation sources added after full-PDF reading and primary metadata checks against arXiv, PMLR, ACL Anthology, OpenReview, or the proceedings version printed in the paper. The local BibTeX validator reports 48 parseable entries with zero errors and zero duplicates. Missing volume, pages, and DOI fields on arXiv preprints are treated as inapplicable; the two documented Nature Machine Intelligence online-first warnings remain. 2026-09-26: 26 sources added in the co-author revision were checked field by field against Crossref DOI records, arXiv, the ICLR 2020/2024 and NeurIPS 2025 listings, the ICLR 2024 proceedings PDF, and the AAAI workshop page. Truncated author lists were completed (Mirza, Tom, Burger, Szymanski, Tang, Ferguson, Cemri, Sharma), Cemri and Sharma now cite their proceedings versions, and Guo gained proceedings pages and DOI. The validator reports 74 parseable entries with zero errors and zero duplicates. Missing volume, pages, and DOI fields on arXiv preprints, ICLR and TMLR papers, and the not-yet-paginated ICML 2026 paper are treated as inapplicable; the two documented Nature Machine Intelligence online-first warnings remain."
+  "revision_note": "2026-09-24: 13 consensus, abstention, calibration, and aggregation sources added after full-PDF reading and primary metadata checks against arXiv, PMLR, ACL Anthology, OpenReview, or the proceedings version printed in the paper. The local BibTeX validator reports 48 parseable entries with zero errors and zero duplicates. Missing volume, pages, and DOI fields on arXiv preprints are treated as inapplicable; the two documented Nature Machine Intelligence online-first warnings remain. 2026-09-26: 26 sources added in the co-author revision were checked field by field against Crossref DOI records, arXiv, the ICLR 2020/2024 and NeurIPS 2025 listings, the ICLR 2024 proceedings PDF, and the AAAI workshop page. Truncated author lists were completed (Mirza, Tom, Burger, Szymanski, Tang, Ferguson, Cemri, Sharma), Cemri and Sharma now cite their proceedings versions, and Guo gained proceedings pages and DOI. Six verified but uncited entries were then removed. The validator reports 68 parseable entries with zero errors and zero duplicates. Missing volume, pages, and DOI fields on arXiv preprints, ICLR and TMLR papers, and the not-yet-paginated ICML 2026 paper are treated as inapplicable; the two documented Nature Machine Intelligence online-first warnings remain."
 }

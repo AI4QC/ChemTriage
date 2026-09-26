@@ -602,17 +602,6 @@
       "content_verification": "pending author check that the source supports the citing sentence"
     },
     {
-      "citation_key": "Jablonka2024predictive",
-      "identifier": "10.1038/s42256-023-00788-1",
-      "official_url": "https://doi.org/10.1038/s42256-023-00788-1",
-      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
-      "version_checked": "publisher version of record",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
       "citation_key": "Ramos2025review",
       "identifier": "10.1039/D4SC03921A",
       "official_url": "https://doi.org/10.1039/D4SC03921A",
@@ -639,17 +628,6 @@
       "content_verification": "pending author check that the source supports the citing sentence"
     },
     {
-      "citation_key": "White2023future",
-      "identifier": "10.1038/s41570-023-00502-0",
-      "official_url": "https://doi.org/10.1038/s41570-023-00502-0",
-      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
-      "version_checked": "publisher version of record",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
       "citation_key": "Burger2020mobile",
       "identifier": "10.1038/s41586-020-2442-2",
       "official_url": "https://doi.org/10.1038/s41586-020-2442-2",
@@ -659,17 +637,6 @@
       "use_in": [
         "Introduction"
       ],
-      "version_checked": "publisher version of record",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
-      "citation_key": "Szymanski2023alab",
-      "identifier": "10.1038/s41586-023-06734-w",
-      "official_url": "https://doi.org/10.1038/s41586-023-06734-w",
-      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
       "version_checked": "publisher version of record",
       "content_verification": "pending author check that the source supports the citing sentence"
     },
@@ -794,17 +761,6 @@
       "content_verification": "pending author check that the source supports the citing sentence"
     },
     {
-      "citation_key": "Xiong2024uncertainty",
-      "identifier": "arXiv:2306.13063",
-      "official_url": "https://openreview.net/forum?id=gjeQKFxFpZ",
-      "verification": "ICLR 2024 conference listing and arXiv metadata checked; title and author list match",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
-      "version_checked": "ICLR 2024 conference version",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
       "citation_key": "Wen2025abstention",
       "identifier": "10.1162/tacl_a_00754",
       "official_url": "https://doi.org/10.1162/tacl_a_00754",
@@ -827,28 +783,6 @@
       "use_in": [
         "Methods"
       ],
-      "version_checked": "publisher version of record",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
-      "citation_key": "Youden1950index",
-      "identifier": "10.1002/1097-0142(1950)3:1<32::aid-cncr2820030106>3.0.co;2-3",
-      "official_url": "https://doi.org/10.1002/1097-0142(1950)3:1<32::aid-cncr2820030106>3.0.co;2-3",
-      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
-      "version_checked": "publisher version of record",
-      "content_verification": "pending author check that the source supports the citing sentence"
-    },
-    {
-      "citation_key": "Berger1982iut",
-      "identifier": "10.1080/00401706.1982.10487790",
-      "official_url": "https://doi.org/10.1080/00401706.1982.10487790",
-      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
-      "locator": "Bibliographic record (metadata check, 2026-09-26)",
-      "supports": "Not cited in the current manuscript or Supporting Information.",
-      "use_in": [],
       "version_checked": "publisher version of record",
       "content_verification": "pending author check that the source supports the citing sentence"
     },
@@ -946,11 +880,6 @@
     },
     {
       "citation_key": "Burger2020mobile",
-      "field": "author",
-      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
-    },
-    {
-      "citation_key": "Szymanski2023alab",
       "field": "author",
       "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
     },
