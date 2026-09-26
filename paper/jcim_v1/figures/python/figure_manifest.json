@@ -34,24 +34,35 @@
       "source_scope": "current implementation",
       "uncertainty": "not applicable"
     },
-    "figure4_main_results": {
+    "figure4_chemistry_errors": {
+      "alt_text": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsafe-release and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/python/figure4_chemistry_errors.pdf",
+        "paper/jcim_v1/figures/python/figure4_chemistry_errors.svg",
+        "paper/jcim_v1/figures/python/figure4_chemistry_errors.png"
+      ],
+      "source_scope": "primary held-out evaluation runs, locked packets, and secondary error analysis",
+      "uncertainty": "not applicable"
+    },
+    "figure5_main_results": {
       "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
       "missingness": "decision coverage is shown separately; capability points use each configuration's returned decisions",
       "outputs": [
-        "paper/jcim_v1/figures/python/figure4_main_results.pdf",
-        "paper/jcim_v1/figures/python/figure4_main_results.svg",
-        "paper/jcim_v1/figures/python/figure4_main_results.png"
+        "paper/jcim_v1/figures/python/figure5_main_results.pdf",
+        "paper/jcim_v1/figures/python/figure5_main_results.svg",
+        "paper/jcim_v1/figures/python/figure5_main_results.png"
       ],
       "source_scope": "primary held-out evaluation",
       "uncertainty": "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
     },
-    "figure5_error_mechanisms": {
+    "figure6_error_mechanisms": {
       "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
       "missingness": "not applicable",
       "outputs": [
-        "paper/jcim_v1/figures/python/figure5_error_mechanisms.pdf",
-        "paper/jcim_v1/figures/python/figure5_error_mechanisms.svg",
-        "paper/jcim_v1/figures/python/figure5_error_mechanisms.png"
+        "paper/jcim_v1/figures/python/figure6_error_mechanisms.pdf",
+        "paper/jcim_v1/figures/python/figure6_error_mechanisms.svg",
+        "paper/jcim_v1/figures/python/figure6_error_mechanisms.png"
       ],
       "source_scope": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
       "uncertainty": "not applicable"

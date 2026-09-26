@@ -103,6 +103,24 @@ class _Converter:
         for tag, val in (("cap", "rnd"),):
             ln.set(tag, val)
 
+    def _hatch(self, shape, p: Patch) -> None:
+        """Replace a solid fill with a diagonal pattern fill for hatched patches."""
+        sp_pr = shape._element.spPr
+        for tag in ("a:solidFill", "a:noFill"):
+            node = sp_pr.find(qn(tag))
+            if node is not None:
+                sp_pr.remove(node)
+        hatch_rgb, _ = self._rgba(mpl.rcParams["hatch.color"] if p._hatch_color is None else p._hatch_color) or (RGBColor(0x66, 0x74, 0x7C), 1)
+        face = self._rgba(p.get_facecolor())
+        patt = etree.Element(qn("a:pattFill"))
+        patt.set("prst", "wdUpDiag")
+        fg = etree.SubElement(patt, qn("a:fgClr"))
+        etree.SubElement(fg, qn("a:srgbClr")).set("val", str(hatch_rgb))
+        bg = etree.SubElement(patt, qn("a:bgClr"))
+        etree.SubElement(bg, qn("a:srgbClr")).set("val", str(face[0]) if face else "FFFFFF")
+        geom = sp_pr.find(qn("a:prstGeom"))
+        geom.addnext(patt)
+
     @staticmethod
     def _arrowhead(shape, end: str = "tail") -> None:
         ln = shape.line._get_or_add_ln()
@@ -201,6 +219,7 @@ class _Converter:
         rgb, _ = self._rgba(t.get_color()) or (RGBColor(0, 0, 0), 1)
         size = t.get_fontsize()
         bold = str(t.get_fontweight()) in ("bold", "700", "heavy", "semibold", "600")
+        italic = t.get_fontstyle() in ("italic", "oblique")
         for i, line in enumerate(raw.split("\n")):
             para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             para.alignment = align
@@ -215,6 +234,7 @@ class _Converter:
                     run.text = piece.replace("$", "")
                     run.font.size = Pt(size)
                     run.font.bold = bold
+                    run.font.italic = italic
                     run.font.name = "Arial"
                     run.font.color.rgb = rgb
                     if sub:
@@ -233,6 +253,20 @@ class _Converter:
         if ls not in ("None", "none", " ", "") and line.get_linewidth() > 0 and len(pts) >= 2:
             self.polyline(container, pts, closed=False, edge=line.get_color(),
                           width_pt=line.get_linewidth(), linestyle=ls, alpha=line.get_alpha())
+        marker = line._marker
+        if marker.get_marker() not in (None, "None", "none", "", " ") and line.get_markersize() > 0:
+            unit = marker.get_path().transformed(marker.get_transform())
+            size_px = line.get_markersize() * self.dpi / 72
+            for x, y in pts:
+                for poly in unit.to_polygons(closed_only=False):
+                    shape_pts = poly * size_px + (x, y)
+                    closed = len(shape_pts) > 2 and np.allclose(shape_pts[0], shape_pts[-1])
+                    if closed and marker.is_filled():
+                        self.polyline(container, shape_pts[:-1], closed=True, face=line.get_markerfacecolor(),
+                                      edge=line.get_markeredgecolor(), width_pt=line.get_markeredgewidth())
+                    else:
+                        self.polyline(container, shape_pts, closed=False, edge=line.get_markeredgecolor(),
+                                      width_pt=line.get_markeredgewidth())
 
     def tick(self, container, tick: Tick, axis_name: str) -> None:
         if not tick.get_visible():
@@ -270,8 +304,10 @@ class _Converter:
             return
         if isinstance(p, Rectangle) and p.get_angle() == 0:
             ext = p.get_window_extent(self.renderer)
-            self.box_shape(container, MSO_SHAPE.RECTANGLE, ((ext.x0, ext.y0), (ext.x1, ext.y1)),
-                           face=face, edge=edge, width_pt=lw, linestyle=ls, alpha=alpha)
+            shape = self.box_shape(container, MSO_SHAPE.RECTANGLE, ((ext.x0, ext.y0), (ext.x1, ext.y1)),
+                                   face=face, edge=edge, width_pt=lw, linestyle=ls, alpha=alpha)
+            if p.get_hatch():
+                self._hatch(shape, p)
             return
         if isinstance(p, FancyBboxPatch):
             ext = p.get_window_extent(self.renderer)

@@ -9,8 +9,9 @@ exported from them.
 | `figure1_overview.pptx` | Figure 1, study overview |
 | `figure2_task_dataset.pptx` | Figure 2, evidence states and dataset |
 | `figure3_architectures.pptx` | Figure 3, review configurations |
-| `figure4_main_results.pptx` | Figure 4, decision and resource results |
-| `figure5_error_mechanisms.pptx` | Figure 5, error routes and wording audit |
+| `figure4_chemistry_errors.pptx` | Figure 4, errors by evidence state and chemical record |
+| `figure5_main_results.pptx` | Figure 5, decision and resource results |
+| `figure6_error_mechanisms.pptx` | Figure 6, error routes and wording audit |
 | `toc_graphic.pptx` | Table of contents graphic (3.25 × 1.75 in) |
 
 ## How the pieces fit
@@ -27,9 +28,9 @@ exported from them.
 ## Everyday use
 
 - **Edit a figure:** open the deck in PowerPoint, edit, save, then run
-  `python3 scripts/export_jcim_figures_pdf.py figure4_main_results`.
+  `python3 scripts/export_jcim_figures_pdf.py figure5_main_results`.
 - **Data or plotting code changed:** rebuild the affected deck with
-  `python3 scripts/build_jcim_figures_pptx.py figure4_main_results --force`,
+  `python3 scripts/build_jcim_figures_pptx.py figure5_main_results --force`,
   then export it. `--force` replaces the deck, so re-apply any hand edits or
   move them into the plotting code first.
 - Without `--force`, the build script never overwrites an existing deck.
