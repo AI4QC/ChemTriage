@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "ChemTriage: Three-State Review of Chemical Laboratory Plans Using Large Language Models",
+    "working_title": "ChemTriage: Evaluating How Large Language Models Turn Chemical Evidence into Laboratory Decisions",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -410,7 +410,7 @@
     },
     {
       "claim_id": "C015",
-      "claim": "The fixed heterogeneous committee's weakest held-out class was escalate, and its observed errors frequently converted the correct ask-first state into approve or reject.",
+      "claim": "The fixed heterogeneous committee's weakest held-out class was escalate: 24 of 28 returned reference-escalate records became a definite approve or reject action, split evenly between the two directions. The manuscript names this descriptive pattern consensus-induced uncertainty collapse and defines it as behavioral overconfidence at the action level.",
       "evidence_ids": [
         "E002",
         "E003"

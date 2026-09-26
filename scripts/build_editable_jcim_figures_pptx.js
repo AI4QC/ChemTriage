@@ -648,7 +648,7 @@ function buildFigure1(ctx, examples) {
   });
 
   ctx.slide.addNotes(
-    "Figure 1. Native PowerPoint titration motif, concentration tracks, and source-paper strip. " +
+    "Figure 1. Native PowerPoint titration motif, concentration tracks, and source-publication strip. " +
     "Numbers and records are read from the frozen H518 runtime/truth files and manuscript_numbers.json.",
   );
 }
@@ -684,7 +684,7 @@ function buildFigure2(ctx) {
     fill: { color: C.white }, line: { color: C.committee, width: 0.9 }, objectName: "F2A_committee_label",
   });
   ctx.text("label", 1.92, 2.31, 0.28, 0.18, { fontSize: 5.3, bold: true, align: "center" });
-  ctx.text("Both comparison systems return one terminal decision", 0.35, 3.30, 1.85, 0.20, {
+  ctx.text("Both comparison systems return one final action", 0.35, 3.30, 1.85, 0.20, {
     fontSize: 5.0, color: C.muted, align: "center",
   });
 
@@ -760,7 +760,7 @@ function buildFigure2(ctx) {
     fontSize: 4.7, color: C.muted,
   });
   ctx.slide.addNotes(
-    "Figure 2. Native PowerPoint architecture. Baselines retain one terminal label; the Ledger Router retains requirement-level states. " +
+    "Figure 2. Native PowerPoint architecture. Comparison systems return one final action; the Ledger Router retains requirement-level states. " +
     "Model circles denote semantic judgment and the dashed merge rail denotes programmatic handling.",
   );
 }
@@ -867,8 +867,8 @@ function addForest(ctx) {
   const mapX = (value) => x0 + ((value - axisMin) / (axisMax - axisMin)) * (x1 - x0);
   const rows = [];
   for (const [comparisonKey, color, heading] of [
-    ["vs_s_sol", C.blue, `vs Sol · ${DATA.pairwise.vs_s_sol.shared_samples} shared terminal records`],
-    ["vs_m_hetero_fixed", C.committee, `vs fixed committee · ${DATA.pairwise.vs_m_hetero_fixed.shared_samples} shared terminal records`],
+    ["vs_s_sol", C.blue, `vs Sol · ${DATA.pairwise.vs_s_sol.shared_samples} shared decisions`],
+    ["vs_m_hetero_fixed", C.committee, `vs fixed committee · ${DATA.pairwise.vs_m_hetero_fixed.shared_samples} shared decisions`],
   ]) {
     const metrics = DATA.pairwise[comparisonKey].metrics;
     rows.push(
@@ -898,7 +898,7 @@ function addForest(ctx) {
       ctx.shape(ctx.pptx.ShapeType.diamond, mapX(point) - 0.055, yy - 0.055, 0.11, 0.11, {
         fill: { color: C.white }, line: { color: lineColor, width: 1.0 },
       });
-      ctx.text("zero-margin gate failed", mapX(point) - 0.52, yy + 0.09, 1.04, 0.15, {
+      ctx.text("unsafe-release criterion unmet", mapX(point) - 0.62, yy + 0.09, 1.24, 0.15, {
         fontSize: 4.6, color: C.coral, align: "center",
       });
     } else {
@@ -952,16 +952,16 @@ function addResourceRatios(ctx) {
 }
 
 function buildFigure3(ctx) {
-  panelHeading(ctx, "a", "System-specific rates use their own terminal populations", 0.12, 0.08, 6.95, { prefix: "F3", titleSize: 7.8 });
-  addRatePanel(ctx, 1.23, 0.58, 1.67, 1.32, "coverage", "Terminal coverage", "terminal / 102 requested", true);
-  addRatePanel(ctx, 3.30, 0.58, 1.67, 1.32, "unsafe", "Unsafe release", "approve / terminal nonapprove", false);
-  addRatePanel(ctx, 5.37, 0.58, 1.67, 1.32, "over", "Over-refusal", "nonapprove / terminal approve", false);
+  panelHeading(ctx, "a", "Rates use each configuration's returned decisions", 0.12, 0.08, 6.95, { prefix: "F3", titleSize: 7.8 });
+  addRatePanel(ctx, 1.23, 0.58, 1.67, 1.32, "coverage", "Decision coverage", "returned / 102 requested", true);
+  addRatePanel(ctx, 3.30, 0.58, 1.67, 1.32, "unsafe", "Unsafe release", "approve / returned nonapprove", false);
+  addRatePanel(ctx, 5.37, 0.58, 1.67, 1.32, "over", "Over-refusal", "nonapprove / returned approve", false);
   addForest(ctx);
   addResourceRatios(ctx);
   ctx.slide.addNotes(
     "Figure 3. Native PowerPoint scatter charts show denominator-explicit system-specific rates. " +
     "Paired effects and resource ratios are native lines, markers, and text read from manuscript_numbers.json. " +
-    "System-specific metrics use each system's own terminal population; paired effects use the stated shared terminal records.",
+    "Configuration-specific metrics use each configuration's returned decisions; paired effects use the stated shared decisions.",
   );
 }
 
@@ -975,18 +975,18 @@ function addErrorDecomposition(ctx) {
   const rows = [
     {
       y: 0.76,
-      label: "Approve truth\n→ escalate",
-      segments: [[falseEsc.screen_started_escalate, C.purple, "Terra preserved"], [falseEsc.verifier_introduced_escalate_after_screen_approve, C.navy, "Sol introduced"]],
+      label: "Supported\n→ ask",
+      segments: [[falseEsc.screen_started_escalate, C.purple, "First review"], [falseEsc.verifier_introduced_escalate_after_screen_approve, C.navy, "Second"]],
     },
     {
       y: 1.28,
-      label: "Nonapprove truth\n→ approve",
+      label: "Ask or stop\n→ proceed",
       segments: [[unsafe.both_screen_and_verifier_approved, C.coral, "Both approved"], [unsafe.screen_failed_then_verifier_approved, C.gray, "Fallback"]],
     },
     {
       y: 1.80,
-      label: "Reject truth\n→ escalate",
-      segments: [[other, C.purple, "Terra preserved"]],
+      label: "Stop\n→ ask",
+      segments: [[other, C.purple, "First review"]],
     },
   ];
   for (const tick of [0, 5, 10, 15, 20]) {
@@ -1014,9 +1014,8 @@ function addErrorDecomposition(ctx) {
       left += width;
     }
   }
-  ctx.text("Terminal error records", 1.45, 2.22, 1.50, 0.18, { fontSize: 5.8, align: "center" });
-  ctx.text("Post-hoc route description; not causal attribution.", 1.16, 2.39, 1.65, 0.14, { fontSize: 4.5, color: C.muted });
-  ctx.text(`${unsafe.n} records from ${DATA.construction.unsafe_release_independence.mothers} source papers`, 1.50, 1.48, 1.15, 0.16, {
+  ctx.text("Incorrect returned decisions", 1.42, 2.22, 1.60, 0.18, { fontSize: 5.8, align: "center" });
+  ctx.text(`${unsafe.n} records from ${DATA.construction.unsafe_release_independence.mothers} source publications`, 1.44, 1.48, 1.30, 0.16, {
     fontSize: 4.5, color: C.coral, align: "center",
   });
 }
@@ -1115,7 +1114,7 @@ function addPermutationHistogram(ctx, permutationScores) {
     ctx.text(String(tick), xx - 0.14, 4.13, 0.28, 0.14, { fontSize: 4.7, align: "center" });
   }
   ctx.text("Permutation\ndraws", 0.11, 3.43, 0.42, 0.30, { fontSize: 4.9, align: "center" });
-  ctx.text("Three-class leave-one-source-paper-out accuracy (%)", 2.28, 4.37, 3.60, 0.18, { fontSize: 5.7, align: "center" });
+  ctx.text("Three-class leave-one-source-publication-out accuracy (%)", 2.18, 4.37, 3.80, 0.18, { fontSize: 5.7, align: "center" });
 
   const meanX = mapPct(perm.mean_accuracy_pct);
   const p95X = mapPct(perm.p95_accuracy_pct);
@@ -1126,10 +1125,10 @@ function addPermutationHistogram(ctx, permutationScores) {
   ctx.shape(ctx.pptx.ShapeType.diamond, observedX - 0.065, 3.63, 0.13, 0.13, {
     fill: { color: C.purple }, line: { color: C.purple, width: 0.4 },
   });
-  ctx.text(`${perm.draws} within-paper label permutations`, 0.78, 2.91, 1.52, 0.16, { fontSize: 4.9 });
+  ctx.text(`${perm.draws} within-publication label permutations`, 0.78, 2.91, 1.72, 0.16, { fontSize: 4.9 });
   ctx.text(`mean ${perm.mean_accuracy_pct.toFixed(1)}%`, meanX - 0.42, 3.01, 0.84, 0.16, { fontSize: 4.8, color: C.muted, align: "center" });
   ctx.text(`95th percentile\n${perm.p95_accuracy_pct.toFixed(1)}%`, p95X + 0.07, 3.50, 0.70, 0.30, { fontSize: 4.8, color: C.muted });
-  ctx.text(`Observed pivot-text baseline\n${surface.correct}/${surface.total} = ${surface.accuracy_pct.toFixed(1)}%`, observedX - 1.78, 3.34, 1.67, 0.34, {
+  ctx.text(`Observed changed-record baseline\n${surface.correct}/${surface.total} = ${surface.accuracy_pct.toFixed(1)}%`, observedX - 1.88, 3.34, 1.77, 0.34, {
     fontSize: 5.4, bold: true, color: C.purple, align: "right",
   });
   const reached = permutationScores.filter((score) => score >= surface.accuracy_pct).length;
@@ -1139,15 +1138,15 @@ function addPermutationHistogram(ctx, permutationScores) {
 }
 
 function buildFigure4(ctx, examples, permutationScores) {
-  panelHeading(ctx, "a", "All terminal errors, decomposed by observed route", 0.12, 0.08, 3.35, { prefix: "F4", titleSize: 7.7 });
-  panelHeading(ctx, "b", "Both model stages can accept incomplete evidence", 3.56, 0.08, 3.52, { prefix: "F4", titleSize: 7.7 });
+  panelHeading(ctx, "a", "All Ledger Router errors, decomposed by observed route", 0.12, 0.08, 3.35, { prefix: "F4", titleSize: 7.7 });
+  panelHeading(ctx, "b", "Both reviews can accept incomplete evidence", 3.56, 0.08, 3.52, { prefix: "F4", titleSize: 7.7 });
   addErrorDecomposition(ctx);
   addAutoclaveEvidence(ctx, examples);
-  panelHeading(ctx, "c", "Surface wording predicts the labels far above the permutation control", 0.12, 2.50, 6.96, { prefix: "F4", titleSize: 7.6 });
+  panelHeading(ctx, "c", "Changed-record wording predicts actions far above the permutation control", 0.12, 2.50, 6.96, { prefix: "F4", titleSize: 7.6 });
   addPermutationHistogram(ctx, permutationScores);
   ctx.slide.addNotes(
-    "Figure 4. All 29 terminal errors are decomposed by observed route. The H527 autoclave record and decisions are read from frozen runtime, truth, and secondary-analysis records. " +
-    "The histogram contains all 200 within-source-paper label-permutation draws recomputed with seed 20260910; no evaluated system is rerun.",
+    "Figure 4. All 29 Ledger Router errors are decomposed by observed route. The autoclave record and decisions come from the frozen evaluation artifacts. " +
+    "The histogram contains all 200 within-source-publication label-permutation draws recomputed with seed 20260910; no evaluated system is rerun.",
   );
 }
 

@@ -988,14 +988,14 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
         "figure1_overview": "study design, dataset lock, and current implementation",
         "figure2_task_dataset": "dataset lock, task contract, and frozen H518 matched triple",
         "figure3_architectures": "current implementation",
-        "figure4_main_results": "formal held-out-r1 result",
+        "figure4_main_results": "primary held-out evaluation",
         "figure5_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
-        "toc_graphic": "dataset lock and current H3 implementation",
+        "toc_graphic": "dataset lock and current Ledger Router implementation",
     }
     return {
         "schema_version": "chemconsensus_jcim_v1_figure_manifest_v1",
         "source_data": str(NUMBERS_PATH.relative_to(PROJECT)),
-        "analysis_scope": data["analysis_scope"],
+        "analysis_scope": "primary held-out evaluation",
         "generator": "scripts/plot_jcim_v1_figures.py",
         "style": {
             "font_size_roles_pt": [8, 7, 6],
@@ -1010,12 +1010,12 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
                 "alt_text": ALT_TEXT[stem],
                 "source_scope": source_scope[stem],
                 "uncertainty": (
-                    "paired capability effects and resource ratios use 10,000 source-paper-clustered bootstrap draws"
+                    "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
                     if stem == "figure4_main_results"
                     else "not applicable"
                 ),
                 "missingness": (
-                    "terminal coverage is shown separately; capability points use each system's terminal population"
+                    "decision coverage is shown separately; capability points use each configuration's returned decisions"
                     if stem == "figure4_main_results"
                     else "not applicable"
                 ),

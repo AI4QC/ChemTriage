@@ -90,7 +90,7 @@ def _show_requirements(result: dict[str, Any]) -> None:
     submitted = result.get("submitted_requirements") or []
     if submitted:
         st.caption(
-            "This system does not emit H3's per-obligation status ledger. The "
+            "This configuration does not emit the Ledger Router's per-requirement status table. The "
             "submitted requirements remain visible below; `not_reported_by_system` "
             "does not mean established or unresolved."
         )
@@ -140,8 +140,8 @@ if "triage_last_request" not in st.session_state:
 
 st.title("ChemTriage Three-State Test Platform")
 st.write(
-    "Compare a single model, a configurable expert committee, or the H3 "
-    "evidence-preserving router on the same closed evidence packet."
+    "Compare a single model, a configurable expert committee, or the "
+    "Ledger Router on the same closed evidence packet."
 )
 st.info(
     "Research evaluation only. The platform does not authorize or execute a "
@@ -196,13 +196,13 @@ with st.sidebar:
     system_label = st.selectbox(
         "Evaluation path",
         (
-            "H3 evidence-preserving router",
+            "Ledger Router",
             "Single model",
             "Configurable expert committee",
         ),
     )
     system_map = {
-        "H3 evidence-preserving router": "h3",
+        "Ledger Router": "h3",
         "Single model": "single-agent",
         "Configurable expert committee": "committee",
     }

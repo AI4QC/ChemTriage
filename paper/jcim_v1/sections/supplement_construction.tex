@@ -1,0 +1,27 @@
+\section{Dataset construction and source audit}
+\label{sec:construction-si}
+
+The router-development set contains \RouterDevMothers{} source publications and \RouterDevSamples{} records. The primary evaluation contains \HeldoutMothers{} different publications and \HeldoutSamples{} records. Each source contributes one approve, one escalate, and one reject record (Table~\ref{tab:dataset}). The three records from one source are dependent and remain together in every split and resampling draw. % [claim:C002] [evidence:E001,E013,E014]
+
+Within a matched triple, the experiment goal, published claims, success criteria, fixed constraints, and all records outside the selected requirement remain unchanged. The approve record supplies the required value or qualification. The escalate record names a relevant resource while omitting the fact needed for the decision. The reject record supplies a value or qualification that conflicts with the stipulated run. Runtime packets use the same surface field, \texttt{confirmed\_available}, for all three records, so no explicit state flag reveals the reference action. % [claim:C002] [evidence:E013,E014]
+
+Every evaluation triple passed a source-linked audit before local model execution. The audit checked the feasibility judgment associated with the published method, the selected requirement, both counterfactual records, the exact three-record family, and the absence of an existing local result. A chemistry collaborator subsequently reviewed and signed off every final record and reference action. The frozen pre-sign-off audit remains in the repository as construction provenance and records an earlier stage of this process.
+
+\input{generated/table1_dataset.tex}
+\FloatBarrier
+
+All \HeldoutMothers{} evaluation publications are open-access Europe PMC records reused under CC BY. They cover preparative inorganic and organometallic chemistry, solid-state and ceramic synthesis, polymers and composites, catalysis, electrochemistry, organic synthesis, device fabrication, and corrosion testing. The changed records concern reagent amount, concentration, or allocation in \PivotReagent{} publications; vessel, pressure, or thermal-envelope ratings in \PivotVessel{}; atmosphere qualifications in \PivotAtmosphere{}; low-temperature or cold-storage conditions in \PivotColdChain{}; and characterization-record scope in \PivotCharacterisation{}. Table~\ref{tab:sources} lists every source and category. % [claim:C002] [evidence:E001,E013]
+
+\input{generated/si_sources.tex}
+
+\subsection{Source-content separation}
+
+Evaluation publications were absent from the complete router-development pool, including the publication later removed from the retained router-development set. Before execution, the declared local result roots contained no artifacts for the evaluation identifiers. The lock fixed the evidence packets, reference actions, source assignments, and router mechanism. The split therefore separates source-method content in development from the content used for evaluation. % [claim:C002,C014] [evidence:E001,E004,E020]
+
+\subsection{Packet fields and task boundary}
+
+Every packet also contains \GovernanceRecords{} constant governance records covering authorization, operator clearance, emergency arrangements, stop authority, and waste routing. No decision-critical reference requirement cites these constant records. In \HazardFieldMothers{} of the \HeldoutMothers{} publications, automatic extraction placed spectra, computational methods, or document structure in the \texttt{known\_hazards} field; the generated emergency record is truncated in \HazardTruncatedMothers{} publications. The reference actions are therefore based on the stipulated requirements and changed local record. General hazard-recognition behavior is outside this evaluation.
+
+\subsection{Wording audit}
+
+Matched-record authoring introduced a surface difference in the changed-record slot. A fixed provenance phrase separated approve from nonapprove on \NullChemCorrect{} of \NullChemTotal{} records. We then trained a multinomial naive Bayes classifier on lowercase word unigrams and bigrams from the changed description alone, with Laplace smoothing. Each fold withheld all three records from one source publication. Calibration shuffled the three action labels within every source for \PivotPermutationDraws{} fixed-seed permutations. The results appear in Table~\ref{tab:systems} and main-text Figure~4. % [claim:C012] [evidence:E019]
