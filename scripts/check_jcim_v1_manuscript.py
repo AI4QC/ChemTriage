@@ -51,7 +51,6 @@ REQUIRED_FIGURES = (
     "figure5_error_mechanisms.pdf",
     "figureS1_platform.png",
     "toc_graphic.pdf",
-    "toc_graphic.svg",
     "toc_graphic.png",
 )
 
@@ -110,6 +109,12 @@ def build_report() -> dict[str, Any]:
         GENERATED / name for name in ("si_numbers.tex", "si_sources.tex", "si_prompts.tex")
     )
     required_paths.extend(ROOT / "figures" / name for name in REQUIRED_FIGURES)
+    # Each manuscript PDF is exported from an editable PowerPoint master.
+    required_paths.extend(
+        ROOT / "figures" / "editable" / name.replace(".pdf", ".pptx")
+        for name in REQUIRED_FIGURES
+        if name.endswith(".pdf")
+    )
     missing = [str(path.relative_to(PROJECT)) for path in required_paths if not path.is_file()]
     if missing:
         problems.extend(f"missing required file: {path}" for path in missing)

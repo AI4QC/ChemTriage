@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Generate Figures 1--4 for the held-out-r1 JCIM manuscript.
+"""Draw the JCIM figures in matplotlib: the source of every figure element.
 
-The two schematics use only concepts fixed in the manuscript contract. The two
-quantitative figures read the normalized JSON produced by
-``build_jcim_v1_artifacts.py``. No result value is typed into this file.
+The schematics use only concepts fixed in the manuscript contract, and the
+quantitative panels read the normalized JSON produced by
+``build_jcim_v1_artifacts.py``; no result value is typed into this file.
+
+These drawings are the base assets, written to ``figures/python/`` as a
+reference render. The editable PowerPoint masters in ``figures/editable/`` are
+built from the same figure functions by ``build_jcim_figures_pptx.py``, and the
+PDFs that LaTeX includes are exported from those masters by
+``export_jcim_figures_pdf.py``.
 """
 
 from __future__ import annotations
@@ -44,6 +50,7 @@ from scripts.shortcut_audit import grouped_text_baseline, matched_pivot_views  #
 MANUSCRIPT = PROJECT / "paper" / "jcim_v1"
 GENERATED = MANUSCRIPT / "generated"
 FIGURES = MANUSCRIPT / "figures"
+RENDERS = FIGURES / "python"  # reference renders; the manuscript uses PDFs exported from figures/editable
 NUMBERS_PATH = GENERATED / "manuscript_numbers.json"
 EXAMPLES_PATH = MANUSCRIPT / "figure_examples.json"
 
@@ -951,9 +958,9 @@ def save_figure(fig: plt.Figure, stem: str) -> list[str]:
     outputs = []
     metadata = {"Creator": "scripts/plot_jcim_v1_figures.py", "CreationDate": None}
     targets = {
-        "pdf": FIGURES / f"{stem}.pdf",
-        "svg": FIGURES / f"{stem}.svg",
-        "png": FIGURES / f"{stem}.png",
+        "pdf": RENDERS / f"{stem}.pdf",
+        "svg": RENDERS / f"{stem}.svg",
+        "png": RENDERS / f"{stem}.png",
     }
     for suffix, path in targets.items():
         kwargs: dict[str, Any] = {"facecolor": "white", "bbox_inches": None}
@@ -1030,7 +1037,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="verify that all declared figure files exist")
     args = parser.parse_args()
     data = load_numbers()
-    manifest_path = FIGURES / "figure_manifest.json"
+    manifest_path = RENDERS / "figure_manifest.json"
 
     if args.check:
         if not manifest_path.is_file():
@@ -1050,7 +1057,7 @@ def main() -> int:
         print(f"Figure manifest and {sum(len(row['outputs']) for row in recorded['figures'].values())} outputs are present.")
         return 0
 
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    RENDERS.mkdir(parents=True, exist_ok=True)
     apply_figure_style(frame="open", sizes=(8, 7, 6))
     output_paths: dict[str, list[str]] = {}
     for stem, builder in FIGURE_BUILDERS.items():

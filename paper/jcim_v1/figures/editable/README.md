@@ -1,0 +1,39 @@
+# Editable figure masters
+
+The PowerPoint files in this folder are the master copies of the JCIM figures.
+The PDFs that LaTeX includes (`../figureN_*.pdf`, `../toc_graphic.pdf`) are
+exported from them.
+
+| File | Figure |
+|---|---|
+| `figure1_overview.pptx` | Figure 1, study overview |
+| `figure2_task_dataset.pptx` | Figure 2, evidence states and dataset |
+| `figure3_architectures.pptx` | Figure 3, review configurations |
+| `figure4_main_results.pptx` | Figure 4, decision and resource results |
+| `figure5_error_mechanisms.pptx` | Figure 5, error routes and wording audit |
+| `toc_graphic.pptx` | Table of contents graphic (3.25 × 1.75 in) |
+
+## How the pieces fit
+
+1. `scripts/plot_jcim_v1_figures.py` draws every figure in matplotlib from
+   `generated/manuscript_numbers.json`. These drawings are the base assets;
+   a reference render goes to `../python/`.
+2. `scripts/build_jcim_figures_pptx.py` converts each drawing into a native
+   PowerPoint slide of the same physical size. Text is text boxes, lines,
+   arrows, boxes and markers are shapes, and each panel is a group.
+3. `scripts/export_jcim_figures_pdf.py` exports each deck to the PDF used by
+   the manuscript, with a 300 dpi PNG preview, and reports embedded fonts.
+
+## Everyday use
+
+- **Edit a figure:** open the deck in PowerPoint, edit, save, then run
+  `python3 scripts/export_jcim_figures_pdf.py figure4_main_results`.
+- **Data or plotting code changed:** rebuild the affected deck with
+  `python3 scripts/build_jcim_figures_pptx.py figure4_main_results --force`,
+  then export it. `--force` replaces the deck, so re-apply any hand edits or
+  move them into the plotting code first.
+- Without `--force`, the build script never overwrites an existing deck.
+
+Export uses Microsoft PowerPoint (macOS) by default so the PDF embeds Arial.
+`--engine libreoffice` works without PowerPoint but usually substitutes the
+metric-compatible Liberation Sans; the script warns when that happens.
