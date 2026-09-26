@@ -7,19 +7,222 @@ Two cohorts preceded the primary source-held-out evaluation. The code-frozen coh
 
 On the code-frozen shared-decision set, Terra had \DevFrozenArchitectureSTerraUnsafe{} unsafe release and \DevFrozenArchitectureSTerraOverRefusal{} over-refusal. The fixed committee had \DevFrozenArchitectureMHeteroUnsafe{} unsafe release and \DevFrozenArchitectureMHeteroOverRefusal{} over-refusal. Their class-balanced accuracies were \DevFrozenArchitectureSTerraBTA{} and \DevFrozenArchitectureMHeteroBTA{}. The chemist-reviewed set showed the same directional contrast with different values: Terra recorded \DevReviewedArchitectureSTerraUnsafe{} unsafe release and \DevReviewedArchitectureSTerraOverRefusal{} over-refusal, while the committee recorded \DevReviewedArchitectureMHeteroUnsafe{} and \DevReviewedArchitectureMHeteroOverRefusal{}. % [claim:C010] [evidence:E017]
 
-An earlier label-based router and Sol shared \DevFrozenRouterRuns{} decisions in the code-frozen cohort and \DevReviewedRouterRuns{} in the chemist-reviewed cohort. The router's class-balanced accuracy was \DevFrozenRouterRApproveBTA{} versus \DevFrozenRouterSSolBTA{} for Sol in the first cohort, then \DevReviewedRouterRApproveBTA{} versus \DevReviewedRouterSSolBTA{} in the second. The ordering changed across source sets. This observation motivated source-publication separation and replacement of final-label routing with requirement-level evidence states. % [claim:C010] [evidence:E017]
+An earlier label-based router and Sol shared \DevFrozenRouterRuns{} decisions in the code-frozen cohort and \DevReviewedRouterRuns{} in the chemist-reviewed cohort. The router's class-balanced accuracy was \DevFrozenRouterRApproveBTA{} versus \DevFrozenRouterSSolBTA{} for Sol in the first cohort, then \DevReviewedRouterRApproveBTA{} versus \DevReviewedRouterSSolBTA{} in the second. The ordering changed across source sets. This observation motivated source-publication separation and replacement of final-label routing with requirement-level evidence states.
+
+% [Claude-drafted] begin
+\begin{claudeblock}
+The Ledger Router was developed on the chemist-reviewed cohort after one publication was removed. The remaining \RouterDevMothers{} publications form the router-development set of Table~\ref{tab:dataset}. The code-frozen cohort served only the earlier label-based router, not the Ledger Router. Candidate router variants were scored on the development set with a safety-lexicographic objective. \authorinput{which prompt rules and routing policies changed during development, and how many variants were tried}.
+\end{claudeblock}
+% [Claude-drafted] end % [claim:C010] [evidence:E017]
+
+% [Claude-drafted] begin: development-cohort committee and rerun observations (source: results_public/development_cohort_metrics.json; ideas/rerun_stability_20260828.md)
+\begin{claudeblock}
+\subsection{Committee escalate recall and rerun variation in development cohorts}
+
+The observations in this subsection are exploratory. They come from the two development cohorts, which share construction stages with router development and are not independent replications of the primary evaluation.
+
+The fixed committee lost the escalate action in both development cohorts (Table~\ref{tab:dev-escalate}). Its escalate recall was 19.2\% in the code-frozen cohort and 15.2\% in the chemist-reviewed cohort, whereas Sol alone reached 78.8\% and 60.6\%. A committee that used Sol for every role showed the same pattern, with escalate recall of 26.9\% and 31.2\%. The collapse was therefore not confined to the mixed model tiers of the heterogeneous committee.
+
+\begin{table}[htbp]
+\caption{Escalate recall in the development cohorts (exploratory). Values pool three technical repeats; intervals are two-sided 95\% source-publication-clustered bootstrap intervals.}
+\label{tab:dev-escalate}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Configuration & Code-frozen cohort & Chemist-reviewed cohort \\
+\midrule
+Sol single reviewer & 78.8 (53.3--100.0) & 60.6 (36.4--84.8) \\
+Terra single reviewer & 90.9 (75.0--100.0) & 72.7 (48.5--93.9) \\
+Luna single reviewer & 93.9 (86.7--100.0) & 63.6 (42.4--81.8) \\
+Sol-only committee & 26.9 (10.0--46.2) & 31.2 (12.1--53.1) \\
+Fixed heterogeneous committee & 19.2 (0.0--50.0) & 15.2 (3.0--30.3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A complete rerun of the single-reviewer conditions on the chemist-reviewed cohort, at temperature 0.0 and top-$p$ 1.0, measured run-to-run variation. Accuracy changed from 38.5\% to 50.0\% for Luna, from 52.1\% to 54.2\% for Terra, and from 51.5\% to 52.5\% for Sol. The two runs agreed on 59.4\%, 77.1\%, and 88.9\% of records, respectively. Single-attempt estimates therefore carry execution variation that source-publication bootstrap intervals do not capture, and this variation was largest for the smallest model tier.
+\end{claudeblock}
+% [Claude-drafted] end
 
 \subsection{Approve--escalate discrimination}
 
-The Ledger Router and Sol both reached \HThreeEscalateRecall{} escalate recall on their respective returned decisions. Sol escalated \SolFalseEscalationRate{} of supported records, compared with \HThreeFalseEscalationRate{} for the Ledger Router. We summarized the approve--escalate boundary with Youden's $J$, treating a reference escalate as positive and a reference approve as negative. $J$ was \HThreeEscalationJ{} for the router (\BootstrapConfidence{} CI, \HThreeEscalationJCI{}), \SolEscalationJ{} for Sol (\SolEscalationJCI{}), and \CommitteeEscalationJ{} for the committee (\CommitteeEscalationJCI{}). % [claim:C013] [evidence:E016]
+The Ledger Router and Sol both reached \HThreeEscalateRecall{} escalate recall on their respective returned decisions. Sol escalated \SolFalseEscalationRate{} of supported records, compared with \HThreeFalseEscalationRate{} for the Ledger Router. These false-escalation rates count only escalations; over-refusal additionally counts rejections of supported records, which is why Sol's over-refusal (\SolOverRefusal{}) is higher. We summarized the approve--escalate boundary with Youden's $J$, treating a reference escalate as positive and a reference approve as negative. $J$ was \HThreeEscalationJ{} for the router (\BootstrapConfidence{} CI, \HThreeEscalationJCI{}), \SolEscalationJ{} for Sol (\SolEscalationJCI{}), and \CommitteeEscalationJ{} for the committee (\CommitteeEscalationJCI{}). % [claim:C013] [evidence:E016]
 
 The paired router--Sol analysis used \PairedEscalationBoundaryRuns{} approve or escalate records from \PairedEscalationMothers{} source publications. The difference in $J$ was \PairedEscalationJDifference{} (\BootstrapConfidence{} CI, \PairedEscalationJCI{}). The interval spans both lower and higher discrimination for the router. On all three reference actions, its net gain over Sol came from additional correct approvals and rejections; the number of correct escalate decisions was unchanged. % [claim:C004,C013] [evidence:E002,E003,E016]
 
+% [Claude-drafted] begin: held-out secondary analyses (source: results_public/h3_heldout_r1/runs.csv; paper/jcim_v1/review/RESULTS_RECOMPUTED_20260912.json; computed read-only)
+\begin{claudeblock}
+\subsection{Paired gains by reference action}
+
+The Ledger Router's paired gains came from different actions against the two comparators (Table~\ref{tab:gain-by-class}). \claudedraft{On the records shared with Sol, the router corrected \HThreeSolErrorsCorrected{} Sol errors and introduced \HThreeNewErrorsVsSol{} new errors, a net gain of \HThreeNetCorrectVsSol{} correct decisions.} Against Sol, the router added 7 correct approvals and 4 correct rejections, and the number of correct escalations was unchanged. Against the fixed committee, it added 19 correct escalations and 6 correct rejections but lost 3 correct approvals. The router therefore gained over Sol by releasing supported plans and recognizing conflicts, and over the committee by retaining unresolved states.
+
+\begin{table}[htbp]
+\caption{Correct decisions on shared records by reference action. Net is Ledger Router minus comparator.}
+\label{tab:gain-by-class}
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Comparator & Reference action & Shared records & Router correct & Comparator correct & Net \\
+\midrule
+Sol & Approve & 32 & 12 & 5 & $+7$ \\
+Sol & Escalate & 32 & 27 & 27 & $0$ \\
+Sol & Reject & 32 & 29 & 25 & $+4$ \\
+Fixed committee & Approve & 29 & 12 & 15 & $-3$ \\
+Fixed committee & Escalate & 27 & 22 & 3 & $+19$ \\
+Fixed committee & Reject & 28 & 27 & 21 & $+6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ledger Router error trace}
+
+Table~\ref{tab:terra-first} gives Terra's first-review action for every record. Terra approved 15 of 34 supported records and escalated the other 19. It approved 6 reference escalate records and 2 reference reject records.
+
+\begin{table}[htbp]
+\caption{Terra first-review action by reference action in the primary evaluation. ``No action'' covers Terra failures and records without a decision.}
+\label{tab:terra-first}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reference action & Approve & Escalate & Reject & No action \\
+\midrule
+Approve & 15 & 19 & 0 & 0 \\
+Escalate & 6 & 26 & 0 & 2 \\
+Reject & 2 & 2 & 29 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We classified each of the \HThreeTerminalErrors{} Ledger Router errors by whether any review had recorded the reference state. In 24 errors, no review recorded it. These recognition errors comprise all \HThreeUnsafeReleasesCount{} unsafe approvals, 16 false escalations, and \HThreeRejectToEscalate{} reference reject records that were escalated. In the remaining 5 errors, one review matched the reference action and the restrictive merge retained the other review's nonapproval. All 5 were false escalations of supported records: in 4, Terra approved and Sol escalated; in 1, Terra escalated and Sol approved.
+
+No gap was lost. For every reference escalate or reject record on which the two reviews disagreed, the final action retained the nonapproval (4 of 4 records). In one of these, Terra recorded a gap that Sol approved, and the retained gap produced the correct escalation. Sol verification corrected 3 of the 8 Terra approvals of reference escalate or reject records and 2 of the 10 Terra false escalations it reviewed. The other 9 Terra false escalations ended the review on a success-criterion row and were never re-examined.
+
+\subsection{Overlap of errors between configurations}
+
+Errors overlapped only partly between configurations (Table~\ref{tab:error-overlap}). On the 96 records shared by the Ledger Router and Sol, 19 records were errors for both, and 18 of these received the same wrong action. Overlap is summarized by the Jaccard index, the number of records wrong for both divided by the number wrong for either.
+
+\begin{table}[htbp]
+\caption{Error overlap on shared returned decisions in the primary evaluation.}
+\label{tab:error-overlap}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Pair & Shared & Errors A & Errors B & Both wrong & Same wrong action & Jaccard \\
+\midrule
+Ledger Router (A), Sol (B) & 96 & 28 & 39 & 19 & 18 & 0.40 \\
+Ledger Router (A), committee (B) & 84 & 23 & 45 & 14 & 8 & 0.26 \\
+Sol (A), committee (B) & 82 & 33 & 44 & 18 & 9 & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Configurations compared with the provenance-phrase rule}
+
+The provenance-phrase rule held \NullChemOverRefusal{} of supported records and released no reference escalate or reject record. On the 32 supported records shared with Sol, Sol held \HThreeVsSolOverRefusalBaseline{} and the Ledger Router held \HThreeVsSolOverRefusalCandidate{}. A configuration that relied on the phrase would approve supported records at a rate close to that of the rule. The observed rates are far lower, so this cue did not drive the configurations' approvals. The comparison does not exclude reliance on other wording cues.
+\end{claudeblock}
+% [Claude-drafted] end
+
+% [Claude-drafted] begin: zero-call secondary analyses (runs.csv, locked packets, repository classifier functions; computed read-only)
+\begin{claudeblock}
+\subsection{Bounds, matched-triple consistency, and alignment with the text classifier}
+
+These analyses use only the recorded decisions and require no new model calls; all are descriptive.
+
+\paragraph{Bounds for incomplete requests.} We rescored every incomplete request twice over all \HeldoutSamples{} records, once as the reference action and once as the worst error (approval of a nonapprove record, rejection of an approve record). Class-balanced accuracy ranged from 57.8\% to 61.8\% for Sol (4 incomplete requests), 40.2\% to 55.9\% for the fixed committee (16), and 69.6\% to 71.6\% for the Ledger Router (2). The router's worst case therefore exceeds both baselines' best cases. Unsafe release ranged from 5.9\% to 8.8\% for Sol, 25.0\% to 41.2\% for the committee, and 8.8\% to 11.8\% for the router, so the router and Sol overlap on this criterion under any handling of missing decisions.
+
+\paragraph{Matched-triple consistency.} A reviewer that separates the three evidence states must give the three records of a matched triple three different correct actions. Among fully returned triples, all three records were correct in 3 of 31 for Sol, 0 of 22 for the committee, and 7 of 32 for the Ledger Router. The same action was given to all three records in 7 of 31 Sol triples (six escalations), 6 of 22 committee triples (four rejections, two approvals), and 3 of 32 router triples (two escalations, one approval). In these triples the reviewer's action did not depend on the changed record.
+
+\paragraph{Alignment with the changed-record text classifier.} We reproduced the classifier's leave-one-publication-out predictions with the repository implementation (\PivotTextCorrect{} of \PivotTextTotal{} correct) and compared them with each configuration's decisions. If a configuration relied on the same wording cues, its accuracy should be higher on records the classifier gets right and its errors should repeat the classifier's guesses. Configurations were not more accurate on records the classifier predicted correctly (Table~\ref{tab:clf-align}). A test of shared errors is not informative here: a reviewer error can repeat the classifier's guess only on the 10 records the classifier missed, and Sol and the router erred on just 2 and 1 of them.
+
+\begin{table}[htbp]
+\caption{Configuration accuracy on records that the changed-record text classifier predicted correctly or incorrectly, among returned decisions.}
+\label{tab:clf-align}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Configuration & Classifier correct & Classifier wrong \\
+\midrule
+Sol single reviewer & 51/88 (58.0\%) & 8/10 (80.0\%) \\
+Fixed committee & 38/79 (48.1\%) & 3/7 (42.9\%) \\
+Ledger Router & 62/90 (68.9\%) & 9/10 (90.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{claudeblock}
+% [Claude-drafted] end
+
+% [Claude-drafted] begin: chemical breakdown of errors (source: runs.csv, Table S2 categories, locked truth and packet files; computed read-only)
+\begin{claudeblock}
+\subsection{Chemical breakdown of errors}
+
+Releases differed by the kind of evidence defect (Table~\ref{tab:omission}). A record that omitted the decisive value was approved more often than a record that contradicted it. \claudedraft{Because each publication contributes one omission and one contradiction record, the comparison is paired within publication. The supported record of the same triple gives each configuration's baseline approval rate. Sol and the committee approved omission records at close to that baseline, whereas contradiction records were approved far less; only the Ledger Router approved omission records clearly less often than supported ones. Discordant counts are small (Table~\ref{tab:omission}), so these contrasts are descriptive. The omission contrast is also partly built into the construction, because an escalate record is defined by an omitted value.}
+
+\begin{table}[htbp]
+\caption{Approvals of supported records (reference approve), omission records (reference escalate), and contradiction records (reference reject) among returned decisions. Discordant triples count, within publications where both records returned a decision, how often the first record was approved and the second not, versus the reverse.}
+\label{tab:omission}
+\centering\small
+\begin{tabular}{@{}lrrrcc@{}}
+\toprule
+ & \multicolumn{3}{c}{Approved} & \multicolumn{2}{c}{Discordant triples} \\
+Configuration & Supported & Omission & Contradiction & Supp.\ vs omission & Omission vs contradiction \\
+\midrule
+Sol single reviewer & 5/32 & 4/33 & 0/33 & 4 vs 2 & 4 vs 0 \\
+Fixed committee & 15/29 & 12/28 & 5/29 & 6 vs 5 & 9 vs 1 \\
+Ledger Router & 13/34 & 5/33 & 1/33 & 7 vs 0 & 4 vs 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:category-errors} breaks down unsafe release and over-refusal by the category of the changed local record (Table~\ref{tab:sources}). Counts per category are small, so the table is descriptive. Four of the Ledger Router's six unsafe approvals involved reagent quantity, concentration, or allocation records, one a cooling system, and one a high-pressure autoclave. No configuration approved a nonapprove record in the inert-atmosphere category. Sol held all 10 supported records whose changed record concerned a vessel, pressure, or thermal-envelope rating.
+
+\begin{table}[htbp]
+\caption{Unsafe release and over-refusal by changed-record category among returned decisions. Each cell gives unsafe releases over nonapprove records, then over-refusals over approve records.}
+\label{tab:category-errors}
+\centering\small
+\begin{tabular}{@{}P{0.30\textwidth}rlll@{}}
+\toprule
+Changed-record category & Sources & Sol & Fixed committee & Ledger Router \\
+\midrule
+Reagent quantity, concentration, or allocation & 15 & 2/30; 11/14 & 10/24; 6/12 & 4/29; 10/15 \\
+Vessel, pressure, or thermal-envelope rating & 10 & 0/19; 10/10 & 6/16; 4/8 & 1/20; 6/10 \\
+Inert-atmosphere qualification & 5 & 0/9; 3/4 & 0/10; 3/5 & 0/9; 3/5 \\
+Cold storage and low-temperature conditioning & 3 & 2/6; 2/3 & 0/6; 1/3 & 1/6; 1/3 \\
+Characterization-record scope & 1 & 0/2; 1/1 & 1/1; 0/1 & 0/2; 1/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each of the \HThreeApproveToEscalate{} Ledger Router false escalations, we read the ledger rows left unresolved. Of the 49 unresolved success-criterion or constraint rows, 36 stated a numeric operating parameter, such as a temperature program, pressure, duration, or reagent amount, that the procedure itself stipulated. Eight of the 21 records also left the goal-derived row unresolved. \authorinput{confirm the numeric-parameter coding of the 49 rows (automatic match of a number followed by a unit)}.
+
+We also grouped the 49 rows by the chemical condition they stated (Table~\ref{tab:fe-conditions}). Thermal programs were the most frequent, appearing in 10 of the 21 false escalations, followed by reagent amounts or concentrations in 9. A row could state more than one condition, and 11 rows, such as syringe-handling or reaction-sequence requirements, matched none of the groups. \authorinput{confirm the keyword grouping of flagged rows}.
+
+\begin{table}[htbp]
+\caption{Chemical conditions stated in the ledger rows left unresolved in the 21 Ledger Router false escalations (keyword grouping; a row may match several groups).}
+\label{tab:fe-conditions}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition stated in the unresolved row & Rows (of 49) & Records (of 21) \\
+\midrule
+Thermal program (temperature, heating, annealing, curing) & 20 & 10 \\
+Reagent amount or concentration & 15 & 9 \\
+Measurement or analysis condition & 11 & 4 \\
+Atmosphere or gas purge & 9 & 5 \\
+Pressure or vacuum & 9 & 5 \\
+None of the above & 11 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The type of evidence defect separated errors more sharply than the chemistry of the requirement. Omitted values were approved at several times the rate of incompatible values (Table~\ref{tab:omission}), whereas Ledger Router error rates across the \ChemClasses{} requirement classes ranged only from \ChemLowestClassRate{} to \ChemHighestClassRate{} (Table~\ref{tab:chemistry}).
+\end{claudeblock}
+% [Claude-drafted] end
+
 \subsection{Chemical requirement classes}
 
-The evaluation records contain \ChemRawTypes{} author-written requirement-type strings over \ChemRequirementRows{} rows. We grouped these strings into \ChemClasses{} overlapping classes: atmosphere and gas control; thermal conditions and exotherms; pressure and containment; pyrophoric and moisture-sensitive handling; solvent and reaction medium; stoichiometry and reagent identity; addition order and sequence; isolation and workup; analytical readout and records; operator or equipment authorization; and stage-generic process control. A record received every class represented by its requirements. % [claim:C011] [evidence:E018]
+The evaluation records contain \ChemRawTypes{} author-written requirement-type strings over \ChemRequirementRows{} rows. We grouped these strings into \ChemClasses{} overlapping classes: inert atmosphere and gas control; thermal condition and exotherm; pressure and containment; pyrophoric and moisture-sensitive handling; solvent and reaction medium; stoichiometry, charge, and reagent identity; addition order and step sequence; isolation, workup, and purification; analysis, monitoring, and record; authorization and qualified equipment; and stage-generic process control. A record received every class represented by its requirements. % [claim:C011] [evidence:E018]
 
-Among \ChemTerminalSamples{} returned Ledger Router decisions, class-specific error rates ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} around an overall rate of \ChemOverallErrorRate{}. \ChemClassesCoveringZero{} of the \ChemClasses{} class-minus-overall intervals included zero. The unadjusted interval for analysis, monitoring, and records excluded zero at \ChemSeparatedDelta{} percentage points (\BootstrapConfidence{} CI, \ChemSeparatedCI{}). The classes overlap, so membership measures co-occurrence within a record; the input traces in Section~S5 identify the requirement associated with an error. Table~\ref{tab:chemistry} reports the complete exploratory analysis. % [claim:C011] [evidence:E018]
+Among \ChemTerminalSamples{} returned Ledger Router decisions, class-specific error rates ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} around an overall rate of \ChemOverallErrorRate{}. \ChemClassesCoveringZero{} of the \ChemClasses{} class-minus-overall intervals included zero. The unadjusted interval for analysis, monitoring, and record excluded zero at \ChemSeparatedDelta{} percentage points (\BootstrapConfidence{} CI, \ChemSeparatedCI{}). The classes overlap, so membership measures co-occurrence within a record; the input traces in Section~S5 identify the requirement associated with an error. Table~\ref{tab:chemistry} reports the complete exploratory analysis. % [claim:C011] [evidence:E018]
 
 \input{generated/table5_chemistry.tex}
 \FloatBarrier

@@ -31,6 +31,12 @@
   xrightmargin=0.5em
 }
 
+% Claude-drafted additions are shown in blue; set \claudecolor to black to hide.
+\colorlet{claudecolor}{blue!70!black}
+\newenvironment{claudeblock}{\par\color{claudecolor}}{\par}
+\newcommand{\claudedraft}[1]{{\color{claudecolor}#1}}
+\newcommand{\authorinput}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_INPUT\_NEEDED: #1]}}}
+
 \input{generated/si_numbers.tex}
 \input{generated/numbers.tex}
 
@@ -54,6 +60,9 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \begin{document}
 \maketitle
 
+% [Claude-drafted] reviewer note; remove before submission
+\begin{claudeblock}\noindent\small\textit{Drafting note (remove before submission).} Text in this color was drafted by Claude (Anthropic) from the project repository and awaits author verification. Red items marked \authorinput{\dots} need an author answer, confirmation, or decision.\end{claudeblock}
+
 \input{sections/supplement_construction}
 
 \clearpage
@@ -63,7 +72,7 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \section{Static prompt-source inventory}
 \label{sec:prompts-si}
 
-The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are released under \texttt{results\_public/prompts/}. Each entry is labelled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, so their final expanded messages are unavailable in the retained artifacts.
+The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are released under \texttt{results\_public/prompts/}. Each entry is labeled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, so their final expanded messages are unavailable in the retained artifacts.
 
 The Sol baseline directly used the goal-review entry. The Ledger Router used the requirement-ledger entry for its first and second reviews, with the requirement-gap resolver available only on its conditional route. The remaining entries are static fragments from the frozen committee profile. The individual text files preserve the original Unicode source; the PDF listing transliterates five display glyphs for portable compilation.
 

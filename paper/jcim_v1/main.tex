@@ -23,6 +23,11 @@
 \setlength{\parskip}{0pt}
 \input{generated/numbers.tex}
 
+% Claude-drafted additions are shown in blue; set claudecolor to black to hide.
+\colorlet{claudecolor}{blue!70!black}
+\newcommand{\claudedraft}[1]{{\color{claudecolor}#1}}
+\newcommand{\authorinput}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_INPUT\_NEEDED: #1]}}}
+
 \title{ChemTriage: Evaluating How Large Language Models Turn Chemical Evidence into Laboratory Decisions}
 \author{
 Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\textsuperscript{3}, and Lixue Cheng\textsuperscript{3,*}\\[0.35em]
@@ -36,6 +41,9 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 
 \begin{document}
 \maketitle
+
+% [Claude-drafted] reviewer note; remove before submission
+{\noindent\small\color{claudecolor}\textit{Drafting note (remove before submission).} Blue text was drafted by Claude (Anthropic) and awaits author verification. Red items marked \authorinput{\dots} need an author answer, confirmation, or decision.\par}
 
 \input{sections/abstract}
 \input{sections/introduction}

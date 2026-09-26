@@ -3,6 +3,27 @@
 
 Table~\ref{tab:systems} gives every returned-decision metric and the two construction diagnostics. Coverage differs because Sol returned \SolTerminal{} decisions, the fixed committee returned \CommitteeTerminal{}, and the Ledger Router returned \HThreeTerminal{} from 102 requested records per configuration. The remaining requests comprise \SolProviderFailures{} Sol provider failures; \CommitteeProviderFailures{} committee provider failures and \CommitteeSystemFailures{} local committee failure; and \HThreeProviderFailures{} router provider failure and \HThreeSystemFailures{} local router failure. % [claim:C003,C007] [evidence:E002]
 
+% [Claude-drafted] begin
+\begin{claudeblock}
+Table~\ref{tab:incomplete} lists the incomplete requests by reference action. These counts bound how far the missing decisions could shift each configuration's class-specific rates.
+
+\begin{table}[htbp]
+\caption{Incomplete requests in the primary evaluation by reference action.}
+\label{tab:incomplete}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & Approve & Escalate & Reject & Total \\
+\midrule
+Sol single reviewer & 2 & 1 & 1 & 4 \\
+Fixed committee & 5 & 6 & 5 & 16 \\
+Ledger Router & 0 & 1 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{claudeblock}
+% [Claude-drafted] end
+
 \input{generated/table2_systems.tex}
 \FloatBarrier
 
@@ -11,8 +32,11 @@ Table~\ref{tab:pairwise} reports comparisons on shared returned decisions. The L
 \input{generated/table3_pairwise.tex}
 \FloatBarrier
 
-Table~\ref{tab:resources} reports completed calls, frozen-price token cost, mean elapsed time, and incomplete executions over every requested record. Elapsed time reflects the provider availability and concurrency of this execution. Token cost follows the fixed rate card and recorded usage. % [claim:C006,C007] [evidence:E002,E009]
+Table~\ref{tab:resources} reports completed calls, estimated token cost, mean elapsed time, and incomplete executions over every requested record. Elapsed time reflects the provider availability and concurrency of this execution. Token cost follows the fixed rate card and recorded usage. % [claim:C006,C007] [evidence:E002,E009]
 
 \input{generated/table4_resources.tex}
+
+% [Claude-drafted] moved from main-text Results
+\claudedraft{Relative to Sol, the Ledger Router's cost ratio was \HThreeVsSolCostRatio{} (\BootstrapConfidence{} CI, \HThreeVsSolCostRatioCI{}) and its completed-call ratio was \HThreeVsSolCallsRatio{} (\HThreeVsSolCallsRatioCI{}). Relative to the fixed committee, the cost ratio was \HThreeVsCommitteeCostRatio{} (\HThreeVsCommitteeCostRatioCI{}) and the call ratio was \HThreeVsCommitteeCallsRatio{} (\HThreeVsCommitteeCallsRatioCI{}).}
 \FloatBarrier
 

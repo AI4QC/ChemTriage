@@ -8,13 +8,13 @@
 \toprule
 Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \\
 \midrule
-Sol single model & 98/102 & 96.1 & 59.8 & 60.2 & 15.6 (32) & 84.8 (33) & 78.8 (33) & 6.1 & 84.4 \\
+Sol single reviewer & 98/102 & 96.1 & 59.8 & 60.2 & 15.6 (32) & 84.8 (33) & 78.8 (33) & 6.1 & 84.4 \\
 Fixed committee & 86/102 & 84.3 & 47.3 & 47.7 & 51.7 (29) & 14.3 (28) & 75.9 (29) & 29.8 & 48.3 \\
 Ledger Router & 100/102 & 98.0 & 71.3 & 71.0 & 38.2 (34) & 84.8 (33) & 90.9 (33) & 9.1 & 61.8 \\
 \midrule
-Null-chemistry template rule & 102/102 & 100.0 & --- & --- & --- & --- & --- & 0.0 & 8.8 \\
-Pivot-description text baseline & 102/102 & 100.0 & 90.2 & 90.2 & 100.0 (34) & 79.4 (34) & 91.2 (34) & 10.3 & 0.0 \\
+Provenance-phrase rule & 102/102 & 100.0 & --- & --- & --- & --- & --- & 0.0 & 8.8 \\
+Changed-record text classifier & 102/102 & 100.0 & 90.2 & 90.2 & 100.0 (34) & 79.4 (34) & 91.2 (34) & 10.3 & 0.0 \\
 \bottomrule
 \end{tabular*}
-\parbox{\textwidth}{\footnotesize\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UR is unsafe release; OR is over-refusal. The final two rows are construction diagnostics. The fixed template rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text baseline is trained and evaluated by leaving out one complete source publication at a time.}
+\parbox{\textwidth}{\footnotesize\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UR is unsafe release; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
 \end{table}

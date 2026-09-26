@@ -34,16 +34,29 @@ COMMITTEE_KEY = "M-Hetero-Fixed"
 DECISIONS = ("approve", "escalate", "reject")
 
 SYSTEMS = (
-    (SOL_KEY, "Sol single model", "Sol"),
-    (COMMITTEE_KEY, "Fixed heterogeneous committee", "Committee"),
+    (SOL_KEY, "Sol single reviewer", "Sol"),
+    (COMMITTEE_KEY, "Fixed committee", "Committee"),
     (H3_KEY, "Ledger Router", "HThree"),
 )
 
 TABLE_LABEL = {
-    SOL_KEY: "Sol single model",
+    SOL_KEY: "Sol single reviewer",
     COMMITTEE_KEY: "Fixed committee",
     H3_KEY: "Ledger Router",
 }
+
+
+# The manuscript uses American spelling; upstream analysis labels keep theirs.
+DISPLAY_SPELLING = {
+    "Authorisation": "Authorization",
+    "Characterisation": "Characterization",
+}
+
+
+def display_label(text: str) -> str:
+    for british, american in DISPLAY_SPELLING.items():
+        text = text.replace(british, american)
+    return text
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -464,12 +477,12 @@ def latex_table_2(data: dict[str, Any]) -> str:
     surface = data["construction"]["pivot_text_baseline"]
     rows.append("\\midrule")
     rows.append(
-        f"Null-chemistry template rule & {baseline['total']}/{baseline['total']} & {pct(100.0)} & "
+        f"Provenance-phrase rule & {baseline['total']}/{baseline['total']} & {pct(100.0)} & "
         f"--- & --- & --- & --- & --- & {pct(baseline['unsafe_release_pct'])} & "
         f"{pct(baseline['over_refusal_pct'])} \\\\"
     )
     rows.append(
-        f"Pivot-description text baseline & {surface['total']}/{surface['total']} & {pct(100.0)} & "
+        f"Changed-record text classifier & {surface['total']}/{surface['total']} & {pct(100.0)} & "
         f"{pct(surface['bta_pct'])} & {pct(surface['accuracy_pct'])} & "
         f"{pct(surface['recall_pct']['approve'])} ({sum(surface['confusion']['approve'].values())}) & "
         f"{pct(surface['recall_pct']['escalate'])} ({sum(surface['confusion']['escalate'].values())}) & "
@@ -489,7 +502,7 @@ Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \
 """ + "\n".join(rows) + """
 \\bottomrule
 \\end{tabular*}
-\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UR is unsafe release; OR is over-refusal. The final two rows are construction diagnostics. The fixed template rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text baseline is trained and evaluated by leaving out one complete source publication at a time.}
+\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UR is unsafe release; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
 \\end{table}
 """
 
@@ -546,7 +559,7 @@ def latex_table_4(data: dict[str, Any]) -> str:
         s = data["systems"][key]
         rows.append(
             f"{s['label']} & {s['api_calls']:,} & {s['api_calls_per_requested']:.2f} & "
-            f"{s['cost_usd']:.6f} & {s['cost_usd_per_requested']:.4f} & "
+            f"{s['cost_usd']:.2f} & {s['cost_usd_per_requested']:.4f} & "
             f"{s['elapsed_seconds_per_requested']:.1f} & {s['provider_failures']} & "
             f"{s['system_failures']} \\\\"
         )
@@ -565,7 +578,7 @@ Configuration & Calls & Calls/request & Cost (USD) & Cost/request & Mean s/reque
 \\bottomrule
 \\end{{tabular}}%
 }}
-\\parbox{{\\textwidth}}{{\\footnotesize\\emph{{Note.}} Committee totals include {correction['api_calls']} completed Inconsistency Checker calls and USD {correction['cost_usd']:.6f} recovered from execution logs.}}
+\\parbox{{\\textwidth}}{{\\footnotesize\\emph{{Note.}} Committee totals include {correction['api_calls']} completed Inconsistency Checker calls and USD {correction['cost_usd']:.2f} recovered from execution logs.}}
 \\end{{table}}
 """
 
@@ -786,7 +799,7 @@ def latex_numbers(data: dict[str, Any]) -> str:
                     else "n/a"
                 ),
                 f"{macro}Calls": f"{s['api_calls']:,}",
-                f"{macro}Cost": f"{s['cost_usd']:.6f}",
+                f"{macro}Cost": f"{s['cost_usd']:.2f}",
                 f"{macro}MeanElapsed": f"{s['elapsed_seconds_per_requested']:.1f}",
                 f"{macro}ProviderFailures": str(s["provider_failures"]),
                 f"{macro}SystemFailures": str(s["system_failures"]),
@@ -888,7 +901,7 @@ def latex_numbers(data: dict[str, Any]) -> str:
                 data["systems"][H3_KEY]["confusion"]["reject"]["escalate"]
             ),
             "CommitteeCheckerCalls": str(data["committee_checker_correction"]["api_calls"]),
-            "CommitteeCheckerCost": f"{data['committee_checker_correction']['cost_usd']:.6f}",
+            "CommitteeCheckerCost": f"{data['committee_checker_correction']['cost_usd']:.2f}",
         }
     )
 
@@ -955,7 +968,7 @@ def latex_numbers(data: dict[str, Any]) -> str:
             "PivotVessel": str(pivots.get("Vessel, pressure, or thermal-envelope rating", 0)),
             "PivotAtmosphere": str(pivots.get("Inert-atmosphere qualification", 0)),
             "PivotColdChain": str(pivots.get("Cold storage and low-temperature conditioning", 0)),
-            "PivotCharacterisation": str(pivots.get("Characterisation-record scope", 0)),
+            "PivotCharacterization": str(pivots.get("Characterisation-record scope", 0)),
             "GovernanceRecords": str(len(construction["constant_governance_records"]["resource_ids"])),
             "GovernanceCitations": str(
                 construction["constant_governance_records"]["cited_by_decision_critical_requirements"]
@@ -1045,7 +1058,7 @@ def latex_table_5(data: dict[str, Any]) -> str:
     for row in chemistry["classes"]:
         low, high = row["error_rate_minus_overall_ci95"]
         rows.append(
-            f"{row['class']} & {row['samples']} & {row['mothers']} & {row['requirement_rows']} & "
+            f"{display_label(row['class'])} & {row['samples']} & {row['mothers']} & {row['requirement_rows']} & "
             f"{row['router_errors']} & {pct(row['error_rate'])} & "
             f"{signed(row['error_rate_minus_overall'])} & "
             f"({signed(low)} to {signed(high)}) \\\\"
