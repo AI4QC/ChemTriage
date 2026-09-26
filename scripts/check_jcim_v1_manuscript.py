@@ -44,11 +44,12 @@ REQUIRED_GENERATED = (
     "table5_chemistry.tex",
 )
 REQUIRED_FIGURES = (
-    "figure1_task_dataset.pdf",
-    "figure2_architectures.pdf",
-    "figure3_main_results.pdf",
-    "figure4_error_mechanisms.pdf",
-    "figure5_platform.png",
+    "figure1_overview.pdf",
+    "figure2_task_dataset.pdf",
+    "figure3_architectures.pdf",
+    "figure4_main_results.pdf",
+    "figure5_error_mechanisms.pdf",
+    "figureS1_platform.png",
     "toc_graphic.pdf",
     "toc_graphic.svg",
     "toc_graphic.png",
@@ -89,7 +90,7 @@ def build_report() -> dict[str, Any]:
     prompt_manifest_path = PROJECT / "results_public" / "prompts" / "manifest.json"
     si_path = ROOT / "si.tex"
     si_pdf_path = ROOT / "build_si" / "si.pdf"
-    figure_record_path = ROOT / "figures" / "figure5_platform_record.json"
+    figure_record_path = ROOT / "figures" / "figureS1_platform_record.json"
 
     required_paths = [
         main_path,

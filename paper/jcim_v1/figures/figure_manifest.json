@@ -1,52 +1,63 @@
 {
   "analysis_scope": "primary held-out evaluation",
   "figures": {
-    "figure1_task_dataset": {
-      "alt_text": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and proceeds, a missing measured value is unresolved and asks, and 0.20 M contradicts the requirement and stops. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
+    "figure1_overview": {
+      "alt_text": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsafe release, over-refusal, coverage and cost, error traces, and a wording audit.",
       "missingness": "not applicable",
       "outputs": [
-        "paper/jcim_v1/figures/figure1_task_dataset.pdf",
-        "paper/jcim_v1/figures/figure1_task_dataset.svg",
-        "paper/jcim_v1/figures/figure1_task_dataset.png"
+        "paper/jcim_v1/figures/figure1_overview.pdf",
+        "paper/jcim_v1/figures/figure1_overview.svg",
+        "paper/jcim_v1/figures/figure1_overview.png"
+      ],
+      "source_scope": "study design, dataset lock, and current implementation",
+      "uncertainty": "not applicable"
+    },
+    "figure2_task_dataset": {
+      "alt_text": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and leads to approve, a missing measured value is unresolved and leads to escalate, and 0.20 M contradicts the requirement and leads to reject. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
+      "missingness": "not applicable",
+      "outputs": [
+        "paper/jcim_v1/figures/figure2_task_dataset.pdf",
+        "paper/jcim_v1/figures/figure2_task_dataset.svg",
+        "paper/jcim_v1/figures/figure2_task_dataset.png"
       ],
       "source_scope": "dataset lock, task contract, and frozen H518 matched triple",
       "uncertainty": "not applicable"
     },
-    "figure2_architectures": {
-      "alt_text": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one final action. The larger Ledger Router panel shows a requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
+    "figure3_architectures": {
+      "alt_text": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before approve, escalate, or reject.",
       "missingness": "not applicable",
       "outputs": [
-        "paper/jcim_v1/figures/figure2_architectures.pdf",
-        "paper/jcim_v1/figures/figure2_architectures.svg",
-        "paper/jcim_v1/figures/figure2_architectures.png"
+        "paper/jcim_v1/figures/figure3_architectures.pdf",
+        "paper/jcim_v1/figures/figure3_architectures.svg",
+        "paper/jcim_v1/figures/figure3_architectures.png"
       ],
       "source_scope": "current implementation",
       "uncertainty": "not applicable"
     },
-    "figure3_main_results": {
-      "alt_text": "Three-panel quantitative figure. Panel a gives decision coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router effects versus Sol and the fixed committee with source-publication-clustered confidence intervals; the Router-versus-Sol unsafe-release criterion is marked unmet. Panel c gives Router-to-comparator ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+    "figure4_main_results": {
+      "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
       "missingness": "decision coverage is shown separately; capability points use each configuration's returned decisions",
       "outputs": [
-        "paper/jcim_v1/figures/figure3_main_results.pdf",
-        "paper/jcim_v1/figures/figure3_main_results.svg",
-        "paper/jcim_v1/figures/figure3_main_results.png"
+        "paper/jcim_v1/figures/figure4_main_results.pdf",
+        "paper/jcim_v1/figures/figure4_main_results.svg",
+        "paper/jcim_v1/figures/figure4_main_results.png"
       ],
       "source_scope": "primary held-out evaluation",
       "uncertainty": "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
     },
-    "figure4_error_mechanisms": {
-      "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router errors by reference-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances while both model stages approved it. Panel c shows the full distribution of 200 within-source-publication label-permutation accuracies, far below the observed 92-of-102 changed-record text baseline.",
+    "figure5_error_mechanisms": {
+      "alt_text": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
       "missingness": "not applicable",
       "outputs": [
-        "paper/jcim_v1/figures/figure4_error_mechanisms.pdf",
-        "paper/jcim_v1/figures/figure4_error_mechanisms.svg",
-        "paper/jcim_v1/figures/figure4_error_mechanisms.png"
+        "paper/jcim_v1/figures/figure5_error_mechanisms.pdf",
+        "paper/jcim_v1/figures/figure5_error_mechanisms.svg",
+        "paper/jcim_v1/figures/figure5_error_mechanisms.png"
       ],
       "source_scope": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
       "uncertainty": "not applicable"
     },
     "toc_graphic": {
-      "alt_text": "A flask and local-record document are inspected against a required condition. Established evidence leads to proceed, missing evidence leads to ask, and conflicting evidence leads to stop.",
+      "alt_text": "A flask and local-record document are inspected against a required condition. Established evidence leads to approve, missing evidence leads to escalate, and conflicting evidence leads to reject.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/toc_graphic.pdf",

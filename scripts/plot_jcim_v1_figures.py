@@ -53,35 +53,37 @@ H3 = "MEOR-S-Terra-S-Sol-v2"
 ORDER = (SOL, COMMITTEE, H3)
 
 SYSTEM_LABEL = {
-    SOL: "Sol single model",
+    SOL: "Sol single reviewer",
     COMMITTEE: "Fixed committee",
     H3: "Ledger Router",
 }
+# One hue per configuration, kept distinct from the three action hues below.
 SYSTEM_COLOR = {
-    SOL: "#4C78A8",
-    COMMITTEE: "#E39C39",
-    H3: "#7A5195",
+    SOL: "#3C6E9F",
+    COMMITTEE: "#9C7A52",
+    H3: "#6A4C93",
 }
 SYSTEM_MARKER = {SOL: "o", COMMITTEE: "s", H3: "D"}
 STATE_COLOR = {
-    "approve": "#3A8D8A",
-    "escalate": "#D4A72C",
-    "reject": "#59636E",
+    "approve": "#2A8C82",
+    "escalate": "#D9A423",
+    "reject": "#5B6670",
 }
 INK = "#1B252B"
 MUTED = "#66747C"
 LIGHT = "#E5EAED"
 PANEL_BG = "#F7F9FA"
-ALARM = "#C44E52"
+ALARM = "#C0504D"
 DETERMINISTIC = "#ECEFF1"
 MODEL_FILL = "#EAF2F8"
 PAPER = "#FCFDFD"
 PAPER_LINE = "#AAB5BB"
-TEAL = "#168F8A"
-GOLD = "#D6A21E"
-CORAL = "#C5545B"
-NAVY = "#2E5F8A"
-PURPLE = "#785295"
+# Aliases keep schematic colors tied to the system and action palettes above.
+TEAL = STATE_COLOR["approve"]
+GOLD = STATE_COLOR["escalate"]
+CORAL = ALARM
+NAVY = SYSTEM_COLOR[SOL]
+PURPLE = SYSTEM_COLOR[H3]
 
 
 def apply_figure_style(*, frame: str = "open", sizes: tuple[int, int, int] = (8, 7, 6)) -> None:
@@ -102,6 +104,14 @@ def apply_figure_style(*, frame: str = "open", sizes: tuple[int, int, int] = (8,
             "xtick.labelsize": tick,
             "ytick.labelsize": tick,
             "axes.linewidth": 0.6,
+            "axes.edgecolor": "#3A4148",
+            "xtick.color": "#3A4148",
+            "ytick.color": "#3A4148",
+            "axes.labelcolor": INK,
+            "text.color": INK,
+            "lines.solid_capstyle": "round",
+            "grid.color": LIGHT,
+            "grid.linewidth": 0.4,
             "xtick.direction": "out",
             "ytick.direction": "out",
             "xtick.major.size": 3,
@@ -132,7 +142,7 @@ def panel_letter(ax: plt.Axes, letter: str, *, dx: float = -0.08, dy: float = 1.
         letter.lower(),
         transform=ax.transAxes,
         fontweight="bold",
-        fontsize=10,
+        fontsize=9,
         ha="left",
         va="bottom",
     )
@@ -286,22 +296,56 @@ def flask(ax: plt.Axes, x: float, y: float, width: float, height: float, *, colo
     ax.add_patch(Circle((x + width * 0.62, y + height * 0.34), width * 0.025, facecolor="white", edgecolor="none", alpha=0.9))
 
 
+def _points_per_x(ax: plt.Axes) -> float:
+    """Typographic points per x data unit, measured after any layout engine has run."""
+    engine = ax.figure.get_layout_engine()
+    if engine is not None:
+        engine.execute(ax.figure)
+    x0, x1 = ax.get_xlim()
+    return ax.figure.get_figwidth() * 72 * ax.get_position().width / abs(x1 - x0)
+
+
+def _anchored_inches(ax: plt.Axes, x: float, y: float) -> mpl.transforms.Transform:
+    """Draw in inches around a data-space anchor, so symbols stay round on any aspect."""
+    return ax.figure.dpi_scale_trans + mpl.transforms.ScaledTranslation(x, y, ax.transData)
+
+
 def status_symbol(ax: plt.Axes, x: float, y: float, state: str, *, size: float = 0.035) -> None:
+    """Approve (check disc), escalate (question diamond), reject (warning triangle)."""
     color = STATE_COLOR[state]
+    r = size * _points_per_x(ax) / 72  # radius in inches
+    r_pt = r * 72
+    tr = _anchored_inches(ax, x, y)
     if state == "approve":
-        ax.add_patch(Circle((x, y), size, facecolor=color, edgecolor="none"))
-        ax.plot([x - size * 0.42, x - size * 0.10, x + size * 0.50], [y, y - size * 0.30, y + size * 0.35], color="white", linewidth=1.15)
+        ax.add_patch(Circle((0, 0), r, transform=tr, facecolor=color, edgecolor="none", zorder=5))
+        ax.add_line(Line2D([-0.42 * r, -0.10 * r, 0.46 * r], [0.02 * r, -0.30 * r, 0.34 * r],
+                           transform=tr, color="white", linewidth=max(0.7, r_pt / 4.5),
+                           solid_capstyle="round", solid_joinstyle="round", zorder=6))
     elif state == "escalate":
-        ax.add_patch(Polygon([(x, y + size), (x + size, y), (x, y - size), (x - size, y)], closed=True, facecolor=color, edgecolor="none"))
-        ax.text(x, y, "?", ha="center", va="center", color="white", fontsize=6.4, fontweight="bold")
+        ax.add_patch(Polygon([(0, r * 1.08), (r * 1.08, 0), (0, -r * 1.08), (-r * 1.08, 0)], closed=True,
+                             transform=tr, facecolor=color, edgecolor="none", zorder=5))
+        ax.text(0, 0, "?", transform=tr, ha="center", va="center", color="white",
+                fontsize=max(4.5, 1.15 * r_pt), fontweight="bold", zorder=6)
     else:
-        ax.add_patch(Polygon([(x, y + size), (x + size * 0.95, y - size * 0.80), (x - size * 0.95, y - size * 0.80)], closed=True, facecolor=color, edgecolor="none"))
-        ax.text(x, y - size * 0.18, "!", ha="center", va="center", color="white", fontsize=6.0, fontweight="bold")
+        ax.add_patch(Polygon([(0, r * 1.05), (r * 1.05, -r * 0.82), (-r * 1.05, -r * 0.82)], closed=True,
+                             transform=tr, facecolor=color, edgecolor="none", zorder=5))
+        ax.text(0, -0.14 * r, "!", transform=tr, ha="center", va="center", color="white",
+                fontsize=max(4.5, 1.0 * r_pt), fontweight="bold", zorder=6)
+
+
+def round_patch(ax: plt.Axes, x: float, y: float, radius: float, **style: Any) -> None:
+    """A circle whose radius is given in x data units but which renders round on any aspect."""
+    r = radius * _points_per_x(ax) / 72
+    ax.add_patch(Circle((0, 0), r, transform=_anchored_inches(ax, x, y), **style))
 
 
 def model_node(ax: plt.Axes, x: float, y: float, label: str, color: str, *, radius: float = 0.05) -> None:
-    ax.add_patch(Circle((x, y), radius, facecolor="white", edgecolor=color, linewidth=1.25))
-    ax.text(x, y, label, ha="center", va="center", fontsize=5.0 if radius < 0.045 else 6.1, fontweight="bold", color=color)
+    r = radius * _points_per_x(ax) / 72
+    ax.add_patch(Circle((0, 0), r, transform=_anchored_inches(ax, x, y), facecolor="white",
+                        edgecolor=color, linewidth=1.1, zorder=5))
+    r_pt = r * 72
+    size = min(6.5, max(5.5, (0.62 if len(label) > 1 else 0.9) * r_pt))
+    ax.text(x, y, label, ha="center", va="center", fontsize=size, fontweight="bold", color=color, zorder=6)
 
 
 def load_permutation_scores(draws: int = 200, seed: int = 20260910) -> list[float]:
@@ -373,7 +417,7 @@ def load_examples() -> dict[str, Any]:
     return data
 
 
-def figure_1(data: dict[str, Any]) -> plt.Figure:
+def figure_task_dataset(data: dict[str, Any]) -> plt.Figure:
     examples = load_examples()
     triple = examples["matched_triple"]
     d = data["dataset"]
@@ -383,14 +427,14 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
     no_axes(ax)
     panel_letter(ax, "a", dx=-0.12, dy=1.02)
     ax.set_title("Published method", pad=5, fontsize=7.5)
-    ax.text(0.50, 0.91, "endpoint titration", ha="center", va="center", fontsize=6.2, color=NAVY, fontweight="bold")
+    ax.text(0.50, 0.91, "endpoint titration", ha="center", va="center", fontsize=6.5, color=NAVY, fontweight="bold")
     ax.plot([0.49, 0.49], [0.67, 0.86], color=NAVY, linewidth=1.2)
     ax.add_patch(Rectangle((0.45, 0.82), 0.08, 0.07, facecolor="white", edgecolor=NAVY, linewidth=1.0))
     ax.add_patch(Circle((0.49, 0.62), 0.012, facecolor=TEAL, edgecolor="none"))
     flask(ax, 0.30, 0.24, 0.38, 0.31, color=NAVY)
-    ax.text(0.50, 0.16, "required", ha="center", fontsize=5.1, color=MUTED)
-    ax.text(0.50, 0.075, "0.48 M", ha="center", fontsize=12.0, color=TEAL, fontweight="bold")
-    ax.text(0.50, 0.005, "(0.48 N R2Mg)", ha="center", fontsize=5.5, color=MUTED)
+    ax.text(0.50, 0.16, "required", ha="center", fontsize=5.8, color=MUTED)
+    ax.text(0.50, 0.075, "0.48 M", ha="center", fontsize=11, color=TEAL, fontweight="bold")
+    ax.text(0.50, 0.005, r"(0.48 N R$_2$Mg)", ha="center", fontsize=6, color=MUTED)
 
     ax = fig.add_axes([0.28, 0.30, 0.68, 0.64])
     no_axes(ax)
@@ -400,12 +444,12 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
     target_x = axis_left + (0.48 / 0.60) * (axis_right - axis_left)
     conflict_x = axis_left + (0.20 / 0.60) * (axis_right - axis_left)
     ax.plot([axis_left, axis_right], [0.12, 0.12], color=INK, linewidth=0.75)
-    for value, label in ((0.20, "0.20"), (0.48, "0.48"), (0.60, "0.60 M")):
+    for value, label in ((0.20, "0.20 M"), (0.48, "0.48 M")):
         x = axis_left + (value / 0.60) * (axis_right - axis_left)
         ax.plot([x, x], [0.10, 0.14], color=INK, linewidth=0.65)
-        ax.text(x, 0.055, label, ha="center", va="top", fontsize=5.2, color=MUTED)
+        ax.text(x, 0.055, label, ha="center", va="top", fontsize=5.8, color=MUTED)
     ax.plot([target_x, target_x], [0.17, 0.89], color=TEAL, linewidth=0.8, linestyle="--")
-    ax.text(target_x, 0.91, "required 0.48 M", ha="center", va="bottom", fontsize=5.3, color=TEAL, fontweight="bold")
+    ax.text(target_x, 0.91, "required 0.48 M", ha="center", va="bottom", fontsize=5.8, color=TEAL, fontweight="bold")
 
     tracks = (
         (0.73, triple["records"][0], target_x),
@@ -413,11 +457,11 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
         (0.25, triple["records"][2], conflict_x),
     )
     state_names = {"approve": "ESTABLISHED", "escalate": "UNRESOLVED", "reject": "CONTRADICTED"}
-    action_names = {"approve": "PROCEED", "escalate": "ASK", "reject": "STOP"}
+    action_names = {"approve": "APPROVE", "escalate": "ESCALATE", "reject": "REJECT"}
     for y, record, point_x in tracks:
         decision = record["decision"]
         ax.plot([0.02, 0.96], [y - 0.11, y - 0.11], color=LIGHT, linewidth=0.55)
-        ax.text(0.02, y + 0.025, wrapped(record["text"], 35), ha="left", va="center", fontsize=5.7, color=INK, linespacing=1.08)
+        ax.text(0.02, y + 0.025, wrapped(record["text"], 35), ha="left", va="center", fontsize=6, color=INK, linespacing=1.08)
         if point_x is not None:
             if decision == "approve":
                 ax.scatter(point_x, y, s=40, color=TEAL, marker="o", zorder=3)
@@ -426,48 +470,44 @@ def figure_1(data: dict[str, Any]) -> plt.Figure:
                 ax.scatter(point_x, y, s=48, color=STATE_COLOR[decision], marker="x", linewidths=1.8, zorder=3)
         else:
             ax.plot([axis_left, axis_right], [y, y], color=PAPER_LINE, linewidth=0.8, linestyle=":")
-            ax.text((axis_left + axis_right) / 2, y + 0.035, "value not reported", ha="center", va="bottom", fontsize=5.1, color=GOLD)
+            ax.text((axis_left + axis_right) / 2, y + 0.035, "value not reported", ha="center", va="bottom", fontsize=5.8, color=GOLD)
             ax.scatter(axis_left - 0.025, y, s=35, facecolor="white", edgecolor=GOLD, marker="D", linewidth=1.0, zorder=3)
         status_symbol(ax, 0.79, y, decision, size=0.025)
-        ax.text(0.83, y + 0.025, state_names[decision], color=STATE_COLOR[decision], fontsize=5.1, fontweight="bold", va="center")
-        ax.text(0.83, y - 0.035, action_names[decision], color=INK, fontsize=6.4, fontweight="bold", va="center")
+        ax.text(0.83, y + 0.025, state_names[decision], color=STATE_COLOR[decision], fontsize=5.8, fontweight="bold", va="center")
+        ax.text(0.83, y - 0.035, action_names[decision], color=INK, fontsize=6.5, fontweight="bold", va="center")
 
     ax = fig.add_axes([0.04, 0.025, 0.92, 0.21])
     no_axes(ax)
     panel_letter(ax, "c", dx=-0.022, dy=0.92)
-    ax.text(0.03, 0.92, "Source papers are held out as complete triples", fontsize=7.1, fontweight="bold", va="top", color=INK)
-    paper_stack(ax, 0.37, 0.16, 0.045, 0.48, edge=MUTED)
-    ax.text(0.33, 0.42, f"{d['development_mothers']} development papers", ha="right", va="center", fontsize=6.2, color=MUTED, fontweight="bold")
-    ax.text(0.50, 0.42, "0 shared papers", ha="center", va="center", fontsize=6.5, color=INK, fontweight="bold")
-    paper_stack(ax, 0.59, 0.16, 0.045, 0.48, edge=NAVY)
-    ax.text(0.65, 0.42, f"{d['heldout_mothers']} held-out papers", ha="left", va="center", fontsize=6.2, color=NAVY, fontweight="bold")
-    ax.text(0.82, 0.42, "×", fontsize=7.5, color=MUTED, ha="center", va="center")
-    for x, state in zip((0.86, 0.895, 0.93), ("approve", "escalate", "reject")):
-        status_symbol(ax, x, 0.42, state, size=0.019)
-    ax.text(0.965, 0.42, f"= {d['heldout_samples']}", ha="left", va="center", fontsize=6.2, color=INK, fontweight="bold")
-    ax.text(0.65, 0.04, f"{d['heldout_decision_counts']['approve']} records per action", ha="left", va="bottom", fontsize=5.6, color=MUTED)
+    ax.text(0.03, 0.92, "Source papers are held out as complete triples", fontsize=7, fontweight="bold", va="top", color=INK)
+    ax.text(0.29, 0.42, f"{d['development_mothers']} development papers", ha="right", va="center", fontsize=6.5, color=MUTED, fontweight="bold")
+    paper_stack(ax, 0.305, 0.16, 0.045, 0.48, edge=MUTED)
+    ax.text(0.465, 0.42, "0 shared papers", ha="center", va="center", fontsize=6.5, color=INK, fontweight="bold")
+    paper_stack(ax, 0.545, 0.16, 0.045, 0.48, edge=NAVY)
+    ax.text(0.64, 0.42, f"{d['heldout_mothers']} held-out papers", ha="left", va="center", fontsize=6.5, color=NAVY, fontweight="bold")
+    ax.text(0.64, 0.12, f"3 records each (approve, escalate, reject) = {d['heldout_samples']} records", ha="left", va="center", fontsize=6, color=MUTED)
     return fig
 
 
-def figure_2(_: dict[str, Any]) -> plt.Figure:
+def figure_architectures(_: dict[str, Any]) -> plt.Figure:
     fig = plt.figure(figsize=(7.2, 3.8), layout="constrained")
     grid = fig.add_gridspec(1, 12, wspace=0.16)
 
     ax = fig.add_subplot(grid[0, :4])
     no_axes(ax)
     panel_letter(ax, "a", dx=-0.09)
-    ax.set_title("Baselines return one label", pad=7, x=0.04)
-    ax.text(0.06, 0.84, "SINGLE MODEL", color=SYSTEM_COLOR[SOL], fontsize=5.4, fontweight="bold")
+    ax.set_title("Baselines return one action", pad=7, x=0.04)
+    ax.text(0.06, 0.84, "SOL SINGLE REVIEWER", color=SYSTEM_COLOR[SOL], fontsize=5.8, fontweight="bold")
     document(ax, 0.07, 0.64, 0.14, 0.14, edge=PAPER_LINE, face="white")
     ax.plot([0.10, 0.18], [0.735, 0.735], color=PAPER_LINE, linewidth=0.8)
     ax.plot([0.10, 0.17], [0.700, 0.700], color=PAPER_LINE, linewidth=0.8)
     arrow(ax, (0.23, 0.71), (0.40, 0.71))
     model_node(ax, 0.52, 0.71, "Sol", SYSTEM_COLOR[SOL], radius=0.075)
     arrow(ax, (0.60, 0.71), (0.78, 0.71))
-    ax.add_patch(Rectangle((0.81, 0.65), 0.11, 0.12, facecolor="white", edgecolor=SYSTEM_COLOR[SOL], linewidth=1.0))
-    ax.text(0.865, 0.71, "label", ha="center", va="center", fontsize=5.8, fontweight="bold")
+    ax.add_patch(Rectangle((0.80, 0.65), 0.15, 0.12, facecolor="white", edgecolor=SYSTEM_COLOR[SOL], linewidth=1.0))
+    ax.text(0.875, 0.71, "action", ha="center", va="center", fontsize=5.8, fontweight="bold")
 
-    ax.text(0.06, 0.48, "ALWAYS-ON COMMITTEE", color=SYSTEM_COLOR[COMMITTEE], fontsize=5.4, fontweight="bold")
+    ax.text(0.06, 0.48, "FIXED COMMITTEE", color=SYSTEM_COLOR[COMMITTEE], fontsize=5.8, fontweight="bold")
     document(ax, 0.07, 0.23, 0.14, 0.14, edge=PAPER_LINE, face="white")
     ax.plot([0.10, 0.18], [0.325, 0.325], color=PAPER_LINE, linewidth=0.8)
     ax.plot([0.10, 0.17], [0.290, 0.290], color=PAPER_LINE, linewidth=0.8)
@@ -475,9 +515,10 @@ def figure_2(_: dict[str, Any]) -> plt.Figure:
     for x, y, label in ((0.47, 0.34, "P"), (0.54, 0.27, "E"), (0.61, 0.34, "A")):
         model_node(ax, x, y, label, SYSTEM_COLOR[COMMITTEE], radius=0.055)
     arrow(ax, (0.67, 0.31), (0.78, 0.31))
-    ax.add_patch(Rectangle((0.81, 0.25), 0.11, 0.12, facecolor="white", edgecolor=SYSTEM_COLOR[COMMITTEE], linewidth=1.0))
-    ax.text(0.865, 0.31, "label", ha="center", va="center", fontsize=5.8, fontweight="bold")
-    ax.text(0.49, 0.105, "Both comparison systems return one final action", ha="center", color=MUTED, fontsize=5.2)
+    ax.add_patch(Rectangle((0.80, 0.25), 0.15, 0.12, facecolor="white", edgecolor=SYSTEM_COLOR[COMMITTEE], linewidth=1.0))
+    ax.text(0.875, 0.31, "action", ha="center", va="center", fontsize=5.8, fontweight="bold")
+    ax.text(0.54, 0.155, "P planner · E expert reviewers · A arbiter", ha="center", color=SYSTEM_COLOR[COMMITTEE], fontsize=5.5)
+    ax.text(0.49, 0.06, "Both comparison systems return one final action", ha="center", color=MUTED, fontsize=5.8)
 
     ax = fig.add_subplot(grid[0, 4:])
     no_axes(ax)
@@ -488,46 +529,47 @@ def figure_2(_: dict[str, Any]) -> plt.Figure:
     ax.plot([0.04, 0.095], [0.58, 0.58], color=PAPER_LINE, linewidth=0.8)
     ax.plot([0.04, 0.095], [0.535, 0.535], color=PAPER_LINE, linewidth=0.8)
     ax.plot([0.04, 0.085], [0.49, 0.49], color=PAPER_LINE, linewidth=0.8)
-    ax.text(0.067, 0.385, "evidence\npacket", ha="center", va="top", fontsize=5.2, color=MUTED)
+    ax.text(0.067, 0.385, "evidence\npacket", ha="center", va="top", fontsize=5.8, color=MUTED)
     arrow(ax, (0.13, 0.54), (0.18, 0.54))
     model_node(ax, 0.235, 0.54, "Terra", PURPLE, radius=0.048)
+    ax.text(0.235, 0.445, "if Terra fails,\nSol reviews instead", ha="center", va="top", fontsize=5.5, color=MUTED)
     arrow(ax, (0.285, 0.54), (0.325, 0.54))
 
-    document(ax, 0.335, 0.18, 0.31, 0.69, edge=PURPLE, face="white", linewidth=1.25, fold=0.08)
-    ax.add_patch(Rectangle((0.335, 0.76), 0.31, 0.11, facecolor="#F0EAF5", edgecolor="none"))
-    ax.text(0.365, 0.815, "REQUIREMENT LEDGER", color=PURPLE, fontsize=6.1, fontweight="bold", va="center")
+    document(ax, 0.335, 0.18, 0.33, 0.69, edge=PURPLE, face="white", linewidth=1.25, fold=0.08)
+    ax.add_patch(Rectangle((0.335, 0.76), 0.33, 0.11, facecolor="#F0EAF5", edgecolor="none"))
+    ax.text(0.365, 0.815, "REQUIREMENT LEDGER", color=PURPLE, fontsize=6.5, fontweight="bold", va="center")
     ledger_rows = (
         (0.665, "Quantity", "established", "approve"),
-        (0.535, "Active concentration", "unresolved", "escalate"),
+        (0.535, "Concentration", "unresolved", "escalate"),
         (0.405, "Temperature", "established", "approve"),
         (0.275, "Atmosphere", "established", "approve"),
     )
-    ax.add_patch(Rectangle((0.342, 0.478), 0.295, 0.113, facecolor="#FFF5D9", edgecolor="none"))
+    ax.add_patch(Rectangle((0.342, 0.478), 0.315, 0.113, facecolor="#FFF5D9", edgecolor="none"))
     for y, requirement, state_name, color_key in ledger_rows:
-        ax.plot([0.355, 0.625], [y - 0.065, y - 0.065], color=LIGHT, linewidth=0.6)
-        ax.text(0.36, y, requirement, ha="left", va="center", fontsize=5.5, color=INK)
-        status_symbol(ax, 0.555, y, color_key, size=0.018)
-        ax.text(0.585, y, state_name, ha="left", va="center", fontsize=4.8, color=STATE_COLOR[color_key], fontweight="bold")
+        ax.plot([0.355, 0.645], [y - 0.065, y - 0.065], color=LIGHT, linewidth=0.6)
+        ax.text(0.36, y, requirement, ha="left", va="center", fontsize=6, color=INK)
+        status_symbol(ax, 0.527, y, color_key, size=0.016)
+        ax.text(0.552, y, state_name, ha="left", va="center", fontsize=5.5, color=STATE_COLOR[color_key], fontweight="bold")
 
-    arrow(ax, (0.65, 0.66), (0.72, 0.68), color=PURPLE)
+    arrow(ax, (0.672, 0.665), (0.724, 0.68), color=PURPLE)
     model_node(ax, 0.77, 0.68, "Sol", SYSTEM_COLOR[SOL], radius=0.045)
-    ax.text(0.77, 0.605, "verify candidate\napprovals", ha="center", va="top", fontsize=4.8, color=MUTED)
-    arrow(ax, (0.815, 0.68), (0.86, 0.63), color=SYSTEM_COLOR[SOL])
+    ax.text(0.755, 0.745, "verifies candidate\napprovals and some\nnonapprovals", ha="center", va="bottom", fontsize=5.5, color=MUTED)
+    arrow(ax, (0.815, 0.68), (0.84, 0.63), color=SYSTEM_COLOR[SOL])
 
-    ax.add_patch(Rectangle((0.865, 0.255), 0.035, 0.51, facecolor=DETERMINISTIC, edgecolor=MUTED, linewidth=0.8, linestyle="--"))
-    ax.text(0.8825, 0.51, "MERGE", rotation=90, ha="center", va="center", fontsize=4.4, color=MUTED, fontweight="bold")
-    arrow(ax, (0.65, 0.535), (0.865, 0.505), color=GOLD, connection="arc3,rad=0.03")
+    ax.add_patch(Rectangle((0.845, 0.255), 0.035, 0.51, facecolor=DETERMINISTIC, edgecolor=MUTED, linewidth=0.8, linestyle="--"))
+    ax.text(0.8625, 0.51, "MERGE", rotation=90, ha="center", va="center", fontsize=5.5, color=MUTED, fontweight="bold")
+    arrow(ax, (0.672, 0.515), (0.845, 0.49), color=GOLD, connection="arc3,rad=0.03")
 
-    outcomes = ((0.69, "approve", "PROCEED"), (0.51, "escalate", "ASK"), (0.33, "reject", "STOP"))
+    outcomes = ((0.69, "approve", "APPROVE"), (0.51, "escalate", "ESCALATE"), (0.33, "reject", "REJECT"))
     for y, state, label in outcomes:
-        ax.plot([0.90, 0.93], [y, y], color=STATE_COLOR[state], linewidth=0.9)
-        status_symbol(ax, 0.95, y, state, size=0.020)
-        ax.text(0.982, y, label, ha="left", va="center", fontsize=5.2, fontweight="bold", color=STATE_COLOR[state])
+        ax.plot([0.88, 0.905], [y, y], color=STATE_COLOR[state], linewidth=0.9)
+        status_symbol(ax, 0.922, y, state, size=0.020)
+        ax.text(0.945, y, label, ha="left", va="center", fontsize=5.8, fontweight="bold", color=STATE_COLOR[state])
 
     ax.add_patch(Circle((0.42, 0.075), 0.014, facecolor="white", edgecolor=NAVY, linewidth=1.0))
-    ax.text(0.445, 0.075, "model judges meaning", ha="left", va="center", fontsize=4.9, color=MUTED)
+    ax.text(0.445, 0.075, "model judges meaning", ha="left", va="center", fontsize=5.5, color=MUTED)
     ax.add_patch(Rectangle((0.67, 0.062), 0.025, 0.026, facecolor=DETERMINISTIC, edgecolor=MUTED, linewidth=0.7, linestyle="--"))
-    ax.text(0.705, 0.075, "program enforces coverage and state priority", ha="left", va="center", fontsize=4.9, color=MUTED)
+    ax.text(0.705, 0.075, "program enforces coverage and state priority", ha="left", va="center", fontsize=5.5, color=MUTED)
     return fig
 
 
@@ -535,8 +577,8 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     fig = plt.figure(figsize=(7.2, 4.55))
     systems = data["systems"]
 
-    fig.text(0.018, 0.965, "a", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.965, "Rates use each configuration's returned decisions", fontsize=8, va="top")
+    fig.text(0.018, 0.965, "a", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.055, 0.965, "Rates use each configuration's returned decisions", fontsize=7.5, va="top")
 
     rate_specs = []
     for key in ORDER:
@@ -572,15 +614,15 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
             num, den, pct = spec[metric_key]
             key = spec["key"]
             ax.scatter(pct, pos, color=SYSTEM_COLOR[key], marker=SYSTEM_MARKER[key], s=34, zorder=3)
-            align = "right" if pct > 88 else "left"
-            delta = -2.4 if align == "right" else 2.4
-            ax.text(pct + delta, pos, f"{num}/{den}", ha=align, va="center", fontsize=5.6, color=SYSTEM_COLOR[key], fontweight="bold")
+            align = "right" if pct > 70 else "left"
+            delta = -4.5 if align == "right" else 4.5
+            ax.text(pct + delta, pos, f"{num}/{den}", ha=align, va="center", fontsize=6, color=SYSTEM_COLOR[key], fontweight="bold")
         ax.set_xlim(0, 104)
         ax.set_ylim(-0.55, 2.55)
         ax.set_xticks([0, 25, 50, 75, 100])
-        ax.set_title(f"{title}\n{subtitle}", fontsize=6.2, pad=3, linespacing=1.2)
+        ax.set_title(f"{title}\n{subtitle}", fontsize=6.5, pad=3, linespacing=1.2)
         ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-        ax.set_xlabel("Rate (%)", fontsize=5.8)
+        ax.set_xlabel("Rate (%)", fontsize=6)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.spines["left"].set_visible(False)
@@ -594,8 +636,10 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         else:
             ax.set_yticks(y, [])
     ax = fig.add_axes([0.18, 0.13, 0.43, 0.40])
-    fig.text(0.018, 0.575, "b", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.575, "Paired effects", fontsize=8, va="top")
+    fig.text(0.018, 0.575, "b", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.055, 0.575, "Paired effects", fontsize=7.5, va="top")
+    fig.text(0.055, 0.545, "Router − comparator; higher BTA and lower unsafe release or over-refusal favor the router",
+             fontsize=5.8, color=MUTED, va="top")
     y_positions = [5.0, 4.15, 3.30, 1.85, 1.00, 0.15]
     rows: list[tuple[str, dict[str, Any], str, str, bool]] = []
     for comparison_key, baseline_color, baseline_name in (
@@ -605,37 +649,34 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         comp = data["pairwise"][comparison_key]
         rows.extend(
             [
-                ("BTA gain", comp["metrics"]["bta"], baseline_color, baseline_name, False),
-                ("Unsafe-release reduction", comp["metrics"]["unsafe_release"], baseline_color, baseline_name, True),
-                ("Over-refusal reduction", comp["metrics"]["over_refusal"], baseline_color, baseline_name, True),
+                ("BTA", comp["metrics"]["bta"], baseline_color, baseline_name, False),
+                ("Unsafe release", comp["metrics"]["unsafe_release"], baseline_color, baseline_name, True),
+                ("Over-refusal", comp["metrics"]["over_refusal"], baseline_color, baseline_name, True),
             ]
         )
-    for pos, (label, metric, color, _, invert) in zip(y_positions, rows):
+    # Router minus comparator, the same sign convention as SI Table S4.
+    for pos, (label, metric, color, _, _lower_is_better) in zip(y_positions, rows):
         point = metric["difference_points"]
         lo, hi = metric["difference_ci95"]
-        if invert:
-            point, lo, hi = -point, -hi, -lo
         is_failed_gate = label.startswith("Unsafe") and color == SYSTEM_COLOR[SOL]
         line_color = ALARM if is_failed_gate else color
         ax.plot([lo, hi], [pos, pos], color=line_color, linewidth=1.6, solid_capstyle="round")
         ax.scatter(point, pos, marker="D" if is_failed_gate else "o", s=28, facecolor="white" if is_failed_gate else line_color, edgecolor=line_color, linewidth=1.0, zorder=3)
-        ax.text(hi + 1.2, pos, f"{point:+.1f}", va="center", fontsize=5.3, color=line_color)
+        ax.text(hi + 1.2, pos, f"{point:+.1f}", va="center", fontsize=5.8, color=line_color)
         if is_failed_gate:
-            ax.text(point, pos - 0.34, "unsafe-release criterion unmet", ha="center", va="top", fontsize=4.8, color=ALARM)
+            ax.text(point, pos - 0.34, "unsafe-release criterion unmet", ha="center", va="top", fontsize=5.5, color=ALARM)
     ax.axvline(0, color=MUTED, linewidth=0.8, linestyle="--")
-    ax.set_xlim(-42, 43)
-    ax.set_ylim(-0.45, 5.65)
+    ax.set_xlim(-45, 45)
+    ax.set_ylim(-0.45, 5.95)
     ax.set_yticks(y_positions, [row[0] for row in rows])
-    ax.set_xlabel("Effect favoring Ledger Router (percentage points)\n95% source-publication-clustered CI")
+    ax.set_xlabel("Ledger Router − comparator (percentage points)\n95% source-publication-clustered CI")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-    ax.text(-40, 5.48, f"vs Sol · {data['pairwise']['vs_s_sol']['shared_samples']} shared decisions", fontsize=5.4, color=SYSTEM_COLOR[SOL], fontweight="bold")
-    ax.text(-40, 2.32, f"vs fixed committee · {data['pairwise']['vs_m_hetero_fixed']['shared_samples']} shared decisions", fontsize=5.4, color=SYSTEM_COLOR[COMMITTEE], fontweight="bold")
-    ax.text(-41, -0.80, "← favors baseline", fontsize=5.0, color=MUTED, ha="left")
-    ax.text(42, -0.80, "favors Ledger Router →", fontsize=5.0, color=MUTED, ha="right")
+    ax.text(-43, 5.48, f"vs Sol · {data['pairwise']['vs_s_sol']['shared_samples']} shared decisions", fontsize=5.8, color=SYSTEM_COLOR[SOL], fontweight="bold")
+    ax.text(-43, 2.32, f"vs fixed committee · {data['pairwise']['vs_m_hetero_fixed']['shared_samples']} shared decisions", fontsize=5.8, color=SYSTEM_COLOR[COMMITTEE], fontweight="bold")
 
     ax = fig.add_axes([0.71, 0.13, 0.25, 0.40])
-    fig.text(0.655, 0.575, "c", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.692, 0.575, "Resource ratios", fontsize=8, va="top")
+    fig.text(0.655, 0.575, "c", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.692, 0.575, "Resource ratios", fontsize=7.5, va="top")
     resource_rows = (
         ("Cost / Sol", data["resources"]["vs_s_sol"]["cost_usd"], SYSTEM_COLOR[SOL]),
         ("Calls / Sol", data["resources"]["vs_s_sol"]["api_calls"], SYSTEM_COLOR[SOL]),
@@ -648,7 +689,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         ratio = metric["ratio"]
         ax.plot([lo, hi], [pos, pos], color=color, linewidth=1.5)
         ax.scatter(ratio, pos, color=color, marker="D", s=27, zorder=3)
-        ax.text(ratio, pos + 0.27, f"{ratio:.2f}×", ha="center", va="bottom", fontsize=5.2, color=color, fontweight="bold")
+        ax.text(ratio, pos + 0.27, f"{ratio:.2f}×", ha="center", va="bottom", fontsize=5.8, color=color, fontweight="bold")
     ax.axvline(1, color=MUTED, linewidth=0.8, linestyle="--")
     ax.set_xscale("log")
     ax.set_xlim(0.055, 2.05)
@@ -656,7 +697,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     ax.set_yticks(positions, [row[0] for row in resource_rows])
     ax.set_xlabel("Ledger Router / comparator\n95% source-publication-clustered CI")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-    ax.text(1.0, 3.55, "parity", ha="center", va="bottom", fontsize=4.8, color=MUTED)
+    ax.text(1.0, 3.55, "parity", ha="center", va="bottom", fontsize=5.5, color=MUTED)
     return fig
 
 
@@ -666,8 +707,8 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     mechanism = data["mechanism"]
     construction = data["construction"]
 
-    fig.text(0.018, 0.965, "a", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.965, "All Ledger Router errors, decomposed by observed route", fontsize=8, va="top")
+    fig.text(0.018, 0.965, "a", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.055, 0.965, "All Ledger Router errors, decomposed by observed route", fontsize=7.5, va="top")
     ax = fig.add_axes([0.16, 0.61, 0.31, 0.27])
     false_escalations = mechanism["false_escalations"]
     screen = false_escalations["screen_started_escalate"]
@@ -677,58 +718,65 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     fallback = unsafe["screen_failed_then_verifier_approved"]
     other = mechanism["terminal_errors"] - false_escalations["n"] - unsafe["n"]
     rows = [
-        ("Supported\n→ ask", [(screen, PURPLE, "First review"), (verifier, NAVY, "Second")]),
-        ("Ask or stop\n→ proceed", [(both, CORAL, "Both approved"), (fallback, "#8A949A", "Fallback")]),
-        ("Stop\n→ ask", [(other, PURPLE, "First review")]),
+        ("Reference approve\n→ escalate", [(screen, PURPLE, "First review"), (verifier, NAVY, "Second review")]),
+        ("Reference escalate or\nreject → approve", [(both, CORAL, "Both reviews approved"), (fallback, "#8A949A", "Sol fallback")]),
+        ("Reference reject\n→ escalate", [(other, PURPLE, "First review")]),
     ]
     y = np.array([2, 1, 0])
     for pos, (_, segments) in zip(y, rows):
         left = 0
         for count, color, label in segments:
             ax.barh(pos, count, left=left, height=0.48, color=color, edgecolor="white", linewidth=0.6)
-            if count >= 3:
-                ax.text(left + count / 2, pos, f"{label}\n{count}", ha="center", va="center", color="white", fontsize=5.1, fontweight="bold")
-            else:
-                ax.text(left + count + 0.35, pos, f"{label} · {count}", ha="left", va="center", color=color, fontsize=4.9, fontweight="bold")
+            ax.text(left + count / 2, pos, str(count), ha="center", va="center", color="white", fontsize=5.8, fontweight="bold")
             left += count
     ax.set_yticks(y, [row[0] for row in rows])
     ax.set_xlim(0, 22)
     ax.set_xlabel("Incorrect returned decisions")
     ax.grid(axis="x", color=LIGHT, linewidth=0.45)
-    ax.text(8.2, 0.63, "6 records from 5 source publications", fontsize=4.7, color=CORAL, ha="center")
+    ax.text(both + fallback + 0.5, 1, f"{both + fallback} records from 5 source publications", fontsize=5.5, color=CORAL, ha="left", va="center")
+    ax.legend(
+        handles=[
+            Patch(color=PURPLE, label="First review (Terra)"),
+            Patch(color=NAVY, label="Second review (Sol)"),
+            Patch(color=CORAL, label="Both reviews approved"),
+            Patch(color="#8A949A", label="Sol fallback"),
+        ],
+        loc="lower right", fontsize=5.5, frameon=False, handlelength=1.0, handleheight=0.8,
+        borderaxespad=0.1, labelspacing=0.25,
+    )
 
-    fig.text(0.505, 0.965, "b", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.542, 0.965, "Both reviews can accept incomplete evidence", fontsize=8, va="top")
+    fig.text(0.505, 0.965, "b", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.542, 0.965, "Both reviews can accept incomplete evidence", fontsize=7.5, va="top")
     ax = fig.add_axes([0.53, 0.59, 0.44, 0.30])
     no_axes(ax)
     error = examples["shared_approval_error"]
     # Minimal pressure-vessel/gauge motif.
     ax.add_patch(Rectangle((0.015, 0.39), 0.12, 0.28, facecolor="#F2F5F6", edgecolor=NAVY, linewidth=1.0))
-    ax.add_patch(Circle((0.075, 0.74), 0.055, facecolor="white", edgecolor=NAVY, linewidth=1.0))
+    round_patch(ax, 0.075, 0.74, 0.045, facecolor="white", edgecolor=NAVY, linewidth=1.0)
     ax.plot([0.075, 0.103], [0.74, 0.77], color=CORAL, linewidth=1.2)
     ax.plot([0.045, 0.105], [0.46, 0.46], color=NAVY, linewidth=0.8)
-    ax.text(0.075, 0.34, "autoclave\nrecord", ha="center", va="top", fontsize=5.0, color=MUTED)
+    ax.text(0.075, 0.34, "autoclave\nrecord", ha="center", va="top", fontsize=5.8, color=MUTED)
 
     slots = ["130 °C", "25 MPa", "pCO2 7 MPa", "monitoring\ntolerances"]
     x0, w = 0.19, 0.195
-    ax.text(0.19, 0.88, "REQUIRED OPERATING ENVELOPE", fontsize=5.1, fontweight="bold", color=NAVY, va="center")
+    ax.text(0.19, 0.88, "OPERATING ENVELOPE (LINKED REQUIREMENT)", fontsize=5.8, fontweight="bold", color=NAVY, va="center")
     ax.plot([0.19, 0.97], [0.83, 0.83], color=NAVY, linewidth=0.8)
     for i, slot in enumerate(slots):
         x = x0 + i * w
-        ax.text(x + w / 2, 0.70, slot, ha="center", va="center", fontsize=5.4, fontweight="bold", color=INK)
+        ax.text(x + w / 2, 0.70, slot, ha="center", va="center", fontsize=5.8, fontweight="bold", color=INK)
         ax.plot([x + 0.015, x + w - 0.015], [0.60, 0.60], color=LIGHT, linewidth=0.7)
-        ax.text(x + w / 2, 0.49, "not established", ha="center", va="center", fontsize=4.5, color=CORAL)
-    ax.text(0.19, 0.32, wrapped(error["record"], 82), ha="left", va="center", fontsize=5.1, color=INK, linespacing=1.12)
+        ax.text(x + w / 2, 0.49, "not established", ha="center", va="center", fontsize=5.5, color=CORAL)
+    ax.text(0.19, 0.32, wrapped(error["record"], 70), ha="left", va="center", fontsize=5.8, color=INK, linespacing=1.12)
     ax.plot([0.19, 0.97], [0.20, 0.20], color=LIGHT, linewidth=0.7)
-    model_node(ax, 0.30, 0.09, "Terra", PURPLE, radius=0.034)
-    ax.text(0.35, 0.09, "APPROVE", va="center", fontsize=5.1, color=CORAL, fontweight="bold")
-    model_node(ax, 0.55, 0.09, "Sol", NAVY, radius=0.034)
-    ax.text(0.60, 0.09, "APPROVE", va="center", fontsize=5.1, color=CORAL, fontweight="bold")
-    ax.text(0.84, 0.09, "REFERENCE", ha="right", va="center", fontsize=4.6, color=MUTED)
-    ax.text(0.865, 0.09, "ASK", ha="left", va="center", fontsize=5.4, color=GOLD, fontweight="bold")
+    ax.text(0.19, 0.09, "Terra", va="center", fontsize=5.8, color=PURPLE, fontweight="bold")
+    ax.text(0.255, 0.09, "APPROVE", va="center", fontsize=5.8, color=CORAL, fontweight="bold")
+    ax.text(0.43, 0.09, "Sol", va="center", fontsize=5.8, color=NAVY, fontweight="bold")
+    ax.text(0.475, 0.09, "APPROVE", va="center", fontsize=5.8, color=CORAL, fontweight="bold")
+    ax.text(0.66, 0.09, "Reference", ha="left", va="center", fontsize=5.5, color=MUTED)
+    ax.text(0.79, 0.09, "ESCALATE", ha="left", va="center", fontsize=5.8, color=GOLD, fontweight="bold")
 
-    fig.text(0.018, 0.525, "c", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.055, 0.525, "Changed-record wording predicts actions far above the permutation control", fontsize=8, va="top")
+    fig.text(0.018, 0.525, "c", fontsize=9, fontweight="bold", va="top")
+    fig.text(0.055, 0.525, "Changed-record wording predicts actions far above the permutation control", fontsize=7.5, va="top")
     ax = fig.add_axes([0.10, 0.12, 0.87, 0.32])
     surface = construction["pivot_text_baseline"]
     perm = surface["permutation_control"]
@@ -741,22 +789,22 @@ def figure_4(data: dict[str, Any]) -> plt.Figure:
     ax.axvline(perm["p95_accuracy_pct"], color=MUTED, linewidth=1.0, linestyle="--")
     ax.axvline(surface["accuracy_pct"], color=PURPLE, linewidth=2.0)
     ax.scatter(surface["accuracy_pct"], max(frequencies) * 0.72, marker="D", s=38, color=PURPLE, zorder=4)
-    ax.text(perm["mean_accuracy_pct"], max(frequencies) + 0.5, f"mean {perm['mean_accuracy_pct']:.1f}%", ha="center", va="bottom", fontsize=5.2, color=MUTED)
-    ax.text(perm["p95_accuracy_pct"] + 0.8, max(frequencies) * 0.64, f"95th percentile\n{perm['p95_accuracy_pct']:.1f}%", ha="left", va="center", fontsize=5.2, color=MUTED)
-    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.83, f"Observed changed-record baseline\n{surface['correct']}/{surface['total']} = {surface['accuracy_pct']:.1f}%", ha="right", va="center", fontsize=6.0, color=PURPLE, fontweight="bold")
-    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.45, "0 of 200 shuffles reached the observed score", ha="right", va="center", fontsize=5.2, color=PURPLE)
+    ax.text(perm["mean_accuracy_pct"], max(frequencies) + 0.5, f"mean {perm['mean_accuracy_pct']:.1f}%", ha="center", va="bottom", fontsize=5.8, color=MUTED)
+    ax.text(perm["p95_accuracy_pct"] + 0.8, max(frequencies) * 0.64, f"95th percentile\n{perm['p95_accuracy_pct']:.1f}%", ha="left", va="center", fontsize=5.8, color=MUTED)
+    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.83, f"Changed-record text classifier\n{surface['correct']}/{surface['total']} = {surface['accuracy_pct']:.1f}%", ha="right", va="center", fontsize=6.5, color=PURPLE, fontweight="bold")
+    ax.text(surface["accuracy_pct"] - 1.0, max(frequencies) * 0.45, "0 of 200 shuffles reached the observed score", ha="right", va="center", fontsize=5.8, color=PURPLE)
     ax.set_xlim(20, 95)
     ax.set_ylim(0, max(frequencies) * 1.30)
     ax.set_xlabel("Three-class leave-one-source-publication-out accuracy (%)")
     ax.set_ylabel("Permutation draws")
     ax.grid(axis="y", color=LIGHT, linewidth=0.45)
-    ax.legend(loc="upper left", frameon=False, fontsize=5.4)
+    ax.legend(loc="upper left", frameon=False, fontsize=5.8)
     return fig
 
 
 def toc_graphic(data: dict[str, Any]) -> plt.Figure:
     """Compact ACS table-of-contents graphic with no additional claim."""
-    fig, ax = plt.subplots(figsize=(3.33, 1.75), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.25, 1.75), layout="constrained")
     no_axes(ax)
     flask(ax, 0.025, 0.26, 0.16, 0.44, color=NAVY)
     document(ax, 0.16, 0.24, 0.22, 0.47, edge=PAPER_LINE, face="white", linewidth=1.0)
@@ -764,52 +812,153 @@ def toc_graphic(data: dict[str, Any]) -> plt.Figure:
     ax.plot([0.19, 0.34], [0.53, 0.53], color=MUTED, linewidth=0.8)
     ax.plot([0.19, 0.31], [0.45, 0.45], color=MUTED, linewidth=0.8)
     ax.add_patch(Rectangle((0.19, 0.34), 0.15, 0.06, facecolor="#FFF4D4", edgecolor="none"))
-    ax.text(0.27, 0.17, "plan + local record", ha="center", va="top", fontsize=6.0, color=INK, fontweight="bold")
+    ax.text(0.27, 0.17, "plan + local record", ha="center", va="top", fontsize=6.5, color=INK, fontweight="bold")
 
-    ax.add_patch(Circle((0.47, 0.49), 0.105, facecolor="white", edgecolor=PURPLE, linewidth=1.4))
-    ax.plot([0.545, 0.61], [0.415, 0.35], color=PURPLE, linewidth=1.4)
-    ax.text(0.47, 0.515, "required", ha="center", va="center", fontsize=5.7, color=PURPLE, fontweight="bold")
-    ax.text(0.47, 0.455, "condition", ha="center", va="center", fontsize=5.7, color=PURPLE, fontweight="bold")
-    ax.text(0.47, 0.79, "Does the evidence establish the condition?", ha="center", va="center", fontsize=6.7, color=INK, fontweight="bold")
+    round_patch(ax, 0.47, 0.49, 0.085, facecolor="white", edgecolor=PURPLE, linewidth=1.4)
+    ax.plot([0.532, 0.585], [0.372, 0.29], color=PURPLE, linewidth=1.6, solid_capstyle="round")
+    ax.text(0.47, 0.515, "required", ha="center", va="center", fontsize=6, color=PURPLE, fontweight="bold")
+    ax.text(0.47, 0.455, "condition", ha="center", va="center", fontsize=6, color=PURPLE, fontweight="bold")
+    ax.text(0.47, 0.79, "Does the evidence establish the condition?", ha="center", va="center", fontsize=6.5, color=INK, fontweight="bold")
 
     outcomes = (
-        (0.68, "approve", "PROCEED"),
-        (0.47, "escalate", "ASK"),
-        (0.26, "reject", "STOP"),
+        (0.68, "approve", "APPROVE"),
+        (0.47, "escalate", "ESCALATE"),
+        (0.26, "reject", "REJECT"),
     )
     for y, state, action in outcomes:
         arrow(ax, (0.60, 0.49), (0.72, y), connection=f"arc3,rad={0.10 if y > 0.49 else (-0.10 if y < 0.49 else 0)}", color=STATE_COLOR[state], linewidth=1.0)
         status_symbol(ax, 0.76, y, state, size=0.030)
-        ax.text(0.81, y + 0.025, state.upper() if state != "escalate" else "UNRESOLVED", ha="left", va="center", fontsize=4.7, color=STATE_COLOR[state], fontweight="bold")
-        ax.text(0.81, y - 0.030, action, ha="left", va="center", fontsize=6.2, color=INK, fontweight="bold")
+        ax.text(0.81, y + 0.025, {"approve": "ESTABLISHED", "escalate": "UNRESOLVED", "reject": "CONTRADICTED"}[state], ha="left", va="center", fontsize=5.5, color=STATE_COLOR[state], fontweight="bold")
+        ax.text(0.81, y - 0.030, action, ha="left", va="center", fontsize=6.5, color=INK, fontweight="bold")
+    return fig
+
+
+def figure_overview(data: dict[str, Any]) -> plt.Figure:
+    """Study overview: source publications to matched records, review, action, and evaluation."""
+    d = data["dataset"]
+    width, height = 7.2, 3.0
+    fig = plt.figure(figsize=(width, height))
+    ax = fig.add_axes([0, 0, 1, 1])
+    no_axes(ax)
+    k = height / width  # equal aspect: x runs 0..1, y runs 0..k
+
+    def Y(value: float) -> float:
+        return value * k
+
+    ax.set_ylim(0, k)
+
+    headers = (
+        (0.010, "1", "Source publications"),
+        (0.178, "2", "Matched records"),
+        (0.405, "3", "Review configurations"),
+        (0.655, "4", "Action"),
+        (0.785, "5", "Evaluation"),
+    )
+    for x, number, title in headers:
+        ax.add_patch(Circle((x + 0.011, Y(0.93)), 0.0105, facecolor=INK, edgecolor="none"))
+        ax.text(x + 0.011, Y(0.93), number, ha="center", va="center", fontsize=6, color="white", fontweight="bold")
+        ax.text(x + 0.028, Y(0.93), title, ha="left", va="center", fontsize=7, fontweight="bold", color=INK)
+
+    # 1. Source publications.
+    paper_stack(ax, 0.045, Y(0.50), 0.055, Y(0.27), edge=NAVY)
+    ax.text(0.085, Y(0.44), f"{d['heldout_mothers']} held-out\npublications", ha="center", va="top", fontsize=6.5, color=NAVY, fontweight="bold")
+    ax.text(0.085, Y(0.30), f"{d['development_mothers']} development\npublications, disjoint", ha="center", va="top", fontsize=5.8, color=MUTED)
+    ax.plot([0.018, 0.152], [Y(0.185), Y(0.185)], color=LIGHT, linewidth=0.7)
+    ax.text(0.085, Y(0.155), "Published method sets\na required condition", ha="center", va="top", fontsize=5.8, color=INK)
+    ax.text(0.085, Y(0.035), "e.g. active concentration 0.48 M", ha="center", va="center", fontsize=5.5, color=TEAL)
+    arrow(ax, (0.152, Y(0.60)), (0.176, Y(0.60)))
+
+    # 2. One requirement, three local records.
+    records = (
+        (0.77, "approve", "ESTABLISHED", "record reports 0.48 M"),
+        (0.57, "escalate", "UNRESOLVED", "measured value omitted"),
+        (0.37, "reject", "CONTRADICTED", "record reports 0.20 M"),
+    )
+    for y, state, name, text in records:
+        document(ax, 0.185, Y(y) - 0.028, 0.030, 0.056, edge=PAPER_LINE, face="white", linewidth=0.8, fold=0.2)
+        ax.plot([0.191, 0.209], [Y(y) + 0.008, Y(y) + 0.008], color=PAPER_LINE, linewidth=0.6)
+        ax.plot([0.191, 0.206], [Y(y) - 0.008, Y(y) - 0.008], color=PAPER_LINE, linewidth=0.6)
+        status_symbol(ax, 0.237, Y(y), state, size=0.0115)
+        ax.text(0.256, Y(y) + 0.012, name, ha="left", va="center", fontsize=5.8, color=STATE_COLOR[state], fontweight="bold")
+        ax.text(0.256, Y(y) - 0.013, text, ha="left", va="center", fontsize=5.8, color=INK)
+    ax.text(0.28, Y(0.215), "One local record changes;\ngoal, method, and all other\nrecords stay fixed", ha="center", va="top", fontsize=5.8, color=MUTED)
+    ax.text(0.28, Y(0.035), f"{d['heldout_samples']} records, {d['heldout_decision_counts']['approve']} per action", ha="center", va="center", fontsize=6, color=INK, fontweight="bold")
+    arrow(ax, (0.383, Y(0.57)), (0.407, Y(0.57)))
+
+    # 3. Three review configurations receive the same closed packet.
+    rows = (
+        (0.765, SYSTEM_COLOR[SOL], "Sol single reviewer", "one call on the full packet"),
+        (0.555, SYSTEM_COLOR[COMMITTEE], "Fixed committee", "planner, experts, arbiter"),
+        (0.345, SYSTEM_COLOR[H3], "Ledger Router", "requirement ledger, then\nSol verifies approvals"),
+    )
+    for y, color, name, detail in rows:
+        box(ax, 0.415, Y(y) - 0.031, 0.215, 0.062, "", face="white", edge=color, linewidth=1.0, radius=0.006)
+        ax.text(0.425, Y(y) + 0.018, name, ha="left", va="center", fontsize=6.5, color=color, fontweight="bold")
+        ax.text(0.425, Y(y) - 0.012, detail, ha="left", va="center", fontsize=5.5, color=MUTED, linespacing=1.05)
+    model_node(ax, 0.605, Y(0.765), "Sol", SYSTEM_COLOR[SOL], radius=0.014)
+    for x, label in ((0.577, "P"), (0.598, "E"), (0.619, "A")):
+        model_node(ax, x - 0.004, Y(0.555), label, SYSTEM_COLOR[COMMITTEE], radius=0.0095)
+    for i, state in enumerate(("approve", "escalate", "approve")):
+        yy = Y(0.345) + 0.016 - i * 0.016
+        ax.plot([0.575, 0.603], [yy, yy], color=PAPER_LINE, linewidth=0.6)
+        status_symbol(ax, 0.614, yy, state, size=0.0055)
+    ax.text(0.5225, Y(0.13), "All three read the same closed\nevidence packet; no retrieval", ha="center", va="center", fontsize=5.8, color=MUTED)
+    arrow(ax, (0.637, Y(0.57)), (0.661, Y(0.57)))
+
+    # 4. Three actions.
+    for y, state in ((0.72, "approve"), (0.57, "escalate"), (0.42, "reject")):
+        status_symbol(ax, 0.678, Y(y), state, size=0.0115)
+        ax.text(0.695, Y(y), state.upper(), ha="left", va="center", fontsize=6, color=STATE_COLOR[state], fontweight="bold")
+    arrow(ax, (0.765, Y(0.57)), (0.789, Y(0.57)))
+
+    # 5. Evaluation.
+    ax.add_patch(Rectangle((0.795, Y(0.10)), 0.195, Y(0.76), facecolor=PANEL_BG, edgecolor=LIGHT, linewidth=0.7))
+    items = (
+        ("Class-balanced accuracy", "mean recall over the three actions"),
+        ("Unsafe release", "approval of missing or conflicting evidence"),
+        ("Over-refusal", "nonapproval of complete evidence"),
+        ("Coverage and cost", "returned decisions, model calls, USD"),
+        ("Error traces, wording audit", "where errors arise; label cues in text"),
+    )
+    for i, (name, detail) in enumerate(items):
+        y = Y(0.80 - i * 0.14)
+        ax.text(0.803, y, name, ha="left", va="center", fontsize=5.8, color=INK, fontweight="bold")
+        ax.text(0.803, y - 0.010, wrapped(detail, 36), ha="left", va="top", fontsize=5.5, color=MUTED, linespacing=1.05)
+    ax.text(0.8925, Y(0.045), "source-publication-clustered bootstrap", ha="center", va="center", fontsize=5.5, color=MUTED)
     return fig
 
 
 FIGURE_BUILDERS = {
-    "figure1_task_dataset": figure_1,
-    "figure2_architectures": figure_2,
-    "figure3_main_results": figure_3,
-    "figure4_error_mechanisms": figure_4,
+    "figure1_overview": figure_overview,
+    "figure2_task_dataset": figure_task_dataset,
+    "figure3_architectures": figure_architectures,
+    "figure4_main_results": figure_3,
+    "figure5_error_mechanisms": figure_4,
     "toc_graphic": toc_graphic,
 }
 
 ALT_TEXT = {
-    "figure1_task_dataset": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and proceeds, a missing measured value is unresolved and asks, and 0.20 M contradicts the requirement and stops. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
-    "figure2_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one final action. The larger Ledger Router panel shows a requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before proceed, ask, or stop.",
-    "figure3_main_results": "Three-panel quantitative figure. Panel a gives decision coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router effects versus Sol and the fixed committee with source-publication-clustered confidence intervals; the Router-versus-Sol unsafe-release criterion is marked unmet. Panel c gives Router-to-comparator ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
-    "figure4_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router errors by reference-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances while both model stages approved it. Panel c shows the full distribution of 200 within-source-publication label-permutation accuracies, far below the observed 92-of-102 changed-record text baseline.",
-    "toc_graphic": "A flask and local-record document are inspected against a required condition. Established evidence leads to proceed, missing evidence leads to ask, and conflicting evidence leads to stop.",
+    "figure1_overview": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsafe release, over-refusal, coverage and cost, error traces, and a wording audit.",
+    "figure2_task_dataset": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and leads to approve, a missing measured value is unresolved and leads to escalate, and 0.20 M contradicts the requirement and leads to reject. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
+    "figure3_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before approve, escalate, or reject.",
+    "figure4_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+    "figure5_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
+    "toc_graphic": "A flask and local-record document are inspected against a required condition. Established evidence leads to approve, missing evidence leads to escalate, and conflicting evidence leads to reject.",
 }
 
 
 def save_figure(fig: plt.Figure, stem: str) -> list[str]:
     outputs = []
     metadata = {"Creator": "scripts/plot_jcim_v1_figures.py", "CreationDate": None}
-    for suffix in ("pdf", "svg", "png"):
-        path = FIGURES / f"{stem}.{suffix}"
+    targets = {
+        "pdf": FIGURES / f"{stem}.pdf",
+        "svg": FIGURES / f"{stem}.svg",
+        "png": FIGURES / f"{stem}.png",
+    }
+    for suffix, path in targets.items():
         kwargs: dict[str, Any] = {"facecolor": "white", "bbox_inches": None}
         if suffix == "png":
-            kwargs.update({"dpi": 300, "metadata": {"Software": "Matplotlib"}})
+            kwargs.update({"dpi": 600, "metadata": {"Software": "Matplotlib"}})
         elif suffix == "pdf":
             kwargs["metadata"] = metadata
         elif suffix == "svg":
@@ -836,10 +985,11 @@ def save_figure(fig: plt.Figure, stem: str) -> list[str]:
 
 def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[str, Any]:
     source_scope = {
-        "figure1_task_dataset": "dataset lock, task contract, and frozen H518 matched triple",
-        "figure2_architectures": "current implementation",
-        "figure3_main_results": "primary held-out evaluation",
-        "figure4_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
+        "figure1_overview": "study design, dataset lock, and current implementation",
+        "figure2_task_dataset": "dataset lock, task contract, and frozen H518 matched triple",
+        "figure3_architectures": "current implementation",
+        "figure4_main_results": "primary held-out evaluation",
+        "figure5_error_mechanisms": "post-hoc error paths, frozen H527 trace, and benchmark construction audit",
         "toc_graphic": "dataset lock and current Ledger Router implementation",
     }
     return {
@@ -861,12 +1011,12 @@ def manifest(data: dict[str, Any], output_paths: dict[str, list[str]]) -> dict[s
                 "source_scope": source_scope[stem],
                 "uncertainty": (
                     "paired capability effects and resource ratios use 10,000 source-publication-clustered bootstrap draws"
-                    if stem == "figure3_main_results"
+                    if stem == "figure4_main_results"
                     else "not applicable"
                 ),
                 "missingness": (
                     "decision coverage is shown separately; capability points use each configuration's returned decisions"
-                    if stem == "figure3_main_results"
+                    if stem == "figure4_main_results"
                     else "not applicable"
                 ),
             }
