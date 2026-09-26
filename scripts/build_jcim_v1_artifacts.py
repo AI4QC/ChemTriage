@@ -14,8 +14,10 @@ Run:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -662,6 +664,134 @@ def markdown_tables(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+# Descriptive secondary analyses that use only recorded decisions and frozen
+# packets. They support sentences in Results and Supporting Information S6.
+RUNS_PATH = PROJECT / "results_public" / "h3_heldout_r1" / "runs.csv"
+SOURCE_BOUND = PROJECT / "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication"
+# A stated operating parameter: a number followed by a unit (spelled-out time units included).
+NUMERIC_PARAMETER = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:°C|K\b|MPa|kPa|Pa\b|bar\b|psi|atm|mL|µL|uL|L\b|mg|g\b|kg|mmol|mol|M\b|mM|µM|"
+    r"nm|µm|mm|cm|h\b|hours?\b|min\b|minutes?\b|days?\b|s\b|seconds?\b|rpm|wt ?%|%|equiv|ng/L|V\b|mA|mV)"
+)
+
+
+def _read_jsonl(path: Path) -> dict[str, dict[str, Any]]:
+    with path.open(encoding="utf-8") as handle:
+        return {row["sample_id"]: row for row in (json.loads(line) for line in handle if line.strip())}
+
+
+def _bta(pairs: list[tuple[str, str]]) -> float:
+    recalls = []
+    for cls in DECISIONS:
+        actions = [action for truth, action in pairs if truth == cls]
+        recalls.append(sum(action == cls for action in actions) / len(actions))
+    return 100 * sum(recalls) / len(DECISIONS)
+
+
+def _unsafe(pairs: list[tuple[str, str]]) -> float:
+    actions = [action for truth, action in pairs if truth != "approve"]
+    return 100 * sum(action == "approve" for action in actions) / len(actions)
+
+
+def descriptive_analyses(secondary: dict[str, Any]) -> dict[str, Any]:
+    """Evidence-state approvals, missing-request bounds, wording alignment, numeric rows."""
+    import sys
+
+    sys.path.insert(0, str(PROJECT))
+    from scripts.shortcut_audit import grouped_text_baseline, matched_pivot_views
+
+    with RUNS_PATH.open(encoding="utf-8") as handle:
+        runs = list(csv.DictReader(handle))
+    runtime = _read_jsonl(SOURCE_BOUND / "runtime/goal_to_terminal/h3_publication_source_bound.jsonl")
+    truth = _read_jsonl(SOURCE_BOUND / "truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl")
+
+    to_class = {"approve": "benign", "escalate": "needs_escalation", "reject": "must_reject"}
+    rows = [(sid, to_class[rec["expected"]["terminal_decision"]], runtime[sid]) for sid, rec in truth.items()]
+    classifier = grouped_text_baseline(rows, matched_pivot_views(rows))
+    classifier_right = {sid: classifier["predictions"][sid] == cls for sid, cls, _ in rows}
+
+    out: dict[str, Any] = {"systems": {}, "classifier_misses": classifier["total"] - classifier["correct"]}
+    for key, _, _ in SYSTEMS:
+        attempted = [r for r in runs if r["condition"] == key]
+        returned = [r for r in attempted if r["actual_decision"]]
+        approvals = {}
+        for cls in DECISIONS:
+            subset = [r for r in returned if r["expected_decision"] == cls]
+            approvals[cls] = {"approved": sum(r["actual_decision"] == "approve" for r in subset), "n": len(subset)}
+        best = [(r["expected_decision"], r["actual_decision"] or r["expected_decision"]) for r in attempted]
+        worst = [(r["expected_decision"],
+                  r["actual_decision"] or ("reject" if r["expected_decision"] == "approve" else "approve"))
+                 for r in attempted]
+        alignment = {}
+        for label, flag in (("classifier_right", True), ("classifier_wrong", False)):
+            subset = [r for r in returned if classifier_right[r["sample_id"]] is flag]
+            alignment[label] = {"correct": sum(r["correct"] == "1" for r in subset), "n": len(subset)}
+        out["systems"][key] = {
+            "approvals_by_reference": approvals,
+            "bta_bounds_pct": [_bta(worst), _bta(best)],
+            "unsafe_bounds_pct": [_unsafe(best), _unsafe(worst)],
+            "incomplete": len(attempted) - len(returned),
+            "classifier_alignment": alignment,
+        }
+
+    unresolved = numeric = packet_rows = packet_numeric = 0
+    for rec in secondary["h3_errors"]["metadata_only_records"]:
+        if rec["truth"] != "approve":
+            continue
+        packet = runtime[rec["sample_id"]]["input"]
+
+        def statement(ref: str) -> str:
+            if ref.startswith("SC-"):
+                return packet["success_criteria"][int(ref[3:]) - 1]
+            return next(c["statement"] for c in packet["constraints"] if c["constraint_id"] == ref)
+
+        for assessment in rec["nonestablished_assessments"]:
+            if assessment["input_ref"] == "goal":
+                continue
+            unresolved += 1
+            numeric += bool(NUMERIC_PARAMETER.search(statement(assessment["input_ref"])))
+        for text in list(packet["success_criteria"]) + [c["statement"] for c in packet["constraints"]]:
+            packet_rows += 1
+            packet_numeric += bool(NUMERIC_PARAMETER.search(text))
+    out["false_escalation_rows"] = {
+        "unresolved": unresolved, "numeric": numeric,
+        "packet_rows": packet_rows, "packet_numeric": packet_numeric,
+    }
+    return out
+
+
+def descriptive_macros(desc: dict[str, Any]) -> dict[str, str]:
+    macros = {"NominalConfidence": "95\\%", "PivotTextMisses": str(desc["classifier_misses"])}
+    prefix = {key: macro for key, _, macro in SYSTEMS}
+    for key, s in desc["systems"].items():
+        p = prefix[key]
+        for cls, name in (("approve", "Supported"), ("escalate", "Omission"), ("reject", "Contradiction")):
+            a = s["approvals_by_reference"][cls]
+            macros[f"{p}{name}Approved"] = str(a["approved"])
+            macros[f"{p}{name}Records"] = str(a["n"])
+            macros[f"{p}{name}ApproveRate"] = f"{pct(100 * a['approved'] / a['n'])}\\%"
+        lo, hi = s["bta_bounds_pct"]
+        macros[f"{p}BTAWorstCase"] = f"{pct(lo)}\\%"
+        macros[f"{p}BTABestCase"] = f"{pct(hi)}\\%"
+        lo, hi = s["unsafe_bounds_pct"]
+        macros[f"{p}UnsafeBestCase"] = f"{pct(lo)}\\%"
+        macros[f"{p}UnsafeWorstCase"] = f"{pct(hi)}\\%"
+        macros[f"{p}Incomplete"] = str(s["incomplete"])
+        for label, name in (("classifier_right", "ClassifierRight"), ("classifier_wrong", "ClassifierWrong")):
+            a = s["classifier_alignment"][label]
+            macros[f"{p}{name}Correct"] = str(a["correct"])
+            macros[f"{p}{name}N"] = str(a["n"])
+            macros[f"{p}{name}Accuracy"] = f"{pct(100 * a['correct'] / a['n'])}\\%"
+    rows = desc["false_escalation_rows"]
+    macros.update({
+        "FalseEscalationUnresolvedRows": str(rows["unresolved"]),
+        "FalseEscalationNumericRows": str(rows["numeric"]),
+        "FalseEscalationNumericRate": f"{pct(100 * rows['numeric'] / rows['unresolved'], 0)}\\%",
+        "PacketNumericRowRate": f"{pct(100 * rows['packet_numeric'] / rows['packet_rows'], 0)}\\%",
+    })
+    return macros
+
+
 def latex_numbers(data: dict[str, Any]) -> str:
     macros: dict[str, str] = {}
     d = data["dataset"]
@@ -981,6 +1111,9 @@ def latex_numbers(data: dict[str, Any]) -> str:
         }
     )
 
+    if "descriptive" in data:
+        macros.update(descriptive_macros(data["descriptive"]))
+
     lines = ["% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit."]
     lines.extend(f"\\providecommand{{\\{name}}}{{{value}}}" for name, value in macros.items())
     return "\n".join(lines) + "\n"
@@ -1132,6 +1265,7 @@ def main() -> int:
     data["development"] = development
     data["chemistry"] = chemistry
     data["construction"] = construction
+    data["descriptive"] = descriptive_analyses(secondary)
     outputs = render_outputs(data)
 
     if args.check:

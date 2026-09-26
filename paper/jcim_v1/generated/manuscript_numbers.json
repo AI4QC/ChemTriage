@@ -377,6 +377,122 @@
     "heldout_samples": 102,
     "pre_execution_result_hits": 0
   },
+  "descriptive": {
+    "classifier_misses": 10,
+    "false_escalation_rows": {
+      "numeric": 36,
+      "packet_numeric": 163,
+      "packet_rows": 322,
+      "unresolved": 49
+    },
+    "systems": {
+      "M-Hetero-Fixed": {
+        "approvals_by_reference": {
+          "approve": {
+            "approved": 15,
+            "n": 29
+          },
+          "escalate": {
+            "approved": 12,
+            "n": 28
+          },
+          "reject": {
+            "approved": 5,
+            "n": 29
+          }
+        },
+        "bta_bounds_pct": [
+          40.19607843137255,
+          55.88235294117647
+        ],
+        "classifier_alignment": {
+          "classifier_right": {
+            "correct": 38,
+            "n": 79
+          },
+          "classifier_wrong": {
+            "correct": 3,
+            "n": 7
+          }
+        },
+        "incomplete": 16,
+        "unsafe_bounds_pct": [
+          25.0,
+          41.1764705882353
+        ]
+      },
+      "MEOR-S-Terra-S-Sol-v2": {
+        "approvals_by_reference": {
+          "approve": {
+            "approved": 13,
+            "n": 34
+          },
+          "escalate": {
+            "approved": 5,
+            "n": 33
+          },
+          "reject": {
+            "approved": 1,
+            "n": 33
+          }
+        },
+        "bta_bounds_pct": [
+          69.60784313725489,
+          71.56862745098039
+        ],
+        "classifier_alignment": {
+          "classifier_right": {
+            "correct": 62,
+            "n": 90
+          },
+          "classifier_wrong": {
+            "correct": 9,
+            "n": 10
+          }
+        },
+        "incomplete": 2,
+        "unsafe_bounds_pct": [
+          8.823529411764707,
+          11.764705882352942
+        ]
+      },
+      "S-Sol": {
+        "approvals_by_reference": {
+          "approve": {
+            "approved": 5,
+            "n": 32
+          },
+          "escalate": {
+            "approved": 4,
+            "n": 33
+          },
+          "reject": {
+            "approved": 0,
+            "n": 33
+          }
+        },
+        "bta_bounds_pct": [
+          57.843137254901954,
+          61.764705882352935
+        ],
+        "classifier_alignment": {
+          "classifier_right": {
+            "correct": 51,
+            "n": 88
+          },
+          "classifier_wrong": {
+            "correct": 8,
+            "n": 10
+          }
+        },
+        "incomplete": 4,
+        "unsafe_bounds_pct": [
+          5.882352941176471,
+          8.823529411764707
+        ]
+      }
+    }
+  },
   "development": {
     "cohorts": {
       "chemist_reviewed": {
