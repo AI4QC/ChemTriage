@@ -2,7 +2,7 @@
   "schema_version": "chemconsensus_jcim_manuscript_contract_v2",
   "status": "internal_draft",
   "document": {
-    "working_title": "ChemTriage: Evaluating How Large Language Models Turn Chemical Evidence into Laboratory Decisions",
+    "working_title": "ChemTriage: A Matched-Record Evaluation of How Large Language Models Turn Chemical Evidence into Laboratory Decisions",
     "article_type": "original research article with software implementation",
     "language": "English",
     "primary_venue": "Journal of Chemical Information and Modeling",
@@ -13,7 +13,7 @@
     },
     "citation_style": "ACS numeric superscript, based on the JCIM author guide accessed 2026-09-08",
     "confidentiality_boundary": "local repository and public literature only",
-    "superseded_working_title": "ChemTriage: Deciding Whether a Published Chemical Procedure Can Proceed, Must Wait for a Missing Record, or Must Not Run Here",
+    "superseded_working_title": "ChemTriage: Evaluating How Large Language Models Turn Chemical Evidence into Laboratory Decisions",
     "scope": "Three cohorts reported separately and never pooled: a code-frozen cohort and a chemist-reviewed cohort as discovery evidence, and a content-held-out cohort of source-paper mothers absent from router development as the formal r1 comparison. The released held-out packets contain label-correlated writing patterns: a fixed phrase exposes most approve-versus-nonapprove labels, and a grouped pivot-description baseline predicts 92 of 102 full three-state labels. The comparison therefore does not isolate chemical evidence adjudication."
   },
   "analysis_contract": {
