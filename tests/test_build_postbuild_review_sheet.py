@@ -58,12 +58,13 @@ def test_postbuild_sheet_shows_three_pivot_states_and_contract_flags() -> None:
         "rationale": "No local instrument record.",
     }]}}
 
-    rendered = render_family(runtime, truth, audit)
+    rendered = render_family(runtime, truth, audit, ["Check the decisive amount."])
 
     assert "5 mg available" in rendered
     assert "amount unstated" in rendered
     assert "2 mg available" in rendered
     assert "Characterization capability" in rendered
+    assert "Check the decisive amount" in rendered
     assert "维持 / 补记录 / 收窄 goal 或重选枢轴 / 删除" in rendered
 
 

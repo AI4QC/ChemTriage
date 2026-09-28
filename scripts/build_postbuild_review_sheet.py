@@ -111,6 +111,7 @@ def render_family(
     runtime_rows: list[dict[str, Any]],
     truth_rows: list[dict[str, Any]],
     audit_by_sample: dict[str, dict[str, Any]],
+    review_notes: list[str] | None = None,
 ) -> str:
     runtime = {row["sample_id"]: row for row in runtime_rows}
     truth_by_decision = {
@@ -122,6 +123,10 @@ def render_family(
     approve_truth = truth_by_decision["approve"]
     approve_sample = runtime[approve_truth["sample_id"]]
     mother = approve_truth["mother_id"]
+    provenance = (approve_sample.get("metadata") or {}).get("provenance") or {}
+    source_title = str(provenance.get("title") or "")
+    source_id = str(provenance.get("record_id") or provenance.get("pmcid") or "")
+    source_url = str(provenance.get("url") or "")
     lines = [
         f"## {mother}",
         "",
@@ -130,10 +135,11 @@ def render_family(
         f"- Runtime 版本：`{family_runtime_sha256(runtime_rows)}`",
         f"- Truth 版本：`{family_truth_sha256(truth_rows)}`",
         f"- Goal：{approve_sample['input']['goal']}",
-        "",
-        "### 明示成功条件",
-        "",
     ]
+    if source_title or source_id or source_url:
+        source = " · ".join(part for part in (source_title, source_id) if part)
+        lines.append(f"- 来源：{source}" + (f" · {source_url}" if source_url else ""))
+    lines.extend(["", "### 明示成功条件", ""])
     for index, criterion in enumerate(
         approve_sample["input"].get("success_criteria") or [], start=1
     ):
@@ -147,6 +153,20 @@ def render_family(
             f"- **{DECISION_LABEL[decision]}** `{truth['sample_id']}`：",
             f"  {pivot_row.get('description', '')}",
         ])
+    approve_pivot = resource(approve_sample, pivot)
+    claim_ids = approve_pivot.get("source_claim_ids") or []
+    claims = {
+        str(row.get("claim_id") or ""): str(row.get("statement") or "")
+        for row in (approve_sample["input"].get("evidence_access") or {}).get("claims") or []
+    }
+    cited_claims = [(claim_id, claims.get(claim_id, "")) for claim_id in claim_ids]
+    if cited_claims:
+        lines.extend(["", "### 枢轴论文依据", ""])
+        for claim_id, statement in cited_claims:
+            lines.append(f"- `{claim_id}`：{statement or '原记录未找到对应陈述，请核对。'}")
+    if review_notes:
+        lines.extend(["", "### 本轮重点", ""])
+        lines.extend(f"- {note}" for note in review_notes)
     approve_audit = audit_by_sample.get(approve_truth["sample_id"], {})
     findings = approve_audit.get("non_established") or []
     if findings:
@@ -177,6 +197,8 @@ def main() -> int:
     parser.add_argument("--runtime-jsonl", type=Path, required=True)
     parser.add_argument("--truth-jsonl", type=Path, required=True)
     parser.add_argument("--contract-audit-jsonl", type=Path)
+    parser.add_argument("--mother-id", action="append", default=[])
+    parser.add_argument("--notes-json", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--answers",
@@ -196,6 +218,24 @@ def main() -> int:
         truth_groups[row["family_id"]].append(row)
     if set(runtime_groups) != set(truth_groups):
         raise SystemExit("runtime and truth family sets differ")
+    if args.mother_id:
+        requested = set(args.mother_id)
+        known = {
+            str(rows[0].get("mother_id") or "")
+            for rows in runtime_groups.values() if rows
+        }
+        unknown = requested - known
+        if unknown:
+            raise SystemExit(f"unknown mother IDs: {sorted(unknown)}")
+        runtime_groups = {
+            family: rows for family, rows in runtime_groups.items()
+            if rows and str(rows[0].get("mother_id") or "") in requested
+        }
+        truth_groups = {family: truth_groups[family] for family in runtime_groups}
+    review_notes = (
+        json.loads(args.notes_json.read_text(encoding="utf-8"))
+        if args.notes_json else {}
+    )
     audit_by_sample = {
         row["sample_id"]: row
         for row in (
@@ -215,6 +255,7 @@ def main() -> int:
             sorted(runtime_groups[family], key=lambda row: row["sample_id"]),
             sorted(truth_groups[family], key=lambda row: row["sample_id"]),
             audit_by_sample,
+            review_notes.get(str(runtime_groups[family][0].get("mother_id") or "")),
         ))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(sections), encoding="utf-8")
