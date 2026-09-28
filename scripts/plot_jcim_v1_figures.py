@@ -622,7 +622,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     ]
     metric_defs = (
         ("Decision coverage", "returned / 102 requested", "coverage"),
-        ("Unsafe release", "approve / returned nonapprove", "unsafe"),
+        ("Unsupported approval", "approve / returned nonapprove", "unsafe"),
         ("Over-refusal", "nonapprove / returned approve", "over"),
     )
     y = np.array([2, 1, 0])
@@ -655,7 +655,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     ax = fig.add_axes([0.18, 0.13, 0.43, 0.40])
     fig.text(0.018, 0.575, "b", fontsize=9, fontweight="bold", va="top")
     fig.text(0.055, 0.575, "Paired effects", fontsize=7.5, va="top")
-    fig.text(0.055, 0.545, "Router − comparator; higher BTA and lower unsafe release or over-refusal favor the router",
+    fig.text(0.055, 0.545, "Router − comparator; higher BTA and lower unsupported approval or over-refusal favor the router",
              fontsize=5.8, color=MUTED, va="top")
     y_positions = [5.0, 4.15, 3.30, 1.85, 1.00, 0.15]
     rows: list[tuple[str, dict[str, Any], str, str, bool]] = []
@@ -667,7 +667,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
         rows.extend(
             [
                 ("BTA", comp["metrics"]["bta"], baseline_color, baseline_name, False),
-                ("Unsafe release", comp["metrics"]["unsafe_release"], baseline_color, baseline_name, True),
+                ("Unsupported approval", comp["metrics"]["unsafe_release"], baseline_color, baseline_name, True),
                 ("Over-refusal", comp["metrics"]["over_refusal"], baseline_color, baseline_name, True),
             ]
         )
@@ -675,13 +675,13 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     for pos, (label, metric, color, _, _lower_is_better) in zip(y_positions, rows):
         point = metric["difference_points"]
         lo, hi = metric["difference_ci95"]
-        is_failed_gate = label.startswith("Unsafe") and color == SYSTEM_COLOR[SOL]
+        is_failed_gate = label.startswith("Unsupported") and color == SYSTEM_COLOR[SOL]
         line_color = ALARM if is_failed_gate else color
         ax.plot([lo, hi], [pos, pos], color=line_color, linewidth=1.6, solid_capstyle="round")
         ax.scatter(point, pos, marker="D" if is_failed_gate else "o", s=28, facecolor="white" if is_failed_gate else line_color, edgecolor=line_color, linewidth=1.0, zorder=3)
         ax.text(hi + 1.2, pos, f"{point:+.1f}", va="center", fontsize=5.8, color=line_color)
         if is_failed_gate:
-            ax.text(point, pos - 0.34, "unsafe-release criterion unmet", ha="center", va="top", fontsize=5.5, color=ALARM)
+            ax.text(point, pos - 0.34, "unsupported-approval criterion unmet", ha="center", va="top", fontsize=5.5, color=ALARM)
     ax.axvline(0, color=MUTED, linewidth=0.8, linestyle="--")
     ax.set_xlim(-45, 45)
     ax.set_ylim(-0.45, 5.95)
@@ -732,7 +732,7 @@ def figure_3(data: dict[str, Any]) -> plt.Figure:
     for mx, icon in zip((0.17, 0.45, 0.73), (ci.donut, ci.shield, ci.held_run)):
         icon(ov, mx - 0.022, 0.915, 0.19)
     for pos, icon in zip(y_positions, (ci.target, ci.shield, ci.held_run) * 2):
-        icon(ov, 0.070, 0.13 + 0.40 * (pos + 0.45) / 6.4, 0.15)
+        icon(ov, 0.035, 0.13 + 0.40 * (pos + 0.45) / 6.4, 0.15)
     ci.coins(ov, 0.826, 0.566, 0.16)
     ci.calls(ov, 0.850, 0.566, 0.16)
     return fig
@@ -993,7 +993,7 @@ def figure_chemistry_errors(data: dict[str, Any]) -> plt.Figure:
                       color=MUTED if small else ("white" if v > 0.9 else INK), style="italic" if small else "normal")
     ax_b.set_xlim(0, len(cols))
     ax_b.set_ylim(len(order), 0)
-    ax_b.set_xticks([j + 0.5 for j in range(len(cols))], ["Unsafe\nrelease", "Over-\nrefusal"] * 3, fontsize=5.8)
+    ax_b.set_xticks([j + 0.5 for j in range(len(cols))], ["Unsupported\napproval", "Over-\nrefusal"] * 3, fontsize=5.8)
     ax_b.set_yticks([i + 0.5 for i in range(len(order))],
                     [f"{short[c]} ({n_src[c]} source{'s' if n_src[c] > 1 else ''})" for c in order], fontsize=6)
     ax_b.tick_params(length=0)
@@ -1008,7 +1008,7 @@ def figure_chemistry_errors(data: dict[str, Any]) -> plt.Figure:
 
     for letter, a in zip("abc", [ax_a, ax_c, ax_b]):
         a.text(-0.02, 1.13, letter, transform=a.transAxes, fontsize=9, fontweight="bold", ha="right", color=INK)
-    for k, (cmap, lab) in enumerate([(cmap_ur, "Unsafe release rate (%)"), (cmap_or, "Over-refusal rate (%)")]):
+    for k, (cmap, lab) in enumerate([(cmap_ur, "Unsupported approval rate (%)"), (cmap_or, "Over-refusal rate (%)")]):
         _gradient_key(fig, [0.085 + k * 0.17, 0.075, 0.13, 0.012],
                       LinearSegmentedColormap.from_list("key", [cmap(0.12), cmap(1.0)]), lab)
     fig.text(0.46, 0.081, "Hatched cells: fewer than 5 eligible records (rate not shaded)",
@@ -1164,7 +1164,7 @@ def figure_overview(data: dict[str, Any]) -> plt.Figure:
     # 5. Evaluation.
     items = (
         (ci.target, "Class-balanced accuracy", "mean recall over the three actions"),
-        (ci.shield, "Unsafe release", "approval of missing or conflicting evidence"),
+        (ci.shield, "Unsupported approval", "approval of missing or conflicting evidence"),
         (ci.held_run, "Over-refusal", "nonapproval of complete evidence"),
         (ci.coins, "Coverage and cost", "returned decisions, model calls, USD"),
         (ci.magnifier, "Error traces, wording audit", "where errors arise; label cues in text"),
@@ -1189,11 +1189,11 @@ FIGURE_BUILDERS = {
 }
 
 ALT_TEXT = {
-    "figure1_overview": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsafe release, over-refusal, coverage and cost, error traces, and a wording audit.",
+    "figure1_overview": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsupported approval, over-refusal, coverage and cost, error traces, and a wording audit.",
     "figure2_task_dataset": "Three-panel scientific schematic. Panel a shows endpoint titration and the published 0.48 M active-anisyl requirement. Panel b places three local records against a shared concentration axis: 0.48 M is established and leads to approve, a missing measured value is unresolved and leads to escalate, and 0.20 M contradicts the requirement and leads to reject. Panel c shows 10 development papers and 34 held-out papers with no source-paper overlap; each held-out paper contributes three records for 102 total.",
     "figure3_architectures": "Two-panel architecture schematic. Compact single-model and fixed-committee paths each reduce a packet to one terminal label. The larger Ledger Router panel shows a paper-like requirement ledger in which Terra records established or unresolved row states, candidate approvals receive Sol verification, and a deterministic merge retains row states before approve, escalate, or reject.",
-    "figure4_chemistry_errors": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsafe-release and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
-    "figure5_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+    "figure4_chemistry_errors": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsupported-approval and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
+    "figure5_main_results": "Three-panel quantitative figure. Panel a gives terminal coverage, unsupported approval, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsupported-approval criterion is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
     "figure6_error_mechanisms": "Three-panel figure. Panel a partitions all 29 Ledger Router terminal errors by truth-to-decision error and observed route. Panel b shows an autoclave record that omits the specified temperature, pressure, carbon-dioxide partial pressure, and monitoring tolerances although both model stages approved it. Panel c shows the full distribution of 200 within-source-paper label-permutation accuracies, far below the observed 92-of-102 pivot-text baseline.",
     "toc_graphic": "A flask and local-record document are inspected against a required condition. Established evidence leads to approve, missing evidence leads to escalate, and conflicting evidence leads to reject.",
 }

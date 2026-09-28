@@ -110,7 +110,10 @@ class _Converter:
             node = sp_pr.find(qn(tag))
             if node is not None:
                 sp_pr.remove(node)
-        hatch_rgb, _ = self._rgba(mpl.rcParams["hatch.color"] if p._hatch_color is None else p._hatch_color) or (RGBColor(0x66, 0x74, 0x7C), 1)
+        hatch_color = mpl.rcParams["hatch.color"] if p._hatch_color is None else p._hatch_color
+        if hatch_color == "edge":
+            hatch_color = p.get_edgecolor()
+        hatch_rgb, _ = self._rgba(hatch_color) or (RGBColor(0x66, 0x74, 0x7C), 1)
         face = self._rgba(p.get_facecolor())
         patt = etree.Element(qn("a:pattFill"))
         patt.set("prst", "wdUpDiag")
@@ -220,10 +223,16 @@ class _Converter:
         size = t.get_fontsize()
         bold = str(t.get_fontweight()) in ("bold", "700", "heavy", "semibold", "600")
         italic = t.get_fontstyle() in ("italic", "oblique")
+        source_line_spacing = getattr(t, "_linespacing", 1.2)
+        line_spacing = (
+            1.2
+            if source_line_spacing in (None, "normal")
+            else float(source_line_spacing)
+        )
         for i, line in enumerate(raw.split("\n")):
             para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             para.alignment = align
-            para.line_spacing = t._linespacing * 0.87
+            para.line_spacing = line_spacing * 0.87
             pos = 0
             for m in list(self._SUB.finditer(line)) + [None]:
                 seg = line[pos:m.start()] if m else line[pos:]
