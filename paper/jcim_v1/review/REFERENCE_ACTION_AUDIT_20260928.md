@@ -107,11 +107,18 @@ record is written as unambiguously non-run-scoped identity evidence. Record 410
 is a related boundary case because it names a lot assay and precooled transfer
 specification while withholding their values.
 
-The prompt-matched supplementary study retains the executed prompt so the
-original architecture remains reproducible. A separate wording-control stage
-must resolve this ambiguity before making a chemical-capability claim from the
-rewritten benchmark. Any rewritten visible record must be rechecked for
-semantic equivalence and rerun for every compared condition.
+The executed `obligation_router` prompt remains unchanged so the original
+architecture and result are reproducible. Supplementary ledger conditions use
+the versioned `obligation_router_v2` contract. Its final precedence rule
+requires a matching value or an explicit sufficient run-scale allocation;
+identity, issue, assignment, release and preparation records without either
+remain unresolved. The v1 and v2 prompt modes have different condition
+fingerprints and cannot reuse one another's raw records.
+
+A separate wording-control stage remains necessary before making a
+chemical-capability claim from the rewritten benchmark. Any rewritten visible
+record must be rechecked for semantic equivalence and rerun for every compared
+condition.
 
 ### Reviewed records without a detected contract conflict
 
