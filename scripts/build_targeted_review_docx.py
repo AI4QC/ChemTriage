@@ -125,8 +125,15 @@ def _case_table(doc: Document, cases: list[dict[str, str]]) -> None:
 
 
 def _review_fields(doc: Document, extra_prompt: str) -> None:
-    _section_heading(doc, "这篇整体上")
+    _section_heading(doc, "这组三条记录能否作为一组题目保留")
     _body(doc, "[ ] 可以保留    [ ] 需要修改    [ ] 不建议保留    [ ] 说不准")
+    _body(
+        doc,
+        "这里判断的是三条记录的设计是否合理。可以保留：这个条件确实会影响能不能做，"
+        "三条记录也写得清楚；需要修改：这个条件有意义，但某条记录的文字、数值或设定要改；"
+        "不建议保留：这个条件不足以决定可以做、先问或不能做；说不准：论文信息不够。",
+        size=9,
+    )
     _body(doc, f"请留意：{extra_prompt}", size=9)
     _body(doc, "需要修改的话，请写明哪条记录、怎么改：")
     _body(doc, "________________________________________________________________________")
@@ -196,10 +203,9 @@ def build(content_json: Path, output: Path) -> None:
         fonts.set(qn(f"w:{attribute}"), DOC_FONT)
 
     for index, paper in enumerate(papers, start=1):
-        if index > 1:
-            doc.add_page_break()
-
         heading = doc.add_paragraph()
+        if index > 1:
+            heading.paragraph_format.page_break_before = True
         heading.paragraph_format.space_after = Pt(2)
         _font(
             heading.add_run(f"{index}. {paper['id']}｜{paper['title']}"),
@@ -214,7 +220,8 @@ def build(content_json: Path, output: Path) -> None:
                 intro.add_run(
                     "馨贻你好，这次只标下面 5 篇。每篇有三条记录，请把每条单独标成“可以做”、"
                     "“先问”、“不能做”或“说不准”。可以做表示条件已经确认；先问表示信息还不够；"
-                    "不能做表示记录与论文条件明确冲突。三条不用凑成一套答案。页尾再写一句理由。"
+                    "不能做表示记录与论文条件明确冲突。三条不用凑成一套答案。逐条判断后，再看这三条"
+                    "围绕的条件是否足以支撑这组题的三个答案，并判断整组是否保留。页尾再写一句理由。"
                 ),
                 size=9.5,
             )
