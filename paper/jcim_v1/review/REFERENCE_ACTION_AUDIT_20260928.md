@@ -64,6 +64,64 @@ non-run-scoped catalog or inventory record that establishes identity but not
 run-specific sufficiency, and rerun PB1-GOAL-440 for every compared system.
 Changing only the reference label would break the intended three-state family.
 
+## Full non-approve review
+
+All 68 tracked `escalate` and `reject` decision-basis records were read after
+the numeric screen. The remaining findings fall into three distinct classes.
+
+### Visible-obligation defect: 437/438
+
+These are the only reviewed records where the decision-critical object (the
+200 mL pre-chilled-water charge) is absent from the goal, success criteria and
+constraints that the Ledger Router is contractually allowed to turn into rows.
+They require a visible-task correction and rerun if the missing human-signed
+copy retains the tracked text.
+
+### Truth-provenance mismatch: 476/477
+
+The tracked decision basis describes SEM/EDS availability. The changed R15
+records and linked requirement instead describe the corrosion-exposure
+conditions used to produce the specimens. Missing or conflicting exposure
+conditions support the current escalate/reject actions, so model input and
+terminal labels remain interpretable. The truth decision-basis statement must
+be corrected to the exposure-condition obligation. Because the visible packet
+and terminal decision need not change, this correction requires rescoring only
+if other signed-data differences are found; by itself it requires no inference
+rerun.
+
+### Prompt-contract ambiguity: ordinary material sufficiency
+
+The frozen ledger prompt contains two rules that overlap inconsistently:
+
+1. a run-scoped material record may establish method-required scale without
+   repeating every method quantity; and
+2. a published amount cannot be combined with a generic local record to create
+   local sufficiency, because the local record must state a matching value.
+
+Tracked unknown variants 413, 440, 443, 446, 449, 491 and 500 describe a
+material release, issue, assignment or preparation record without the decisive
+numeric value. Depending on which prompt sentence controls, the same record can
+be `established` or `unresolved`. These rows cannot support a clean mechanism
+claim about ledger preservation until the contract is clarified or the unknown
+record is written as unambiguously non-run-scoped identity evidence. Record 410
+is a related boundary case because it names a lot assay and precooled transfer
+specification while withholding their values.
+
+The prompt-matched supplementary study retains the executed prompt so the
+original architecture remains reproducible. A separate wording-control stage
+must resolve this ambiguity before making a chemical-capability claim from the
+rewritten benchmark. Any rewritten visible record must be rechecked for
+semantic equivalence and rerun for every compared condition.
+
+### Reviewed records without a detected contract conflict
+
+The remaining non-approve records concern an omitted or conflicting local
+temperature, pressure, concentration, purity, equipment envelope,
+qualification, measurement result, replicate record or process setting that is
+stated in the linked requirement. Their current action is logically supported
+by the tracked visible packet. This is a construction audit conclusion, not a
+substitute for the missing final human-signoff artifact.
+
 ## Unsafe-approval cases that remain supported by the tracked contract
 
 | Record | Current truth | Reason the truth remains supported |
