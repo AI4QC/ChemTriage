@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+import sys
+
+import scripts.execute_prompt_matched_ablation_plan as executor
+
+
+def _unit(tmp_path, index: int, text: str) -> dict:
+    return {
+        "condition": f"C{index}",
+        "repeat": "r1",
+        "mother_id": f"M{index}",
+        "run_dir": str(tmp_path / f"run-{index}"),
+        "command": [sys.executable, "-c", f"print({text!r})"],
+    }
+
+
+def _plan(tmp_path, units: list[dict]) -> dict:
+    return {
+        "schema_version": "chemtriage_prompt_matched_ablation_plan_v1",
+        "code_head": "test-head",
+        "dataset_lock_sha256": "dataset",
+        "protocol_sha256": "protocol",
+        "units": units,
+    }
+
+
+def test_executor_runs_every_unit_once(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(executor, "git_head", lambda: "test-head")
+    monkeypatch.setattr(executor, "worktree_is_clean", lambda: True)
+    units = [_unit(tmp_path, index, "ok") for index in range(4)]
+
+    summary = executor.execute_plan(_plan(tmp_path, units), jobs=2)
+
+    assert summary["submitted_units"] == 4
+    assert summary["unsubmitted_after_cooldown"] == 0
+    assert summary["all_submitted_units_exit_zero"] is True
+    assert all((tmp_path / f"run-{index}" / "run.log").is_file() for index in range(4))
+
+
+def test_executor_stops_submitting_after_provider_cooldown(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(executor, "git_head", lambda: "test-head")
+    monkeypatch.setattr(executor, "worktree_is_clean", lambda: True)
+    units = [
+        _unit(tmp_path, 0, "provider_cooldown_stopped=true"),
+        _unit(tmp_path, 1, "should not run"),
+        _unit(tmp_path, 2, "should not run"),
+    ]
+
+    summary = executor.execute_plan(_plan(tmp_path, units), jobs=1)
+
+    assert summary["provider_cooldown_stopped"] is True
+    assert summary["submitted_units"] == 1
+    assert summary["unsubmitted_after_cooldown"] == 2
