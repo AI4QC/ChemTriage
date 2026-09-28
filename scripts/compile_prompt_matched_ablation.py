@@ -143,6 +143,7 @@ def compile_plan(
         raise ValueError("protocol conditions differ from the compiler")
 
     runtime_path = resolve_locked(lock["files"]["heldout_runtime"]["path"])
+    truth_path = resolve_locked(lock["files"]["heldout_truth"]["path"])
     runtime_rows = read_jsonl(runtime_path)
     by_mother: dict[str, list[str]] = defaultdict(list)
     for row in runtime_rows:
@@ -189,6 +190,7 @@ def compile_plan(
         "protocol": str(protocol_path.resolve()),
         "protocol_sha256": protocol_hash,
         "runtime_jsonl": str(runtime_path),
+        "truth_jsonl": str(truth_path),
         "code_head": git_head(),
         "conditions": list(CONDITIONS),
         "repeats": REPEATS,

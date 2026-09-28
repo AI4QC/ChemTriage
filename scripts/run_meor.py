@@ -493,6 +493,13 @@ async def main_async(args: argparse.Namespace) -> int:
                 "condition": condition_payload(
                     args.screen_profile, args.verifier_profile
                 ),
+                "decoding": {
+                    "temperature": 0.0,
+                    "top_p": 1.0,
+                    "max_output_tokens": MEOR_MAX_OUTPUT_TOKENS,
+                    "request_timeout_seconds": args.request_timeout,
+                    "per_call_max_retries": args.max_retries,
+                },
                 "prediction": final,
                 "screen": screen_record,
                 "verifier": verifier_record,

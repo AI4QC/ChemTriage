@@ -26,6 +26,7 @@ from chemtriage.baseline import SingleAgentBaseline
 from chemtriage.evaluation_core import _usage_delta, _usage_snapshot
 from plan_benchmark_baseline_adapter import iter_samples
 from run_plan_benchmark_v1 import (
+    _code_version,
     _apply_profile,
     _fair_config,
     _provider_class_of_text,
@@ -360,6 +361,7 @@ def reusable_raw(
     fingerprint: str,
     profile: str,
     condition: str,
+    code_version: str,
 ) -> dict | None:
     if not path.is_file():
         return None
@@ -371,6 +373,7 @@ def reusable_raw(
         row.get("sample_fingerprint") != fingerprint
         or row.get("profile") != profile
         or row.get("condition_fingerprint") != condition
+        or row.get("code_version") != code_version
         or row.get("execution_error")
         or (row.get("prediction") or {}).get("terminal_decision") not in DECISIONS
     ):
@@ -392,6 +395,13 @@ async def main_async(args: argparse.Namespace) -> int:
     condition = condition_fingerprint(
         profile.name, args.prompt_mode, args.max_output_tokens
     )
+    code_version = _code_version()
+    condition_record = {
+        "name": f"LedgerOnly-{profile.name}",
+        "profile": profile.name,
+        "prompt_mode": args.prompt_mode,
+        "max_output_tokens": args.max_output_tokens,
+    }
     samples = select_samples(
         args.cohort, args.sample_id, args.limit, args.runtime_jsonl
     )
@@ -402,7 +412,9 @@ async def main_async(args: argparse.Namespace) -> int:
     for position, sample in enumerate(samples, start=1):
         raw_path = args.raw_dir / f"{sample['sample_id']}.json"
         fingerprint = sample_fingerprint(sample)
-        existing = reusable_raw(raw_path, fingerprint, profile.name, condition) \
+        existing = reusable_raw(
+            raw_path, fingerprint, profile.name, condition, code_version
+        ) \
             if args.resume_existing else None
         if existing is not None:
             predictions.append(existing["prediction"])
@@ -428,6 +440,8 @@ async def main_async(args: argparse.Namespace) -> int:
             normalized = normalize_response(parsed, sample)
             prediction = {
                 "sample_id": sample["sample_id"],
+                "condition": condition_record,
+                "code_version": code_version,
                 **normalized,
             }
         except Exception as exc:  # raw record preserves the exact failure class
@@ -450,6 +464,15 @@ async def main_async(args: argparse.Namespace) -> int:
             "profile": profile.name,
             "prompt_mode": args.prompt_mode,
             "condition_fingerprint": condition,
+            "condition": condition_record,
+            "code_version": code_version,
+            "decoding": {
+                "temperature": 0.0,
+                "top_p": 1.0,
+                "max_output_tokens": args.max_output_tokens,
+                "request_timeout_seconds": args.request_timeout,
+                "per_call_max_retries": args.max_retries,
+            },
             "prediction": prediction,
             "execution_error": execution_error or None,
             "failure_class": (

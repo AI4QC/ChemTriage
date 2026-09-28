@@ -22,13 +22,25 @@ def test_compile_plan_blocks_by_mother_and_balances_positions(tmp_path, monkeypa
         for variant in range(3)
     ]
     runtime.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    truth = tmp_path / "truth.jsonl"
+    truth.write_text("".join(
+        json.dumps({
+            "sample_id": row["sample_id"],
+            "mother_id": row["mother_id"],
+            "expected": {"terminal_decision": ("approve", "escalate", "reject")[index % 3]},
+        }) + "\n"
+        for index, row in enumerate(rows)
+    ))
     lock_path = tmp_path / "lock.json"
     lock_path.write_text("{}")
     protocol = tmp_path / "protocol.json"
     _protocol(protocol)
     lock = {
         "dataset": {"heldout_reviewer_types": ["human"]},
-        "files": {"heldout_runtime": {"path": str(runtime)}},
+        "files": {
+            "heldout_runtime": {"path": str(runtime)},
+            "heldout_truth": {"path": str(truth)},
+        },
     }
     monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
 

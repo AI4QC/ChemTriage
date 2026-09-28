@@ -245,4 +245,18 @@ def test_prompt_change_invalidates_raw_reuse(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    assert MODULE.reusable_raw(path, "sample", "S-Sol", "new") is None
+    assert MODULE.reusable_raw(path, "sample", "S-Sol", "new", "code") is None
+
+
+def test_code_change_invalidates_raw_reuse(tmp_path: Path) -> None:
+    path = tmp_path / "raw.json"
+    path.write_text(
+        '{"sample_fingerprint":"sample","profile":"S-Sol",'
+        '"condition_fingerprint":"condition","code_version":"old",'
+        '"prediction":{"terminal_decision":"approve"}}',
+        encoding="utf-8",
+    )
+
+    assert MODULE.reusable_raw(
+        path, "sample", "S-Sol", "condition", "new"
+    ) is None
