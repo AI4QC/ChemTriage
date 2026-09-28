@@ -423,7 +423,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         lock = json.loads(args.dataset_lock.read_text(encoding="utf-8"))
-        problems = verify_dataset_lock(lock)
+        problems = verify_dataset_lock(lock, verify_current_mechanism=False)
         if problems:
             raise ValueError("dataset lock invalid: " + "; ".join(problems))
         plan = json.loads(args.plan.read_text(encoding="utf-8"))

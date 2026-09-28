@@ -21,7 +21,9 @@ def _resolve(path_text: str) -> Path:
     return path if path.is_absolute() else PROJECT / path
 
 
-def verify(payload: dict[str, Any]) -> list[str]:
+def verify(
+    payload: dict[str, Any], *, verify_current_mechanism: bool = True
+) -> list[str]:
     problems = []
     if payload.get("schema_version") != "meor_dataset_lock_v1":
         problems.append("unsupported dataset lock schema")
@@ -51,7 +53,7 @@ def verify(payload: dict[str, Any]) -> list[str]:
         problems.append("held-out mother count is inconsistent")
     mechanism_record = (payload.get("files") or {}).get("mechanism_manifest") or {}
     mechanism_path = _resolve(str(mechanism_record.get("path") or ""))
-    if mechanism_path.is_file():
+    if verify_current_mechanism and mechanism_path.is_file():
         mechanism = json.loads(mechanism_path.read_text(encoding="utf-8"))
         problems.extend(
             f"mechanism: {problem}" for problem in verify_mechanism(mechanism)

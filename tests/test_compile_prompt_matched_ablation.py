@@ -50,7 +50,7 @@ def test_compile_plan_blocks_by_mother_and_balances_positions(tmp_path, monkeypa
             "heldout_truth": {"path": str(truth)},
         },
     }
-    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
+    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda *_args, **_kwargs: [])
 
     plan = compiler.compile_plan(
         lock,
@@ -81,7 +81,7 @@ def test_compile_plan_rejects_pre_signoff_lock(tmp_path, monkeypatch) -> None:
     lock_path.write_text("{}")
     protocol = tmp_path / "protocol.json"
     _protocol(protocol)
-    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
+    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda *_args, **_kwargs: [])
 
     with pytest.raises(ValueError, match="final human-signed"):
         compiler.compile_plan(
@@ -133,7 +133,7 @@ def test_compile_development_pilot_is_explicitly_claim_ineligible(
             "truth": {"path": str(truth)},
         },
     }
-    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
+    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda *_args, **_kwargs: [])
 
     plan = compiler.compile_plan(
         lock,

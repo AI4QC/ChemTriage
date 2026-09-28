@@ -130,7 +130,10 @@ def compile_plan(
     dataset_split: str = "heldout",
     repeats: int = REPEATS,
 ) -> dict[str, Any]:
-    problems = verify_dataset_lock(lock)
+    # The lock's files and split boundary must remain exact. The original H3
+    # runtime fingerprint is intentionally not reused: this ablation has a new
+    # prompt mode and is bound instead by its protocol hash and current code head.
+    problems = verify_dataset_lock(lock, verify_current_mechanism=False)
     if problems:
         raise ValueError("dataset lock invalid: " + "; ".join(problems))
     if dataset_split not in {"heldout", "development"}:
