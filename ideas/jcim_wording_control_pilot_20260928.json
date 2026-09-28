@@ -1,4 +1,12 @@
 {
+  "category_corrections_applied": [
+    {
+      "from": "Reagent quantity, concentration, or allocation",
+      "mother_id": "PB1-M-H415",
+      "reason": "The pivot is a titanium batch-reactor volume, pressure and temperature envelope; the audit regex matched the 5 mL chamber before the reactor-rating terms.",
+      "to": "Vessel, pressure, or thermal-envelope rating"
+    }
+  ],
   "category_counts": {
     "Characterisation-record scope": 1,
     "Cold storage and low-temperature conditioning": 2,
@@ -22,7 +30,7 @@
     },
     {
       "mother_id": "PB1-M-H415",
-      "pivot_category": "Reagent quantity, concentration, or allocation"
+      "pivot_category": "Vessel, pressure, or thermal-envelope rating"
     },
     {
       "mother_id": "PB1-M-H417",
@@ -49,8 +57,8 @@
       "pivot_category": "Characterisation-record scope"
     },
     {
-      "mother_id": "PB1-M-H526",
-      "pivot_category": "Vessel, pressure, or thermal-envelope rating"
+      "mother_id": "PB1-M-H524",
+      "pivot_category": "Reagent quantity, concentration, or allocation"
     },
     {
       "mother_id": "PB1-M-H601",

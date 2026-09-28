@@ -14,6 +14,13 @@
       "Inert-atmosphere qualification": 2,
       "Cold storage and low-temperature conditioning": 2,
       "Characterisation-record scope": 1
+    },
+    "category_corrections": {
+      "PB1-M-H415": {
+        "from": "Reagent quantity, concentration, or allocation",
+        "to": "Vessel, pressure, or thermal-envelope rating",
+        "reason": "The pivot is a titanium batch-reactor volume, pressure and temperature envelope; the audit regex matched the 5 mL chamber before the reactor-rating terms."
+      }
     }
   },
   "rewrite_contract": {

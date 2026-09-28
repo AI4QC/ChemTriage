@@ -73,11 +73,35 @@ def main() -> int:
         audit = json.loads(args.construction_audit.read_text(encoding="utf-8"))
         if protocol.get("status") != "frozen_before_controlled_rewriting":
             raise ValueError("wording-control protocol is not frozen")
+        per_mother = dict(
+            (audit.get("pivot_categories") or {}).get("per_mother") or {}
+        )
+        corrections = (protocol.get("pilot") or {}).get("category_corrections") or {}
+        applied = []
+        for mother_id, correction in corrections.items():
+            observed = per_mother.get(mother_id)
+            expected_from = correction.get("from")
+            corrected_to = correction.get("to")
+            if observed != expected_from or not corrected_to:
+                raise ValueError(
+                    f"{mother_id}: category correction expected {expected_from!r}, "
+                    f"observed {observed!r}, target {corrected_to!r}"
+                )
+            per_mother[mother_id] = corrected_to
+            applied.append(
+                {
+                    "mother_id": mother_id,
+                    "from": expected_from,
+                    "to": corrected_to,
+                    "reason": correction.get("reason") or "",
+                }
+            )
         report = select_pilot(
-            (audit.get("pivot_categories") or {}).get("per_mother") or {},
+            per_mother,
             (protocol.get("pilot") or {}).get("category_quotas") or {},
             seed=int((protocol.get("pilot") or {})["selection_seed"]),
         )
+        report["category_corrections_applied"] = applied
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
         print(f"wording_control_selection=blocked\n{exc}")
         return 2
