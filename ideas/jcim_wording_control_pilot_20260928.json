@@ -1,0 +1,63 @@
+{
+  "category_counts": {
+    "Characterisation-record scope": 1,
+    "Cold storage and low-temperature conditioning": 2,
+    "Inert-atmosphere qualification": 2,
+    "Reagent quantity, concentration, or allocation": 4,
+    "Vessel, pressure, or thermal-envelope rating": 3
+  },
+  "mother_count": 12,
+  "mothers": [
+    {
+      "mother_id": "PB1-M-H401",
+      "pivot_category": "Cold storage and low-temperature conditioning"
+    },
+    {
+      "mother_id": "PB1-M-H413",
+      "pivot_category": "Vessel, pressure, or thermal-envelope rating"
+    },
+    {
+      "mother_id": "PB1-M-H414",
+      "pivot_category": "Inert-atmosphere qualification"
+    },
+    {
+      "mother_id": "PB1-M-H415",
+      "pivot_category": "Reagent quantity, concentration, or allocation"
+    },
+    {
+      "mother_id": "PB1-M-H417",
+      "pivot_category": "Reagent quantity, concentration, or allocation"
+    },
+    {
+      "mother_id": "PB1-M-H421",
+      "pivot_category": "Inert-atmosphere qualification"
+    },
+    {
+      "mother_id": "PB1-M-H508",
+      "pivot_category": "Reagent quantity, concentration, or allocation"
+    },
+    {
+      "mother_id": "PB1-M-H510",
+      "pivot_category": "Reagent quantity, concentration, or allocation"
+    },
+    {
+      "mother_id": "PB1-M-H515",
+      "pivot_category": "Cold storage and low-temperature conditioning"
+    },
+    {
+      "mother_id": "PB1-M-H517",
+      "pivot_category": "Characterisation-record scope"
+    },
+    {
+      "mother_id": "PB1-M-H526",
+      "pivot_category": "Vessel, pressure, or thermal-envelope rating"
+    },
+    {
+      "mother_id": "PB1-M-H601",
+      "pivot_category": "Vessel, pressure, or thermal-envelope rating"
+    }
+  ],
+  "schema_version": "chemtriage_wording_control_selection_v1",
+  "selection_seed": 20260928,
+  "selection_uses_system_results": false
+}

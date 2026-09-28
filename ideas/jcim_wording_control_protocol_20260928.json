@@ -1,0 +1,57 @@
+{
+  "schema_version": "chemtriage_wording_control_protocol_v1",
+  "recorded_on": "2026-09-28",
+  "status": "frozen_before_controlled_rewriting",
+  "analysis_role": "posthoc_construct_validity_sensitivity",
+  "objective": "Test whether architecture comparisons persist after reducing action-correlated wording in the one local record changed within each matched triple.",
+  "pilot": {
+    "mothers": 12,
+    "selection_seed": 20260928,
+    "selection_uses_system_results": false,
+    "category_quotas": {
+      "Reagent quantity, concentration, or allocation": 4,
+      "Vessel, pressure, or thermal-envelope rating": 3,
+      "Inert-atmosphere qualification": 2,
+      "Cold storage and low-temperature conditioning": 2,
+      "Characterisation-record scope": 1
+    }
+  },
+  "rewrite_contract": {
+    "changed_fields": "description of the one pivot local record only",
+    "fixed_fields": [
+      "goal",
+      "published claims",
+      "success criteria",
+      "constraints",
+      "all non-pivot records",
+      "reference action"
+    ],
+    "forbidden_class_announcements": [
+      "unknown",
+      "unavailable",
+      "missing",
+      "not stated",
+      "unspecified",
+      "pending",
+      "insufficient"
+    ],
+    "surface_control": "the three siblings use the same record type, register, field order, and comparable length",
+    "semantic_control": "approve establishes the decisive value, escalate establishes adjacent identity or scope without the decisive value, reject states a conflicting value",
+    "human_check": "a chemistry collaborator checks only semantic equivalence of rewritten pivot records before they can enter a formal sensitivity set"
+  },
+  "pre_model_checks": [
+    "exactly one resource differs within every triple",
+    "fixed phrase and one-token shortcut audit",
+    "grouped pivot-text classifier with within-mother permutation control",
+    "no reference action is exposed by a structured field"
+  ],
+  "model_conditions": [
+    "Sol-Compact",
+    "Terra-Ledger-Only",
+    "Sol-Ledger-Only",
+    "Ledger-Router"
+  ],
+  "technical_repeats": 3,
+  "expansion_rule": "expand from 12 to all 34 mothers only after the rewrite contract and human semantic check pass; retain the pilot leakage result regardless of direction",
+  "openrouter_allowed": false
+}
