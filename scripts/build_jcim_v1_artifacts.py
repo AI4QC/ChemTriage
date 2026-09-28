@@ -504,7 +504,7 @@ Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UA & OR \
 """ + "\n".join(rows) + """
 \\bottomrule
 \\end{tabular*}
-\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UA is unsupported approval; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
+\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. BTA is class-balanced terminal accuracy. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UA is unsupported approval; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
 \\end{table}
 """
 
