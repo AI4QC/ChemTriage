@@ -22,19 +22,19 @@
     {
       "name": "Terra-Ledger-Only",
       "model_path": "S-Terra",
-      "prompt": "obligation_router",
+      "prompt": "obligation_router_v2",
       "stages": 1
     },
     {
       "name": "Sol-Ledger-Only",
       "model_path": "S-Sol",
-      "prompt": "obligation_router",
+      "prompt": "obligation_router_v2",
       "stages": 1
     },
     {
       "name": "Ledger-Router",
       "model_path": "S-Terra then selective S-Sol",
-      "prompt": "obligation_router at both semantic review stages",
+      "prompt": "obligation_router_v2 at both semantic review stages",
       "stages": "one or two plus conditional resolver"
     }
   ],

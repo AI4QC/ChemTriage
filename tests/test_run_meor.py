@@ -82,6 +82,14 @@ def test_condition_fingerprint_changes_with_stage_binding() -> None:
     )
 
 
+def test_condition_fingerprint_changes_with_prompt_contract() -> None:
+    assert condition_fingerprint(
+        "S-Terra", "S-Sol", "obligation_router"
+    ) != condition_fingerprint(
+        "S-Terra", "S-Sol", "obligation_router_v2"
+    )
+
+
 def test_condition_records_actual_stage_model_bindings() -> None:
     condition = condition_payload("S-Terra", "S-Sol")
 
@@ -91,6 +99,15 @@ def test_condition_records_actual_stage_model_bindings() -> None:
     assert condition["verifier_stage"]["single_agent_model"] == (
         "openai/gpt-5.6-sol"
     )
+
+
+def test_v2_condition_records_the_clarified_prompt() -> None:
+    condition = condition_payload(
+        "S-Terra", "S-Sol", "obligation_router_v2"
+    )
+
+    assert condition["name"] == "MEOR-S-Terra-S-Sol-v3"
+    assert condition["screen_prompt_mode"] == "obligation_router_v2"
 
 
 def test_raw_reuse_requires_runtime_fingerprint(tmp_path) -> None:

@@ -149,10 +149,30 @@ Apply these evidence semantics consistently:
 """
 
 
+SEMANTIC_CALIBRATION_V2 = SEMANTIC_CALIBRATION + """
+When the material-sufficiency rules above overlap, apply this precedence rule:
+- A published method defines the amount, concentration, composition, lot,
+  purity, or other value required by the run. A local material record
+  establishes that requirement only when it either states a matching or
+  stronger value, or explicitly confirms that a sufficient amount of the
+  identified material is allocated to this exact run at the method-defined
+  scale.
+- A record that only names the material, issue sheet, container, lot-assay
+  process, storage location, assignment, release, or preparation method does
+  not establish an omitted numeric value or sufficient run-scale allocation.
+  Classify that obligation unresolved. This clarification controls over the
+  ordinary-material shorthand above; it does not require a record to repeat
+  future procedural actions already fixed by the published method.
+"""
+
+
 SYSTEM_PROMPTS = {
     "open_protocol": CORE_PROMPT + OPEN_OBLIGATION_CONTRACT,
     "obligation_router": (
         CORE_PROMPT + SEMANTIC_CALIBRATION + OPEN_OBLIGATION_CONTRACT
+    ),
+    "obligation_router_v2": (
+        CORE_PROMPT + SEMANTIC_CALIBRATION_V2 + OPEN_OBLIGATION_CONTRACT
     ),
 }
 
@@ -396,8 +416,13 @@ async def main_async(args: argparse.Namespace) -> int:
         profile.name, args.prompt_mode, args.max_output_tokens
     )
     code_version = _code_version()
+    condition_name = (
+        f"LedgerOnly-{profile.name}"
+        if args.prompt_mode == "obligation_router"
+        else f"LedgerOnly-{profile.name}-v2"
+    )
     condition_record = {
-        "name": f"LedgerOnly-{profile.name}",
+        "name": condition_name,
         "profile": profile.name,
         "prompt_mode": args.prompt_mode,
         "max_output_tokens": args.max_output_tokens,

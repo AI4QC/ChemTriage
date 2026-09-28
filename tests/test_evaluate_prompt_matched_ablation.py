@@ -30,9 +30,9 @@ def _write_unit(tmp_path, condition: str, repeat: str, mother: str, samples: lis
             decoding = None
         else:
             raw_condition = {"name": {
-                "Terra-Ledger-Only": "LedgerOnly-S-Terra",
-                "Sol-Ledger-Only": "LedgerOnly-S-Sol",
-                "Ledger-Router": "MEOR-S-Terra-S-Sol-v2",
+                "Terra-Ledger-Only": "LedgerOnly-S-Terra-v2",
+                "Sol-Ledger-Only": "LedgerOnly-S-Sol-v2",
+                "Ledger-Router": "MEOR-S-Terra-S-Sol-v3",
             }[condition]}
             decoding = {
                 "temperature": 0.0,
@@ -40,6 +40,7 @@ def _write_unit(tmp_path, condition: str, repeat: str, mother: str, samples: lis
                 "max_output_tokens": 12288,
                 "request_timeout_seconds": 600.0,
                 "per_call_max_retries": 0,
+                "prompt_mode": "obligation_router_v2",
             }
         raw = {
             "sample_id": sample_id,

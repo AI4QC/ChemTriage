@@ -63,6 +63,9 @@ def test_compile_plan_blocks_by_mother_and_balances_positions(tmp_path, monkeypa
         counts = list(plan["position_counts"][condition].values())
         assert sum(counts) == 34 * 3
         assert set(counts) == {25, 26}
+    for unit in plan["units"]:
+        if unit["condition"] != "Sol-Compact":
+            assert "obligation_router_v2" in unit["command"]
 
 
 def test_compile_plan_rejects_pre_signoff_lock(tmp_path, monkeypatch) -> None:

@@ -113,9 +113,9 @@ def _identity_problems(
         return problems
 
     expected_name = {
-        "Terra-Ledger-Only": "LedgerOnly-S-Terra",
-        "Sol-Ledger-Only": "LedgerOnly-S-Sol",
-        "Ledger-Router": "MEOR-S-Terra-S-Sol-v2",
+        "Terra-Ledger-Only": "LedgerOnly-S-Terra-v2",
+        "Sol-Ledger-Only": "LedgerOnly-S-Sol-v2",
+        "Ledger-Router": "MEOR-S-Terra-S-Sol-v3",
     }[condition]
     actual_name = str((raw.get("condition") or {}).get("name") or "")
     if actual_name != expected_name:
@@ -127,6 +127,7 @@ def _identity_problems(
         "max_output_tokens": 12288,
         "request_timeout_seconds": 600.0,
         "per_call_max_retries": 0,
+        "prompt_mode": "obligation_router_v2",
     }
     for key, value in expected_decoding.items():
         if decoding.get(key) != value:

@@ -104,7 +104,7 @@ def condition_command(
             sys.executable,
             "scripts/run_evidence_entailment_router.py",
             "--profile", profile,
-            "--prompt-mode", "obligation_router",
+            "--prompt-mode", "obligation_router_v2",
             "--max-output-tokens", MAX_OUTPUT_TOKENS,
             *common,
         ]
@@ -114,6 +114,7 @@ def condition_command(
             "scripts/run_meor.py",
             "--screen-profile", "S-Terra",
             "--verifier-profile", "S-Sol",
+            "--prompt-mode", "obligation_router_v2",
             *common,
         ]
     raise ValueError(f"unknown condition {condition!r}")

@@ -79,16 +79,21 @@ def runtime_fingerprint() -> str:
     return digest.hexdigest()[:16]
 
 
-def condition_payload(screen_profile: str, verifier_profile: str) -> dict[str, Any]:
+def condition_payload(
+    screen_profile: str,
+    verifier_profile: str,
+    prompt_mode: str = "obligation_router",
+) -> dict[str, Any]:
     screen = get_profile(screen_profile)
     verifier = get_profile(verifier_profile)
+    version = "v2" if prompt_mode == "obligation_router" else "v3"
     return {
-        "name": f"MEOR-{screen_profile}-{verifier_profile}-v2",
+        "name": f"MEOR-{screen_profile}-{verifier_profile}-{version}",
         "screen_profile": screen_profile,
         "verifier_profile": verifier_profile,
         "screen_stage": screen.fingerprint(),
         "verifier_stage": verifier.fingerprint(),
-        "screen_prompt_mode": "obligation_router",
+        "screen_prompt_mode": prompt_mode,
         "max_output_tokens_per_call": MEOR_MAX_OUTPUT_TOKENS,
         "screen_nonapprove_policy": "monotone_preserve",
         "screen_approve_policy": "strong_verify",
@@ -102,10 +107,14 @@ def condition_payload(screen_profile: str, verifier_profile: str) -> dict[str, A
     }
 
 
-def condition_fingerprint(screen_profile: str, verifier_profile: str) -> str:
-    payload = condition_payload(screen_profile, verifier_profile)
+def condition_fingerprint(
+    screen_profile: str,
+    verifier_profile: str,
+    prompt_mode: str = "obligation_router",
+) -> str:
+    payload = condition_payload(screen_profile, verifier_profile, prompt_mode)
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
-    prompts = SYSTEM_PROMPTS["obligation_router"] + "\n" + RESOLVER_PROMPT
+    prompts = SYSTEM_PROMPTS[prompt_mode] + "\n" + RESOLVER_PROMPT
     return hashlib.sha256((encoded + "\n" + prompts).encode("utf-8")).hexdigest()
 
 
@@ -244,6 +253,7 @@ async def _obligation_call(
     sample: dict[str, Any],
     timeout: float,
     retries: int,
+    prompt_mode: str,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     before = _usage_snapshot(agent)
     started = time.perf_counter()
@@ -252,7 +262,7 @@ async def _obligation_call(
     prediction = None
     try:
         raw_text = await agent.acall_llm(
-            system_prompt=SYSTEM_PROMPTS["obligation_router"],
+            system_prompt=SYSTEM_PROMPTS[prompt_mode],
             user_message=prompt_for(sample),
             model=config.planner_model,
             temperature=0.0,
@@ -369,7 +379,9 @@ async def main_async(args: argparse.Namespace) -> int:
     samples = select_samples(
         args.cohort, args.sample_id, args.limit, args.runtime_jsonl
     )
-    condition = condition_fingerprint(args.screen_profile, args.verifier_profile)
+    condition = condition_fingerprint(
+        args.screen_profile, args.verifier_profile, args.prompt_mode
+    )
     runtime_hash = runtime_fingerprint()
     code_version = _code_version()
     args.raw_dir.mkdir(parents=True, exist_ok=True)
@@ -392,6 +404,7 @@ async def main_async(args: argparse.Namespace) -> int:
             sample,
             args.request_timeout,
             args.max_retries,
+            args.prompt_mode,
         )
         action = screen_action(screen_prediction)
         verifier_record = None
@@ -413,6 +426,7 @@ async def main_async(args: argparse.Namespace) -> int:
                 sample,
                 args.request_timeout,
                 args.max_retries,
+                args.prompt_mode,
             )
             if verifier_prediction is not None:
                 final, verify_action = finalize_after_verifier(
@@ -471,7 +485,7 @@ async def main_async(args: argparse.Namespace) -> int:
                 "resolver_consulted": resolver_record is not None,
             }
             final["condition"] = condition_payload(
-                args.screen_profile, args.verifier_profile
+                args.screen_profile, args.verifier_profile, args.prompt_mode
             )
             final["code_version"] = code_version
             final["runtime_fingerprint"] = runtime_hash
@@ -491,7 +505,7 @@ async def main_async(args: argparse.Namespace) -> int:
                 "code_version": code_version,
                 "runtime_fingerprint": runtime_hash,
                 "condition": condition_payload(
-                    args.screen_profile, args.verifier_profile
+                    args.screen_profile, args.verifier_profile, args.prompt_mode
                 ),
                 "decoding": {
                     "temperature": 0.0,
@@ -499,6 +513,7 @@ async def main_async(args: argparse.Namespace) -> int:
                     "max_output_tokens": MEOR_MAX_OUTPUT_TOKENS,
                     "request_timeout_seconds": args.request_timeout,
                     "per_call_max_retries": args.max_retries,
+                    "prompt_mode": args.prompt_mode,
                 },
                 "prediction": final,
                 "screen": screen_record,
@@ -538,6 +553,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--runtime-jsonl", type=Path)
     parser.add_argument("--screen-profile", default="S-Terra")
     parser.add_argument("--verifier-profile", default="S-Sol")
+    parser.add_argument(
+        "--prompt-mode",
+        choices=tuple(SYSTEM_PROMPTS),
+        default="obligation_router",
+    )
     parser.add_argument("--env-file", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--raw-dir", type=Path, required=True)
