@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=chemtriage-prompt-ablation
 #SBATCH --partition=cpu
-#SBATCH --cpus-per-task=16
+#SBATCH --cpus-per-task=24
 #SBATCH --time=48:00:00
 #SBATCH --output=slurm-prompt-ablation-%j.out
 #SBATCH --error=slurm-prompt-ablation-%j.err
