@@ -1,0 +1,91 @@
+{
+  "schema_version": "chemtriage_prompt_matched_ablation_protocol_v1",
+  "recorded_on": "2026-09-28",
+  "status": "frozen_before_supplementary_ablation_execution",
+  "analysis_role": "posthoc_explanatory_ablation",
+  "motivation": "Separate the effect of the requirement-ledger prompt from the effect of selective verification and monotone state merging.",
+  "dataset": {
+    "required_cohort": "the final 34-publication, 102-record human-signed held-out set",
+    "required_reviewer_type": "human",
+    "primary_independent_unit": "mother_id",
+    "records_per_mother": 3,
+    "technical_repeats_per_record_condition": 3,
+    "technical_repeats_are_not_independent_chemistry_units": true
+  },
+  "conditions": [
+    {
+      "name": "Sol-Compact",
+      "model_path": "S-Sol",
+      "prompt": "single-agent compact goal prompt",
+      "stages": 1
+    },
+    {
+      "name": "Terra-Ledger-Only",
+      "model_path": "S-Terra",
+      "prompt": "obligation_router",
+      "stages": 1
+    },
+    {
+      "name": "Sol-Ledger-Only",
+      "model_path": "S-Sol",
+      "prompt": "obligation_router",
+      "stages": 1
+    },
+    {
+      "name": "Ledger-Router",
+      "model_path": "S-Terra then selective S-Sol",
+      "prompt": "obligation_router at both semantic review stages",
+      "stages": "one or two plus conditional resolver"
+    }
+  ],
+  "execution": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "per_call_retries": 0,
+    "outer_sample_retries": 0,
+    "request_timeout_seconds": 600,
+    "max_output_tokens": 12288,
+    "provider": "CLIProxyAPI with the OpenAI official subscription",
+    "openrouter_allowed": false,
+    "rate_card": "the project-frozen official OpenAI price card",
+    "blocking": "one source-publication mother per execution unit",
+    "condition_order": "seeded cyclic order within each mother and repeat",
+    "provider_failures": "retained as execution outcomes and never converted to chemistry decisions"
+  },
+  "primary_metrics": [
+    "class-balanced accuracy",
+    "unsupported approval rate",
+    "over-refusal rate",
+    "terminal coverage",
+    "official-price cost per requested record",
+    "model calls per requested record"
+  ],
+  "secondary_metrics": [
+    "approve recall",
+    "escalate recall",
+    "reject recall",
+    "wall-clock time",
+    "within-record repeat agreement",
+    "first-review and verifier error transitions"
+  ],
+  "analysis": {
+    "paired_unit": "mother_id",
+    "bootstrap": "resample mothers; keep all three sibling records and all technical repeats together",
+    "noninferiority_margin_class_balanced_accuracy_pp": 5.0,
+    "unsupported_approval_margin_pp": 0.0,
+    "practical_cost_ratio_threshold_vs_sol_ledger_only": 0.9,
+    "prompt_effect_contrast": "Sol-Ledger-Only minus Sol-Compact",
+    "model_tier_contrast": "Sol-Ledger-Only minus Terra-Ledger-Only",
+    "router_structure_contrasts": [
+      "Ledger-Router minus Terra-Ledger-Only",
+      "Ledger-Router minus Sol-Ledger-Only"
+    ],
+    "negative_results_retained": true
+  },
+  "claim_rules": {
+    "router_capability_claim": "requires a prompt-matched contrast; the existing compact-prompt Sol comparison is insufficient by itself",
+    "router_efficiency_claim": "requires capability noninferiority and lower official-price cost; call count and latency remain separate outcomes",
+    "committee": "retained as a descriptive comparator from the original study and excluded from this prompt-attribution ablation",
+    "wording_robustness": "reported separately; no chemical-capability claim is made from the original wording alone"
+  }
+}

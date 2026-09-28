@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+import scripts.compile_prompt_matched_ablation as compiler
+
+
+def _protocol(path) -> None:
+    path.write_text(json.dumps({
+        "status": "frozen_before_supplementary_ablation_execution",
+        "conditions": [{"name": name} for name in compiler.CONDITIONS],
+    }))
+
+
+def test_compile_plan_blocks_by_mother_and_balances_positions(tmp_path, monkeypatch) -> None:
+    runtime = tmp_path / "runtime.jsonl"
+    rows = [
+        {"sample_id": f"S{mother:02d}-{variant}", "mother_id": f"M{mother:02d}"}
+        for mother in range(34)
+        for variant in range(3)
+    ]
+    runtime.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    lock_path = tmp_path / "lock.json"
+    lock_path.write_text("{}")
+    protocol = tmp_path / "protocol.json"
+    _protocol(protocol)
+    lock = {
+        "dataset": {"heldout_reviewer_types": ["human"]},
+        "files": {"heldout_runtime": {"path": str(runtime)}},
+    }
+    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
+
+    plan = compiler.compile_plan(
+        lock,
+        lock_path=lock_path,
+        protocol_path=protocol,
+        env_file=tmp_path / "run.env",
+        output_root=tmp_path / "results",
+    )
+
+    assert plan["unit_count"] == 34 * 4 * 3
+    assert all(len(unit["sample_ids"]) == 3 for unit in plan["units"])
+    assert all(
+        all(sample_id.startswith(unit["mother_id"].replace("M", "S") + "-")
+            for sample_id in unit["sample_ids"])
+        for unit in plan["units"]
+    )
+    for condition in compiler.CONDITIONS:
+        counts = list(plan["position_counts"][condition].values())
+        assert sum(counts) == 34 * 3
+        assert set(counts) == {25, 26}
+
+
+def test_compile_plan_rejects_pre_signoff_lock(tmp_path, monkeypatch) -> None:
+    lock_path = tmp_path / "lock.json"
+    lock_path.write_text("{}")
+    protocol = tmp_path / "protocol.json"
+    _protocol(protocol)
+    monkeypatch.setattr(compiler, "verify_dataset_lock", lambda _: [])
+
+    with pytest.raises(ValueError, match="final human-signed"):
+        compiler.compile_plan(
+            {
+                "dataset": {
+                    "heldout_reviewer_types": ["source_bound_author_ai_audit"]
+                }
+            },
+            lock_path=lock_path,
+            protocol_path=protocol,
+            env_file=tmp_path / "run.env",
+            output_root=tmp_path / "results",
+        )
