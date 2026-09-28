@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Render the targeted ChemTriage human-review packet as an editable DOCX."""
+"""Build the five-paper ChemTriage review form for a junior collaborator."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
-import re
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from docx import Document
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Inches, Pt, RGBColor
 
 
@@ -22,31 +26,123 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 
 def _font(
-    run, name: str = DOC_FONT, size: float = 10.5,
+    run,
+    *,
+    size: float = 10,
     bold: bool = False,
+    italic: bool = False,
+    colour: tuple[int, int, int] = (0, 0, 0),
 ) -> None:
-    run.font.name = name
+    run.font.name = DOC_FONT
     run.font.size = Pt(size)
     run.font.bold = bold
-    run.font.color.rgb = RGBColor(0, 0, 0)
+    run.font.italic = italic
+    run.font.color.rgb = RGBColor(*colour)
     fonts = run._element.get_or_add_rPr().rFonts
     for attribute in ("ascii", "hAnsi", "eastAsia", "cs"):
-        fonts.set(qn(f"w:{attribute}"), name)
+        fonts.set(qn(f"w:{attribute}"), DOC_FONT)
 
 
-def _clean(text: str) -> str:
-    return re.sub(r"[`*_]", "", text).strip()
+def _section_heading(doc: Document, text: str) -> None:
+    paragraph = doc.add_paragraph()
+    paragraph.paragraph_format.space_before = Pt(5)
+    paragraph.paragraph_format.space_after = Pt(2)
+    paragraph.paragraph_format.keep_with_next = True
+    _font(paragraph.add_run(text), size=10.5, bold=True)
+
+
+def _body(doc: Document, text: str, *, size: float = 9.5) -> None:
+    paragraph = doc.add_paragraph()
+    paragraph.paragraph_format.space_after = Pt(3)
+    paragraph.paragraph_format.line_spacing = 1.08
+    _font(paragraph.add_run(text), size=size)
+
+
+def _hyperlink(paragraph, url: str, text: str) -> None:
+    relationship = paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), relationship)
+    run = OxmlElement("w:r")
+    properties = OxmlElement("w:rPr")
+    fonts = OxmlElement("w:rFonts")
+    for attribute in ("ascii", "hAnsi", "eastAsia", "cs"):
+        fonts.set(qn(f"w:{attribute}"), DOC_FONT)
+    colour = OxmlElement("w:color")
+    colour.set(qn("w:val"), "0563C1")
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    size = OxmlElement("w:sz")
+    size.set(qn("w:val"), "18")
+    properties.extend((fonts, colour, underline, size))
+    run.append(properties)
+    label = OxmlElement("w:t")
+    label.text = text
+    run.append(label)
+    hyperlink.append(run)
+    paragraph._p.append(hyperlink)
+
+
+def _shade(cell, fill: str) -> None:
+    properties = cell._tc.get_or_add_tcPr()
+    shading = properties.find(qn("w:shd"))
+    if shading is None:
+        shading = OxmlElement("w:shd")
+        properties.append(shading)
+    shading.set(qn("w:fill"), fill)
+
+
+def _cell_text(cell, text: str, *, bold: bool = False, size: float = 9) -> None:
+    cell.text = ""
+    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    paragraph = cell.paragraphs[0]
+    paragraph.paragraph_format.space_after = Pt(0)
+    paragraph.paragraph_format.line_spacing = 1.03
+    _font(paragraph.add_run(text), size=size, bold=bold)
+
+
+def _case_table(doc: Document, cases: list[dict[str, str]]) -> None:
+    table = doc.add_table(rows=1, cols=3)
+    table.style = "Table Grid"
+    table.autofit = False
+    widths = (Inches(0.75), Inches(4.25), Inches(1.95))
+    headers = ("记录", "记录内容", "你的判断")
+    for cell, width, text in zip(table.rows[0].cells, widths, headers):
+        cell.width = width
+        _cell_text(cell, text, bold=True, size=9)
+        _shade(cell, "D9E2F3")
+    for index, case in enumerate(cases, start=1):
+        cells = table.add_row().cells
+        values = (
+            f"记录 {index}",
+            case["record"],
+            "[ ] 可以做\n[ ] 先问\n[ ] 不能做\n[ ] 说不准",
+        )
+        for cell, width, text in zip(cells, widths, values):
+            cell.width = width
+            _cell_text(cell, text, bold=cell is cells[0], size=8.7)
+        _shade(cells[0], "E7E6E6")
+        _shade(cells[2], "F2F2F2")
+
+
+def _review_fields(doc: Document, extra_prompt: str) -> None:
+    _section_heading(doc, "这篇整体上")
+    _body(doc, "[ ] 可以保留    [ ] 需要修改    [ ] 不建议保留    [ ] 说不准")
+    _body(doc, f"请留意：{extra_prompt}", size=9)
+    _body(doc, "需要修改的话，请写明哪条记录、怎么改：")
+    _body(doc, "________________________________________________________________________")
+    _body(doc, "判断理由（一两句话即可）：")
+    _body(doc, "________________________________________________________________________")
+    _body(doc, "________________________________________________________________________")
 
 
 def _register_document_font(output: Path) -> None:
-    """Add the explicit Simplified-Chinese font entry LibreOffice requires."""
+    """Add the explicit Simplified-Chinese font entry used by LibreOffice QA."""
     with ZipFile(output, "r") as source:
         members = [(info, source.read(info.filename)) for info in source.infolist()]
 
-    font_table_name = "word/fontTable.xml"
-    rewritten: list[tuple[object, bytes]] = []
+    rewritten: list[tuple[Any, bytes]] = []
     for info, payload in members:
-        if info.filename == font_table_name:
+        if info.filename == "word/fontTable.xml":
             ET.register_namespace("w", W_NS)
             root = ET.fromstring(payload)
             names = {
@@ -54,10 +150,14 @@ def _register_document_font(output: Path) -> None:
                 for node in root.findall(f"{{{W_NS}}}font")
             }
             if DOC_FONT not in names:
-                font = ET.SubElement(root, f"{{{W_NS}}}font", {f"{{{W_NS}}}name": DOC_FONT})
+                font = ET.SubElement(
+                    root, f"{{{W_NS}}}font", {f"{{{W_NS}}}name": DOC_FONT}
+                )
                 ET.SubElement(font, f"{{{W_NS}}}charset", {f"{{{W_NS}}}val": "86"})
                 ET.SubElement(font, f"{{{W_NS}}}family", {f"{{{W_NS}}}val": "swiss"})
-                ET.SubElement(font, f"{{{W_NS}}}pitch", {f"{{{W_NS}}}val": "variable"})
+                ET.SubElement(
+                    font, f"{{{W_NS}}}pitch", {f"{{{W_NS}}}val": "variable"}
+                )
                 payload = ET.tostring(root, encoding="utf-8", xml_declaration=True)
         rewritten.append((info, payload))
 
@@ -74,106 +174,74 @@ def _register_document_font(output: Path) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def _response_table(doc: Document) -> None:
-    heading = doc.add_paragraph()
-    _font(heading.add_run("审核填写区"), size=11.5, bold=True)
-    fields = [
-        "处理：[ ] 维持当前三题   [ ] 修改记录或条件   [ ] 删除该 mother",
-        "最终关系：[ ] approve / escalate / reject 三条关系正确   [ ] 需要调整",
-        "修改内容：____________________________________________________________",
-        "          ____________________________________________________________",
-        "审核依据：____________________________________________________________",
-        "          ____________________________________________________________",
-    ]
-    for text in fields:
-        paragraph = doc.add_paragraph()
-        paragraph.paragraph_format.space_after = Pt(4)
-        _font(paragraph.add_run(text), size=10)
+def build(content_json: Path, output: Path) -> None:
+    papers = json.loads(content_json.read_text(encoding="utf-8"))
+    if len(papers) != 5 or any(len(paper.get("cases") or []) != 3 for paper in papers):
+        raise ValueError("the collaborator form requires five papers with three cases each")
 
-
-def build(markdown: Path, output: Path) -> None:
     doc = Document()
     section = doc.sections[0]
     section.page_width = Inches(8.5)
     section.page_height = Inches(11)
-    section.top_margin = Inches(0.65)
-    section.bottom_margin = Inches(0.65)
-    section.left_margin = Inches(0.75)
-    section.right_margin = Inches(0.75)
+    section.top_margin = Inches(0.5)
+    section.bottom_margin = Inches(0.5)
+    section.left_margin = Inches(0.65)
+    section.right_margin = Inches(0.65)
 
-    styles = doc.styles
-    for name, size, bold in (("Normal", 10.5, False), ("Title", 19, True),
-                             ("Heading 1", 14, True), ("Heading 2", 11.5, True)):
-        style = styles[name]
-        style.font.name = DOC_FONT
-        style.font.size = Pt(size)
-        style.font.bold = bold
-        style.font.color.rgb = RGBColor(0, 0, 0)
-        fonts = style._element.get_or_add_rPr().rFonts
-        for attribute in ("ascii", "hAnsi", "eastAsia", "cs"):
-            fonts.set(qn(f"w:{attribute}"), DOC_FONT)
+    normal = doc.styles["Normal"]
+    normal.font.name = DOC_FONT
+    normal.font.size = Pt(9.5)
+    fonts = normal._element.get_or_add_rPr().rFonts
+    for attribute in ("ascii", "hAnsi", "eastAsia", "cs"):
+        fonts.set(qn(f"w:{attribute}"), DOC_FONT)
 
-    title = doc.add_paragraph()
-    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    title.paragraph_format.space_after = Pt(4)
-    _font(title.add_run("ChemTriage Five Paper Targeted Review"), size=19, bold=True)
-    subtitle = doc.add_paragraph()
-    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _font(subtitle.add_run("五篇论文三态数据定向复核"), size=12, bold=True)
-    intro = doc.add_paragraph()
-    intro.paragraph_format.space_after = Pt(10)
-    _font(intro.add_run(
-        "请逐篇检查三条记录是否准确表示条件已确认、关键信息不足和明确冲突。"
-        "本文件不包含任何模型答案。审核后请同时填写随附 CSV；若需要修改，请在本篇填写区写明。"
-    ))
+    for index, paper in enumerate(papers, start=1):
+        if index > 1:
+            doc.add_page_break()
 
-    first_mother = True
-    pending_response = False
-    for raw in markdown.read_text(encoding="utf-8").splitlines():
-        line = raw.rstrip()
-        if not line or line == "---":
-            continue
-        if line.startswith("# "):
-            continue
-        if line.startswith("## "):
-            if pending_response:
-                _response_table(doc)
-            if not first_mother:
-                doc.add_page_break()
-            first_mother = False
-            pending_response = True
-            paragraph = doc.add_paragraph(style="Heading 1")
-            paragraph.paragraph_format.keep_with_next = True
-            _font(paragraph.add_run(_clean(line[3:])), size=14, bold=True)
-            continue
-        if line.startswith("### "):
-            paragraph = doc.add_paragraph(style="Heading 2")
-            paragraph.paragraph_format.keep_with_next = True
-            paragraph.paragraph_format.space_before = Pt(7)
-            paragraph.paragraph_format.space_after = Pt(3)
-            _font(paragraph.add_run(_clean(line[4:])), size=11.5, bold=True)
-            continue
-        if re.match(r"^\d+\. ", line):
-            paragraph = doc.add_paragraph()
-            paragraph.paragraph_format.left_indent = Inches(0.18)
-            paragraph.paragraph_format.first_line_indent = Inches(-0.18)
-            paragraph.paragraph_format.space_after = Pt(2)
-            _font(paragraph.add_run(_clean(line)))
-            continue
-        if line.startswith("- "):
-            paragraph = doc.add_paragraph(style="List Bullet")
-            paragraph.paragraph_format.space_after = Pt(2)
-            _font(paragraph.add_run(_clean(line[2:])))
-            continue
-        paragraph = doc.add_paragraph()
-        paragraph.paragraph_format.space_after = Pt(3)
-        _font(paragraph.add_run(_clean(line)))
-    if pending_response:
-        _response_table(doc)
+        heading = doc.add_paragraph()
+        heading.paragraph_format.space_after = Pt(2)
+        _font(
+            heading.add_run(f"{index}. {paper['id']}｜{paper['title']}"),
+            size=14,
+            bold=True,
+        )
+
+        if index == 1:
+            intro = doc.add_paragraph()
+            intro.paragraph_format.space_after = Pt(5)
+            _font(
+                intro.add_run(
+                    "馨贻你好，这次只标下面 5 篇。每篇有三条记录，请把每条单独标成“可以做”、"
+                    "“先问”、“不能做”或“说不准”。可以做表示条件已经确认；先问表示信息还不够；"
+                    "不能做表示记录与论文条件明确冲突。三条不用凑成一套答案。页尾再写一句理由。"
+                ),
+                size=9.5,
+            )
+            identity = doc.add_paragraph()
+            identity.paragraph_format.space_after = Pt(5)
+            _font(identity.add_run("审核人：________________    日期：________________"), size=9.5)
+
+        source = doc.add_paragraph()
+        source.paragraph_format.space_after = Pt(2)
+        _font(source.add_run(f"论文：{paper['paper_title']}"), size=8.5)
+        link = doc.add_paragraph()
+        link.paragraph_format.space_after = Pt(4)
+        _hyperlink(link, paper["paper_url"], "点这里打开论文")
+
+        _section_heading(doc, "论文里怎么做")
+        _body(doc, paper["paper_summary"])
+
+        _section_heading(doc, "这次只判断一个问题")
+        _body(doc, paper["focus"])
+
+        _section_heading(doc, "请逐条判断")
+        _case_table(doc, paper["cases"])
+        _review_fields(doc, paper["extra_prompt"])
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _font(footer.add_run("ChemTriage targeted human review 2026 09 28"), size=8)
+    _font(footer.add_run("ChemTriage · 5 篇论文复核"), size=8, colour=(90, 90, 90))
 
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.save(output)
@@ -182,10 +250,10 @@ def build(markdown: Path, output: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--markdown", type=Path, required=True)
+    parser.add_argument("--content-json", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    build(args.markdown, args.output)
+    build(args.content_json, args.output)
     print(args.output)
     return 0
 
