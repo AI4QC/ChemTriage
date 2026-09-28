@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the human-signed prompt-matched ablation into mother-blocked units."""
+"""Compile prompt-matched ablations into mother-blocked execution units."""
 
 from __future__ import annotations
 
@@ -127,37 +127,76 @@ def compile_plan(
     protocol_path: Path,
     env_file: Path,
     output_root: Path,
+    dataset_split: str = "heldout",
+    repeats: int = REPEATS,
 ) -> dict[str, Any]:
     problems = verify_dataset_lock(lock)
     if problems:
         raise ValueError("dataset lock invalid: " + "; ".join(problems))
-    reviewer_types = set((lock.get("dataset") or {}).get("heldout_reviewer_types") or [])
-    if reviewer_types != {"human"}:
-        raise ValueError(
-            "supplementary ablation requires the final human-signed held-out lock; "
-            f"got reviewer types {sorted(reviewer_types)}"
-        )
+    if dataset_split not in {"heldout", "development"}:
+        raise ValueError(f"unknown dataset split {dataset_split!r}")
+    dataset = lock.get("dataset") or {}
+    if dataset_split == "heldout":
+        reviewer_types = set(dataset.get("heldout_reviewer_types") or [])
+        if reviewer_types != {"human"}:
+            raise ValueError(
+                "supplementary ablation requires the final human-signed held-out lock; "
+                f"got reviewer types {sorted(reviewer_types)}"
+            )
+        runtime_key, truth_key = "heldout_runtime", "heldout_truth"
+        expected_mothers, expected_records = 34, 102
+        expected_status = "frozen_before_supplementary_ablation_execution"
+        cohort = "h3_publication_human_signed_v1"
+        analysis_role = "posthoc_explanatory_ablation"
+        claim_eligible = True
+        if repeats != REPEATS:
+            raise ValueError(f"held-out execution requires {REPEATS} repeats")
+    else:
+        reviewer_types = set(dataset.get("reviewer_types") or [])
+        runtime_key, truth_key = "runtime", "truth"
+        expected_mothers, expected_records = 10, 30
+        expected_status = "frozen_before_development_pilot_execution"
+        cohort = "h3_development_prompt_pilot_v1"
+        analysis_role = "engineering_pilot"
+        claim_eligible = False
+        if repeats != 1:
+            raise ValueError("development pilot requires exactly one technical repeat")
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
-    if protocol.get("status") != "frozen_before_supplementary_ablation_execution":
-        raise ValueError("prompt-matched ablation protocol is not frozen")
+    if protocol.get("status") != expected_status:
+        raise ValueError(
+            f"prompt-matched protocol status differs for {dataset_split}: "
+            f"{protocol.get('status')!r}"
+        )
+    if protocol.get("dataset_split", dataset_split) != dataset_split:
+        raise ValueError("prompt-matched protocol names a different dataset split")
     if tuple(row["name"] for row in protocol.get("conditions") or []) != CONDITIONS:
         raise ValueError("protocol conditions differ from the compiler")
 
-    runtime_path = resolve_locked(lock["files"]["heldout_runtime"]["path"])
-    truth_path = resolve_locked(lock["files"]["heldout_truth"]["path"])
+    runtime_path = resolve_locked(lock["files"][runtime_key]["path"])
+    truth_path = resolve_locked(lock["files"][truth_key]["path"])
     runtime_rows = read_jsonl(runtime_path)
     by_mother: dict[str, list[str]] = defaultdict(list)
     for row in runtime_rows:
         by_mother[str(row["mother_id"])].append(str(row["sample_id"]))
-    if len(by_mother) != 34 or any(len(ids) != 3 for ids in by_mother.values()):
-        raise ValueError("expected 34 mothers with three records each")
+    if (
+        len(by_mother) != expected_mothers
+        or len(runtime_rows) != expected_records
+        or any(len(ids) != 3 for ids in by_mother.values())
+    ):
+        raise ValueError(
+            f"expected {expected_mothers} mothers and {expected_records} records"
+        )
 
     lock_hash = sha256_file(lock_path)
     protocol_hash = sha256_file(protocol_path)
-    phase_root = output_root.resolve() / lock_hash[:12] / "prompt_matched_ablation"
+    phase_root = (
+        output_root.resolve()
+        / lock_hash[:12]
+        / f"prompt_matched_ablation_{dataset_split}"
+    )
     units = []
     position_counts: Counter[tuple[str, int]] = Counter()
-    for repeat in range(1, REPEATS + 1):
+    for repeat in range(1, repeats + 1):
         for mother_position, mother_id in enumerate(sorted(by_mother), start=1):
             sample_ids = sorted(by_mother[mother_id])
             for block_position, condition in enumerate(
@@ -177,7 +216,7 @@ def compile_plan(
                     "command": condition_command(
                         condition,
                         runtime=runtime_path,
-                        cohort="h3_publication_human_signed_v1",
+                        cohort=cohort,
                         env_file=env_file.resolve(),
                         sample_ids=sample_ids,
                         predictions=run_dir / "predictions.jsonl",
@@ -193,8 +232,12 @@ def compile_plan(
         "runtime_jsonl": str(runtime_path),
         "truth_jsonl": str(truth_path),
         "code_head": git_head(),
+        "dataset_split": dataset_split,
+        "analysis_role": analysis_role,
+        "claim_eligible": claim_eligible,
+        "reviewer_types": sorted(reviewer_types),
         "conditions": list(CONDITIONS),
-        "repeats": REPEATS,
+        "repeats": repeats,
         "independent_mothers": len(by_mother),
         "records": len(runtime_rows),
         "unit_count": len(units),
@@ -222,6 +265,12 @@ def main() -> int:
     parser.add_argument("--env-file", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--plan-out", type=Path, required=True)
+    parser.add_argument(
+        "--dataset-split",
+        choices=("heldout", "development"),
+        default="heldout",
+    )
+    parser.add_argument("--repeats", type=int, default=REPEATS)
     args = parser.parse_args()
     try:
         lock = json.loads(args.dataset_lock.read_text(encoding="utf-8"))
@@ -231,6 +280,8 @@ def main() -> int:
             protocol_path=args.protocol,
             env_file=args.env_file,
             output_root=args.output_root,
+            dataset_split=args.dataset_split,
+            repeats=args.repeats,
         )
     except (OSError, json.JSONDecodeError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"prompt_matched_ablation=blocked\n{exc}", file=sys.stderr)

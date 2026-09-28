@@ -96,6 +96,22 @@ sbatch scripts/matrix_cluster.sbatch \
 
 实际参数必须来自已写明的实验问题和冻结协议，不能为了“多跑一点”临时扩张条件。提交前至少写清：要检验的主张、比较对象、独立样本单位、重复次数、解码设置、主要指标，以及什么结果会改变论文。
 
+### Prompt-matched router 对照
+
+`scripts/prompt_matched_ablation_cluster.sbatch` 运行四个条件：Sol 短提示词、Terra ledger-only、Sol ledger-only 和完整 Ledger Router。正式 held-out 模式仍要求 34 篇最终人类签字数据和 3 次技术重复；当前锁未满足时，编译器会停止。
+
+等待人类复核期间，可以运行预先冻结的开发集工程 pilot：
+
+```bash
+sbatch scripts/prompt_matched_ablation_cluster.sbatch \
+  --protocol ideas/jcim_prompt_matched_development_pilot_20260928.json \
+  --dataset-split development \
+  --repeats 1 \
+  --jobs 8
+```
+
+该 pilot 使用锁定的 10 篇开发论文、每篇三条记录，共 40 个按论文阻塞的 condition 单元。计划和评估文件会写明 `analysis_role=engineering_pilot`、`claim_eligible=false`。它只检查执行链、描述性方向、成本和正式实验资源需求，不能支持 held-out 能力或 router 优越性主张，也不能替代最终盲标后的正式实验。
+
 ## 4. 模型访问方式
 
 本项目使用 OpenAI 官方订阅凭据经 CLIProxyAPI 反代。禁止将实验切到 OpenRouter，也不要用 OpenRouter 的折扣价替代项目冻结的官方价格。

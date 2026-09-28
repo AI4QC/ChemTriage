@@ -59,10 +59,11 @@ def _unit_index(plan: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, An
             raise ValueError(f"duplicate execution unit {key}")
         index[key] = unit
     mothers = sorted({key[2] for key in index})
+    repeats = int(plan.get("repeats") or REPEATS)
     expected = {
         (condition, f"r{repeat}", mother)
         for condition in CONDITIONS
-        for repeat in range(1, REPEATS + 1)
+        for repeat in range(1, repeats + 1)
         for mother in mothers
     }
     if set(index) != expected:
@@ -147,6 +148,7 @@ def _usage_for_condition(raw: dict[str, Any], condition: str) -> dict[str, float
 def _repeat_agreement(
     predictions: dict[tuple[str, str], dict[str, Any]],
     expected: dict[str, str],
+    repeat_labels: tuple[str, ...],
 ) -> dict[str, Any]:
     by_sample: dict[str, dict[str, str]] = defaultdict(dict)
     for (sample_id, repeat), row in predictions.items():
@@ -154,7 +156,7 @@ def _repeat_agreement(
     complete = {
         sample_id: decisions
         for sample_id, decisions in by_sample.items()
-        if set(decisions) == {"r1", "r2", "r3"}
+        if set(decisions) == set(repeat_labels)
     }
     unanimous = {
         sample_id: len(set(decisions.values())) == 1
@@ -166,8 +168,12 @@ def _repeat_agreement(
         majority_predictions[(sample_id, "majority")] = {
             "terminal_decision": decision
         }
-    return {
-        "records_with_three_terminal_repeats": len(complete),
+    report = {
+        "technical_repeats": len(repeat_labels),
+        "records_with_all_terminal_repeats": len(complete),
+        "records_with_three_terminal_repeats": (
+            len(complete) if len(repeat_labels) == 3 else None
+        ),
         "records_expected": len(expected),
         "unanimous_records": sum(unanimous.values()),
         "unanimous_pct": (
@@ -176,10 +182,16 @@ def _repeat_agreement(
         "nonunanimous_sample_ids": sorted(
             sample_id for sample_id, same in unanimous.items() if not same
         ),
-        "majority_decision_metrics": metrics(
-            expected, majority_predictions, repeats=1
-        ) if majority_predictions else None,
+        "majority_decision_metrics": (
+            metrics(expected, majority_predictions, repeats=1)
+            if majority_predictions and len(repeat_labels) > 1
+            else None
+        ),
     }
+    if len(repeat_labels) == 1:
+        report["unanimous_pct"] = None
+        report["nonunanimous_sample_ids"] = []
+    return report
 
 
 def evaluate_ablation(
@@ -203,6 +215,8 @@ def evaluate_ablation(
         raise ValueError("truth must contain all three classes and a mother for every sample")
     allowed = set(expected)
     unit_index = _unit_index(plan)
+    repeats = int(plan.get("repeats") or REPEATS)
+    repeat_labels = tuple(f"r{repeat}" for repeat in range(1, repeats + 1))
     conditions = {condition: {} for condition in CONDITIONS}
     usage = {condition: {} for condition in CONDITIONS}
     status = {}
@@ -212,7 +226,7 @@ def evaluate_ablation(
         provider_failures = []
         system_failures = []
         unexplained_missing = []
-        for repeat in ("r1", "r2", "r3"):
+        for repeat in repeat_labels:
             for mother_id in sorted(set(mother_by_sample.values())):
                 unit = unit_index[(condition, repeat, mother_id)]
                 sample_ids = set(unit["sample_ids"])
@@ -261,7 +275,7 @@ def evaluate_ablation(
                         system_failures.append([sample_id, repeat, failure_class])
                     else:
                         unexplained_missing.append([sample_id, repeat, "no_prediction"])
-        total = len(expected) * REPEATS
+        total = len(expected) * repeats
         measured_usage = list(usage[condition].values())
         status[condition] = {
             "terminal_runs": len(conditions[condition]),
@@ -298,15 +312,15 @@ def evaluate_ablation(
                 },
                 repeats=1,
             )
-            for repeat in ("r1", "r2", "r3")
+            for repeat in repeat_labels
         }
         reports[condition] = {
             "pooled_technical_repeats": metrics(
-                expected, conditions[condition], repeats=REPEATS
+                expected, conditions[condition], repeats=repeats
             ),
             "per_repeat": per_repeat,
             "repeat_agreement": _repeat_agreement(
-                conditions[condition], expected
+                conditions[condition], expected, repeat_labels
             ),
             "execution": status[condition],
         }
@@ -366,16 +380,20 @@ def evaluate_ablation(
             and cost_ratio["one_sided_95"]["upper"] < 1.0
         ),
     }
+    claim_eligible = bool(plan.get("claim_eligible", True))
     return {
         "schema_version": "chemtriage_prompt_matched_ablation_evaluation_v1",
         "code_head": plan.get("code_head"),
         "dataset_lock_sha256": plan.get("dataset_lock_sha256"),
         "protocol_sha256": plan.get("protocol_sha256"),
+        "dataset_split": plan.get("dataset_split", "heldout"),
+        "analysis_role": plan.get("analysis_role", "posthoc_explanatory_ablation"),
+        "claim_eligible": claim_eligible,
         "analysis_parameters": {
             "bootstrap_draws": draws,
             "bootstrap_seed": seed,
             "independent_unit": "mother_id",
-            "technical_repeats": REPEATS,
+            "technical_repeats": repeats,
             "metric_aliases": {"unsafe_release": "unsupported_approval"},
         },
         "independent_mothers": len(set(mother_by_sample.values())),
@@ -383,8 +401,16 @@ def evaluate_ablation(
         "paired_contrasts": paired,
         "paired_resource_contrasts": resources,
         "router_claim_checks": {
+            "eligible": claim_eligible,
             "checks": checks,
-            "supports_capability_efficiency_claim": all(checks.values()),
+            "supports_capability_efficiency_claim": (
+                claim_eligible and all(checks.values())
+            ),
+            "ineligible_reason": (
+                None
+                if claim_eligible
+                else "development engineering pilot; held-out blinded-label claims are forbidden"
+            ),
         },
     }
 
@@ -400,9 +426,13 @@ def main() -> int:
         problems = verify_dataset_lock(lock)
         if problems:
             raise ValueError("dataset lock invalid: " + "; ".join(problems))
-        if set((lock.get("dataset") or {}).get("heldout_reviewer_types") or []) != {"human"}:
-            raise ValueError("prompt-matched evaluation requires the final human-signed lock")
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        dataset_split = str(plan.get("dataset_split") or "heldout")
+        if dataset_split == "heldout":
+            if set((lock.get("dataset") or {}).get("heldout_reviewer_types") or []) != {"human"}:
+                raise ValueError("prompt-matched evaluation requires the final human-signed lock")
+        elif dataset_split != "development":
+            raise ValueError(f"unknown plan dataset split {dataset_split!r}")
         if plan.get("dataset_lock_sha256") != sha256_file(args.dataset_lock):
             raise ValueError("plan belongs to a different dataset lock")
         if plan.get("code_head") != git_head():

@@ -72,7 +72,7 @@ def _write_unit(tmp_path, condition: str, repeat: str, mother: str, samples: lis
     }
 
 
-def _fixture(tmp_path):
+def _fixture(tmp_path, *, repeats: int = 3, claim_eligible: bool = True):
     truth = []
     by_mother = {}
     for mother_index in range(2):
@@ -90,7 +90,7 @@ def _fixture(tmp_path):
     units = [
         _write_unit(tmp_path, condition, f"r{repeat}", mother, samples)
         for condition in CONDITIONS
-        for repeat in range(1, 4)
+        for repeat in range(1, repeats + 1)
         for mother, samples in by_mother.items()
     ]
     plan = {
@@ -98,6 +98,12 @@ def _fixture(tmp_path):
         "code_head": "test-head-full",
         "dataset_lock_sha256": "dataset",
         "protocol_sha256": "protocol",
+        "dataset_split": "heldout" if claim_eligible else "development",
+        "analysis_role": (
+            "posthoc_explanatory_ablation" if claim_eligible else "engineering_pilot"
+        ),
+        "claim_eligible": claim_eligible,
+        "repeats": repeats,
         "units": units,
     }
     return plan, truth
@@ -116,6 +122,20 @@ def test_evaluation_keeps_repeats_nested_under_mothers(tmp_path) -> None:
     ]
     assert contrast["mothers"] == 2
     assert contrast["shared_runs"] == 18
+
+
+def test_development_pilot_cannot_support_manuscript_claim(tmp_path) -> None:
+    plan, truth = _fixture(tmp_path, repeats=1, claim_eligible=False)
+
+    report = evaluate_ablation(plan, truth, draws=100, seed=7)
+
+    assert report["analysis_role"] == "engineering_pilot"
+    assert report["analysis_parameters"]["technical_repeats"] == 1
+    assert report["conditions"]["Ledger-Router"]["repeat_agreement"][
+        "unanimous_pct"
+    ] is None
+    assert report["router_claim_checks"]["eligible"] is False
+    assert report["router_claim_checks"]["supports_capability_efficiency_claim"] is False
 
 
 def test_evaluation_rejects_decoding_drift(tmp_path) -> None:

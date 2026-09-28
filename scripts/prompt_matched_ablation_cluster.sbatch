@@ -6,7 +6,7 @@
 #SBATCH --output=slurm-prompt-ablation-%j.out
 #SBATCH --error=slurm-prompt-ablation-%j.err
 #
-# Compile, execute, and evaluate the human-signed prompt-matched ablation.
+# Compile, execute, and evaluate a prompt-matched ablation plan.
 # The job does not start or restart CLIProxyAPI. One existing login-node proxy
 # is shared through an SSH forward, and two full profile probes must pass before
 # any benchmark unit is submitted.
@@ -15,6 +15,9 @@ set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
 LOCK="data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/dataset_lock.json"
+PROTOCOL="ideas/jcim_prompt_matched_ablation_protocol_20260928.json"
+DATASET_SPLIT="heldout"
+REPEATS=3
 JOBS=8
 LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
 LOGIN_PORT="${LOGIN_PORT:-9933}"
@@ -23,6 +26,9 @@ REMOTE_PROXY_PORT=8317
 while [ $# -gt 0 ]; do
   case "$1" in
     --dataset-lock) LOCK="$2"; shift 2;;
+    --protocol) PROTOCOL="$2"; shift 2;;
+    --dataset-split) DATASET_SPLIT="$2"; shift 2;;
+    --repeats) REPEATS="$2"; shift 2;;
     --jobs) JOBS="$2"; shift 2;;
     *) echo "unknown arg: $1" >&2; exit 2;;
   esac
@@ -33,13 +39,22 @@ case "$JOBS" in
 esac
 [ "$JOBS" -ge 1 ] || { echo "--jobs must be at least one" >&2; exit 2; }
 [ -f "$LOCK" ] || { echo "dataset lock not found: $LOCK" >&2; exit 2; }
+[ -f "$PROTOCOL" ] || { echo "protocol not found: $PROTOCOL" >&2; exit 2; }
+case "$DATASET_SPLIT" in
+  heldout|development) ;;
+  *) echo "--dataset-split must be heldout or development" >&2; exit 2;;
+esac
+case "$REPEATS" in
+  ''|*[!0-9]*) echo "--repeats must be a positive integer" >&2; exit 2;;
+esac
+[ "$REPEATS" -ge 1 ] || { echo "--repeats must be at least one" >&2; exit 2; }
 
 PY=.venv/bin/python
 [ -x "$PY" ] || { echo "missing project Python: $PY" >&2; exit 2; }
 COMMIT=$(git rev-parse HEAD) || exit 2
 SHORT=${COMMIT:0:12}
 JOB_TAG=${SLURM_JOB_ID:-manual}
-OUT="results/prompt_matched_ablation/$SHORT/job-$JOB_TAG"
+OUT="results/prompt_matched_ablation/$SHORT/$DATASET_SPLIT-job-$JOB_TAG"
 [ ! -e "$OUT" ] || { echo "output already exists: $OUT" >&2; exit 2; }
 mkdir -p "$OUT"
 
@@ -112,6 +127,9 @@ done
 PLAN="$OUT/plan.json"
 "$PY" scripts/compile_prompt_matched_ablation.py \
   --dataset-lock "$LOCK" \
+  --protocol "$PROTOCOL" \
+  --dataset-split "$DATASET_SPLIT" \
+  --repeats "$REPEATS" \
   --env-file "$ENVF" \
   --output-root "$OUT/units" \
   --plan-out "$PLAN" || exit 1
