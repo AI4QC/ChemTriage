@@ -40,7 +40,7 @@ def build():
            'boundary': 'Pivot-to-truth joins identify the manipulated record, not the precise internal cause of a model decision. No label or primary metric is changed.', 'records': records}
     (PAPER / 'generated/chemical_case_audit.json').write_text(json.dumps(out, ensure_ascii=False, indent=2)+'\n')
     lines = [r'\begin{longtable}{@{}P{.15\textwidth}P{.25\textwidth}P{.39\textwidth}P{.12\textwidth}@{}}',
-             r'\caption{Input-level trace of every Ledger Router unsafe release. The requirement is copied from the frozen truth decision basis; the presented record is copied from the runtime input. This join is descriptive and does not identify the model-internal cause of the error.}\label{tab:case-trace}\\',
+             r'\caption{Input-level trace of every Ledger Router unsupported approval. The requirement is copied from the frozen truth decision basis; the presented record is copied from the runtime input. This join is descriptive and does not identify the model-internal cause of the error.}\label{tab:case-trace}\\',
              r'\toprule Sample / pivot & Reference requirement & Presented record & Truth / route \\ \midrule\endfirsthead',
              r'\toprule Sample / pivot & Reference requirement & Presented record & Truth / route \\ \midrule\endhead']
     for r in records:

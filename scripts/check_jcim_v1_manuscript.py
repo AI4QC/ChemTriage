@@ -353,7 +353,7 @@ def build_report() -> dict[str, Any]:
             problems.append(f"prohibited positive claim appears: {pattern}")
 
     required_boundaries = {
-        "unmet strict unsafe-release criterion": r"zero-increase unsafe-release criterion (?:remained|was) unmet",
+        "unmet strict unsupported-approval criterion": r"zero-increase unsupported-approval criterion (?:remained|was) unmet",
         "original completion criterion became unattainable": r"original full-repeat completion criterion unattainable",
         "completed human review and sign-off": r"chemistry collaborator .*reviewed and signed off .*final records and reference actions",
         "laboratory authorization remains human governance": r"physical authorization remains with .*laboratory personnel",

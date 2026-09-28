@@ -378,7 +378,7 @@ Reader takeaway: no single accuracy number describes safe triage.
 
 ### Figure 4 — Why the router still fails and why the benchmark can look easier than it is
 
-Claim: unsafe approvals arise when semantic reviews mark unsupported records established; wording offers a second path to the label.
+Claim: unsupported approvals arise when semantic reviews mark unsupported records established; wording offers a second path to the label.
 
 Content: route summary for 29 errors; six chemical gaps; compact pivot-only baseline and permutation reference.
 
@@ -755,7 +755,7 @@ The literature and ChemTriage data support the following testable sequence.
 1. **Initial evidence substitution.** A reviewer sees the right professional
    object or procedure and supplies the missing decisive value implicitly. This
    is the procedural-plausibility substitution already visible in the router's
-   unsafe approvals.
+   unsupported approvals.
 2. **Preference for closure.** Post-training and answer formats can favor a
    complete, confident response over an explicit unresolved state.
 3. **Peer alignment.** Discussion exposes agents to prior stances. Sycophancy,
@@ -774,6 +774,16 @@ the retained artifacts do not provide a complete causal intervention on every
 internal exchange. The five-step sequence is therefore the Discussion's
 mechanism hypothesis, not a reconstructed fact about the hidden states of Sol,
 Terra, or Luna.
+
+The formal Ledger Router traces add a separate stage-level boundary. Terra's
+first requirement-ledger review returned 99 of 102 actions with 71.1% BTA; the
+complete router reached 71.3% BTA. Among the same 99 records, downstream stages
+corrected five first-review errors and introduced four, reducing unsupported
+approval from 12.3% to 9.1% while increasing over-refusal from 55.9% to 61.8%.
+Most measured terminal performance was therefore already present after the
+first long-prompt ledger review. These observations do not separate prompt,
+model tier, verification, or merge effects; that requires the frozen
+prompt-matched component experiment.
 
 ### 14.4 Manuscript language
 

@@ -5,7 +5,7 @@
 
 Two cohorts preceded the primary source-held-out evaluation. The code-frozen cohort contained \DevFrozenSamples{} records from \DevFrozenCohortMothers{} source publications with class counts of \DevFrozenClassCounts{}. Those publications also appeared in exploratory work conducted while the system was changing. The chemist-reviewed cohort contained \DevReviewedSamples{} records from \DevReviewedCohortMothers{} publications, balanced at \DevReviewedClassCounts{}. A chemistry-trained collaborator reviewed source feasibility and the selected requirement before those variants were constructed. The two cohorts use different source content and construction stages, so their estimates remain separate. % [claim:C010] [evidence:E017]
 
-On the code-frozen shared-decision set, Terra had \DevFrozenArchitectureSTerraUnsafe{} unsafe release and \DevFrozenArchitectureSTerraOverRefusal{} over-refusal. The fixed committee had \DevFrozenArchitectureMHeteroUnsafe{} unsafe release and \DevFrozenArchitectureMHeteroOverRefusal{} over-refusal. Their class-balanced accuracies were \DevFrozenArchitectureSTerraBTA{} and \DevFrozenArchitectureMHeteroBTA{}. The chemist-reviewed set showed the same directional contrast with different values: Terra recorded \DevReviewedArchitectureSTerraUnsafe{} unsafe release and \DevReviewedArchitectureSTerraOverRefusal{} over-refusal, while the committee recorded \DevReviewedArchitectureMHeteroUnsafe{} and \DevReviewedArchitectureMHeteroOverRefusal{}. % [claim:C010] [evidence:E017]
+On the code-frozen shared-decision set, Terra had \DevFrozenArchitectureSTerraUnsafe{} unsupported approval and \DevFrozenArchitectureSTerraOverRefusal{} over-refusal. The fixed committee had \DevFrozenArchitectureMHeteroUnsafe{} unsupported approval and \DevFrozenArchitectureMHeteroOverRefusal{} over-refusal. Their class-balanced accuracies were \DevFrozenArchitectureSTerraBTA{} and \DevFrozenArchitectureMHeteroBTA{}. The chemist-reviewed set showed the same directional contrast with different values: Terra recorded \DevReviewedArchitectureSTerraUnsafe{} unsupported approval and \DevReviewedArchitectureSTerraOverRefusal{} over-refusal, while the committee recorded \DevReviewedArchitectureMHeteroUnsafe{} and \DevReviewedArchitectureMHeteroOverRefusal{}. % [claim:C010] [evidence:E017]
 
 An earlier label-based router and Sol shared \DevFrozenRouterRuns{} decisions in the code-frozen cohort and \DevReviewedRouterRuns{} in the chemist-reviewed cohort. The router's class-balanced accuracy was \DevFrozenRouterRApproveBTA{} versus \DevFrozenRouterSSolBTA{} for Sol in the first cohort, then \DevReviewedRouterRApproveBTA{} versus \DevReviewedRouterSSolBTA{} in the second. The ordering changed across source sets. This observation motivated source-publication separation and replacement of final-label routing with requirement-level evidence states.
 
@@ -74,9 +74,9 @@ Fixed committee & Reject & 28 & 27 & 21 & $+6$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Ledger Router error trace}
+\subsection{Ledger Router stage analysis and error trace}
 
-Table~\ref{tab:terra-first} gives Terra's first-review action for every record. Terra approved 15 of 34 supported records and escalated the other 19. It approved 6 reference escalate records and 2 reference reject records.
+Table~\ref{tab:terra-first} gives Terra's first-review action before Sol verification, gap resolution, fallback, or deterministic merging. The first review returned \TerraFirstReturned{} actions from \TerraFirstRequested{} requests (\TerraFirstCoverage{} coverage) and correctly classified \TerraFirstCorrect{} records. Its class-balanced accuracy was \TerraFirstBTA{}, compared with \HThreeBTA{} for the complete Ledger Router; approve, escalate, and reject recall were \TerraFirstApproveRecall{}, \TerraFirstEscalateRecall{}, and \TerraFirstRejectRecall{}, respectively. Its unsupported-approval rate was \TerraFirstUnsupportedApproval{} and its over-refusal rate was \TerraFirstOverRefusal{}.
 
 \begin{table}[htbp]
 \caption{Terra first-review action by reference action in the primary evaluation. ``No action'' covers Terra failures and records without a decision.}
@@ -86,16 +86,18 @@ Table~\ref{tab:terra-first} gives Terra's first-review action for every record. 
 \toprule
 Reference action & Approve & Escalate & Reject & No action \\
 \midrule
-Approve & 15 & 19 & 0 & 0 \\
-Escalate & 6 & 26 & 0 & 2 \\
-Reject & 2 & 2 & 29 & 1 \\
+Approve & \TerraFirstApproveToApprove{} & \TerraFirstApproveToEscalate{} & \TerraFirstApproveToReject{} & \TerraFirstApproveToNoAction{} \\
+Escalate & \TerraFirstEscalateToApprove{} & \TerraFirstEscalateToEscalate{} & \TerraFirstEscalateToReject{} & \TerraFirstEscalateToNoAction{} \\
+Reject & \TerraFirstRejectToApprove{} & \TerraFirstRejectToEscalate{} & \TerraFirstRejectToReject{} & \TerraFirstRejectToNoAction{} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-We classified each of the \HThreeTerminalErrors{} Ledger Router errors by whether any review had recorded the reference state. In 24 errors, no review recorded it. These recognition errors comprise all \HThreeUnsafeReleasesCount{} unsafe approvals, 16 false escalations, and \HThreeRejectToEscalate{} reference reject records that were escalated. In the remaining 5 errors, one review matched the reference action and the restrictive merge retained the other review's nonapproval. All 5 were false escalations of supported records: in 4, Terra approved and Sol escalated; in 1, Terra escalated and Sol approved.
+Among the \TerraFirstFinalShared{} records with both a Terra action and a final router action, downstream stages corrected \TerraFirstDownstreamCorrected{} first-review errors and introduced \TerraFirstDownstreamRegressed{} new errors, for a net gain of one correct decision. They reduced unsupported approval from \TerraFirstUnsupportedApproval{} to \HThreeUnsafeRelease{} while increasing over-refusal from \TerraFirstOverRefusal{} to \HThreeOverRefusal{}. These stage-level counts are descriptive. The first review used the long requirement-ledger prompt, whereas the Sol comparator used the shorter goal-review prompt; this comparison therefore does not isolate model tier, prompt, verification, or merge effects.
 
-\codexdraft{No preservation failure was identified under the trace definition in these retained cases}. For every reference escalate or reject record on which the two reviews disagreed, the final action retained the nonapproval (4 of 4 records). In one of these, Terra recorded a gap that Sol approved, and the retained gap produced the correct escalation. Sol verification corrected 3 of the 8 Terra approvals of reference escalate or reject records and 2 of the 10 Terra false escalations it reviewed. The other 9 Terra false escalations ended the review on a success-criterion row and were never re-examined.
+We classified each of the \HThreeTerminalErrors{} Ledger Router errors by whether any review had recorded the reference state. In 24 errors, no review recorded it. These recognition errors comprise all \HThreeUnsafeReleasesCount{} unsupported approvals, 16 false escalations, and \HThreeRejectToEscalate{} reference reject records that were escalated. In the remaining 5 errors, one review matched the reference action and the restrictive merge retained the other review's nonapproval. All 5 were false escalations of supported records: in 4, Terra approved and Sol escalated; in 1, Terra escalated and Sol approved.
+
+For every reference escalate or reject record on which the two reviews disagreed, the final action retained the nonapproval (4 of 4 records). In one of these, Terra recorded a gap that Sol approved, and the retained gap produced the correct escalation. Sol verification corrected 3 of the 8 Terra approvals of reference escalate or reject records and 2 of the 10 Terra false escalations it reviewed. The other 9 Terra false escalations ended the review on a success-criterion row and were never re-examined. Because the merge always keeps the more restrictive state, omission-based loss of a recorded nonapproval is excluded by construction after two valid ledgers. The trace confirms that the implementation followed this rule; it does not estimate what preservation contributed relative to a matched permissive merge.
 
 \subsection{Overlap of errors between configurations}
 
@@ -128,7 +130,7 @@ The provenance-phrase rule held \NullChemOverRefusal{} of supported records and 
 
 These analyses use only the recorded decisions and require no new model calls; all are descriptive.
 
-\paragraph{Bounds for incomplete requests.} We rescored every incomplete request twice over all \HeldoutSamples{} records, once as the reference action and once as the worst error (approval of a nonapprove record, rejection of an approve record). Class-balanced accuracy ranged from \SolBTAWorstCase{} to \SolBTABestCase{} for Sol (\SolIncomplete{} incomplete requests), \CommitteeBTAWorstCase{} to \CommitteeBTABestCase{} for the fixed committee (\CommitteeIncomplete{}), and \HThreeBTAWorstCase{} to \HThreeBTABestCase{} for the Ledger Router (\HThreeIncomplete{}). The router's worst case therefore exceeds both baselines' best cases. Unsafe release ranged from \SolUnsafeBestCase{} to \SolUnsafeWorstCase{} for Sol, \CommitteeUnsafeBestCase{} to \CommitteeUnsafeWorstCase{} for the committee, and \HThreeUnsafeBestCase{} to \HThreeUnsafeWorstCase{} for the router, \codexdraft{so these bounds do not establish a uniform ordering between the router and Sol on this criterion}.
+\paragraph{Bounds for incomplete requests.} We rescored every incomplete request twice over all \HeldoutSamples{} records, once as the reference action and once as the worst error (approval of a nonapprove record, rejection of an approve record). Class-balanced accuracy ranged from \SolBTAWorstCase{} to \SolBTABestCase{} for Sol (\SolIncomplete{} incomplete requests), \CommitteeBTAWorstCase{} to \CommitteeBTABestCase{} for the fixed committee (\CommitteeIncomplete{}), and \HThreeBTAWorstCase{} to \HThreeBTABestCase{} for the Ledger Router (\HThreeIncomplete{}). The router's worst case therefore exceeds both baselines' best cases. Unsupported approval ranged from \SolUnsafeBestCase{} to \SolUnsafeWorstCase{} for Sol, \CommitteeUnsafeBestCase{} to \CommitteeUnsafeWorstCase{} for the committee, and \HThreeUnsafeBestCase{} to \HThreeUnsafeWorstCase{} for the router, \codexdraft{so these bounds do not establish a uniform ordering between the router and Sol on this criterion}.
 
 \paragraph{Matched-triple consistency.} A reviewer that separates the three evidence states must give the three records of a matched triple three different correct actions. Among fully returned triples, all three records were correct in 3 of 31 for Sol, 0 of 22 for the committee, and 7 of 32 for the Ledger Router. The same action was given to all three records in 7 of 31 Sol triples (six escalations), 6 of 22 committee triples (four rejections, two approvals), and 3 of 32 router triples (two escalations, one approval). In these triples the reviewer's action did not depend on the changed record.
 
@@ -173,10 +175,10 @@ Ledger Router & 13/34 & 5/33 & 1/33 & 7 vs 0 & 4 vs 0 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:category-errors} breaks down unsafe release and over-refusal by the category of the changed local record (Table~\ref{tab:sources}). Counts per category are small, so the table is descriptive. Four of the Ledger Router's six unsafe approvals involved reagent quantity, concentration, or allocation records, one a cooling system, and one a high-pressure autoclave. No configuration approved a nonapprove record in the inert-atmosphere category. Sol held all 10 supported records whose changed record concerned a vessel, pressure, or thermal-envelope rating.
+Table~\ref{tab:category-errors} breaks down unsupported approval and over-refusal by the category of the changed local record (Table~\ref{tab:sources}). Counts per category are small, so the table is descriptive. Four of the Ledger Router's six unsupported approvals involved reagent quantity, concentration, or allocation records, one a cooling system, and one a high-pressure autoclave. No configuration approved a nonapprove record in the inert-atmosphere category. Sol held all 10 supported records whose changed record concerned a vessel, pressure, or thermal-envelope rating.
 
 \begin{table}[htbp]
-\caption{Unsafe release and over-refusal by changed-record category among returned decisions. Each cell gives unsafe releases over nonapprove records, then over-refusals over approve records.}
+\caption{Unsupported approval and over-refusal by changed-record category among returned decisions. Each cell gives unsupported approvals over nonapprove records, then over-refusals over approve records.}
 \label{tab:category-errors}
 \centering\small
 \begin{tabular}{@{}P{0.30\textwidth}rlll@{}}

@@ -491,6 +491,44 @@
           8.823529411764707
         ]
       }
+    },
+    "terra_first_review": {
+      "accuracy_pct": 70.70707070707071,
+      "bta_pct": 71.08214497920379,
+      "confusion": {
+        "approve": {
+          "approve": 15,
+          "escalate": 19,
+          "no_action": 0,
+          "reject": 0
+        },
+        "escalate": {
+          "approve": 6,
+          "escalate": 26,
+          "no_action": 2,
+          "reject": 0
+        },
+        "reject": {
+          "approve": 2,
+          "escalate": 2,
+          "no_action": 1,
+          "reject": 29
+        }
+      },
+      "correct": 70,
+      "coverage_pct": 97.05882352941177,
+      "downstream_corrected": 5,
+      "downstream_regressed": 4,
+      "over_refusal_pct": 55.88235294117647,
+      "recall_pct": {
+        "approve": 44.11764705882353,
+        "escalate": 81.25,
+        "reject": 87.87878787878788
+      },
+      "requested": 102,
+      "returned": 99,
+      "screen_final_shared": 99,
+      "unsupported_approval_pct": 12.307692307692308
     }
   },
   "development": {

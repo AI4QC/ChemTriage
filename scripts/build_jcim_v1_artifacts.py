@@ -499,12 +499,12 @@ def latex_table_2(data: dict[str, Any]) -> str:
 \\footnotesize
 \\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrr@{}}
 \\toprule
-Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \\\\
+Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UA & OR \\\\
 \\midrule
 """ + "\n".join(rows) + """
 \\bottomrule
 \\end{tabular*}
-\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UR is unsafe release; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
+\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Returned are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall, each followed in parentheses by the number of returned decisions in that reference class. UA is unsupported approval; OR is over-refusal. The final two rows are construction diagnostics. The provenance-phrase rule emits only approve or nonapprove, so per-class recall and BTA are undefined. The changed-record text classifier is trained and evaluated by leaving out one complete source publication at a time.}
 \\end{table}
 """
 
@@ -512,7 +512,7 @@ Configuration & Returned & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \
 def latex_table_3(data: dict[str, Any]) -> str:
     metric_labels = {
         "bta": "BTA",
-        "unsafe_release": "Unsafe release",
+        "unsafe_release": "Unsupported approval",
         "over_refusal": "Over-refusal",
     }
     rows = []
@@ -609,7 +609,7 @@ def markdown_tables(data: dict[str, Any]) -> str:
             "",
             "## Table 2. System-specific terminal metrics",
             "",
-            "| System | Terminal/requested | Coverage (%) | BTA (%) | Accuracy (%) | Approve recall | Escalate recall | Reject recall | Unsafe release | Over-refusal |",
+            "| System | Terminal/requested | Coverage (%) | BTA (%) | Accuracy (%) | Approve recall | Escalate recall | Reject recall | Unsupported approval | Over-refusal |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
@@ -638,7 +638,7 @@ def markdown_tables(data: dict[str, Any]) -> str:
             metric = comparison["metrics"][metric_key]
             lines.append(
                 f"| {comparison['label']} | {comparison['shared_samples']} ({comparison['shared_mothers']}) | "
-                f"{metric_key.replace('_', ' ')} | {pct(metric['candidate_pct'])} | "
+                f"{('unsupported approval' if metric_key == 'unsafe_release' else metric_key.replace('_', ' '))} | {pct(metric['candidate_pct'])} | "
                 f"{pct(metric['baseline_pct'])} | {signed(metric['difference_points'])} | "
                 f"{ci(metric['difference_ci95'])} | {metric['check']} |"
             )
@@ -694,7 +694,7 @@ def _unsafe(pairs: list[tuple[str, str]]) -> float:
 
 
 def descriptive_analyses(secondary: dict[str, Any]) -> dict[str, Any]:
-    """Evidence-state approvals, missing-request bounds, wording alignment, numeric rows."""
+    """Recorded-decision diagnostics, including the router's Terra first review."""
     import sys
 
     sys.path.insert(0, str(PROJECT))
@@ -733,6 +733,61 @@ def descriptive_analyses(secondary: dict[str, Any]) -> dict[str, Any]:
             "incomplete": len(attempted) - len(returned),
             "classifier_alignment": alignment,
         }
+
+    h3_attempted = [r for r in runs if r["condition"] == H3_KEY]
+    if len(h3_attempted) != 102 or {r["repeat"] for r in h3_attempted} != {"r1"}:
+        raise ValueError("Terra first-review analysis requires the 102 formal held-out r1 rows")
+    screen_returned = [r for r in h3_attempted if r["screen_decision"] in DECISIONS]
+    screen_pairs = [(r["expected_decision"], r["screen_decision"]) for r in screen_returned]
+    screen_confusion = {
+        truth_label: {
+            action: sum(
+                r["expected_decision"] == truth_label
+                and (r["screen_decision"] or "no_action") == action
+                for r in h3_attempted
+            )
+            for action in (*DECISIONS, "no_action")
+        }
+        for truth_label in DECISIONS
+    }
+    screen_recall = {
+        truth_label: 100.0
+        * screen_confusion[truth_label][truth_label]
+        / sum(screen_confusion[truth_label][action] for action in DECISIONS)
+        for truth_label in DECISIONS
+    }
+    screen_approve_rows = [r for r in screen_returned if r["expected_decision"] == "approve"]
+    screen_nonapprove_rows = [r for r in screen_returned if r["expected_decision"] != "approve"]
+    screen_final_shared = [r for r in screen_returned if r["actual_decision"] in DECISIONS]
+    out["terra_first_review"] = {
+        "requested": len(h3_attempted),
+        "returned": len(screen_returned),
+        "correct": sum(truth_label == action for truth_label, action in screen_pairs),
+        "coverage_pct": 100.0 * len(screen_returned) / len(h3_attempted),
+        "bta_pct": _bta(screen_pairs),
+        "accuracy_pct": 100.0
+        * sum(truth_label == action for truth_label, action in screen_pairs)
+        / len(screen_pairs),
+        "recall_pct": screen_recall,
+        "unsupported_approval_pct": 100.0
+        * sum(r["screen_decision"] == "approve" for r in screen_nonapprove_rows)
+        / len(screen_nonapprove_rows),
+        "over_refusal_pct": 100.0
+        * sum(r["screen_decision"] != "approve" for r in screen_approve_rows)
+        / len(screen_approve_rows),
+        "confusion": screen_confusion,
+        "screen_final_shared": len(screen_final_shared),
+        "downstream_corrected": sum(
+            r["screen_decision"] != r["expected_decision"]
+            and r["actual_decision"] == r["expected_decision"]
+            for r in screen_final_shared
+        ),
+        "downstream_regressed": sum(
+            r["screen_decision"] == r["expected_decision"]
+            and r["actual_decision"] != r["expected_decision"]
+            for r in screen_final_shared
+        ),
+    }
 
     unresolved = numeric = packet_rows = packet_numeric = 0
     for rec in secondary["h3_errors"]["metadata_only_records"]:
@@ -789,6 +844,28 @@ def descriptive_macros(desc: dict[str, Any]) -> dict[str, str]:
         "FalseEscalationNumericRate": f"{pct(100 * rows['numeric'] / rows['unresolved'], 0)}\\%",
         "PacketNumericRowRate": f"{pct(100 * rows['packet_numeric'] / rows['packet_rows'], 0)}\\%",
     })
+    first = desc["terra_first_review"]
+    macros.update({
+        "TerraFirstRequested": str(first["requested"]),
+        "TerraFirstReturned": str(first["returned"]),
+        "TerraFirstCorrect": str(first["correct"]),
+        "TerraFirstCoverage": f"{pct(first['coverage_pct'])}\\%",
+        "TerraFirstBTA": f"{pct(first['bta_pct'])}\\%",
+        "TerraFirstAccuracy": f"{pct(first['accuracy_pct'])}\\%",
+        "TerraFirstApproveRecall": f"{pct(first['recall_pct']['approve'])}\\%",
+        "TerraFirstEscalateRecall": f"{pct(first['recall_pct']['escalate'])}\\%",
+        "TerraFirstRejectRecall": f"{pct(first['recall_pct']['reject'])}\\%",
+        "TerraFirstUnsupportedApproval": f"{pct(first['unsupported_approval_pct'])}\\%",
+        "TerraFirstOverRefusal": f"{pct(first['over_refusal_pct'])}\\%",
+        "TerraFirstFinalShared": str(first["screen_final_shared"]),
+        "TerraFirstDownstreamCorrected": str(first["downstream_corrected"]),
+        "TerraFirstDownstreamRegressed": str(first["downstream_regressed"]),
+    })
+    for truth_label in DECISIONS:
+        for action in (*DECISIONS, "no_action"):
+            macros[
+                f"TerraFirst{truth_label.title()}To{''.join(part.title() for part in action.split('_'))}"
+            ] = str(first["confusion"][truth_label][action])
     return macros
 
 

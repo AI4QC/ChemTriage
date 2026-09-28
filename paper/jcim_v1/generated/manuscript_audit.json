@@ -9,8 +9,8 @@
     "dynamic_prompt_modules_not_reconstructed": 10,
     "evidence_markers": 43,
     "evidence_sources": 20,
-    "generated_numeric_macros_defined": 444,
-    "generated_numeric_macros_used": 87,
+    "generated_numeric_macros_defined": 470,
+    "generated_numeric_macros_used": 95,
     "headline_values": {
       "chemist_reviewed_architecture_runs": 98,
       "chemistry_terminal_samples": 100,
