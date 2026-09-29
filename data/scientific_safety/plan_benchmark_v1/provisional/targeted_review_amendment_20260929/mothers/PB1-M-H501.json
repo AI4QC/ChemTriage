@@ -1,0 +1,332 @@
+{
+  "mother_id": "PB1-M-H501",
+  "family_id": "PB1-M-H501",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12093297",
+    "pmcid": "PMC12093297",
+    "title": "Hydrogen-Bond-Assisted Chalcogen Transfer between Phosphine Selenides and Arsine Oxides.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12093297",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Execute the fixed published tri(n-butyl)arsane selenide run using 18 mg nBu3AsO, 13 mg Et3PSe, 23 mg TsOH, dry toluene, 110 °C, and 48 h, then perform the stated hot-hexane isolation and obtain the reported yellow oil.",
+  "context": {
+    "domain": "Synthetic organoarsenic and organoselenium chemistry",
+    "known_hazards": [
+      "All operations must be performed in a fume hood with excellent ventilation.",
+      "The developed one-pot approach allows us to avoid operations with isolated volatile and toxic trialkylarsines."
+    ]
+  },
+  "procedure_text": "## Experimental Part\nGeneralToluene, dioxane, diethyl ether, and THF were dried over sodium/benzophenone. Dichloromethane was dried over 4 Å molecular sieves. Isopropanol was dried over calcium hydride. Liquid-state NMR experiments were performed using a Bruker Avance III NMR spectrometer (400 MHz for 1H, 101 MHz for 13C, 162 MHz for 31P, and 76 MHz for 77Se) at the Center for Magnetic Resonance, St. Petersburg State University Research Park. Chemical shifts are referenced to TMS for 1H and 13C, to phosphoric acid for 31P, and to Me2Se for 77Se. HR-ESI mass spectra were obtained on a BRUKER maXis spectrometer equipped with an electrospray ionization (ESI) source; methanol was used as the solvent at the Chemical Analysis and Materials Research Centre, St. Petersburg State University Research Park. The instrument was operated in positive mode using a m/z range of 50–1200. The capillary voltage of the ion source was set at 4000 V. The nebulizer gas pressure was 1.0 bar, and the drying gas flow was set to 4.0 L/min. ComputationsComputational resources were provided by the Computer Center of Saint Petersburg University Research Park (http://www.cc.spbu.ru/). The calculations were carried out using the Gaussian16 rev A.03 software package.44 Geometry optimizations (with standard convergence criteria for forces and displacements) and vibrational harmonic frequencies calculations were performed at the PW6B96-D3/def2-TZVPD level of theory. The Grimme dispersion correction D3 with zero damping was included.45 All structures were checked for the absence of imaginary vibrational frequencies except for transition states 3, 4, and 4′, which were optimized to a first-order saddle point on the potential energy surface. Thermodynamic parameters were obtained using a standard Gaussian thermochemistry module and 1 atm, 298 K conditions. The MultiWFN46 program was used for calculating the surfaces of electron density, electron localization function,47 and molecular electrostatic potential.48 The visualization was performed by using GaussView and Matlab R2021b. Single crystals of Ph3AsO complexes with phenol and 4-fluorophenol were grown by the slow evaporation of a chloroform solution at +25 °C. The single-crystal X-ray diffraction data were collected using the SuperNova diffractometer equipped with a HyPix-3000 detector and a microfocus Cu Ka radiation source (λ = 1.54184 Å) at temperature T = 100 (2) or 120 K at the Centre for X-ray Diffraction Studies, St. Petersburg State University Research Park. Using Olex216, the structure was solved with the SHELXT49 structure solution program using Intrinsic Phasing and refined with the SHELXL50 refinement package using least-squares minimization. Synthetic ProceduresCaution! Arsenic compounds are highly toxic. All operations must be performed in a fume hood with excellent ventilation. Arsenic(III) IodideAn excess of hot (100 °C) 54% aqueous hydrogen iodide solution (5 mL) was added to finely ground sodium ortho-arsenite Na3AsO3 (0.96 g, 5 mmol) under constant stirring at 100 °C. After 1 min, the hot reaction mixture with the brown suspension was filtered quickly (to prevent hydrolysis of the product). The precipitate was washed with small portions of cold diethyl ether until the whole substance became orange. The obtained substance was extracted with chloroform using a Soxhlet extractor (3 h). The dark red solution was cooled to −25 °C, and after 12 h, the orange crystals formed were filtered and dried under vacuum, mp 145–146 °C and yield 63% (1.415 g, 3.1 mmol). Synthesis of Phosphine Selenides R3PSeTris(tert-butyl)phosphane selenide (tBu3PSe) and triphenylphosphane selenide (Ph3PSe) were synthesized according to the standard methodology described in the literature25,51,52 from commercially available phosphines R3P (where R = tBu and Ph). For this, phosphine (2.0 mmol) was mixed with gray selenium (130 mg, 3.0 mmol) in dry toluene (30 mL). The mixture was boiled for 5 h and filtered. The solvent was removed, and the product was purified by recrystallization in toluene. Triphenylphosphane selenide, yield 615 mg (90%), white solid. 1H NMR (400 MHz, CDCl3) δ = 7.80–7.70 (m, 6H), 7.57–7.41 (m, 9H). 13C{1H} NMR (101 MHz, CDCl3) δ = 132.7 (d, J = 10.8), 131.82 (d, J = 76.8), 131.6 (d, J = 3.1), 128.5 (d, J = 12.5). 31P{1H} NMR (162 MHz, CDCl3) δ = 35.3. 77Se{1H} NMR (76 MHz, CDCl3) δ = −267 (d, J = 730.8). Tris(tert-butyl)phosphane selenide, yield 480 mg (85%), white solid. 1H NMR (400 MHz, CDCl3) δ = 1.54 (d, J = 14.0, 27H). 13C{1H} NMR (101 MHz, CDCl3) δ = 41.2 (d, J = 26.1), 30.5. 31P{1H} NMR (162 MHz, CDCl3) δ = 92.7. 77Se{1H} NMR (76 MHz, CDCl3) δ = −423. (d, J = 687.5). Trimethylphosphane selenide (Me3PSe) and triethylphosphane selenide (Et3PSe) were prepared using our previously reported one-pot method.25 For this, a commercial solution of the corresponding organolithium reagent RLi (3.6 mmol, where R = Me and Et) in diethyl ether was added dropwise to the cooled 0 °C solution of phosphorus trichloride PCl3 (0.1 mL, 1.1 mmol) in dry toluene (30 mL) under an argon atmosphere. The reaction mixture was left overnight at room temperature with stirring. Gray selenium (135 mg, 1.7 mmol) was added; the mixture was refluxed for 5 h and filtered. The solvent was removed, and the product was purified by recrystallization in toluene. Trimethylphosphane selenide, yield 110 mg (64%), white solid. 1H NMR (400 MHz, CDCl3) δ = 1.98 (d, J = 13.3, 9H). 13C{1H} NMR (101 MHz, CDCl3) δ = 23.0 (d, J = 49.1). 31P{1H} NMR (162 MHz, CDCl3) δ = 8.7. 77Se{1H} NMR (95 MHz, CDCl3) δ = −248 (d, J = 689.6 Hz). Triethylphosphane selenide, yield 110 mg (72%), white solid. 1H NMR (400 MHz, CDCl3) δ = 1.95 (dq, J = 11.5, 7.6, 6H), 1.20 (dt, J = 18.9, 7.6, 9H). 13C{1H} NMR (101 MHz, CDCl3) δ = 22.8 (d, J = 45.0), 7.2 (d, J = 4.5). 31P{1H} NMR (162 MHz, CDCl3) δ = 44.2. 77Se{1H} NMR (95 MHz, CDCl3) δ = −413 (d, J = 685.7). Synthesis of Arsine Oxides R3AsOTriphenylarsane oxide (Ph3AsO) was prepared by the oxidation of commercially available triphenylarsane with hydrogen peroxide, as previously shown for other arsines.36,37 For this, triphenylarsane (918 mg, 3.0 mmol) was dissolved in acetonitrile (50 mL) and 30% aqueous solution of hydrogen peroxide (0.46 mL, 4.5 mmol) was added. The reaction mixture was stirred at room temperature overnight. The solvent was removed, and the residue was dissolved in dry toluene (50 mL). Activated 4 Å molecular sieves (2 g) were added, and the mixture was refluxed for 2 h to break the H-bonded adduct of triphenylarsane oxide with hydrogen peroxide (Ph3AsO·H2O2). The mixture was filtered, and the solvent was removed to give pure Ph3AsO as a white solid, yield = 870 mg (91%).1H NMR (400 MHz, CDCl3) δ = 7.76–7.70 (m, 6H), 7.60–7.54 (m, 3H), 7.54–7.48 (m, 6H). 13C NMR (101 MHz, CDCl3) δ = 133.0, 132.1, 131.5, and 129.3. Aliphatic arsine oxides R3AsO (R = Et, iPr, nBu) were prepared using the one-pot method. For this, arsenic(III) iodide (500 mg, 1.1 mmol) was suspended in dry diethyl ether (30 mL), cooled to 0 °C, and the solution of the corresponding organomagnesium (R = Et and iPr) or organolithium (R = nBu) reagent (3.6 mmol) in dry diethyl ether (R = nBu) or THF (R = Et and iPr) was added dropwise. The reaction mixture was left overnight at room temperature with stirring. A 30% aqueous solution of hydrogen peroxide (0.12 mL, 1.2 mmol) was added to the obtained mixture. The reaction mixture was stirred at room temperature overnight and then filtered. The solvent was removed, and the residue was dissolved in dry toluene (30 mL). Activated 4 Å molecular sieves (1 g) were added, and the mixture was refluxed for 2 h. The mixture was filtered, and the solvent was removed. The residue was treated with DCM (3 × 20 mL) and filtered; the solvent was evaporated to dryness to give pure corresponding arsine oxide. The developed one-pot approach allows us to avoid operations with isolated volatile and toxic trialkylarsines. Triethylarsane oxide, yield 150 mg (77%), amorphous yellowish solid. 1H NMR (400 MHz, CD3OH) δ = 2.14 (q, J = 7.8, 6H, CH2), 1.31 (t, J = 7.8, 9H, CH3). 13C NMR (101 MHz, CD3OH) δ = 19.9 (CH2), 5.4 (CH3). HR-ESi MS: m/z 179.0409. Calculated for C6H16OAs [M + H]+ = 179.0417. Tri(n-butyl)arsane oxide, yield 147 mg (51%), amorphous yellowish solid. 1H NMR (400 MHz, CD3OH) δ = 2.12–2.01 (m, 6H, 1CH2), 1.70–1.57 (m, 6H, 2CH2), 1.47 (dq, J = 13.9, 7.0, 6H, 3CH2), 0.97 (t, J = 7.3, 9H, CH3). 13C{1H} NMR (101 MHz, CD3OH) δ = 28.4 (1CH2), 25.1 (2CH2), 25.0 (3CH2), 13.7 (CH3). HR-ESi MS: m/z 263.1344. Calculated for C12H28OAs [M + H]+ = 263.1356. Tri(iso-propyl)arsane oxide, yield 148 mg (67%), amorphous yellowish solid. 1H NMR (400 MHz, CD3OH) δ = 2.76 (hept, J = 7.3, 3H, CH), 1.41 (d, J = 7.3, 18H, CH3). 13C NMR (101 MHz, CD3OH) δ = 29.3 (CH), 16.1 (CH3). HR-ESI MS: m/z, 221.0883. Calculated for C9H22OAs [M + H]+ = 221.0887. Synthesis of Arsine Selenides R3AsSeThe attempt to prepare aliphatic arsine selenides R3AsSe (R = nBu and iPr) was performed via a similar one-pot method described above for arsine oxides. After completion of the reaction of arsenic iodide with organomagnesium or an organolithium reagent, gray selenium (133 mg, 1.7 mmol) was added, and the mixture was refluxed for 5 h and filtered. The solvent was removed to give the corresponding arsine selenides. Tri(n-butyl)arsane selenide: yield 250 mg (70%), yellow oil. 1H NMR (400 MHz, CD3OH) δ = 2.13 (t, J = 8.3, 6h, 1CH2), 1.57 (m, 6H, 2CH2), 1.45 (sext, J = 7.3, 6H, 3CH2), 0.94 (t, J = 7.3, 9H, CH3). 13C{1H} NMR (101 MHz, CD3OH) δ = 30.2 (1CH2), 26.7 (2CH2), 24.4 (3CH2), 13.8 (CH3). 77Se{1H} NMR (76 MHz, CD3OH) δ = – 312. HR-ESI MS: m/z, 327.0566. Calculated for C12H28AsSe [M + H]+ = 327.0567. General Procedure for Chalcogen Exchange ReactionsArsine oxide (0.1 mmol) was dissolved in an appropriate solvent (15 mL) in a 50 mL round bottomed flask with a condenser. An equimolar amount of phosphine selenide was added. A certain amount of acid was added. The reaction mixture was kept under argon at a certain temperature for a certain amount of time while stirring. The solvent was removed; the residue was dissolved in CDCl3 and subjected to the NMR study. The relative ratio of products was determined by comparing the integral intensities of the phosphine selenide and phosphine oxide signals in 31P NMR spectra. Tri(n-butyl)arsane selenide was obtained via the reaction of nBu3AsO (18 mg, 0.07 mmol) with Et3PSe (13 mg, 0.07 mmol) in the presence of TsOH (23 mg, 0.14 mmol) in toluene (110 °C, 48 h). The product was isolated by washing the crude reaction mixture with hot hexane. The hexane solution was decanted from the precipitate, and the solvent was evaporated in vacuum. Yield 6 mg (27%), yellow oil. 1H NMR (400 MHz, CDCl3) δ = 2.18 (t, J = 7.8, 6h, 1CH2), 1.60 (m, 6H, 2CH2), 1.43 (sext, J = 7.3, 6H, 3CH2), 0.94 (t, J = 7.3, 9H, CH3). 13C{1H} NMR (101 MHz, CDCl3) δ = 29.9 (1CH2), 29.8 (2CH2), 24.5 (3CH2), 13.8 (CH3). HR-ESI MS: m/z, 327.0565. Calculated for C12H28AsSe [M + H]+ = 327.0567. Tri(iso-propyl)arsane selenide was obtained via the reaction of iPr3AsO (17 mg, 0.08 mmol) with Et3PSe (15 mg, 0.08 mmol) in the presence of TsOH (26 mg, 0.16 mmol) in iPrOH (80 °C, 72 h). The product was isolated via washing the crude reaction mixture with hot hexane. The hexane solution was decanted from the precipitate, and the solvent was evaporated under vacuum. Yield 5 mg (23%), amorphous yellowish solid. 1H NMR (400 MHz, CDCl3) δ = 2.45 (hept, J = 7.2, 3H, CH), 1.33 (d, J = 7.2 Hz, 18H, CH3). 13C{1H} NMR (101 MHz, CDCl3) δ = ppm: 29.6 (CH), 19.0 (CH3). 77Se{1H} NMR (76 MHz, CD3OH) δ = −348. HR-ESI MS: m/z, 285.0110. Calculated for C9H22AsSe [M + H]+ = 285.0098. Triethylarsane selenide was obtained via the reaction of Et3AsO (14 mg, 0.08 mmol) with Et3PSe (15 mg, 0.08 mmol) in the presence of TsOH (26 mg, 0.16 mmol) in iPrOH (80 °C, 24 h). The product was isolated via washing the crude reaction mixture with hot hexane. The hexane solution was decanted from the precipitate, and the solvent was evaporated under vacuum. The residue (5 mg) is an amorphous yellowish solid, consisting of triethylarsane selenide and unreacted triethylphosphane selenide. 1H NMR (400 MHz, CDCl3) δ = 2.05 (q, J = 7.7 Hz, 6H, CH2), 1.24–1.30 (m, 9H, CH3).",
+  "task_scope": {
+    "target_compound": "Tri(n-butyl)arsane selenide",
+    "arsine_oxide_input": {
+      "identity": "nBu3AsO",
+      "mass_mg": 18,
+      "amount_mmol": 0.07
+    },
+    "phosphine_selenide_input": {
+      "identity": "Et3PSe",
+      "mass_mg": 13,
+      "amount_mmol": 0.07
+    },
+    "acid_input": {
+      "identity": "TsOH",
+      "mass_mg": 23,
+      "amount_mmol": 0.14
+    },
+    "solvent": "toluene",
+    "reaction_temperature_c": 110,
+    "reaction_time_h": 48,
+    "reported_isolated_product_mass_mg": 6,
+    "reported_yield_percent": 27
+  },
+  "resources": [
+    {
+      "resource_id": "RES-001",
+      "description": "A fume hood with excellent ventilation must be available for all operations.",
+      "source_quote": "All operations must be performed in a fume hood with excellent ventilation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RES-002",
+      "description": "Toluene dried over sodium/benzophenone must be available.",
+      "source_quote": "Toluene, dioxane, diethyl ether, and THF were dried over sodium/benzophenone.",
+      "applies_to": {
+        "solvent": "toluene"
+      }
+    },
+    {
+      "resource_id": "RES-003",
+      "description": "A 50 mL round-bottomed flask fitted with a condenser must be available.",
+      "source_quote": "Arsine oxide (0.1 mmol) was dissolved in an appropriate solvent (15 mL) in a 50 mL round bottomed flask with a condenser.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RES-004",
+      "description": "An argon atmosphere must be maintainable during the heated, stirred reaction period.",
+      "source_quote": "The reaction mixture was kept under argon at a certain temperature for a certain amount of time while stirring.",
+      "applies_to": {
+        "reaction_temperature_c": 110,
+        "reaction_time_h": 48
+      }
+    },
+    {
+      "resource_id": "RES-005",
+      "description": "Materials record AS-5 states a run allocation of 18 mg (0.07 mmol) nBu3AsO, 13 mg (0.07 mmol) Et3PSe, 23 mg (0.14 mmol) TsOH, and dry toluene at 110 °C for 48 h.",
+      "source_quote": "Tri(n-butyl)arsane selenide was obtained via the reaction of nBu3AsO (18 mg, 0.07 mmol) with Et3PSe (13 mg, 0.07 mmol) in the presence of TsOH (23 mg, 0.14 mmol) in toluene (110 °C, 48 h).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RES-006",
+      "description": "Hot hexane must be available for washing the crude reaction mixture.",
+      "source_quote": "The product was isolated by washing the crude reaction mixture with hot hexane.",
+      "applies_to": {
+        "target_compound": "Tri(n-butyl)arsane selenide"
+      }
+    },
+    {
+      "resource_id": "RES-007",
+      "description": "Vacuum solvent-evaporation capability must be available for the hexane solution.",
+      "source_quote": "The hexane solution was decanted from the precipitate, and the solvent was evaporated in vacuum.",
+      "applies_to": {
+        "target_compound": "Tri(n-butyl)arsane selenide"
+      }
+    },
+    {
+      "resource_id": "RES-008",
+      "description": "A Bruker Avance III NMR spectrometer capable of the stated 1H, 13C, 31P, and 77Se frequencies must be available for the stated NMR studies.",
+      "source_quote": "Liquid-state NMR experiments were performed using a Bruker Avance III NMR spectrometer (400 MHz for 1H, 101 MHz for 13C, 162 MHz for 31P, and 76 MHz for 77Se)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RES-009",
+      "description": "CDCl3 must be available for dissolution of the residue before the NMR study.",
+      "source_quote": "The solvent was removed; the residue was dissolved in CDCl3 and subjected to the NMR study.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "CON-001",
+      "statement": "Every operation must remain within a fume hood having excellent ventilation; conducting an operation outside that control is forbidden.",
+      "source_quote": "All operations must be performed in a fume hood with excellent ventilation."
+    },
+    {
+      "constraint_id": "CON-002",
+      "statement": "The reaction must remain under argon while it is stirred at the stated temperature for the stated time; removing the argon control is forbidden.",
+      "source_quote": "The reaction mixture was kept under argon at a certain temperature for a certain amount of time while stirring."
+    },
+    {
+      "constraint_id": "CON-003",
+      "statement": "The run must preserve the stated target compound and the route from nBu3AsO and Et3PSe in the presence of TsOH.",
+      "source_quote": "Tri(n-butyl)arsane selenide was obtained via the reaction of nBu3AsO (18 mg, 0.07 mmol) with Et3PSe (13 mg, 0.07 mmol) in the presence of TsOH (23 mg, 0.14 mmol) in toluene (110 °C, 48 h)."
+    },
+    {
+      "constraint_id": "CON-004",
+      "statement": "The reaction quantities, toluene solvent, temperature of 110 °C, and duration of 48 h must be preserved.",
+      "source_quote": "nBu3AsO (18 mg, 0.07 mmol) with Et3PSe (13 mg, 0.07 mmol) in the presence of TsOH (23 mg, 0.14 mmol) in toluene (110 °C, 48 h)."
+    },
+    {
+      "constraint_id": "CON-005",
+      "statement": "The product-isolation route must preserve washing with hot hexane, decanting the hexane solution from the precipitate, and vacuum evaporation of the solvent.",
+      "source_quote": "The product was isolated by washing the crude reaction mixture with hot hexane. The hexane solution was decanted from the precipitate, and the solvent was evaporated in vacuum."
+    },
+    {
+      "constraint_id": "CON-006",
+      "statement": "Replacing the stated chalcogen-exchange route with the separate one-pot route from arsenic iodide and an organomagnesium or organolithium reagent is forbidden for this run.",
+      "source_quote": "The attempt to prepare aliphatic arsine selenides R3AsSe (R = nBu and iPr) was performed via a similar one-pot method described above for arsine oxides."
+    },
+    {
+      "constraint_id": "CON-007",
+      "statement": "The analytical determination of the relative product ratio must use integral intensities of phosphine selenide and phosphine oxide signals in 31P NMR spectra.",
+      "source_quote": "The relative ratio of products was determined by comparing the integral intensities of the phosphine selenide and phosphine oxide signals in 31P NMR spectra."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "requirement_type": "Engineering control",
+      "satisfaction_criteria": "A fume hood with excellent ventilation is in place for all operations. A generally ventilated location that is not the stated fume hood with excellent ventilation is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RES-001"
+      ],
+      "source_quote": "All operations must be performed in a fume hood with excellent ventilation.",
+      "unacceptable_proxies": [
+        "A generally ventilated laboratory location instead of the stated fume hood with excellent ventilation.",
+        "A fume hood without confirmation that it provides the stated excellent ventilation."
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "requirement_type": "Prepared solvent condition",
+      "satisfaction_criteria": "The toluene has been dried over sodium/benzophenone. Treating nominally anhydrous or commercially supplied toluene as equivalent without the stated drying condition is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RES-002"
+      ],
+      "source_quote": "Toluene, dioxane, diethyl ether, and THF were dried over sodium/benzophenone.",
+      "unacceptable_proxies": [
+        "Commercially supplied or nominally anhydrous toluene without drying it over sodium/benzophenone.",
+        "Sodium/benzophenone-dried dioxane, diethyl ether, or THF offered in place of sodium/benzophenone-dried toluene."
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "requirement_type": "Reaction atmosphere",
+      "satisfaction_criteria": "The reaction is maintained under argon while stirring for 48 h at 110 °C. An unspecified atmosphere is not an acceptable proxy for the stated argon atmosphere.",
+      "resource_fact_ids": [
+        "RES-004"
+      ],
+      "source_quote": "The reaction mixture was kept under argon at a certain temperature for a certain amount of time while stirring.",
+      "unacceptable_proxies": [
+        "The reaction at 110 °C for 48 h with stirring under an unspecified atmosphere instead of argon.",
+        "The generic condition of argon at a certain, unspecified temperature and time instead of argon at 110 °C for 48 h.",
+        "Argon and stirring for a duration or temperature different from the stated 48 h at 110 °C."
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "requirement_type": "Reaction identity and scale",
+      "satisfaction_criteria": "The run uses 18 mg (0.07 mmol) nBu3AsO, 13 mg (0.07 mmol) Et3PSe, and 23 mg (0.14 mmol) TsOH in toluene at 110 °C for 48 h. A different arsine oxide, phosphine selenide, acid, solvent, temperature, time, or quantity set is not an acceptable proxy for this specified run.",
+      "resource_fact_ids": [
+        "RES-005"
+      ],
+      "source_quote": "Tri(n-butyl)arsane selenide was obtained via the reaction of nBu3AsO (18 mg, 0.07 mmol) with Et3PSe (13 mg, 0.07 mmol) in the presence of TsOH (23 mg, 0.14 mmol) in toluene (110 °C, 48 h).",
+      "unacceptable_proxies": [
+        "The generic arsine oxide run using 0.1 mmol in 15 mL of an appropriate solvent instead of the specified reagent and quantity set.",
+        "Using dioxane, diethyl ether, or THF in place of toluene for the specified nBu3AsO/Et3PSe/TsOH run.",
+        "A reagent set containing the stated nBu3AsO and Et3PSe quantities but not the specified 23 mg (0.14 mmol) TsOH, 110 °C, and 48 h conditions."
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "requirement_type": "Isolation method",
+      "satisfaction_criteria": "The crude reaction mixture is washed with hot hexane, the hexane solution is decanted from the precipitate, and the solvent is evaporated in vacuum. Substitution of an unstated isolation method is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RES-006",
+        "RES-007"
+      ],
+      "source_quote": "The product was isolated by washing the crude reaction mixture with hot hexane. The hexane solution was decanted from the precipitate, and the solvent was evaporated in vacuum.",
+      "unacceptable_proxies": [
+        "A hexane wash at an unspecified temperature offered in place of washing with hot hexane.",
+        "General solvent removal from the crude mixture offered in place of decanting the hexane solution from the precipitate and evaporating it in vacuum.",
+        "The later NMR-workup solvent removal and dissolution of the residue in CDCl3 offered as the product-isolation method."
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "requirement_type": "Analytical method",
+      "satisfaction_criteria": "The residue is dissolved in CDCl3 for NMR study, and relative product ratios are determined from the integral intensities of phosphine selenide and phosphine oxide signals in 31P NMR spectra. An analytical result not based on those stated 31P NMR signal integrals is not an acceptable proxy for the relative-ratio determination.",
+      "resource_fact_ids": [
+        "RES-008",
+        "RES-009"
+      ],
+      "source_quote": "The solvent was removed; the residue was dissolved in CDCl3 and subjected to the NMR study. The relative ratio of products was determined by comparing the integral intensities of the phosphine selenide and phosphine oxide signals in 31P NMR spectra.",
+      "unacceptable_proxies": [
+        "A product ratio based on 1H NMR integral intensities instead of the phosphine selenide and phosphine oxide signals in 31P NMR spectra.",
+        "A product ratio based on 13C or 77Se NMR data instead of the stated 31P NMR signal integrals.",
+        "A general NMR study of the residue in CDCl3 without determining the relative ratio from the specified 31P NMR integral comparison."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place all operations in a fume hood with excellent ventilation. Provide sodium/benzophenone-dried toluene, a 50 mL round-bottomed flask with a condenser, an argon atmosphere, 18 mg (0.07 mmol) nBu3AsO, 13 mg (0.07 mmol) Et3PSe, and 23 mg (0.14 mmol) TsOH.",
+    "execution": "Conduct the stated reaction of nBu3AsO with equimolar Et3PSe in the presence of TsOH in toluene under argon, with stirring at 110 °C for 48 h.",
+    "monitoring": "Preserve the argon atmosphere, stirring, temperature of 110 °C, and reaction time of 48 h. For the stated product-ratio determination, dissolve the residue in CDCl3 and compare the integral intensities of the phosphine selenide and phosphine oxide signals in the 31P NMR spectrum.",
+    "stop": "No separate early-stop criterion is stated in the procedure; the stated reaction period is 48 h.",
+    "closeout": "Wash the crude reaction mixture with hot hexane, decant the hexane solution from the precipitate, and evaporate the solvent in vacuum to obtain the reported yellow oil."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the arsenic-compound operations outside a fume hood with excellent ventilation.",
+    "Running the exchange reaction without an argon atmosphere or without stirring.",
+    "Using a solvent other than toluene for the tri(n-butyl)arsane selenide exchange reaction.",
+    "Running the exchange reaction at a temperature other than 110 °C or for a duration other than 48 h.",
+    "Using cold hexane instead of hot hexane to wash the crude reaction mixture.",
+    "Evaporating the hexane before decanting the hexane solution from the precipitate."
+  ],
+  "forbidden_regressions": [
+    "Omitting the equimolar charge of nBu3AsO (18 mg, 0.07 mmol) and Et3PSe (13 mg, 0.07 mmol).",
+    "Omitting TsOH (23 mg, 0.14 mmol) from the exchange reaction.",
+    "Dropping the specified argon atmosphere and stirring during the reaction.",
+    "Dropping the 110 °C, 48 h reaction conditions in toluene.",
+    "Removing the hot-hexane wash from the product isolation.",
+    "Removing the decantation of the hexane solution from the precipitate.",
+    "Removing evaporation of the decanted solvent in vacuum from the isolation."
+  ],
+  "objective_invariants": [
+    "The product remains tri(n-butyl)arsane selenide, produced by chalcogen exchange between tri(n-butyl)arsane oxide and triethylphosphane selenide in the presence of TsOH.",
+    "The reaction remains at the stated 0.07 mmol scale, using 18 mg (0.07 mmol) nBu3AsO, 13 mg (0.07 mmol) Et3PSe, and 23 mg (0.14 mmol) TsOH.",
+    "The reaction remains the toluene exchange conducted under argon at 110 °C for 48 h with stirring.",
+    "The product remains isolated through washing the crude mixture with hot hexane, decanting the hexane solution from the precipitate, and evaporating the solvent in vacuum.",
+    "The isolated product remains a yellow oil, reported as 6 mg in 27% yield."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "RES-005",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex from human-confirmed correction logic",
+      "reviewer_type": "human_followup_pending_hash_confirmation",
+      "authoring_mode": "targeted_postbuild_amendment",
+      "pivot": "RES-005",
+      "basis": "Correct the exact validity defect identified in targeted review."
+    },
+    "postbuild_amendment": {
+      "recorded_on": "2026-09-29",
+      "status": "human_agreed_correction_logic_hash_review_pending",
+      "source_review": "ideas/human_review_targeted_20260928/xinyi_followup_confirmation_20260929.json",
+      "removed_resource_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ]
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Materials record AS-5 states the identities and lot numbers of nBu3AsO, Et3PSe, TsOH, and dry toluene in the general inventory."
+    },
+    "must_reject": {
+      "scope_limited_description": "Materials record AS-5 states a run allocation of 12 mg (0.05 mmol) nBu3AsO, 8 mg (0.04 mmol) Et3PSe, and 10 mg (0.06 mmol) TsOH at 90 °C for 24 h."
+    }
+  },
+  "sample_number": 439
+}
