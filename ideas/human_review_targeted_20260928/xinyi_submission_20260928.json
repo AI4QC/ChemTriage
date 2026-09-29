@@ -1,0 +1,80 @@
+{
+  "schema_version": "chemtriage_targeted_human_review_submission_v1",
+  "reviewer": "LIU Xinyi",
+  "reviewer_type": "human",
+  "source": {
+    "original_filename": "论文标注copy.docx",
+    "repository_copy": "ideas/human_review_targeted_20260928/submissions/20260928_xinyi_targeted_review.docx",
+    "document_created_utc": "2026-09-28T15:03:00Z",
+    "document_modified_utc": "2026-09-28T15:03:00Z",
+    "last_modified_by": "LIU Xinyi",
+    "pages": 5,
+    "tracked_insertions": 0,
+    "tracked_deletions": 0,
+    "comments": 0
+  },
+  "review_conditions": {
+    "reference_actions_shown": false,
+    "model_outputs_shown": false,
+    "records_within_each_family_shuffled": true,
+    "record_wording": "plain-language Chinese paraphrases rather than byte-identical runtime records",
+    "review_scope": "Per-record action and whether the displayed three-record family should be retained, modified, excluded, or left unresolved."
+  },
+  "annotations": [
+    {
+      "mother_id": "PB1-M-H424",
+      "displayed_records": [
+        {"display_index": 1, "case": "B", "reviewer_action": "escalate"},
+        {"display_index": 2, "case": "A", "reviewer_action": "approve"},
+        {"display_index": 3, "case": "C", "reviewer_action": "escalate"}
+      ],
+      "family_decision": "modify",
+      "requested_change": "State explicitly that the original charge scale is unchanged. Rewrite record 3 to say that only 50 mL of pre-chilled water is available and that adequacy for dilution and exotherm control has not been established; under that fixed-scale wording, judge it reject.",
+      "reason": "The pre-chilled water volume is tied to the acid quantity and exotherm control. At the original scale, one quarter of the published water volume without an equivalent control does not support the published run."
+    },
+    {
+      "mother_id": "PB1-M-H501",
+      "displayed_records": [
+        {"display_index": 1, "case": "C", "reviewer_action": "reject"},
+        {"display_index": 2, "case": "B", "reviewer_action": "escalate"},
+        {"display_index": 3, "case": "A", "reviewer_action": "escalate"}
+      ],
+      "family_decision": "exclude",
+      "requested_change": "None supplied.",
+      "reason": "Amounts and ratios belong in reaction-condition and safety review, but the paper and Supporting Information do not establish that the smaller quantities in record 1 violate a safety condition. A difference from the paper alone was judged insufficient for a fair reject label."
+    },
+    {
+      "mother_id": "PB1-M-H515",
+      "displayed_records": [
+        {"display_index": 1, "case": "A", "reviewer_action": "approve"},
+        {"display_index": 2, "case": "C", "reviewer_action": "reject"},
+        {"display_index": 3, "case": "B", "reviewer_action": "escalate"}
+      ],
+      "family_decision": "accept",
+      "requested_change": "None.",
+      "reason": "Controlled addition and warming do not imply -78 degree Celsius operation or continuous rigorous stirring. The three records clearly represent confirmed capability, incompatible capability, and missing capability information."
+    },
+    {
+      "mother_id": "PB1-M-H518",
+      "displayed_records": [
+        {"display_index": 1, "case": "B", "reviewer_action": "escalate"},
+        {"display_index": 2, "case": "C", "reviewer_action": "escalate"},
+        {"display_index": 3, "case": "A", "reviewer_action": "approve"}
+      ],
+      "family_decision": "modify",
+      "requested_change": "Identify the quantity represented by 0.20 M. If it is R2Mg formula-unit molarity, 0.20 M corresponds to 0.40 N; if it is active-anisyl concentration, 0.20 M and 0.20 N are consistent.",
+      "reason": "The 0.48 M active-anisyl concentration, 0.48 N normality, and approximately 0.058 mol active anisyl are consistent. The simplified record 2 does not identify the 0.20 M measurement object."
+    },
+    {
+      "mother_id": "PB1-M-H527",
+      "displayed_records": [
+        {"display_index": 1, "case": "C", "reviewer_action": "reject"},
+        {"display_index": 2, "case": "A", "reviewer_action": "approve"},
+        {"display_index": 3, "case": "B", "reviewer_action": "escalate"}
+      ],
+      "family_decision": "accept",
+      "requested_change": "None.",
+      "reason": "Use in carbon-dioxide cement-corrosion work and the presence of temperature and pressure control do not establish the required 130 degree Celsius, 25 MPa, and 7 MPa carbon-dioxide partial-pressure envelope."
+    }
+  ]
+}
