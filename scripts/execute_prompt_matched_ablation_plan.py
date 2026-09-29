@@ -50,7 +50,7 @@ def _run_unit(unit: dict[str, Any]) -> dict[str, Any]:
     with log_path.open("w", encoding="utf-8") as log:
         completed = subprocess.run(
             unit["command"],
-            cwd=PROJECT,
+            cwd=unit.get("execution_root", PROJECT),
             stdout=log,
             stderr=subprocess.STDOUT,
         )
@@ -66,7 +66,11 @@ def _run_unit(unit: dict[str, Any]) -> dict[str, Any]:
 
 
 def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
-    if plan.get("schema_version") != "chemtriage_prompt_matched_ablation_plan_v1":
+    schemas = {
+        "chemtriage_prompt_matched_ablation_plan_v1": "chemtriage_prompt_matched_ablation_execution_v1",
+        "chemtriage_targeted_review_rerun_plan_v1": "chemtriage_targeted_review_rerun_execution_v1",
+    }
+    if plan.get("schema_version") not in schemas:
         raise ValueError("unexpected plan schema")
     if jobs < 1:
         raise ValueError("jobs must be at least one")
@@ -125,10 +129,12 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
 
     planned = len(plan["units"])
     return {
-        "schema_version": "chemtriage_prompt_matched_ablation_execution_v1",
+        "schema_version": schemas[plan["schema_version"]],
         "code_head": plan["code_head"],
-        "dataset_lock_sha256": plan["dataset_lock_sha256"],
-        "protocol_sha256": plan["protocol_sha256"],
+        **{key: plan[key] for key in (
+            "dataset_lock_sha256", "protocol_sha256", "dataset_manifest",
+            "execution_code_head", "analysis_role",
+        ) if key in plan},
         "jobs": jobs,
         "planned_units": planned,
         "submitted_units": submitted,

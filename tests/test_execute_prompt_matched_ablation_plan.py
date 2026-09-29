@@ -52,3 +52,26 @@ def test_executor_stops_submitting_after_provider_cooldown(tmp_path, monkeypatch
     assert summary["provider_cooldown_stopped"] is True
     assert summary["submitted_units"] == 1
     assert summary["unsubmitted_after_cooldown"] == 2
+
+
+def test_targeted_rerun_uses_the_historical_checkout(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(executor, "git_head", lambda: "test-head")
+    monkeypatch.setattr(executor, "worktree_is_clean", lambda: True)
+    checkout = tmp_path / "historical"
+    checkout.mkdir()
+    (checkout / "marker").write_text("original evaluation code")
+    unit = _unit(tmp_path, 1, "unused")
+    unit["execution_root"] = str(checkout)
+    unit["command"] = [sys.executable, "-c", "from pathlib import Path; print(Path('marker').read_text())"]
+    plan = {
+        "schema_version": "chemtriage_targeted_review_rerun_plan_v1",
+        "code_head": "test-head",
+        "execution_code_head": "original-head",
+        "analysis_role": "posthoc_corrected_packet_evaluation",
+        "dataset_manifest": "amendment.json",
+        "units": [unit],
+    }
+    report = executor.execute_plan(plan, jobs=1)
+    assert report["schema_version"] == "chemtriage_targeted_review_rerun_execution_v1"
+    assert report["all_submitted_units_exit_zero"]
+    assert (tmp_path / "run-1/run.log").read_text().strip() == "original evaluation code"
