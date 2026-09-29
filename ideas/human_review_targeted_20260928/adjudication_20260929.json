@@ -1,7 +1,7 @@
 {
   "schema_version": "chemtriage_targeted_review_adjudication_v1",
   "recorded_on": "2026-09-29",
-  "status": "preliminary_author_audit_after_human_review",
+  "status": "human_followup_confirmed",
   "source_submission": "ideas/human_review_targeted_20260928/xinyi_submission_20260928.json",
   "rule": "Preserve the reviewer's displayed-record judgments. Compare them with the exact frozen runtime before changing any reference action, because the junior-review form used simplified paraphrases.",
   "families": [
@@ -14,10 +14,10 @@
     },
     {
       "mother_id": "PB1-M-H501",
-      "human_family_decision": "exclude",
-      "adjudication": "follow_up_on_exact_runtime_required",
+      "human_family_decision": "modify",
+      "adjudication": "confirmed_modify_and_retain_after_rewrite",
       "finding": "The form's approve paraphrase says only that identities and quantities were written, whereas the frozen approve record contains the exact 18/13/23 mg amounts, solvent, 110 degree Celsius, and 48 h. The frozen fixed-run criterion also states that a different quantity, temperature, or time set is not an acceptable proxy. A separate defect remains: the omission record is phrased as a run-scoped issue sheet, which the ledger prompt can treat as sufficient without repeating every amount.",
-      "next_action": "Show the reviewer the exact fixed-run criterion and three frozen pivot records. If the fixed-run interpretation is accepted, rewrite only the omission record as non-run-scoped identity evidence, confirm the corrected triple, and rerun all compared systems. Do not exclude or relabel the family from the simplified-form response alone."
+      "next_action": "Rewrite the omission record as non-run-scoped identity evidence, make the unchanged fixed-run conditions explicit, build and version the corrected triple, and rerun all compared systems after the corrected family hash is confirmed."
     },
     {
       "mother_id": "PB1-M-H515",
@@ -28,10 +28,10 @@
     },
     {
       "mother_id": "PB1-M-H518",
-      "human_family_decision": "modify",
-      "adjudication": "review_form_information_loss",
+      "human_family_decision": "accept",
+      "adjudication": "accepted_after_exact_wording_confirmation",
       "finding": "The simplified form omitted the measurement object from record 2. The frozen runtime already states an active-anisyl concentration of 0.20 M and an R2Mg normality of 0.20 N, which are internally consistent and conflict with the required 0.48 M active-anisyl value. The source explicitly defines 0.48 M as active anisyl and 0.48 N as the same titration value irrespective of Grignard speciation.",
-      "next_action": "Ask the reviewer to judge the exact frozen wording. If she changes record 2 to reject and the family to accept, retain the current runtime and truth without rerunning models."
+      "next_action": "Retain the current runtime and truth without rerunning models. Correct only the human-facing review form so it reproduces the frozen active-anisyl wording."
     },
     {
       "mother_id": "PB1-M-H527",
@@ -41,8 +41,13 @@
       "next_action": "Retain the current runtime and truth family."
     }
   ],
-  "follow_up_required": ["PB1-M-H501", "PB1-M-H518"],
-  "content_revision_required": ["PB1-M-H424"],
-  "accepted_without_content_change": ["PB1-M-H515", "PB1-M-H527"],
-  "application_status": "Do not run apply_human_postbuild_review.py yet; the review file intentionally contains non-accept decisions and two families require exact-runtime follow-up."
+  "follow_up_required": [],
+  "content_revision_required": ["PB1-M-H424", "PB1-M-H501"],
+  "accepted_without_content_change": ["PB1-M-H515", "PB1-M-H518", "PB1-M-H527"],
+  "confirmed_exclusion_sensitivity": {
+    "path": "ideas/human_review_targeted_20260928/exclusion_sensitivity_confirmed_20260929.json",
+    "excluded_mothers": ["PB1-M-H424", "PB1-M-H501"],
+    "purpose": "Measure dependence of reported system comparisons on the two families whose visible packets require revision; this does not replace the primary analysis."
+  },
+  "application_status": "The three unchanged families are accepted for their current hashes. H424 and H501 require corrected runtime/truth hashes and model reruns before the five-family postbuild review can be applied as one accepted set."
 }
