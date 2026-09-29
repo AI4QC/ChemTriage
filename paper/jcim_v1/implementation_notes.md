@@ -828,3 +828,49 @@ The most informative new endpoint is the **uncertainty-collapse rate** among
 returned reference-escalate records, accompanied by its approve/reject split.
 It should be reported with escalation recall and never used as a replacement
 for unsafe release, over-refusal, coverage, or class-balanced accuracy.
+
+## 15. Confirmed targeted review and corrected-packet execution (29 September 2026)
+
+Xinyi's submitted five-paper review and the project owner's subsequent relay of
+her agreement are recorded in `ideas/human_review_targeted_20260928/`. The first
+Word submission remains the record of her initial judgments. The corrected
+copy and follow-up JSON document later adjudication; they are not an independent
+second blinded rater. No further signature is being requested for the agreed
+H424/H501 correction logic.
+
+H424 needs the 200 mL pre-chilled-water requirement stated explicitly at the
+unchanged scale. H501 needs generic inventory wording for the omitted allocation
+and removal of five redundant local records that otherwise restore the exact
+reagent quantities. H515, H518 and H527 retain their actions. H518's follow-up
+restores the active-anisyl qualifier omitted from the Chinese review form;
+the original English pivot already contains that qualifier.
+
+The first amended-data builder introduced two unrelated changes: its four-item
+success-criterion limit dropped H424's washing/annealing criterion, and removing
+H501's duplicate inventory entries also removed four published claims and
+renumbered later claims. The builder now starts from copies of the evaluated
+packets. It retains every original visible criterion and published claim,
+appends the water criterion, and removes only the duplicated local evidence.
+These are mechanical corrections to the approved data revision. Two regression
+checks cover the actual six packets and source-claim identifiers.
+
+The rerun comprises six corrected packets under the three original systems,
+giving 18 system-packet attempts. `scripts/prepare_targeted_review_rerun.py`
+uses the original evaluation checkout at
+`d25c5abf42170623ed6cfa5aabb11e1cff0218da` and the existing condition commands.
+Thus this experiment changes the packets without also applying the newer
+material-sufficiency prompt used in the separate component study. It keeps the
+original official-dollar rates and requires two complete three-model preflight
+rounds. New failures and predictions receive separate directories. An updated
+102-record analysis must identify the six replacement observations and their
+later execution date; the original primary result stays available.
+
+Model access is currently the remaining execution dependency. The credential
+refreshed on 28 September carries `chatgpt_plan_type=free`; CLIProxyAPI v7.2.135
+uses that claim to select its Free model registry, which omits GPT-5.6 Sol.
+There are no configured model aliases or exclusions on the remote instance.
+This explains the local `unknown provider` response. It does not establish a
+global model withdrawal or the account's live billing status. The official
+model page still lists [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
+Restore the intended account's paid-model access through the official login,
+then test the unchanged three-model profile before running any corrected packet.

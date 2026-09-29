@@ -44,6 +44,16 @@
     }
   ],
   "decision": "Do not run or score the 40-unit pilot with a replacement model. Resume only when gpt-5.6-sol is exposed by the official Codex credential and two consecutive full M-Hetero-Fixed probes pass, or after an explicit protocol amendment that defines a new comparison.",
+  "diagnosis_update_20260929": {
+    "method": "Read the refreshed credential's plan claim and the original CLIProxyAPI model-registration code; no model inference call.",
+    "token_plan_type": "free",
+    "proxy_version": "7.2.135",
+    "proxy_commit": "856ddd8df746a38a6033dbbf6c140974bf5aea0f",
+    "config_has_codex_exclusions_or_aliases": false,
+    "registration_path": "internal/watcher/synthesizer/file.go extracts chatgpt_plan_type from id_token into plan_type; sdk/cliproxy/service_models.go selects GetCodexFreeModels() for free.",
+    "conclusion": "Sol was filtered by the current credential's Free plan registration. The prior diagnosis attributing its absence to global model withdrawal or catalog updates was not established.",
+    "next_action": "Confirm the intended experiment account and refresh its official login when paid access is available; then check the model catalog and perform two successful full-profile probes."
+  },
   "raw_artifacts": [
     "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/prompt_matched_ablation/2d2d18022799/development-job-localdev20260928/preflight-round-1.log",
     "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/local-preflight-round-1.log",
