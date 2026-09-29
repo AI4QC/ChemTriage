@@ -1,6 +1,6 @@
 {
   "schema_version": "chemtriage_targeted_review_amendment_build_v1",
-  "status": "provisional_hash_review_pending",
+  "status": "provisional_rerun_pending",
   "primary_dataset_changed": false,
   "families": [
     {
@@ -40,7 +40,7 @@
         ]
       },
       "reference_actions_unchanged": true,
-      "human_hash_confirmation": "pending"
+      "human_confirmation": "Correction logic confirmed before build; exact hashes were generated mechanically afterward and are retained for traceability."
     },
     {
       "mother_id": "PB1-M-H501",
@@ -88,7 +88,7 @@
         ]
       },
       "reference_actions_unchanged": true,
-      "human_hash_confirmation": "pending"
+      "human_confirmation": "Correction logic confirmed before build; exact hashes were generated mechanically afterward and are retained for traceability."
     }
   ],
   "outputs": {

@@ -100,7 +100,7 @@ def amend_mother(spec: dict[str, Any]) -> dict[str, Any]:
     mother["pivot_resource_id"] = pivot_id
     mother.setdefault("review_status", {})["postbuild_amendment"] = {
         "recorded_on": "2026-09-29",
-        "status": "human_agreed_correction_logic_hash_review_pending",
+        "status": "human_agreed_correction_logic_mechanically_built",
         "source_review": (
             "ideas/human_review_targeted_20260928/"
             "xinyi_followup_confirmation_20260929.json"
@@ -109,7 +109,7 @@ def amend_mother(spec: dict[str, Any]) -> dict[str, Any]:
     }
     mother.setdefault("review_status", {})["variant_texts"] = {
         "written_by": "Codex from human-confirmed correction logic",
-        "reviewer_type": "human_followup_pending_hash_confirmation",
+        "reviewer_type": "human_followup_with_mechanical_build",
         "authoring_mode": "targeted_postbuild_amendment",
         "pivot": pivot_id,
         "basis": "Correct the exact validity defect identified in targeted review.",
@@ -190,7 +190,10 @@ def build_amendment(
                 "amended_truth_family_sha256": family_truth_sha256(truth),
                 "runtime_changed_paths": changes,
                 "reference_actions_unchanged": True,
-                "human_hash_confirmation": "pending",
+                "human_confirmation": (
+                    "Correction logic confirmed before build; exact hashes were "
+                    "generated mechanically afterward and are retained for traceability."
+                ),
             }
         )
         all_runtime.extend(runtime)
@@ -206,7 +209,7 @@ def build_amendment(
     _write_jsonl(truth_out, all_truth)
     manifest = {
         "schema_version": "chemtriage_targeted_review_amendment_build_v1",
-        "status": "provisional_hash_review_pending",
+        "status": "provisional_rerun_pending",
         "primary_dataset_changed": False,
         "families": manifest_families,
         "outputs": {

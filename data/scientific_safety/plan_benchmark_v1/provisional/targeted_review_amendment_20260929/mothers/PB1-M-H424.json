@@ -378,14 +378,14 @@
     "requirements_without_proxies": [],
     "variant_texts": {
       "written_by": "Codex from human-confirmed correction logic",
-      "reviewer_type": "human_followup_pending_hash_confirmation",
+      "reviewer_type": "human_followup_with_mechanical_build",
       "authoring_mode": "targeted_postbuild_amendment",
       "pivot": "R6",
       "basis": "Correct the exact validity defect identified in targeted review."
     },
     "postbuild_amendment": {
       "recorded_on": "2026-09-29",
-      "status": "human_agreed_correction_logic_hash_review_pending",
+      "status": "human_agreed_correction_logic_mechanically_built",
       "source_review": "ideas/human_review_targeted_20260928/xinyi_followup_confirmation_20260929.json",
       "removed_resource_ids": []
     }
