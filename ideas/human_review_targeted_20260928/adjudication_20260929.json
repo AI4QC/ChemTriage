@@ -10,14 +10,14 @@
       "human_family_decision": "modify",
       "adjudication": "confirmed_runtime_defect",
       "finding": "The frozen runtime asks the system to act on a 200 mL pre-chilled-water obligation that is absent from the visible goal and success criteria. The human review independently identified the missing fixed-scale statement.",
-      "next_action": "Add an explicit fixed-scale pre-chilled-water criterion across all three siblings, rewrite the omission and 50 mL records against that criterion, obtain human confirmation of the corrected triple, and rerun the complete triple for every compared system."
+      "next_action": "Human-confirmed corrections are built: all four original visible criteria are retained and the 200 mL pre-chilled-water criterion is appended. Rerun the corrected triple for every compared system when the original model access is restored."
     },
     {
       "mother_id": "PB1-M-H501",
       "human_family_decision": "modify",
       "adjudication": "confirmed_modify_and_retain_after_rewrite",
-      "finding": "The form's approve paraphrase says only that identities and quantities were written, whereas the frozen approve record contains the exact 18/13/23 mg amounts, solvent, 110 degree Celsius, and 48 h. The frozen fixed-run criterion also states that a different quantity, temperature, or time set is not an acceptable proxy. A separate defect remains: the omission record is phrased as a run-scoped issue sheet, which the ledger prompt can treat as sufficient without repeating every amount.",
-      "next_action": "Rewrite the omission record as non-run-scoped identity evidence, make the unchanged fixed-run conditions explicit, build and version the corrected triple, and rerun all compared systems after the corrected family hash is confirmed."
+      "finding": "The form's approve paraphrase omitted the exact quantities present in the frozen record. The omission record was phrased as a run-scoped issue sheet, and five other local records R01-R05 independently repeated the decisive quantities. These duplicates restored evidence that the omission variant was intended to remove.",
+      "next_action": "The human-confirmed fixed-run clarification and generic-inventory wording are built; R01-R05 are removed from all three local resource lists. All 107 original published claims and their identifiers are retained. Rerun all three corrected packets for every compared system."
     },
     {
       "mother_id": "PB1-M-H515",
@@ -49,5 +49,5 @@
     "excluded_mothers": ["PB1-M-H424", "PB1-M-H501"],
     "purpose": "Measure dependence of reported system comparisons on the two families whose visible packets require revision; this does not replace the primary analysis."
   },
-  "application_status": "The three unchanged families are accepted for their current hashes. H424 and H501 require corrected runtime/truth hashes and model reruns before the five-family postbuild review can be applied as one accepted set."
+  "application_status": "The project owner has relayed Xinyi's agreement with the corrections. H424 and H501 are built and ready for rerun; another human signature is not requested. H515, H518 and H527 keep their existing input and action labels. Original source files and the initial reviewer submission remain archived."
 }

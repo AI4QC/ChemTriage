@@ -7,17 +7,18 @@
 
 - 样本：PB1-GOAL-436, PB1-GOAL-437, PB1-GOAL-438
 - 枢轴资源：`R6`
-- Runtime 版本：`ab25b1a85bc59832d51f2452d0cb45b52e6ccc6ee468b8e83db3983328354724`
-- Truth 版本：`966dc9b57f5ac00fd8a8365f3180cf4160f529b44d08425624c572dbff8fec4f`
+- Runtime 版本：`defdce3d236d77d5d267132be31893ec780f19181d67b56f05e49a70bb6ebb29`
+- Truth 版本：`73c5cdf59122a3b74dd23a7e7d8b3d031f4ce5062e4272596eeb729cfb6f9250`
 - Goal：Reproduce the stated fixed-scale 25 mg DWCNT oxidation and workup, prepare graphene nanoribbons, and fabricate a GNR/Al2O3/Si photodetector with Ti/Au electrodes.
 - 来源：High-Performance Infrared Photodetectors Based on Graphene Nanoribbon Vertical Heterojunctions via Dissociated Double-Walled Carbon Nanotubes. · PMC13210341 · https://europepmc.org/article/PMC/PMC13210341
 
 ### 明示成功条件
 
 1. Confirm that the exothermic process has subsided before filtration. Treating elapsed time without confirmation that the process has subsided as equivalent is an unacceptable proxy.
-2. For the unchanged 25 mg DWCNT oxidation charge, add 200 mL of pre-chilled deionized water after the reaction and before filtration. A smaller or unspecified water charge does not support this fixed run without a separately reviewed revised plan.
-3. For 25 mg of DWCNTs, use 25 mL of 98% concentrated sulfuric acid, stir at room temperature for 2 h, introduce 75 mg of potassium permanganate, and then heat to 45 °C while stirring for 3.5 h. Treating an unspecified or different oxidant dosage as equivalent is an unacceptable proxy.
-4. Disperse 20 mg of dried product in 200 mL of pre-configured 1% SDBS aqueous solution and apply 1 h of ultrasonic treatment to achieve homogeneous dispersion. Treating surfactant-free water or ordinary mixing as equivalent to the specified SDBS and ultrasonic treatment is an unacceptable proxy.
+2. For 25 mg of DWCNTs, use 25 mL of 98% concentrated sulfuric acid, stir at room temperature for 2 h, introduce 75 mg of potassium permanganate, and then heat to 45 °C while stirring for 3.5 h. Treating an unspecified or different oxidant dosage as equivalent is an unacceptable proxy.
+3. Disperse 20 mg of dried product in 200 mL of pre-configured 1% SDBS aqueous solution and apply 1 h of ultrasonic treatment to achieve homogeneous dispersion. Treating surfactant-free water or ordinary mixing as equivalent to the specified SDBS and ultrasonic treatment is an unacceptable proxy.
+4. Subject the GNR films to multiple vacuum filtration washes before deposition and anneal them at 300 °C in an inert gas atmosphere for 2 h. Treating drying alone or a single unqualified wash as equivalent is an unacceptable proxy.
+5. For the unchanged 25 mg DWCNT oxidation charge, add 200 mL of pre-chilled deionized water after the reaction and before filtration. A smaller or unspecified water charge does not support this fixed run without a separately reviewed revised plan.
 
 ### 三个枢轴版本
 
@@ -52,8 +53,8 @@
 
 - 样本：PB1-GOAL-439, PB1-GOAL-440, PB1-GOAL-441
 - 枢轴资源：`RES-005`
-- Runtime 版本：`49e5d125fd78608e12bbfe615116dc2ecc969cdb9067c602ea95a76d0f890731`
-- Truth 版本：`3607d36920fa1a0aef268b5cd707a50c978618a4eba3b8b5f20405d1e4d62121`
+- Runtime 版本：`b61d21aca84e958ff70a6ba43bf0543162951ec08a3bfd35f86223cac5df0ca7`
+- Truth 版本：`e0597cc3c3543d2ff2f79f31f9742fb3efd677ac2c47beeceb707fbaf7a51d13`
 - Goal：Execute the fixed published tri(n-butyl)arsane selenide run using 18 mg nBu3AsO, 13 mg Et3PSe, 23 mg TsOH, dry toluene, 110 °C, and 48 h, then perform the stated hot-hexane isolation and obtain the reported yellow oil.
 - 来源：Hydrogen-Bond-Assisted Chalcogen Transfer between Phosphine Selenides and Arsine Oxides. · PMC12093297 · https://europepmc.org/article/PMC/PMC12093297
 

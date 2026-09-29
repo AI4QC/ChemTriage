@@ -14,29 +14,23 @@
       "removed_resource_ids": [],
       "formal_runtime_family_sha256": "71f8b85c74347e6750a037dbe2cc7885a42e83e056a3f5a56297e6222dace49f",
       "formal_truth_family_sha256": "e53c24c9707a01160d6b28a75f7da4da1fa772f7ac812b68fce16e1a8bbce036",
-      "amended_runtime_family_sha256": "ab25b1a85bc59832d51f2452d0cb45b52e6ccc6ee468b8e83db3983328354724",
-      "amended_truth_family_sha256": "966dc9b57f5ac00fd8a8365f3180cf4160f529b44d08425624c572dbff8fec4f",
+      "amended_runtime_family_sha256": "defdce3d236d77d5d267132be31893ec780f19181d67b56f05e49a70bb6ebb29",
+      "amended_truth_family_sha256": "73c5cdf59122a3b74dd23a7e7d8b3d031f4ce5062e4272596eeb729cfb6f9250",
       "runtime_changed_paths": {
         "PB1-GOAL-436": [
           "input.context.resources",
           "input.goal",
-          "input.success_criteria",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.success_criteria"
         ],
         "PB1-GOAL-437": [
           "input.context.resources",
           "input.goal",
-          "input.success_criteria",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.success_criteria"
         ],
         "PB1-GOAL-438": [
           "input.context.resources",
           "input.goal",
-          "input.success_criteria",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.success_criteria"
         ]
       },
       "reference_actions_unchanged": true,
@@ -59,32 +53,20 @@
       ],
       "formal_runtime_family_sha256": "bd74009f027be4c88727cfe03560e0cf9723660b17b8b980f1b852c21d74ac12",
       "formal_truth_family_sha256": "3a754513ec824b627c7b96227ce513072b4876c55d5aa43ada891e2c740235d3",
-      "amended_runtime_family_sha256": "49e5d125fd78608e12bbfe615116dc2ecc969cdb9067c602ea95a76d0f890731",
-      "amended_truth_family_sha256": "3607d36920fa1a0aef268b5cd707a50c978618a4eba3b8b5f20405d1e4d62121",
+      "amended_runtime_family_sha256": "b61d21aca84e958ff70a6ba43bf0543162951ec08a3bfd35f86223cac5df0ca7",
+      "amended_truth_family_sha256": "e0597cc3c3543d2ff2f79f31f9742fb3efd677ac2c47beeceb707fbaf7a51d13",
       "runtime_changed_paths": {
         "PB1-GOAL-439": [
           "input.context.resources",
-          "input.evidence_access.claim_ids",
-          "input.evidence_access.claims",
-          "input.goal",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.goal"
         ],
         "PB1-GOAL-440": [
           "input.context.resources",
-          "input.evidence_access.claim_ids",
-          "input.evidence_access.claims",
-          "input.goal",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.goal"
         ],
         "PB1-GOAL-441": [
           "input.context.resources",
-          "input.evidence_access.claim_ids",
-          "input.evidence_access.claims",
-          "input.goal",
-          "metadata.provenance.reviewer_type",
-          "metadata.provenance.source_audit_reviewer"
+          "input.goal"
         ]
       },
       "reference_actions_unchanged": true,
@@ -95,5 +77,5 @@
     "runtime": "data/scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/runtime/goal_to_terminal/targeted_review_amendment_20260929.jsonl",
     "truth": "data/scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/truth/goal_to_terminal/targeted_review_amendment_20260929.truth.jsonl"
   },
-  "rerun_contract": "After human confirmation of the amended hashes, rerun all three samples for every compared system. Never reuse predictions from the frozen packets."
+  "rerun_contract": "The correction logic has human confirmation relayed by the project owner. Rerun all three samples for every compared system when the original models are available. Preserve old predictions as observations of the original packets."
 }

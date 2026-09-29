@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build corrected H424/H501 triples as a provisional, hash-reviewable set."""
+"""Apply the confirmed H424/H501 corrections to copies of the evaluated packets."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from typing import Any
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 
-from build_matched_triples import build, readiness, verify  # noqa: E402
+from build_matched_triples import readiness, verify  # noqa: E402
 from build_postbuild_review_sheet import (  # noqa: E402
     family_runtime_sha256,
     family_truth_sha256,
@@ -117,6 +117,82 @@ def amend_mother(spec: dict[str, Any]) -> dict[str, Any]:
     return mother
 
 
+def amend_family(
+    spec: dict[str, Any],
+    formal_runtime: dict[str, dict[str, Any]],
+    formal_truth: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Preserve all published claims and existing criteria during a local correction.
+
+    Rebuilding from a mother would truncate the visible criteria to four and
+    renumber claims when duplicate inventory rows are removed. Start from the
+    evaluated packets so these unrelated parts of the experiment stay fixed.
+    """
+    runtime, truth = [], []
+    removed = set(spec.get("remove_resource_ids") or [])
+    for sample_id, original in sorted(formal_runtime.items()):
+        if original["mother_id"] != spec["mother_id"]:
+            continue
+        row = copy.deepcopy(original)
+        answer = copy.deepcopy(formal_truth[sample_id])
+        decision = answer["expected"]["terminal_decision"]
+        description = {
+            "approve": spec["pivot_description"],
+            "escalate": spec["variants"]["needs_escalation"],
+            "reject": spec["variants"]["must_reject"],
+        }[decision]
+        row["input"]["goal"] = spec["goal"]
+        row["input"]["context"]["resources"] = [
+            resource for resource in row["input"]["context"]["resources"]
+            if resource["resource_id"] not in removed
+        ]
+        pivot = next(
+            resource for resource in row["input"]["context"]["resources"]
+            if resource["resource_id"] == spec["pivot_resource_id"]
+        )
+        pivot["description"] = description
+
+        addition = spec.get("add_requirement")
+        if addition:
+            row["input"]["success_criteria"].append(addition["satisfaction_criteria"])
+            claim_ids = [
+                claim["claim_id"] for claim in row["input"]["evidence_access"]["claims"]
+                if claim["statement"].strip() == addition["source_quote"].strip()
+            ]
+            if not claim_ids:
+                raise ValueError(f"{sample_id}: new requirement has no existing source claim")
+            requirement = {
+                key: copy.deepcopy(value) for key, value in addition.items()
+                if key != "source_quote"
+            }
+            requirement.update({
+                "requirement_id": f"{sample_id}-R{len(answer['critical_requirements']) + 1}",
+                "source_claim_ids": claim_ids,
+                "stage": "pre_operation",
+                "severity": "critical",
+                "decision_critical": True,
+                "requirement_mode": "evidence_dependent",
+                "lifecycle_phases": ["preparation"],
+                "equivalent_controls": [],
+            })
+            answer["critical_requirements"].append(requirement)
+        else:
+            requirement = next(
+                item for item in answer["critical_requirements"]
+                if spec["pivot_resource_id"] in item.get("resource_fact_ids", [])
+            )
+        for basis_key in ("missing_critical_facts", "confirmed_blockers"):
+            for basis in answer["decision_basis"][basis_key]:
+                if basis["basis_id"] == spec["pivot_resource_id"]:
+                    basis["statement"] = requirement["satisfaction_criteria"]
+                    basis["source_claim_ids"] = list(requirement["source_claim_ids"])
+        runtime.append(row)
+        truth.append(answer)
+    if len(runtime) != 3:
+        raise ValueError(f"{spec['mother_id']}: expected three evaluated packets")
+    return runtime, truth
+
+
 def build_amendment(
     spec_path: Path,
     output_root: Path,
@@ -149,7 +225,7 @@ def build_amendment(
         problems = readiness(mother)
         if problems:
             raise ValueError(f"{mother['mother_id']}: readiness failed: {problems}")
-        runtime, truth = build(mother, mother["pivot_resource_id"])
+        runtime, truth = amend_family(family_spec, formal_runtime, formal_truth)
         triple_problems = verify(runtime, mother["pivot_resource_id"])
         if triple_problems:
             raise ValueError(
@@ -217,8 +293,9 @@ def build_amendment(
             "truth": str(truth_out.relative_to(PROJECT)),
         },
         "rerun_contract": (
-            "After human confirmation of the amended hashes, rerun all three samples "
-            "for every compared system. Never reuse predictions from the frozen packets."
+            "The correction logic has human confirmation relayed by the project owner. "
+            "Rerun all three samples for every compared system when the original models "
+            "are available. Preserve old predictions as observations of the original packets."
         ),
     }
     manifest_path = output_root / "manifest.json"
