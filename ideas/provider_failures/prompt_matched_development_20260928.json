@@ -54,6 +54,19 @@
     "conclusion": "Sol was filtered by the current credential's Free plan registration. The prior diagnosis attributing its absence to global model withdrawal or catalog updates was not established.",
     "next_action": "Confirm the intended experiment account and refresh its official login when paid access is available; then check the model catalog and perform two successful full-profile probes."
   },
+  "current_account_access_update_20260930": {
+    "authorization": "The project owner relayed the supervisor's instruction to use the account currently signed into Codex.",
+    "same_as_previous_credential": false,
+    "token_plan_type": "pro",
+    "proxy_version": "7.2.135",
+    "network_resolution": "Use the desktop's existing localhost:7890 HTTP proxy explicitly in CLIProxyAPI and the experiment environment.",
+    "full_profile_probe_rounds_passed": 2,
+    "actual_models": ["gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna"],
+    "evidence_directory": "results/targeted_review_rerun/current_account_20260930_proxy",
+    "scope": "Access was restored for the original three-model profile. The 18 corrected-packet evaluations were launched; this update does not count the separate 40-unit component pilot as executed.",
+    "openrouter_used": false,
+    "usage_reset_used": false
+  },
   "raw_artifacts": [
     "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/prompt_matched_ablation/2d2d18022799/development-job-localdev20260928/preflight-round-1.log",
     "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/local-preflight-round-1.log",

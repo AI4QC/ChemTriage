@@ -865,7 +865,7 @@ rounds. New failures and predictions receive separate directories. An updated
 102-record analysis must identify the six replacement observations and their
 later execution date; the original primary result stays available.
 
-Model access is currently the remaining execution dependency. The credential
+On 29 September, model access was the remaining execution dependency. The credential
 refreshed on 28 September carries `chatgpt_plan_type=free`; CLIProxyAPI v7.2.135
 uses that claim to select its Free model registry, which omits GPT-5.6 Sol.
 There are no configured model aliases or exclusions on the remote instance.
@@ -874,3 +874,60 @@ global model withdrawal or the account's live billing status. The official
 model page still lists [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
 Restore the intended account's paid-model access through the official login,
 then test the unchanged three-model profile before running any corrected packet.
+
+### 15.1 Current-account access restored (30 September 2026)
+
+The project owner authorized use of the account currently signed into Codex.
+That account differs from the earlier experiment credential, declares the Pro
+plan, and exposes all three requested GPT-5.6 models through CLIProxyAPI
+v7.2.135. The local proxy binds to loopback and reuses the current access token;
+Codex retains ownership of credential renewal. Account identifiers, tokens and
+the local proxy key remain outside the repository.
+
+The first preflight failed before any benchmark submission. Its log records
+network resolution failure for the upstream and a failed download of LiteLLM's
+model catalog. The desktop had an existing HTTP proxy at localhost port 7890;
+neither the terminal runner nor CLIProxyAPI had inherited it. Explicitly using
+that existing proxy restored both routes. Two consecutive full-profile probes
+then returned the requested Terra, Sol and Luna model identities. The 18-unit
+run started with eight concurrent units in
+`results/targeted_review_rerun/current_account_20260930_proxy/`.
+The failed preflight remains separately preserved in the adjacent
+`current_account_20260930/` directory. OpenRouter and usage resets were not used.
+
+`scripts/evaluate_targeted_review_rerun.py` exports the six-packet comparison
+and a separately labelled post-hoc 102-packet table. It reuses the original
+decision metrics and paper-level bootstrap, includes completed committee-checker
+tokens recovered from logs, and keeps provider failures separate from chemistry
+decisions. The new execution date and account are recorded as collection-wave
+differences; a before/after decision change alone cannot isolate the effect of
+the packet revision.
+
+### 15.2 Completed attempts and the next mechanism question
+
+All 18 corrected-packet attempts finished: 15 terminal decisions and three
+committee provider failures (436, 438, 440). Sol and Ledger Router each returned
+6/6 decisions and matched the reference on 5/6. Their frozen-price costs were
+$1.097200 and $0.857372; the router used nine calls versus six. The committee
+returned three approvals, on 437, 439 and 441; only 439 has an approve reference.
+The public tables and replay are in
+`results_public/targeted_review_amendment_20260930/`. The earlier primary table
+is unchanged. The three failed committee attempts remain failures.
+
+The strongest new mechanism evidence concerns the executable workflow. In 437
+and 441, a planner stopping response was rejected by the deterministic goal
+checker because no resource was pre-tagged unknown or unavailable. In 441, the
+available resource record contains values incompatible with the fixed goal.
+The arbiter later retained two fundamental blockers and an infeasible revision
+directive, yet the evidence policy emitted approve. Offline replay reproduces
+the stored planning-check counts and evidence summaries, and shows that all
+three arbiter labels map to approve with these particular stored clusters.
+
+The manuscript's system-level uncertainty-collapse observation can now be
+examined against a concrete orchestration mechanism. Assigning this error to
+debate, conformity or intrinsic model confidence requires separating the model
+responses from the program's forced replanning and label overrides. The next
+implementation step is to repair those two boundaries in a separate code
+condition, retain the original observations, and compare the repaired workflow
+on development data before any new held-out interpretation. The prompt-matched
+component pilot remains a separate, unexecuted study.
