@@ -29,6 +29,23 @@ def _make_config(**overrides):
 
 class TestLiteLLMGateway:
     @pytest.mark.asyncio
+    @pytest.mark.parametrize("message", [
+        "This content was flagged for possible biological risk.",
+        "invalid_request_error: bio_policy",
+    ])
+    async def test_provider_policy_refusal_is_not_sent_again(self, message):
+        client = LLMClient(_make_config(strict_model_binding=True))
+        gateway = MagicMock(acompletion=AsyncMock(side_effect=Exception(message)))
+        with patch.dict("sys.modules", {"litellm": gateway}):
+            with patch.object(client.adapters[LLMProvider.OPENAI], "acall", new_callable=AsyncMock) as native:
+                with pytest.raises(LLMClientError, match="Provider refusal; no native retry"):
+                    await client.acall("sys", "user", "gpt-5.6-sol", LLMProvider.OPENAI, 0.0)
+        gateway.acompletion.assert_awaited_once()
+        native.assert_not_awaited()
+        assert len(client.call_records) == 1
+        assert message in client.call_records[0]["error"]
+
+    @pytest.mark.asyncio
     async def test_litellm_success_path(self):
         """When LiteLLM succeeds, should return response and track tokens."""
         config = _make_config()

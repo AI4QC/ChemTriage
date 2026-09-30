@@ -229,6 +229,11 @@ class LLMClient:
                 elapsed_s=time.perf_counter() - started,
                 error=f"{type(exc).__name__}: {exc}",
             )
+            refusal = str(exc).casefold()
+            if "bio_policy" in refusal or "flagged for possible biological risk" in refusal:
+                # This provider decision was observed in the committee study.
+                # Sending the same request through a second client repeats it.
+                raise LLMClientError(f"Provider refusal; no native retry: {exc}") from exc
             if isinstance(exc, ImportError):
                 self._log("[AUDIT] LiteLLM gateway not fully initialized. Falling back to native adapters.", style="yellow")
             else:
