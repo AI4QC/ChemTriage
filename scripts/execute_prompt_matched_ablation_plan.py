@@ -77,6 +77,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         "chemtriage_targeted_review_rerun_plan_v1": "chemtriage_targeted_review_rerun_execution_v1",
         "chemtriage_committee_repair_study_plan_v1": "chemtriage_committee_repair_study_execution_v1",
         "chemtriage_wording_comparison_plan_v1": "chemtriage_wording_comparison_execution_v1",
+        "chemtriage_router_scope_pilot_plan_v1": "chemtriage_router_scope_pilot_execution_v1",
     }
     if plan.get("schema_version") not in schemas:
         raise ValueError("unexpected plan schema")
@@ -86,6 +87,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         raise ValueError("compiled plan belongs to a different Git commit")
     if plan["schema_version"] in {
         "chemtriage_committee_repair_study_plan_v1", "chemtriage_wording_comparison_plan_v1",
+        "chemtriage_router_scope_pilot_plan_v1",
     }:
         for version in plan["execution_versions"].values():
             root = Path(version["root"])
