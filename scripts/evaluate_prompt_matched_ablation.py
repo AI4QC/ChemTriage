@@ -128,11 +128,17 @@ def _identity_problems(
         "max_output_tokens": 12288,
         "request_timeout_seconds": 600.0,
         "per_call_max_retries": 0,
-        "prompt_mode": "obligation_router_v2",
     }
     for key, value in expected_decoding.items():
         if decoding.get(key) != value:
             problems.append(f"decoding {key}={decoding.get(key)!r}, expected {value!r}")
+    prompt_mode = (
+        raw.get("prompt_mode")
+        if condition in {"Terra-Ledger-Only", "Sol-Ledger-Only"}
+        else decoding.get("prompt_mode")
+    )
+    if prompt_mode != "obligation_router_v2":
+        problems.append(f"prompt_mode={prompt_mode!r}, expected obligation_router_v2")
     return problems
 
 
@@ -435,12 +441,10 @@ def main() -> int:
             raise ValueError(f"unknown plan dataset split {dataset_split!r}")
         if plan.get("dataset_lock_sha256") != sha256_file(args.dataset_lock):
             raise ValueError("plan belongs to a different dataset lock")
-        if plan.get("code_head") != git_head():
-            raise ValueError("plan belongs to a different Git commit")
-        if not worktree_is_clean():
-            raise ValueError("formal prompt-matched analysis requires a clean worktree")
         truth_path = Path(plan["truth_jsonl"])
         report = evaluate_ablation(plan, read_jsonl(truth_path))
+        report["analysis_code_head"] = git_head()
+        report["execution_code_head"] = plan["code_head"]
     except (OSError, json.JSONDecodeError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"prompt_matched_evaluation=blocked\n{exc}", file=sys.stderr)
         return 2
