@@ -236,14 +236,14 @@ def evaluate_study(plan: dict, truth_rows: list[dict], *, execution: dict | None
     resource_keys = set(usage["original"]) & set(usage["repaired"])
     resources = {}
     for offset, metric in enumerate(("cost_usd", "api_calls", "elapsed_seconds")):
-        if resource_keys and all(usage["original"][key][metric] > 0 for key in resource_keys):
+        if resource_keys and sum(usage["original"][key][metric] for key in resource_keys) > 0:
             resources[metric] = paired_scalar_bootstrap(
                 {key: usage["repaired"][key][metric] for key in resource_keys},
                 {key: usage["original"][key][metric] for key in resource_keys},
                 mothers, draws, seed + offset + 1,
             )
         else:
-            resources[metric] = {"not_estimated_reason": "no shared fully accounted attempts or nonpositive baseline"}
+            resources[metric] = {"not_estimated_reason": "no shared fully accounted attempts or nonpositive total baseline"}
     index = {(row["condition"], row["sample_id"]): row for row in rows}
     paired_mothers = []
     for mother_id in sorted(set(mothers.values())):
