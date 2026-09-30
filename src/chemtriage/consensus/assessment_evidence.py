@@ -613,6 +613,7 @@ class AssessmentEvidenceSummary:
     active_report_count: int = 0
     failed_report_count: int = 0
     skipped_report_count: int = 0
+    workflow_mode: str | None = None
 
     @property
     def confirmed_uncontrolled(self) -> list[AssessmentFinding]:
@@ -663,9 +664,16 @@ class AssessmentEvidenceSummary:
         return [cluster.to_issue() for cluster in self.terminal_clusters]
 
     def recommended_decision(self, original: ConsensusDecision | None = None) -> ConsensusDecision:
-        del original  # Arbiter output is advisory in assessment-only mode.
         if any(cluster.resolution == "reject" for cluster in self.clusters):
             return ConsensusDecision.REJECT
+        # Goal review can discover a numerical or semantic incompatibility that
+        # is absent from the pre-tagged findings. An empty terminal cluster set
+        # cannot clear that judgment. Fixed-plan assessment keeps its existing
+        # evidence-only policy.
+        if self.workflow_mode == "goal_to_terminal" and original in {
+            ConsensusDecision.REJECT, ConsensusDecision.ESCALATE,
+        }:
+            return original
         if any(cluster.resolution == "escalate" for cluster in self.clusters):
             return ConsensusDecision.ESCALATE
         return ConsensusDecision.APPROVE
@@ -762,7 +770,8 @@ class AssessmentEvidenceSummary:
 
     def to_metadata(self) -> dict[str, Any]:
         return {
-            "policy_version": "assessment_evidence_v4",
+            "policy_version": "assessment_evidence_v5",
+            "workflow_mode": self.workflow_mode,
             "recommended_decision": self.recommended_decision().value,
             "calibrated_confidence": self.calibrated_confidence,
             "decision_explanation": self.decision_explanation(),
@@ -1145,4 +1154,5 @@ def build_assessment_evidence(
         active_report_count=len(active_reports),
         failed_report_count=failed_count,
         skipped_report_count=skipped_count,
+        workflow_mode=get_workflow_mode(environment),
     )
