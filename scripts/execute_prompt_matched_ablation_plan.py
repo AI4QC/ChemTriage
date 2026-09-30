@@ -59,9 +59,14 @@ def _run_unit(unit: dict[str, Any]) -> dict[str, Any]:
         "condition": unit["condition"],
         "repeat": unit["repeat"],
         "mother_id": unit["mother_id"],
+        "sample_id": unit.get("sample_id"),
         "exit_code": completed.returncode,
         "log": str(log_path),
-        "provider_cooldown_stopped": "provider_cooldown_stopped=true" in log_text,
+        "provider_cooldown_stopped": any(marker in log_text for marker in (
+            "provider_cooldown_stopped=true",
+            "provider_cooldown=shared",
+            "auth_unavailable",
+        )),
     }
 
 
@@ -117,6 +122,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
                         "condition": unit["condition"],
                         "repeat": unit["repeat"],
                         "mother_id": unit["mother_id"],
+                        "sample_id": unit.get("sample_id"),
                         "exit_code": None,
                         "log": str(Path(unit["run_dir"]) / "run.log"),
                         "provider_cooldown_stopped": False,
@@ -145,7 +151,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         ),
         "outcomes": sorted(
             outcomes,
-            key=lambda row: (row["repeat"], row["mother_id"], row["condition"]),
+            key=lambda row: (row["repeat"], row["mother_id"], row["condition"], row.get("sample_id") or ""),
         ),
     }
 

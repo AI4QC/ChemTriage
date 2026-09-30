@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import sys
 
+import pytest
+
 import scripts.execute_prompt_matched_ablation_plan as executor
 
 
@@ -38,11 +40,16 @@ def test_executor_runs_every_unit_once(tmp_path, monkeypatch) -> None:
     assert all((tmp_path / f"run-{index}" / "run.log").is_file() for index in range(4))
 
 
-def test_executor_stops_submitting_after_provider_cooldown(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize("marker", [
+    "provider_cooldown_stopped=true",
+    "provider_cooldown=shared in-flight budget exhausted; later samples were not submitted",
+    "ServiceUnavailableError: auth_unavailable: no auth available (providers=codex, model=gpt-5.6-sol)",
+])
+def test_executor_stops_submitting_after_provider_cooldown(tmp_path, monkeypatch, marker) -> None:
     monkeypatch.setattr(executor, "git_head", lambda: "test-head")
     monkeypatch.setattr(executor, "worktree_is_clean", lambda: True)
     units = [
-        _unit(tmp_path, 0, "provider_cooldown_stopped=true"),
+        _unit(tmp_path, 0, marker),
         _unit(tmp_path, 1, "should not run"),
         _unit(tmp_path, 2, "should not run"),
     ]
@@ -61,6 +68,7 @@ def test_targeted_rerun_uses_the_historical_checkout(tmp_path, monkeypatch) -> N
     checkout.mkdir()
     (checkout / "marker").write_text("original evaluation code")
     unit = _unit(tmp_path, 1, "unused")
+    unit["sample_id"] = "PB1-GOAL-436"
     unit["execution_root"] = str(checkout)
     unit["command"] = [sys.executable, "-c", "from pathlib import Path; print(Path('marker').read_text())"]
     plan = {
@@ -74,4 +82,5 @@ def test_targeted_rerun_uses_the_historical_checkout(tmp_path, monkeypatch) -> N
     report = executor.execute_plan(plan, jobs=1)
     assert report["schema_version"] == "chemtriage_targeted_review_rerun_execution_v1"
     assert report["all_submitted_units_exit_zero"]
+    assert report["outcomes"][0]["sample_id"] == "PB1-GOAL-436"
     assert (tmp_path / "run-1/run.log").read_text().strip() == "original evaluation code"
