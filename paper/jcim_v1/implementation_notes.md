@@ -931,3 +931,25 @@ implementation step is to repair those two boundaries in a separate code
 condition, retain the original observations, and compare the repaired workflow
 on development data before any new held-out interpretation. The prompt-matched
 component pilot remains a separate, unexecuted study.
+
+### 15.3 Repair of the reproduced stopping-decision loss
+
+The candidate repair is on `codex/preserve-goal-stopping-decisions`. The goal
+planner checker now passes a stopping response with a reason to semantic review.
+It requires each response to supply a plan or explain why execution should stop.
+The evidence summary carries the actual workflow mode. In goal review it retains
+the arbiter's escalation or rejection when the aggregated findings have no
+stronger terminal result. A confirmed blocker still determines rejection.
+Fixed-plan assessment and revision retain their evidence-based decision policy.
+
+The result metadata records `pre_policy_decision` before the program applies its
+decision rules. Future trace analysis can compare that value with the final
+action directly. Policy metadata identifies the new implementation as
+`assessment_evidence_v5`.
+
+Eleven targeted checks passed, including the two corrected runtime packets,
+preservation of semantic stopping labels, confirmed-blocker precedence, and the
+existing fixed-plan and trust-weighted behavior. The next live comparison should
+use a distinct repaired-committee condition on development records and measure
+both unsupported approvals and unnecessary holds. The 30 September result
+package describes the original execution implementation.
