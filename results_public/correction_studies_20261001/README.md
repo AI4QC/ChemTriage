@@ -23,6 +23,9 @@ router conditions. Submission order rotated across source-publication blocks.
 
 Router cost is 32.9% lower than ledger-prompt Sol and 88.4% higher than
 ledger-prompt Terra. Equal aggregate accuracy includes different wrong records.
+The compact-to-ledger Sol contrast changes instructions, output schema and
+row-based action mapping together. Comparisons among the three ledger conditions
+hold this review interface fixed and compare model tier and added review stages.
 The ten-publication development comparison did not establish five-percentage-
 point noninferiority in the paired intervals. These are component observations
 on development data; they do not replace the primary held-out results.
@@ -102,6 +105,22 @@ classified the finding as an expected post-run outcome. The same ledger then
 mapped to approve. The call used 16,031 input and 354 output tokens, an estimated
 USD 0.090775 under the frozen 5/30 rate card. `scope_fixed_trace/` preserves its
 input, output and raw resolver record. This is a targeted development intervention.
+
+## Figure source
+
+## Published source-quantity sensitivity
+
+The original Ge precursor publication itself reports GeCl4 as 25.03 g and
+60 mmol in Section 4.2. At NIST's 214.45 g/mol, these quantities disagree.
+No intended charge was guessed and no existing record or reference label was
+replaced. The source PDF/XML are cached in the manuscript literature directory.
+
+`source_quantity_sensitivity/summary.json` excludes its entire three-record
+family. The 99-request/33-publication primary sensitivity has Sol, committee
+and router BTA of 60.58%, 46.60% and 71.50%. The paired router-minus-Sol difference
+is +10.75 points (95% interval +1.92 to +20.01), with all-request cost ratio
+0.7440 (0.6494 to 0.8489). The wording sensitivity is recorded separately.
+No new model evaluation or collaborator relabelling was required.
 
 ## Figure source
 
