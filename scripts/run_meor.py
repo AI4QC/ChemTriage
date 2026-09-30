@@ -86,7 +86,7 @@ def condition_payload(
 ) -> dict[str, Any]:
     screen = get_profile(screen_profile)
     verifier = get_profile(verifier_profile)
-    version = "v2" if prompt_mode == "obligation_router" else "v3"
+    version = "v4-scope"
     return {
         "name": f"MEOR-{screen_profile}-{verifier_profile}-{version}",
         "screen_profile": screen_profile,
@@ -100,9 +100,7 @@ def condition_payload(
         "screen_failure_policy": "strong_fallback",
         "derived_gap_policy": "resolve_only_if_explicit_would_approve",
         "explicit_constraint_coverage": "required_exactly_once",
-        "cross_stage_derived_policy": (
-            "preserve_strong_verifier_gap_resolve_screen_only"
-        ),
+        "cross_stage_derived_policy": "scope_resolve_derived_findings_from_either_review",
         "terminal_precedence": ["contradicted", "unresolved", "established"],
     }
 
@@ -192,13 +190,6 @@ def verifier_action(prediction: dict[str, Any]) -> str:
     if explicit_terminal_decision(prediction) != "approve":
         return "explicit_terminal"
     findings = derived_findings(prediction)
-    if any(
-        (finding.get("stage_statuses") or {}).get("verifier")
-        in {"unresolved", "contradicted"}
-        or not finding.get("stage_statuses")
-        for finding in findings
-    ):
-        return "derived_terminal"
     return "resolve_derived" if findings else "approve"
 
 
