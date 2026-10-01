@@ -14,6 +14,13 @@
   },
   "verified_outputs": ["build/main.pdf", "build_si/si.pdf", "figures/editable/figureS2_component_controls.pptx"],
   "source_word_count_excluding_macro_definitions": 3992,
+  "portable_recomputation": {
+    "status": "all_six_analyses_reproduced_from_archive_in_an_independent_directory",
+    "model_requests": 0,
+    "source_records_modified": false,
+    "entry_point": "scripts/recompute_correction_studies.py in experiment-controls PR",
+    "compared": "condition counts, error rates, recorded costs, clustered intervals and paired action changes"
+  },
   "previous_mechanical_audit": "review/archive/manuscript_audit_before_20261001.json",
   "remaining_author_information": ["release and reviewer access", "CRediT roles", "funding", "competing interests", "author approval of disclosure and submission"]
 }

@@ -1072,3 +1072,33 @@ is +10.75 pp (95% interval +1.92 to +20.01), with all-request cost ratio 0.7440
 The wording subset likewise has an explicit eleven-publication sensitivity.
 This check required no additional model requests or collaborator relabelling.
 The source XML and PDF are cached under `literature/source_quantity_20261001/`.
+
+### 16.2 Independent-directory completion audit
+
+The original delivered plans retained absolute paths from the execution host.
+Directly running those plans from a collaborator checkout could therefore fail
+to find raw records even though they were archived. This was a delivery gap,
+not a change to predictions or chemical labels.
+
+`scripts/recompute_correction_studies.py` in the experiment-controls PR now
+extracts the retained archive to a new temporary directory, maps derived plan
+paths to that directory and this checkout, and reuses the original evaluators.
+The independent-directory run reproduced all six analyses: prompt-matched
+controls, committee stopping policy, paired wording, scope development,
+fixed-trace scope resolution, and source-quantity sensitivity. Every released
+condition count, error rate, recorded cost, clustered interval and paired action
+change matched. No model requests or source-record edits occurred. Saved raw/log
+references identify archive members rather than deleted temporary paths.
+
+The main text and SI remain the 15- and 40-page compiled author-review drafts.
+All eight PPTX masters contain native editable shapes and text; none uses a
+flattened raster picture. The original primary request table and original
+publication runtime/truth are unchanged relative to the pre-control code state.
+The private repository and the two review-requested PRs remain the publication
+workspace; release, contribution and declaration decisions are author-owned.
+
+Execution lesson: inspect function signatures before integrating a new replay
+entry point. Its first fixed-trace call supplied one extra positional argument;
+the existing two-argument API was then used and the full offline run completed.
+Do not describe a result as collaborator-recomputable solely because its files
+and aggregate report exist; exercise the command from an independent directory.
