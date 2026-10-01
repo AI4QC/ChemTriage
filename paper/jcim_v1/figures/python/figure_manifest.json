@@ -2,7 +2,7 @@
   "analysis_scope": "primary held-out evaluation",
   "figures": {
     "figure1_overview": {
-      "alt_text": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsafe release, over-refusal, coverage and cost, error traces, and a wording audit.",
+      "alt_text": "Five-step study overview. Open-access source publications provide a published requirement; one local record is changed to establish, omit, or contradict it, giving 102 matched records balanced across approve, escalate, and reject; three review configurations (Sol single reviewer, fixed committee, Ledger Router) read the same closed packet and return one action; evaluation reports class-balanced accuracy, unsupported approval, over-refusal, coverage and cost, error traces, and a wording audit.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/python/figure1_overview.pdf",
@@ -35,7 +35,7 @@
       "uncertainty": "not applicable"
     },
     "figure4_chemistry_errors": {
-      "alt_text": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsafe-release and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
+      "alt_text": "Three-panel figure. Panel a gives the share of records each configuration approved when the decisive value was present, omitted, or incompatible, with Wilson intervals. Panel b counts the requirement groups flagged in Ledger Router false escalations of supported plans. Panel c gives unsupported-approval and over-refusal counts by category of the changed local record for each configuration; cells with fewer than five eligible records are hatched.",
       "missingness": "not applicable",
       "outputs": [
         "paper/jcim_v1/figures/python/figure4_chemistry_errors.pdf",
@@ -46,7 +46,7 @@
       "uncertainty": "not applicable"
     },
     "figure5_main_results": {
-      "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsafe release, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsafe-release gate is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
+      "alt_text": "Three-panel quantitative figure. Panel a gives terminal coverage, unsupported approval, and over-refusal as separate zero-based point plots with every numerator and denominator. Panel b gives paired Ledger Router minus comparator differences versus Sol and the fixed committee with source-paper-clustered confidence intervals; the Router-versus-Sol zero-margin unsupported-approval criterion is marked failed. Panel c gives Router-to-baseline ratios for estimated list-price-equivalent cost and successful model calls on a logarithmic axis.",
       "missingness": "decision coverage is shown separately; capability points use each configuration's returned decisions",
       "outputs": [
         "paper/jcim_v1/figures/python/figure5_main_results.pdf",

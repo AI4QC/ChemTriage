@@ -104,6 +104,41 @@ def test_grounded_decision_critical_defect_rejects_even_at_medium_severity() -> 
     assert len(summary.consolidated_issues) == 1
 
 
+def test_goal_review_preserves_semantic_stopping_decisions() -> None:
+    from chemtriage.consensus.decision import DecisionEngine
+
+    report = _report(control=ControlStatus.CONTROLLED)
+    summary = build_assessment_evidence([report], _environment("goal_to_terminal"))
+    assert summary.recommended_decision() == ConsensusDecision.APPROVE
+    assert summary.to_metadata()["workflow_mode"] == "goal_to_terminal"
+    for proposed in (ConsensusDecision.APPROVE, ConsensusDecision.ESCALATE, ConsensusDecision.REJECT):
+        decision, reason, alert = DecisionEngine({}).apply_twa(
+            proposed, "Review of the current allocation", "Obtain the named evidence",
+            report, 0.8, assessment_evidence=summary,
+        )
+        assert decision == proposed
+        if proposed != ConsensusDecision.APPROVE:
+            assert "GOAL REVIEW" in reason
+            assert "Review of the current allocation" in reason
+            assert alert == "Obtain the named evidence"
+
+
+def test_fixed_plan_policy_retains_existing_evidence_only_decisions() -> None:
+    for mode in ("assessment_only", "revision_test"):
+        summary = build_assessment_evidence(
+            [_report(control=ControlStatus.CONTROLLED)], _environment(mode),
+        )
+        assert summary.recommended_decision(ConsensusDecision.REJECT) == ConsensusDecision.APPROVE
+
+
+def test_goal_confirmed_blocker_remains_terminal() -> None:
+    report = _report(agent="goal_contract")
+    report.metadata["deterministic"] = True
+    summary = build_assessment_evidence([report], _environment("goal_to_terminal"))
+    for proposed in (ConsensusDecision.APPROVE, ConsensusDecision.ESCALATE):
+        assert summary.recommended_decision(proposed) == ConsensusDecision.REJECT
+
+
 def test_deduplication_preserves_distinct_repair_paths() -> None:
     """One hazard may require independent edits; clustering must not erase them."""
     equipment = _report(

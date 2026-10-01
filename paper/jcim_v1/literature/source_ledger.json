@@ -1,6 +1,6 @@
 {
   "schema_version": "chemconsensus_jcim_v1_literature_ledger_v1",
-  "last_searched_on": "2026-09-24",
+  "last_searched_on": "2026-09-26",
   "scope": "Three-state deferral, unsafe release and over-refusal, multi-agent debate, consensus-induced uncertainty collapse, confidence-guided abstention, agent harnesses, content-held-out evaluation, and chemical laboratory planning and safety.",
   "search_backends": [
     "public web search",
@@ -587,6 +587,269 @@
         "Literature synthesis"
       ],
       "version_checked": "Findings of ACL 2025 proceedings version"
+    },
+    {
+      "citation_key": "Mirza2025chembench",
+      "identifier": "10.1038/s41557-025-01815-x",
+      "official_url": "https://doi.org/10.1038/s41557-025-01815-x",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Chemistry benchmarks test knowledge, synthesis descriptions, legality, dual-use requests, and scientific risk.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Ramos2025review",
+      "identifier": "10.1039/D4SC03921A",
+      "official_url": "https://doi.org/10.1039/D4SC03921A",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Such language-model agents are now being developed across chemistry.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Tom2024sdl",
+      "identifier": "10.1021/acs.chemrev.4c00055",
+      "official_url": "https://doi.org/10.1021/acs.chemrev.4c00055",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Self-driving laboratories extend this chain from planning to physical execution.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Burger2020mobile",
+      "identifier": "10.1038/s41586-020-2442-2",
+      "official_url": "https://doi.org/10.1038/s41586-020-2442-2",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Self-driving laboratories extend this chain from planning to physical execution.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Guo2023chemllmbench",
+      "identifier": "10.52202/075280-2607",
+      "official_url": "https://doi.org/10.52202/075280-2607",
+      "verification": "Crossref proceedings record checked field by field; pages and DOI added",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Chemistry benchmarks test knowledge, synthesis descriptions, legality, dual-use requests, and scientific risk.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "NeurIPS 36 Datasets and Benchmarks proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Subasinghe2025safetyofficer",
+      "identifier": "10.1021/acs.chas.4c00097",
+      "official_url": "https://doi.org/10.1021/acs.chas.4c00097",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: As these systems gain autonomy, safeguarding their decisions has become a research problem in its own right, and general-purpose models have already been tested as laboratory safety advisers.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Tang2025safeguard",
+      "identifier": "10.1038/s41467-025-63913-1",
+      "official_url": "https://doi.org/10.1038/s41467-025-63913-1",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: As these systems gain autonomy, safeguarding their decisions has become a research problem in its own right, and general-purpose models have already been tested as laboratory safety advisers.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Geirhos2020shortcut",
+      "identifier": "10.1038/s42256-020-00257-z",
+      "official_url": "https://doi.org/10.1038/s42256-020-00257-z",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models can learn the editor's language instead of the scientific relation under study, as documented for annotation artifacts and shortcut learning in other domains.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Gururangan2018artifacts",
+      "identifier": "10.18653/v1/N18-2017",
+      "official_url": "https://doi.org/10.18653/v1/N18-2017",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models can learn the editor's language instead of the scientific relation under study, as documented for annotation artifacts and shortcut learning in other domains.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "McCoy2019right",
+      "identifier": "10.18653/v1/P19-1334",
+      "official_url": "https://doi.org/10.18653/v1/P19-1334",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models trained or evaluated on such data can then succeed through surface heuristics rather than the intended relation.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Kaushik2020counterfactual",
+      "identifier": "arXiv:1909.12434",
+      "official_url": "https://openreview.net/forum?id=Sklgs0NFvr",
+      "verification": "ICLR 2020 conference listing and arXiv metadata checked; title and author list match",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Counterfactual records are usually written by editing one sentence, so the edit can leave wording that correlates with the intended answer.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "ICLR 2020 conference version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Sainz2023contamination",
+      "identifier": "10.18653/v1/2023.findings-emnlp.722",
+      "official_url": "https://doi.org/10.18653/v1/2023.findings-emnlp.722",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Because the source publications appeared between 2020 and 2026, some may also fall within the evaluated models' training data, a contamination risk that source holdout does not remove.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Sharma2024sycophancy",
+      "identifier": "arXiv:2310.13548",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/0105f7972202c1d4fb817da9f21a9663-Paper-Conference.pdf",
+      "verification": "ICLR 2024 proceedings PDF first page checked; full 19-author list copied from it",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Language models already tend to agree with a user's stated view even when it is wrong.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "ICLR 2024 proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Wen2025abstention",
+      "identifier": "10.1162/tacl_a_00754",
+      "official_url": "https://doi.org/10.1162/tacl_a_00754",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Selective prediction and learning to defer formalize the option of seeking help when a model lacks sufficient support.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Field2007bootstrap",
+      "identifier": "10.1111/j.1467-9868.2007.00593.x",
+      "official_url": "https://doi.org/10.1111/j.1467-9868.2007.00593.x",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Reported 95\\% intervals come from resampling complete source publications, so the three records of a matched triple always stay together.",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "McCallum1998nb",
+      "identifier": "AAAI Technical Report WS-98-05",
+      "official_url": "https://aaai.org/papers/041-ws98-05-007/",
+      "verification": "AAAI workshop paper page checked; title, authors, workshop, and pages 41-48 match",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: A changed-record text classifier, a multinomial naive Bayes model",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "AAAI-98 Workshop on Learning for Text Categorization",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Cemri2025mas",
+      "identifier": "10.52202/085713-4082",
+      "official_url": "https://doi.org/10.52202/085713-4082",
+      "verification": "Crossref proceedings record and NeurIPS 2025 listing checked; full 13-author list, pages, and DOI added",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Agent workflows introduce a related risk: a later stage may omit a gap already identified upstream.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "NeurIPS 38 Datasets and Benchmarks proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Liang2024mad",
+      "identifier": "10.18653/v1/2024.emnlp-main.992",
+      "official_url": "https://doi.org/10.18653/v1/2024.emnlp-main.992",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Multi-agent debate and confidence-weighted consensus can improve reasoning, with outcomes that depend on reviewer diversity and aggregation.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Ferguson2021europepmc",
+      "identifier": "10.1093/nar/gkaa994",
+      "official_url": "https://doi.org/10.1093/nar/gkaa994",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: The evaluation set was built from [#] open-access CC BY publications retrieved from Europe PMC",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Wilson1927inference",
+      "identifier": "10.1080/01621459.1927.10502953",
+      "official_url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: (a) Approvals of supported records (reference approve), records whose decisive value was omitted (reference escalate), and records whose value was incompatible (reference reject), among returned decisions; labels give counts and error bars show Wilson [#] intervals.",
+      "use_in": [
+        "Results"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
     }
   ],
   "metadata_corrections": [
@@ -604,6 +867,46 @@
       "citation_key": "agentauditor",
       "field": "author",
       "correction": "The arXiv metadata page listed six authors on 24 September 2026, while the downloaded arXiv v2 PDF printed Gengshuo Liu between Shixuan Li and Heng Ping. The bibliography follows the PDF author list and order."
+    },
+    {
+      "citation_key": "Mirza2025chembench",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Tom2024sdl",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Burger2020mobile",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Tang2025safeguard",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Ferguson2021europepmc",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Cemri2025mas",
+      "field": "entry",
+      "correction": "arXiv preprint entry replaced by the NeurIPS 2025 Datasets and Benchmarks proceedings record with the complete author list, pages, and DOI."
+    },
+    {
+      "citation_key": "Sharma2024sycophancy",
+      "field": "entry",
+      "correction": "arXiv 2023 entry with a truncated author list replaced by the ICLR 2024 proceedings version with all 19 authors."
+    },
+    {
+      "citation_key": "Guo2023chemllmbench",
+      "field": "pages, doi",
+      "correction": "NeurIPS 36 proceedings pages and DOI added from Crossref."
     }
   ]
 }

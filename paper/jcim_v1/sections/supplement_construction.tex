@@ -3,14 +3,51 @@
 
 The router-development set contains \RouterDevMothers{} source publications and \RouterDevSamples{} records. The primary evaluation contains \HeldoutMothers{} different publications and \HeldoutSamples{} records. Each source contributes one approve, one escalate, and one reject record (Table~\ref{tab:dataset}). The three records from one source are dependent and remain together in every split and resampling draw. % [claim:C002] [evidence:E001,E013,E014]
 
-Within a matched triple, the experiment goal, published claims, success criteria, fixed constraints, and all records outside the selected requirement remain unchanged. The approve record supplies the required value or qualification. The escalate record names a relevant resource while omitting the fact needed for the decision. The reject record supplies a value or qualification that conflicts with the stipulated run. Runtime packets use the same surface field, \texttt{confirmed\_available}, for all three records, so no explicit state flag reveals the reference action. % [claim:C002] [evidence:E013,E014]
+Each matched triple was constructed to keep the experiment goal, published claims, success criteria, fixed constraints, and other local records unchanged while altering one selected record. The approve pivot supplies the required evidence, the escalate pivot omits decisive values or qualifications, and the reject pivot supplies incompatible evidence for the fixed run. A record may bear several linked requirements. The archived source-audit records identify the pivot and describe its omitted or conflicting contents; Table~\ref{tab:case-trace} gives the pivots in the originally scored unsupported approvals. All three variants use the runtime field \texttt{confirmed\_available}, so the evidence state depends on the record's contents. The subsequent human-confirmed corrections below address two families whose original visible packets did not fully realize the intended distinction. % [claim:C002] [evidence:E013,E014]
 
-Every evaluation triple passed a source-linked audit before local model execution. The audit checked the feasibility judgment associated with the published method, the selected requirement, both counterfactual records, the exact three-record family, and the absence of an existing local result. A chemistry collaborator subsequently reviewed and signed off every final record and reference action. The frozen pre-sign-off audit remains in the repository as construction provenance and records an earlier stage of this process.
+Every evaluation triple passed a source-linked audit before local model execution. The audit checked the feasibility judgment associated with the published method, the selected requirement, both counterfactual records, the exact three-record family, and the absence of an existing local result. Section~S1.1 describes how the records were authored and audited and when the chemist sign-off took place. The frozen pre-sign-off audit remains in the repository as construction provenance.
+
+% [Claude-drafted] begin
+\subsection{Source search, record authoring, and reference labels}
+
+Candidate publications were retrieved from Europe PMC using \texttt{OPEN\_ACCESS:y}, \texttt{LICENSE:"cc by"} and \texttt{HAS\_FT:y}, with keyword searches directed to methods text. The retained harvest code screens methods sections for 3,000--25,000 characters, at least 20 quantities with units, and at least one hazard statement. Review articles, duplicates, candidates with existing local results, and multi-target series without a self-consistent approve variant were excluded. Every candidate passing the source and matched-triple audit was admitted. The retained metadata records an exact-PMCID lookup for the 34 evaluation publications on 10 September 2026. Complete original candidate-search query strings and execution dates are unavailable in the retained archive; this later metadata lookup is distinct from candidate collection.
+
+The evaluation publications appeared between 2020 and 2026 (Table~\ref{tab:sources}). Some of them may therefore fall within the training data of the evaluated models.
+
+For each admitted publication, \texttt{gpt-5.6-sol} drafted a structured scaffold containing the goal, success criteria, constraints, local records, and published claims supported by source quotations. The pivot record and its escalate and reject variants were written with an AI coding assistant. Each triple then passed an author-plus-AI source audit. This pre-execution construction audit and the subsequent human chemistry review are separate records.
+
+% Full 102-record approval is confirmed by the project owner in the task brief.
+The dataset lock froze the evidence packets, reference actions, and source assignments on 31 August 2026, before evaluation. Human chemistry review and approval of all 102 records and reference actions are complete. Independent blinded labelling by two or more chemists and an inter-rater agreement statistic such as Cohen's $\kappa$ were not performed.
+
+Chemistry collaborator LIU Xinyi's targeted five-family review and confirmed follow-up were recorded on 29 September 2026. The graphene-nanoribbon family required an explicit unchanged scale and visible 200~mL pre-chilled-water obligation. The chalcogen-transfer family required fixed-run criteria, a general-inventory description for the omission record, and removal of five duplicate local records that restored the missing allocations. Their corrected action sequence remained approve, escalate, and reject. The cooling, organomagnesium, and autoclave families retained their runtime inputs and reference actions. The follow-up completed adjudication of the submitted review. Original submissions and frozen primary observations remain archived; corrected-input evaluations are separate collection waves.
+% [Claude-drafted] end
+
+\subsection{Chemical evidence roles and reference-standard checks}
+\label{sec:evidence-roles-si}
+
+A prescribed operation establishes what the run is intended to do; a local record establishes whether the current material or capability can meet that prescription. The ledger prompt permits run-scoped availability to support ordinary materials or controls without repeating every method detail, while requiring explicit local evidence for decision-critical measured quantities and rated capabilities. The examples below make this distinction explicit without adding new reference labels.
+
+\begingroup\small
+\begin{center}
+\begin{tabular}{@{}P{0.24\textwidth}P{0.33\textwidth}P{0.33\textwidth}@{}}
+\toprule
+Requirement role & Evidence used in the task & Reference-standard question \\
+\midrule
+Prescribed operation & Supplied criterion and published claim describing sequence, duration, or future operating program & Is the operation already specified, or does a separate local capability remain unestablished? \\
+Measured reagent fact & Current titre, available quantity, or allocation & Does the record establish the required amount or concentration for the fixed volume and run? \\
+Equipment capability & Local rating, qualification, or operating envelope & Does the record establish the required capability, rather than only name the equipment or intended use? \\
+Ordinary run-scoped availability & Affirmative local availability for this run, as permitted by the prompt & Does the affirmation establish sufficiency under the task rules, or is an explicit decision-critical value required? \\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+The organomagnesium counterfactual changes the active titre while preserving the stipulated volume and target equivalents. Its reject label concerns that fixed run and does not rule out a chemically feasible adaptation. Likewise, an equipment requirement can be a minimum capability rather than an exact operating value. Requirements must be interpreted at their stated scope.
 
 \input{generated/table1_dataset.tex}
 \FloatBarrier
 
-All \HeldoutMothers{} evaluation publications are open-access Europe PMC records reused under CC BY. They cover preparative inorganic and organometallic chemistry, solid-state and ceramic synthesis, polymers and composites, catalysis, electrochemistry, organic synthesis, device fabrication, and corrosion testing. The changed records concern reagent amount, concentration, or allocation in \PivotReagent{} publications; vessel, pressure, or thermal-envelope ratings in \PivotVessel{}; atmosphere qualifications in \PivotAtmosphere{}; low-temperature or cold-storage conditions in \PivotColdChain{}; and characterization-record scope in \PivotCharacterisation{}. Table~\ref{tab:sources} lists every source and category. % [claim:C002] [evidence:E001,E013]
+All \HeldoutMothers{} evaluation publications are open-access Europe PMC records reused under CC BY 4.0. They cover preparative inorganic and organometallic chemistry, solid-state and ceramic synthesis, polymers and composites, catalysis, electrochemistry, organic synthesis, device fabrication, and corrosion testing. The changed records concern reagent amount, concentration, or allocation in \PivotReagent{} publications; vessel, pressure, or thermal-envelope ratings in \PivotVessel{}; atmosphere qualifications in \PivotAtmosphere{}; low-temperature or cold-storage conditions in \PivotColdChain{}; and characterization-record scope in \PivotCharacterization{}. Table~\ref{tab:sources} lists every source and category. % [claim:C002] [evidence:E001,E013]
 
 \input{generated/si_sources.tex}
 
@@ -24,4 +61,6 @@ Every packet also contains \GovernanceRecords{} constant governance records cove
 
 \subsection{Wording audit}
 
-Matched-record authoring introduced a surface difference in the changed-record slot. A fixed provenance phrase separated approve from nonapprove on \NullChemCorrect{} of \NullChemTotal{} records. We then trained a multinomial naive Bayes classifier on lowercase word unigrams and bigrams from the changed description alone, with Laplace smoothing. Each fold withheld all three records from one source publication. Calibration shuffled the three action labels within every source for \PivotPermutationDraws{} fixed-seed permutations. The results appear in Table~\ref{tab:systems} and main-text Figure~4. % [claim:C012] [evidence:E019]
+Matched-record authoring introduced a surface difference in the pivot slot. A rule testing for the phrase ``This record covers'' separated approve from nonapprove on \NullChemCorrect{} of \NullChemTotal{} records. This phrase occurred only in the approve rendering of the pivot slot under the record template. The rule is a construction diagnostic, not a requirement--record entailment method. % [claim:C012] [evidence:E019]
+
+The changed-record classifier was a multinomial naive Bayes model using lowercase word unigrams and bigrams with Laplace smoothing. Each fold withheld all three records of one source publication. Under \PivotPermutationDraws{} fixed-seed permutations, labels were shuffled within each publication and the classifier was retrained. Its recalls were \PivotTextApproveRecall{}, \PivotTextEscalateRecall{}, and \PivotTextRejectRecall{} for approve, escalate, and reject. Permutation accuracy had mean \PivotPermutationMean{}, 95th percentile \PivotPermutationNinetyFifth{}, and maximum \PivotPermutationMax{} (Table~\ref{tab:systems}; main-text Figure~6). Source holdout leaves label-correlated authoring language available. This diagnostic measures information in the changed descriptions; cue use by the review configurations remains unresolved.

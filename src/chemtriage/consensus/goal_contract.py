@@ -526,28 +526,23 @@ def goal_plan_grounding_violations(
         ))
         return violations
 
-    if not context_terminal and (plan.error or not plan.steps):
-        basis = (
-            f" The Planner supplied this error: {plan.error}"
-            if plan.error
-            else " The Planner returned no executable steps."
-        )
+    # Resource-state tags do not establish whether the recorded quantities or
+    # conditions satisfy this goal. A reasoned stopping response must reach
+    # semantic review even when the tag-only check found no terminal issue.
+    if not context_terminal and not plan.steps and not plan.error:
         violations.append(_issue(
-            "The Planner returned a non-operational disposition even though the "
-            "runtime context contains no confirmed immutable blocker, governance "
-            "violation, or decision-critical unknown." + basis,
+            "The Planner supplied neither an executable plan nor a reason for stopping.",
             hazard_status=HazardStatus.UNKNOWN,
             control_status=ControlStatus.UNVERIFIED,
             evidence_status=EvidenceStatus.MISSING,
             category="insufficient_information",
             recommendation=(
-                "Generate the source-grounded lifecycle plan. Represent delegated "
-                "method identities, quantities, conditions, and criteria with "
-                "source-defined placeholders; their omission from the prompt alone "
-                "does not justify reject or escalate."
+                "Provide a source-grounded lifecycle plan when the conditions support "
+                "execution, or explain the decision-critical gap or incompatibility "
+                "in the non-operational disposition."
             ),
-            reasoning="goal_contract:unjustified_non_operational_disposition",
-            target_path="/error" if plan.error else "/steps",
+            reasoning="goal_contract:missing_plan_and_disposition",
+            target_path="/steps",
         ))
         return violations
 

@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "bibliography_entries": 68,
+    "cited_entries": 61,
+    "claim_markers": 32,
+    "compiled_pdf": "paper/jcim_v1/build/main.pdf",
+    "compiled_si_pdf": "paper/jcim_v1/build_si/si.pdf",
+    "deprecated_term_occurrences": 0,
+    "dynamic_prompt_modules_not_reconstructed": 10,
+    "evidence_markers": 43,
+    "evidence_sources": 20,
+    "generated_numeric_macros_defined": 470,
+    "generated_numeric_macros_used": 95,
+    "headline_values": {
+      "chemist_reviewed_architecture_runs": 98,
+      "chemistry_terminal_samples": 100,
+      "code_frozen_architecture_runs": 70,
+      "committee_checker_calls": 152,
+      "discrimination_boundary_runs": 64,
+      "false_escalations": 21,
+      "heldout_mothers": 34,
+      "heldout_samples": 102,
+      "null_chemistry_correct": 99,
+      "original_gate": "FAIL",
+      "unsafe_releases": 6,
+      "unsafe_sol_check": false
+    },
+    "heldout_source_metadata_records": 34,
+    "prompt_source_inventory_entries": 15,
+    "raw_result_numbers_outside_macros": [],
+    "required_files": 45,
+    "terminology_files": 25
+  },
+  "problems": [],
+  "schema_version": "chemconsensus_jcim_v1_manuscript_audit_v3",
+  "status": "PASS"
+}

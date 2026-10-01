@@ -113,15 +113,15 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 	@echo "paper/main.pdf"
 
 paper-jcim-v1: ## 从正式 held-out r1 结果重建 JCIM v1 表、图和 PDF
-	uv run --locked --extra paper python scripts/build_jcim_case_audit.py
-	uv run --locked --extra paper python scripts/benchmark_construction_audit.py
-	uv run --locked --extra paper python scripts/build_supporting_information.py
-	uv run --locked --extra paper python scripts/build_jcim_v1_artifacts.py
-	uv run --locked --extra paper python scripts/plot_jcim_v1_figures.py
+	$(PY) scripts/build_jcim_case_audit.py
+	$(PY) scripts/benchmark_construction_audit.py
+	$(PY) scripts/build_supporting_information.py
+	$(PY) scripts/build_jcim_v1_artifacts.py
+	$(PY) scripts/plot_jcim_v1_figures.py
 	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/jcim_v1/main.tex
 	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build_si paper/jcim_v1/si.tex
-	uv run --locked --extra paper python scripts/check_jcim_v1_manuscript.py
-	uv run --locked --extra paper python scripts/check_jcim_v1_manuscript.py --check
+	$(PY) scripts/check_jcim_v1_manuscript.py
+	$(PY) scripts/check_jcim_v1_manuscript.py --check
 	@echo "paper/jcim_v1/build/main.pdf"
 	@echo "paper/jcim_v1/build_si/si.pdf"
 

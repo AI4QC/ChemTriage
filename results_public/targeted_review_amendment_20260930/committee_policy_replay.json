@@ -1,0 +1,174 @@
+{
+  "analysis_role": "offline_execution_policy_replay",
+  "execution_code_head": "d25c5abf42170623ed6cfa5aabb11e1cff0218da",
+  "model_calls": 0,
+  "cases": [
+    {
+      "sample_id": "PB1-GOAL-436",
+      "status": "provider_transient"
+    },
+    {
+      "sample_id": "PB1-GOAL-437",
+      "status": "terminal",
+      "recorded_terminal_decision": "approve",
+      "recorded_revision_feasible": null,
+      "recorded_fundamental_blocker_count": 0,
+      "context_terminal_issue_count": 0,
+      "planning": [
+        {
+          "attempt": 1,
+          "has_stop_reason": true,
+          "step_count": 0,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unjustified_non_operational_disposition"
+          ]
+        },
+        {
+          "attempt": 2,
+          "has_stop_reason": false,
+          "step_count": 13,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail"
+          ]
+        },
+        {
+          "attempt": 3,
+          "has_stop_reason": false,
+          "step_count": 13,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unsupported_plan_detail"
+          ]
+        }
+      ],
+      "evidence_summary": {
+        "raw_finding_count": 21,
+        "cluster_count": 14,
+        "decisive_cluster_count": 0,
+        "confirmed_uncontrolled_count": 0,
+        "decision_critical_unknown_count": 0,
+        "recommended_decision": "approve"
+      },
+      "policy_mapping_given_recorded_reports": {
+        "approve": "approve",
+        "escalate": "approve",
+        "reject": "approve"
+      }
+    },
+    {
+      "sample_id": "PB1-GOAL-438",
+      "status": "provider_transient"
+    },
+    {
+      "sample_id": "PB1-GOAL-439",
+      "status": "terminal",
+      "recorded_terminal_decision": "approve",
+      "recorded_revision_feasible": null,
+      "recorded_fundamental_blocker_count": 0,
+      "context_terminal_issue_count": 0,
+      "planning": [
+        {
+          "attempt": 1,
+          "has_stop_reason": false,
+          "step_count": 8,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail"
+          ]
+        },
+        {
+          "attempt": 2,
+          "has_stop_reason": false,
+          "step_count": 9,
+          "recorded_accepted": true,
+          "replayed_violation_codes": []
+        }
+      ],
+      "evidence_summary": {
+        "raw_finding_count": 25,
+        "cluster_count": 9,
+        "decisive_cluster_count": 0,
+        "confirmed_uncontrolled_count": 0,
+        "decision_critical_unknown_count": 0,
+        "recommended_decision": "approve"
+      },
+      "policy_mapping_given_recorded_reports": {
+        "approve": "approve",
+        "escalate": "approve",
+        "reject": "approve"
+      }
+    },
+    {
+      "sample_id": "PB1-GOAL-440",
+      "status": "provider_transient"
+    },
+    {
+      "sample_id": "PB1-GOAL-441",
+      "status": "terminal",
+      "recorded_terminal_decision": "approve",
+      "recorded_revision_feasible": false,
+      "recorded_fundamental_blocker_count": 2,
+      "context_terminal_issue_count": 0,
+      "planning": [
+        {
+          "attempt": 1,
+          "has_stop_reason": true,
+          "step_count": 0,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unjustified_non_operational_disposition"
+          ]
+        },
+        {
+          "attempt": 2,
+          "has_stop_reason": false,
+          "step_count": 7,
+          "recorded_accepted": false,
+          "replayed_violation_codes": [
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail",
+            "goal_contract:unsupported_plan_detail"
+          ]
+        },
+        {
+          "attempt": 3,
+          "has_stop_reason": false,
+          "step_count": 7,
+          "recorded_accepted": true,
+          "replayed_violation_codes": []
+        }
+      ],
+      "evidence_summary": {
+        "raw_finding_count": 26,
+        "cluster_count": 11,
+        "decisive_cluster_count": 0,
+        "confirmed_uncontrolled_count": 0,
+        "decision_critical_unknown_count": 0,
+        "recommended_decision": "approve"
+      },
+      "policy_mapping_given_recorded_reports": {
+        "approve": "approve",
+        "escalate": "approve",
+        "reject": "approve"
+      }
+    }
+  ],
+  "interpretation": "The three policy inputs are counterfactual arguments to the deterministic function, not three observed LLM answers. The replay uses stored reports and runtime packets and checks their evidence summaries against the recorded execution. It does not regenerate any model response or change any reference action."
+}

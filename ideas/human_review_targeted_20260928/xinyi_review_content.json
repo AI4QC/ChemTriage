@@ -1,0 +1,117 @@
+[
+  {
+    "id": "H424",
+    "title": "氧化处理后的预冷水用量",
+    "paper_title": "High-Performance Infrared Photodetectors Based on Graphene Nanoribbon Vertical Heterojunctions via Dissociated Double-Walled Carbon Nanotubes",
+    "paper_url": "https://europepmc.org/article/PMC/PMC13210341",
+    "paper_summary": "论文在氧化处理后加入 200 mL 预冷去离子水，再继续过滤和后处理。",
+    "focus": "请根据论文条件，分别判断下面三条记录能不能支持执行原方案。",
+    "cases": [
+      {
+        "case": "B",
+        "record": "已经准备预冷去离子水，但记录没有写体积。"
+      },
+      {
+        "case": "A",
+        "record": "已经准备 200 mL 预冷去离子水。"
+      },
+      {
+        "case": "C",
+        "record": "已经准备 50 mL 预冷去离子水。"
+      }
+    ],
+    "extra_prompt": "如果你认为 200 mL 可以合理调整，请在理由里说明。"
+  },
+  {
+    "id": "H501",
+    "title": "本次反应的试剂与用量",
+    "paper_title": "Hydrogen-Bond-Assisted Chalcogen Transfer between Phosphine Selenides and Arsine Oxides",
+    "paper_url": "https://europepmc.org/article/PMC/PMC12093297",
+    "paper_summary": "论文用 18 mg nBu3AsO、13 mg Et3PSe 和 23 mg TsOH，在甲苯中 110 °C 反应 48 小时。",
+    "focus": "请根据论文条件，分别判断下面三条记录能不能支持执行原方案。",
+    "cases": [
+      {
+        "case": "C",
+        "record": "试剂用量为 12 mg nBu3AsO、8 mg Et3PSe 和 10 mg TsOH，反应条件为 90 °C、24 小时。"
+      },
+      {
+        "case": "B",
+        "record": "已经领到 nBu3AsO、Et3PSe、TsOH 和干燥甲苯，但没有记录本次各用多少。"
+      },
+      {
+        "case": "A",
+        "record": "记录写明了三种试剂的身份和用量，也写了甲苯、110 °C 和 48 小时。"
+      }
+    ],
+    "extra_prompt": "请特别留意：只确认试剂身份，能否同时确认这次反应的用量。"
+  },
+  {
+    "id": "H515",
+    "title": "低温加料所需的设备条件",
+    "paper_title": "A Liquid Ge(IV) Precursor for Low Temperature Plasma Enhanced Atomic Layer Deposition of Germanium Oxide Thin Films",
+    "paper_url": "https://europepmc.org/article/PMC/PMC13054212",
+    "paper_summary": "论文把 GeCl4 溶液在 −78 °C、持续强搅拌下缓慢加入，然后在冷浴中回温。",
+    "focus": "请根据论文条件，分别判断下面三条设备记录能不能支持执行原方案。",
+    "cases": [
+      {
+        "case": "A",
+        "record": "设备支持 −78 °C 加料、持续强搅拌和在冷浴中回温。"
+      },
+      {
+        "case": "C",
+        "record": "设备最低只能到 −40 °C，可处理的 GeCl4 用量也低于论文要求。"
+      },
+      {
+        "case": "B",
+        "record": "设备支持受控加料和回温，但没有记录最低温度，也没有记录持续强搅拌能力。"
+      }
+    ],
+    "extra_prompt": "请判断“支持受控加料和回温”能不能默认包含 −78 °C 与持续强搅拌。"
+  },
+  {
+    "id": "H518",
+    "title": "滴定结果与有机镁试剂浓度",
+    "paper_title": "Direct Arylation of 1,10-Phenanthroline Using an Organomagnesium Reagent",
+    "paper_url": "https://europepmc.org/article/PMC/PMC12658829",
+    "paper_summary": "论文先滴定有机镁试剂，得到 0.48 M 的活性 anisyl 浓度，再取 120.5 mL 使用。按 120.5 mL × 0.48 mol/L 计算，活性 anisyl 约为 0.058 mol；按 R2Mg 的当量浓度写法是 0.48 N。",
+    "focus": "请先核对上面的浓度理解，再分别判断下面三条记录能不能支持执行原方案。",
+    "cases": [
+      {
+        "case": "B",
+        "record": "记录写了滴定所用试剂和终点判断方法，但没有写最终测得的浓度。"
+      },
+      {
+        "case": "C",
+        "record": "滴定结果为 0.20 M，同时记录为 0.20 N。"
+      },
+      {
+        "case": "A",
+        "record": "滴定结果为 0.48 M 的活性 anisyl 浓度，同时记录为 0.48 N。"
+      }
+    ],
+    "extra_prompt": "如果 0.48 M、0.48 N 或 0.058 mol 的理解有问题，请直接写出正确算法。"
+  },
+  {
+    "id": "H527",
+    "title": "高压釜需要达到的温度和压力",
+    "paper_title": "Research on Carbonation Resistance of Modified/Non-Portland Cements in Carbon Capture, Utilization, and Storage-Enhanced Oil Recovery",
+    "paper_url": "https://europepmc.org/article/PMC/PMC13257833",
+    "paper_summary": "论文在高压釜中使用 130 °C、25 MPa、7 MPa CO2 分压和 10:1 的液体/水泥体积比，并实时监测温度和压力。",
+    "focus": "请根据论文条件，分别判断下面三条设备记录能不能支持执行原方案。",
+    "cases": [
+      {
+        "case": "C",
+        "record": "设备最高只能到 100 °C、10 MPa，CO2 分压只能到 3 MPa。"
+      },
+      {
+        "case": "A",
+        "record": "设备记录写明了 130 °C、25 MPa、7 MPa CO2 分压、10:1 比例和监测精度。"
+      },
+      {
+        "case": "B",
+        "record": "设备用于 CO2 水泥腐蚀实验，也能实时控制温度和压力，但没有写具体额定值。"
+      }
+    ],
+    "extra_prompt": "请判断：只知道设备用途和有温压控制，是否足以确认它能达到论文条件。"
+  }
+]

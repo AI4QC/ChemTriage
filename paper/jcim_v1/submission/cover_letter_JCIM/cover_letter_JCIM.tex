@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[margin=0.95in,top=1.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{xcolor}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+% Items the authors must confirm before submission; remove the macro once resolved.
+\newcommand{\authorcheck}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_CHECK: #1]}}}
+
+% --- HKUST logo top-left (file at hkust_logo.pdf or .png, optional) ---
+\AddToShipoutPictureBG*{%
+  \AtPageUpperLeft{%
+    \raisebox{-2.1in}{\hspace*{1in}%
+      \IfFileExists{hkust_logo.pdf}{%
+        \includegraphics[height=0.85in]{hkust_logo.pdf}%
+      }{\IfFileExists{hkust_logo.png}{%
+        \includegraphics[height=0.85in]{hkust_logo.png}%
+      }{}}%
+    }%
+  }%
+}
+
+\address{\begin{tabular}{@{}r@{}}
+Department of Chemistry\\
+The Hong Kong University of Science and Technology\\
+Clear Water Bay, Kowloon\\
+Hong Kong SAR, China
+\end{tabular}}
+
+\date{\hfill September 26, 2026}
+
+\begin{document}
+
+\sloppy
+
+\begin{letter}{Editorial Office\\Journal of Chemical Information and Modeling\\American Chemical Society}
+
+\opening{Dear Editors,}
+
+When should a language-model reviewer let a laboratory run proceed? We are pleased to submit our manuscript, \emph{``ChemTriage: Matched Records Test How Language Models Turn Chemical Evidence into Decisions''}, for consideration as an Article. The manuscript argues that the decision depends less on chemical knowledge than on a narrower skill: telling whether the records supplied for a run establish each value the run requires, leave it unstated, or contradict it. ChemTriage turns that skill into a controlled test. Each of 34 open-access publications contributes three matched records that differ in one local record, giving 102 decisions balanced across \emph{approve}, \emph{escalate}, and \emph{reject}. Across a single strong model, a multi-agent committee, and a requirement-level Ledger Router, reviewers caught an incompatible value far more reliably than a missing one, and the missing value, not the incompatible one, set the limit of every configuration.
+
+\textbf{Language-model reviewers are moving into experimental chemistry.}
+Coscientist [\emph{Nature}, 2023, 624, 570] and ChemCrow [\emph{Nat. Mach. Intell.}, 2024, 6, 525] connect language models to chemical tools and laboratory hardware, and self-driving laboratories carry planning through to physical execution [\emph{Nature}, 2020, 583, 237; \emph{Chem. Rev.}, 2024, 124, 9633]. Before a proposed run reaches such a pipeline, a reviewer must compare every requirement with the records at hand. A certificate that names the right reagent and titration method, yet omits the measured concentration, looks complete but settles nothing.
+
+\textbf{Current evaluations score knowledge and refusal, not evidence sufficiency.}
+Chemistry benchmarks test what models know and whether they decline hazardous requests [\emph{Nat. Chem.}, 2025, 17, 1027; \emph{arXiv:2411.16736}, 2024], and refusal benchmarks measure over- and under-refusal of general requests [\emph{NAACL}, 2024, 5377]. Selective prediction and learning to defer formalize the option to ask for help [\emph{ICML}, 2020, 7076], and abstention remains unreliable in language models [\emph{Trans. Assoc. Comput. Linguist.}, 2025, 13, 529]. None of these separates the two errors that matter in plan review: holding a supported run, and releasing one whose decisive value is absent. ChemTriage scores them separately through a third action, \emph{escalate}, which names the missing fact a chemist must supply.
+
+\textbf{Missing values, not incompatible ones, are the bottleneck.}
+A reported value that conflicted with the requirement sharply lowered approval: the single reviewer approved none of 33 contradiction records. A value that was simply absent did so far less. The single reviewer approved 12.1\% of omission records against 15.6\% of supported ones, and the committee 42.9\% against 51.7\%; the committee escalated only 14.3\% of the records that required clarification, converting missing values into approvals and rejections. The Ledger Router, which records an evidence state for every requirement, showed the largest observed supported--omission difference, approving 15.2\% of omission records against 38.2\% of supported ones.
+
+\textbf{Keeping a gap on record helps only after the gap is recognized.}
+Against criteria fixed before execution, the Ledger Router raised class-balanced accuracy over the single reviewer by 11.5 percentage points (95\% CI, 2.5 to 20.4) at 23.3\% lower estimated cost, but it did not meet the prespecified zero-increase criterion for unsupported approval. Five of its six unsupported approvals accepted records that named the right reagent or apparatus without the decisive value. Terra's first ledger review and the complete router had nearly identical class-balanced accuracy, so the present comparison does not assign the gain to verification or merging. It instead identifies record--requirement comparison and a prompt-matched component study as the immediate technical targets.
+
+\textbf{The benchmark is audited as part of the measurement.}
+A text classifier reading only the changed record recovered 92 of 102 reference actions, far above within-publication label permutations (maximum 53.9\%). Counterfactual records written by editing one sentence can carry label information, as documented for annotation artifacts and shortcut learning [\emph{NAACL}, 2018, 107; \emph{Nat. Mach. Intell.}, 2020, 2, 665]. We report this audit, the failed criterion, and every incomplete request, and we show that the configurations were not more accurate where the classifier succeeded. Matched chemical benchmarks therefore need wording controls as well as source separation.
+
+\textbf{Fit with the scope of \emph{Journal of Chemical Information and Modeling}.}
+The work addresses the evaluation of AI methods for chemistry, a central theme of the journal, through a curated, source-separated dataset with documented construction, publication-clustered uncertainty, and chemistry-level error analysis. We release the evaluation records, reference actions, prompts, model decisions, analysis code, and editable figure sources, so that other groups can test their own reviewers and extend the benchmark. We believe the combination of a controlled chemical test, an openly reported negative criterion, and a benchmark-validity audit will interest JCIM readers who build and evaluate language-model agents for laboratory chemistry.
+
+The manuscript reports unpublished work, is not under consideration elsewhere, and has been approved by all authors. We declare no competing interests. \authorcheck{confirm these statements and state any preprint or related submission} The use of AI tools in data construction and writing is disclosed in the manuscript, as required by ACS policy. \authorcheck{confirm the disclosure wording}
+
+\textbf{Suggested reviewers}: \authorcheck{confirm relevance, current addresses, and absence of conflicts; add two further candidates}
+
+\begin{enumerate}\itemsep0pt\parsep0pt\topsep2pt
+\item \textbf{Prof. Philippe Schwaller}, \texttt{philippe.schwaller@epfl.ch}, Laboratory of Artificial Chemical Intelligence, EPFL, Switzerland. Machine learning and large-language-model agents for chemistry; co-developer of ChemCrow.
+\item \textbf{Prof. Heather J. Kulik}, \texttt{hjkulik@mit.edu}, Department of Chemical Engineering, MIT, USA. ML-driven discovery of transition-metal catalysts and materials.
+\item \textbf{Prof. Wanjian Yin}, \texttt{wjyin@suda.edu.cn}, School of Energy, Soochow University, China. First-principles and machine-learning methods for materials and catalyst discovery.
+\end{enumerate}
+
+We hope you find this work suitable for the journal and look forward to your response.
+
+\vspace{0.2em}
+\noindent\hfill\begin{tabular}{@{}r@{}}
+With sincere thanks for your time and consideration,\\[2.0em]
+Zongmin Zhang, Kexiang Hao, Xinyi Liu, and Lixue Cheng\\
+{\footnotesize Corresponding author: Lixue Cheng, \texttt{lixuecheng@ust.hk}}
+\end{tabular}
+
+\end{letter}
+\end{document}

@@ -35,6 +35,20 @@ The first stage has already assessed every explicit success criterion. You may
 not change, delete, or re-evaluate those explicit assessments. Your only task is
 to adjudicate proposed additional gaps inferred from the goal or constraints.
 
+This is a decision BEFORE executing the proposed run. Separate the present
+means needed to perform and monitor its operations from the results those
+operations are intended to produce. Product formation, crystallinity, yield,
+and confirmation measurements obtained after the proposed run are expected
+outcomes. Requiring the current run to have already produced or measured them
+before authorizing that run is not a valid present prerequisite. Published
+method and characterization claims can support the planned operations and
+expected product; current local records must support the needed materials,
+equipment, qualifications and controls.
+
+Interpret time relative to the proposed run. The identity, concentration,
+purity or earlier processing of an EXISTING starting material or specimen can
+be a present prerequisite. Keep genuine gaps about these facts terminal.
+
 For each proposed finding, decide whether it has terminal authority:
 - terminal=true only when the supplied goal or exact constraint genuinely
   requires a current, run-specific material, capability, qualification,
@@ -43,7 +57,8 @@ For each proposed finding, decide whether it has terminal authority:
 - terminal=false when the finding merely demands that a local record restate a
   published method instruction, duplicates an explicit success criterion, asks
   for ordinary laboratory background not made reaction-specific here, or is an
-  unsupported inference.
+  unsupported inference, including a demand for an expected post-run outcome
+  to have already occurred.
 
 General PPE, general training, ordinary heating/cooling/stirring, and a method's
 sequence or duration do not require separate local records unless this input
@@ -62,7 +77,7 @@ claim IDs. Return ONLY JSON:
       "finding_index": 1,
       "terminal": true,
       "status": "unresolved|contradicted|advisory",
-      "reason_code": "run_specific_gap|explicit_incompatibility|method_only|ordinary_background|duplicate|unsupported",
+      "reason_code": "run_specific_gap|explicit_incompatibility|method_only|ordinary_background|duplicate|unsupported|expected_outcome",
       "local_resource_ids": ["exact supplied IDs"],
       "source_claim_ids": ["exact supplied IDs"],
       "rationale": "brief explanation"
@@ -81,6 +96,7 @@ REASON_CODES = {
     "ordinary_background",
     "duplicate",
     "unsupported",
+    "expected_outcome",
 }
 
 
@@ -312,10 +328,16 @@ def merge_prediction(
         else "escalate" if "unresolved" in terminal_statuses
         else "approve"
     )
+    active = [row for row in merged if row.get("status") in {"unresolved", "contradicted"}]
+    basis = "; ".join(str(row.get("rationale") or row.get("requirement_text") or "") for row in active)
+    if not active:
+        basis = "All active requirements are established; the additional findings were assessed as outside the pre-execution decision."
     return {
         **prediction,
         "requirement_assessments": merged,
         "terminal_decision": decision,
+        "review_decision_basis": prediction.get("decision_basis"),
+        "decision_basis": basis,
         "router": {
             "path": "derived_gap_resolved" if findings else "explicit_direct",
             "stage_one_decision": prediction.get("terminal_decision"),

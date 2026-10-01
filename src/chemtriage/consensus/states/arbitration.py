@@ -391,6 +391,10 @@ class ArbitrationState(BaseState):
                 )
                 decision_val = ConsensusDecision.ESCALATE
 
+            # Retain the proposed label separately from deterministic policy.
+            arb_result.metadata = dict(arb_result.metadata or {})
+            arb_result.metadata["pre_policy_decision"] = decision_val.value
+
             # Trust-Weighted Arbitration (TWA)
             decision, reasoning, alert_msg = protocol_context._apply_trust_weighted_arbitration(
                 decision_val,

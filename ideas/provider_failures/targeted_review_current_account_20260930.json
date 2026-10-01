@@ -1,0 +1,31 @@
+{
+  "schema_version": "chemtriage_provider_failure_record_v1",
+  "recorded_on": "2026-09-30",
+  "experiment": "six corrected packets under the three original systems",
+  "execution_code_commit": "d25c5abf42170623ed6cfa5aabb11e1cff0218da",
+  "provider": "local CLIProxyAPI 7.2.135 using the current Codex subscription account",
+  "openrouter_used": false,
+  "usage_reset_used": false,
+  "price_card_changed": false,
+  "passed_full_profile_probe_rounds": 2,
+  "planned_attempts": 18,
+  "submitted_attempts": 18,
+  "terminal_results": 15,
+  "provider_failures": [
+    {"condition": "M-Hetero-Fixed", "sample_id": "PB1-GOAL-436", "failure_class": "provider_transient"},
+    {"condition": "M-Hetero-Fixed", "sample_id": "PB1-GOAL-438", "failure_class": "provider_transient"},
+    {"condition": "M-Hetero-Fixed", "sample_id": "PB1-GOAL-440", "failure_class": "provider_transient"}
+  ],
+  "observed_sequence": [
+    "The first local preflight failed on network access before benchmark submission; its separate output directory was preserved.",
+    "Explicitly using the existing localhost:7890 desktop HTTP proxy restored the upstream connection and LiteLLM model-catalog download. Both full-profile probes passed.",
+    "At host-local 15:22:06, a proxy request returned 502 after approximately 181 seconds. Subsequent Sol requests returned auth_unavailable while the credential/model was temporarily unavailable.",
+    "Three committee units ended as provider_transient; the remaining in-flight units later completed without an account switch, usage reset or outer sample retry."
+  ],
+  "diagnosis": "CLIProxyAPI's checked-in cooldown code marks 408/500/502/503/504 responses temporarily unavailable. The first 502's upstream cause is not established by the retained access log; it is not evidence that the current account is Free or that Sol was withdrawn.",
+  "launcher_fix": "Recognize the historical runner's provider_cooldown=shared message and auth_unavailable, as well as provider_cooldown_stopped=true, before submitting later units. All 18 units in this batch were already submitted before its first provider failure; no existing observation was changed by the fix.",
+  "failed_attempts_retried": false,
+  "raw_directory": "results/targeted_review_rerun/current_account_20260930_proxy",
+  "failed_preflight_directory": "results/targeted_review_rerun/current_account_20260930",
+  "public_results": "results_public/targeted_review_amendment_20260930"
+}

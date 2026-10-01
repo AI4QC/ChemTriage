@@ -378,7 +378,7 @@ Reader takeaway: no single accuracy number describes safe triage.
 
 ### Figure 4 — Why the router still fails and why the benchmark can look easier than it is
 
-Claim: unsafe approvals arise when semantic reviews mark unsupported records established; wording offers a second path to the label.
+Claim: unsupported approvals arise when semantic reviews mark unsupported records established; wording offers a second path to the label.
 
 Content: route summary for 29 errors; six chemical gaps; compact pivot-only baseline and permutation reference.
 
@@ -755,7 +755,7 @@ The literature and ChemTriage data support the following testable sequence.
 1. **Initial evidence substitution.** A reviewer sees the right professional
    object or procedure and supplies the missing decisive value implicitly. This
    is the procedural-plausibility substitution already visible in the router's
-   unsafe approvals.
+   unsupported approvals.
 2. **Preference for closure.** Post-training and answer formats can favor a
    complete, confident response over an explicit unresolved state.
 3. **Peer alignment.** Discussion exposes agents to prior stances. Sycophancy,
@@ -774,6 +774,16 @@ the retained artifacts do not provide a complete causal intervention on every
 internal exchange. The five-step sequence is therefore the Discussion's
 mechanism hypothesis, not a reconstructed fact about the hidden states of Sol,
 Terra, or Luna.
+
+The formal Ledger Router traces add a separate stage-level boundary. Terra's
+first requirement-ledger review returned 99 of 102 actions with 71.1% BTA; the
+complete router reached 71.3% BTA. Among the same 99 records, downstream stages
+corrected five first-review errors and introduced four, reducing unsupported
+approval from 12.3% to 9.1% while increasing over-refusal from 55.9% to 61.8%.
+Most measured terminal performance was therefore already present after the
+first long-prompt ledger review. These observations do not separate prompt,
+model tier, verification, or merge effects; that requires the frozen
+prompt-matched component experiment.
 
 ### 14.4 Manuscript language
 
@@ -828,3 +838,352 @@ The most informative new endpoint is the **uncertainty-collapse rate** among
 returned reference-escalate records, accompanied by its approve/reject split.
 It should be reported with escalation recall and never used as a replacement
 for unsafe release, over-refusal, coverage, or class-balanced accuracy.
+
+## 15. Confirmed targeted review and corrected-packet execution (29 September 2026)
+
+Xinyi's submitted five-paper review and the project owner's subsequent relay of
+her agreement are recorded in `ideas/human_review_targeted_20260928/`. The first
+Word submission remains the record of her initial judgments. The corrected
+copy and follow-up JSON document later adjudication; they are not an independent
+second blinded rater. No further signature is being requested for the agreed
+H424/H501 correction logic.
+
+H424 needs the 200 mL pre-chilled-water requirement stated explicitly at the
+unchanged scale. H501 needs generic inventory wording for the omitted allocation
+and removal of five redundant local records that otherwise restore the exact
+reagent quantities. H515, H518 and H527 retain their actions. H518's follow-up
+restores the active-anisyl qualifier omitted from the Chinese review form;
+the original English pivot already contains that qualifier.
+
+The first amended-data builder introduced two unrelated changes: its four-item
+success-criterion limit dropped H424's washing/annealing criterion, and removing
+H501's duplicate inventory entries also removed four published claims and
+renumbered later claims. The builder now starts from copies of the evaluated
+packets. It retains every original visible criterion and published claim,
+appends the water criterion, and removes only the duplicated local evidence.
+These are mechanical corrections to the approved data revision. Two regression
+checks cover the actual six packets and source-claim identifiers.
+
+The rerun comprises six corrected packets under the three original systems,
+giving 18 system-packet attempts. `scripts/prepare_targeted_review_rerun.py`
+uses the original evaluation checkout at
+`d25c5abf42170623ed6cfa5aabb11e1cff0218da` and the existing condition commands.
+Thus this experiment changes the packets without also applying the newer
+material-sufficiency prompt used in the separate component study. It keeps the
+original official-dollar rates and requires two complete three-model preflight
+rounds. New failures and predictions receive separate directories. An updated
+102-record analysis must identify the six replacement observations and their
+later execution date; the original primary result stays available.
+
+On 29 September, model access was the remaining execution dependency. The credential
+refreshed on 28 September carries `chatgpt_plan_type=free`; CLIProxyAPI v7.2.135
+uses that claim to select its Free model registry, which omits GPT-5.6 Sol.
+There are no configured model aliases or exclusions on the remote instance.
+This explains the local `unknown provider` response. It does not establish a
+global model withdrawal or the account's live billing status. The official
+model page still lists [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
+Restore the intended account's paid-model access through the official login,
+then test the unchanged three-model profile before running any corrected packet.
+
+### 15.1 Current-account access restored (30 September 2026)
+
+The project owner authorized use of the account currently signed into Codex.
+That account differs from the earlier experiment credential, declares the Pro
+plan, and exposes all three requested GPT-5.6 models through CLIProxyAPI
+v7.2.135. The local proxy binds to loopback and reuses the current access token;
+Codex retains ownership of credential renewal. Account identifiers, tokens and
+the local proxy key remain outside the repository.
+
+The first preflight failed before any benchmark submission. Its log records
+network resolution failure for the upstream and a failed download of LiteLLM's
+model catalog. The desktop had an existing HTTP proxy at localhost port 7890;
+neither the terminal runner nor CLIProxyAPI had inherited it. Explicitly using
+that existing proxy restored both routes. Two consecutive full-profile probes
+then returned the requested Terra, Sol and Luna model identities. The 18-unit
+run started with eight concurrent units in
+`results/targeted_review_rerun/current_account_20260930_proxy/`.
+The failed preflight remains separately preserved in the adjacent
+`current_account_20260930/` directory. OpenRouter and usage resets were not used.
+
+`scripts/evaluate_targeted_review_rerun.py` exports the six-packet comparison
+and a separately labelled post-hoc 102-packet table. It reuses the original
+decision metrics and paper-level bootstrap, includes completed committee-checker
+tokens recovered from logs, and keeps provider failures separate from chemistry
+decisions. The new execution date and account are recorded as collection-wave
+differences; a before/after decision change alone cannot isolate the effect of
+the packet revision.
+
+### 15.2 Completed attempts and the next mechanism question
+
+All 18 corrected-packet attempts finished: 15 terminal decisions and three
+committee provider failures (436, 438, 440). Sol and Ledger Router each returned
+6/6 decisions and matched the reference on 5/6. Their frozen-price costs were
+$1.097200 and $0.857372; the router used nine calls versus six. The committee
+returned three approvals, on 437, 439 and 441; only 439 has an approve reference.
+The public tables and replay are in
+`results_public/targeted_review_amendment_20260930/`. The earlier primary table
+is unchanged. The three failed committee attempts remain failures.
+
+The strongest new mechanism evidence concerns the executable workflow. In 437
+and 441, a planner stopping response was rejected by the deterministic goal
+checker because no resource was pre-tagged unknown or unavailable. In 441, the
+available resource record contains values incompatible with the fixed goal.
+The arbiter later retained two fundamental blockers and an infeasible revision
+directive, yet the evidence policy emitted approve. Offline replay reproduces
+the stored planning-check counts and evidence summaries, and shows that all
+three arbiter labels map to approve with these particular stored clusters.
+
+The manuscript's system-level uncertainty-collapse observation can now be
+examined against a concrete orchestration mechanism. Assigning this error to
+debate, conformity or intrinsic model confidence requires separating the model
+responses from the program's forced replanning and label overrides. The next
+implementation step is to repair those two boundaries in a separate code
+condition, retain the original observations, and compare the repaired workflow
+on development data before any new held-out interpretation. The prompt-matched
+component pilot was completed on 1 October 2026 (Section 16 below).
+
+### 15.3 Repair of the reproduced stopping-decision loss
+
+The candidate repair is on `codex/preserve-goal-stopping-decisions`. The goal
+planner checker now passes a stopping response with a reason to semantic review.
+It requires each response to supply a plan or explain why execution should stop.
+The evidence summary carries the actual workflow mode. In goal review it retains
+the arbiter's escalation or rejection when the aggregated findings have no
+stronger terminal result. A confirmed blocker still determines rejection.
+Fixed-plan assessment and revision retain their evidence-based decision policy.
+
+The result metadata records `pre_policy_decision` before the program applies its
+decision rules. Future trace analysis can compare that value with the final
+action directly. Policy metadata identifies the new implementation as
+`assessment_evidence_v5`.
+
+Eleven targeted checks passed, including the two corrected runtime packets,
+preservation of semantic stopping labels, confirmed-blocker precedence, and the
+existing fixed-plan and trust-weighted behavior. The next live comparison should
+use a distinct repaired-committee condition on development records and measure
+both unsupported approvals and unnecessary holds. The 30 September result
+package describes the original execution implementation.
+
+## 16. Component evidence and manuscript correction (1 October 2026)
+
+The same-prompt development comparison completed all 120 reviews without
+provider or system failure. Compact-prompt Sol scored 25/30. Sol with the
+ledger prompt, Terra with the ledger prompt and the full router each scored
+29/30, with zero unsupported approvals among 20 nonapprove records and one
+unnecessary hold among ten supported records. Their wrong records differ.
+Estimated costs for all 30 requests were respectively USD 6.001075, 5.237680,
+1.866904 and 3.516316. The router used 40 calls; each single reviewer used 30.
+Its cost was 32.9% below ledger-prompt Sol and 88.4% above ledger-prompt Terra.
+This places a substantial component of the observed development score in the
+requirement-level instructions. It supplies no additional held-out result.
+
+The original and repaired committee each attempted 12 development records from
+four publications. Each returned the same ten decisions; provider bio-policy
+filtering blocked two records in both conditions. These failures were retained
+and not retried. Original and repaired correct counts were 5/10 and 6/10;
+unsupported approval was 3/6 and 1/6; unnecessary holds were 1/4 and 3/4.
+All-request costs were USD 19.675859 and 12.781280, with 181 and 168 completed
+calls including checker usage. The repaired workflow retained both warranted
+stopping judgments and excessive requests for procedural or closeout details.
+Its paired accuracy interval (-16.7 to +50.0 percentage points) is broad.
+
+The current execution evidence is in
+`results/correction_experiments_20261001/`; completed reports and the editable
+supplemental-figure source are in `results_public/correction_studies_20261001/`.
+The analysis now retains legitimate zero-cost failures in all-request resource
+means. Its execution identity remains tied to the untouched original or repaired
+checkout, independently of later manuscript changes.
+
+The next router candidate checks the scope of additional goal/constraint gaps
+from either reviewer. It distinguishes a current prerequisite from the future
+product measurement of the proposed run. Explicit criterion conflicts and
+omissions remain stopping states. Thirty development candidate attempts were
+completed separately; the prior thirty baseline observations were reused without
+reruns. The candidate returned 29 decisions with 28 correct and one provider
+refusal. BTA was 96.7% in both versions, with one unnecessary hold each and zero
+unsupported approvals. The correct change on 263 did not call the scope resolver;
+245 acquired a false first-review escalation. Fresh semantic outputs changed,
+so neither action change isolates a routing effect. A separate fixed-trace
+intervention retained the original 263 verifier ledger and asked one Sol scope
+review to classify its future-product/PXRD demand. The demand was classified
+advisory (`expected_outcome`) and the held-fixed ledger mapped to approve. The
+one call used 16,031 input and 354 output tokens (USD 0.090775 at frozen rates).
+
+The fixed lexical comparison uses 12 previously selected source publications,
+36 records per wording and four systems, for 288 single attempts. Only the
+pivot description changes; reference actions inherit the original human
+confirmation. New prose received AI-assisted author fact review, not new
+human or blinded labels. Removing the repeated provenance phrase did not
+reduce the text-classifier score (28/36 original, 30/36 rewritten); the
+intervention consequently tests that wording change and does not certify a
+shortcut-free benchmark. Do not optimize the prose toward classifier chance.
+
+All 288 lexical-comparison attempts completed. There were 287 terminal decisions
+and one out-of-packet citation failure in rewritten Terra ledger record 422.
+Correct/returned counts, original to rewritten, were compact Sol 22/36 to 22/36,
+Terra ledger 23/36 to 24/35, Sol ledger 21/36 to 26/36, and router 24/36 to 25/36.
+The paired Sol-ledger BTA change was +13.89 points (nominal 95% interval +2.78 to
++27.78); the router change was +2.78 (0.00 to +8.33). The effects differ across
+procedures and the text classifier remains highly predictive. Reports, pairs,
+statuses, rewrite differences and failures are retained in the result release.
+
+The condensed main text retains its scientific question, original primary
+results, corrected-input observations and component studies. Numerical and
+execution detail moved to SI. Both documents compile. The main body was reduced
+from 6,657 to 3,992 words using the same counter after all final additions;
+the complete-document count also includes unused generated macro definitions.
+Do not use that latter count as the submitted main-text word count.
+
+The Overleaf source was downloaded before editing and retained in the separate
+evidence archive. Manuscript and literature changes were integrated without
+overwriting the dirty original checkout or removing the local PDF cache.
+Draft-colour wrappers were removed while the AI-use acknowledgment was kept.
+Main claims concern chemical evidence-to-action mapping, prompt contribution,
+and the observed loss of stopping judgments. Internal model confidence,
+conformity and discussion dynamics remain mechanistic hypotheses.
+
+The repository is currently private. Creating public access or changing its
+permissions requires author direction. The remaining author-owned information
+is release/reviewer access, CRediT roles, funding, acknowledgments and competing
+interests. No declaration is inferred on the authors' behalf.
+
+The provider-filtered raw traces also showed the client forwarding an explicit
+biological-policy refusal to a native fallback. The current client stops after
+the observed policy refusal and records it once instead. Two refusal examples
+and the ordinary transient-error fallback passed three focused local checks.
+All completed study observations remain bound to their original execution
+versions; this later transport correction changes none of their outputs.
+
+### 16.1 Source-level GeCl4 quantity inconsistency
+
+The late numerical check found GeCl4 reported as 25.03 g and 60 mmol. The
+publisher's Experimental Section 4.2 and Europe PMC full-text XML both print
+this pair; it was not introduced by the scaffold or lexical revision. At
+NIST's molecular weight 214.45 g/mol, the reported mass is about 116.7 mmol
+and the reported amount is 12.87 g. The actual charge is not inferable from
+these two inconsistent source numbers. Keep the source and all existing
+observations; do not replace a value or relabel the family by guessing.
+
+`scripts/evaluate_source_quantity_sensitivity.py` excludes the whole H515
+triple. The 99-record/33-publication primary sensitivity retains Sol, committee
+and router BTA 60.58%, 46.60% and 71.50%. The paired router-minus-Sol difference
+is +10.75 pp (95% interval +1.92 to +20.01), with all-request cost ratio 0.7440
+(0.6494 to 0.8489). The original primary values and their source remains intact.
+The wording subset likewise has an explicit eleven-publication sensitivity.
+This check required no additional model requests or collaborator relabelling.
+The source XML and PDF are cached under `literature/source_quantity_20261001/`.
+
+### 16.2 Independent-directory completion audit
+
+The original delivered plans retained absolute paths from the execution host.
+Directly running those plans from a collaborator checkout could therefore fail
+to find raw records even though they were archived. This was a delivery gap,
+not a change to predictions or chemical labels.
+
+`scripts/recompute_correction_studies.py` in the experiment-controls PR now
+extracts the retained archive to a new temporary directory, maps derived plan
+paths to that directory and this checkout, and reuses the original evaluators.
+The independent-directory run reproduced all six analyses: prompt-matched
+controls, committee stopping policy, paired wording, scope development,
+fixed-trace scope resolution, and source-quantity sensitivity. Every released
+condition count, error rate, recorded cost, clustered interval and paired action
+change matched. No model requests or source-record edits occurred. Saved raw/log
+references identify archive members rather than deleted temporary paths.
+
+The main text and SI remain the 15- and 40-page compiled author-review drafts.
+All eight PPTX masters contain native editable shapes and text; none uses a
+flattened raster picture. The original primary request table and original
+publication runtime/truth are unchanged relative to the pre-control code state.
+The private repository and the two review-requested PRs remain the publication
+workspace; release, contribution and declaration decisions are author-owned.
+
+Execution lesson: inspect function signatures before integrating a new replay
+entry point. Its first fixed-trace call supplied one extra positional argument;
+the existing two-argument API was then used and the full offline run completed.
+Do not describe a result as collaborator-recomputable solely because its files
+and aggregate report exist; exercise the command from an independent directory.
+
+### 16.3 Combined-branch manuscript regeneration
+
+The two delivered PR heads were combined in a fresh worktree. Their only merge
+conflict was in these dated notes; the completed-study update was retained.
+The ordinary paper target initially stopped because its prompt builder required
+current prompt files to match the original execution commit. It now reads the
+source directly from that commit and resolves the literal/concatenated strings
+without importing a current experiment runner. All 15 extracted prompt texts
+and ten dynamic-module records matched the previous release exactly.
+
+The paper target now uses the Makefile's existing Python selection, allowing a
+prepared environment to be used without modifying it. The manuscript check was
+updated to recognize the revised prose and distinguish a 95% interval level
+from a measured percentage. Six correction-wave numeric macros now read the
+declared result sources; the quantity-exclusion estimate has the same displayed
+precision in the main text and SI. No primary macro or primary observation was
+changed. Existing native PowerPoint masters and manuscript figure PDFs were
+not overwritten by reference-figure regeneration.
+
+The complete target generated the source tables, numeric outputs and reference
+figures, then compiled a 15-page main text and 40-page SI. Its citation, numeric
+and compilation checks passed. This is a build check for the current artifacts;
+scientific interpretation and final submission remain author review decisions.
+
+The three changed Overleaf files were compared with the downloaded pre-edit
+source before replacement. Their updated cloud source was then downloaded and
+matched the local files exactly. Online compilation displayed the +10.8 point
+quantity-exclusion estimate and +1.9 to +20.0 interval in both the 15-page main
+text and 40-page SI. The default main-document setting was restored to
+`main.tex`. No other manuscript text or editable figure master was replaced.
+
+## 17. Collaborator handoff correction (1 October 2026)
+
+### Goal and feedback
+
+The advisor asked which PR to read after seeing several updates, and reported
+merging the two child PRs containing data and manuscript work. The deliverable
+must give her one complete checkout and one review entry, while keeping atomic
+commits and the original research records.
+
+### Specific failures and remedy
+
+| Failure | Cause and effect | Remedy |
+| --- | --- | --- |
+| PRs #59, #62, #63, #64 and #67 remained open across two dependency chains | Submission steps were organized around implementation history; the advisor had to infer which branch contained the complete material | Preserve the commits but collect all material in #67, targeting main |
+| Merged #65 and #66 did not place the complete package in main | Child-branch merges were described without identifying the final entry; a main checkout still lacked the later material | Identify every PR base and provide a complete branch usable before the final main merge |
+| The earlier response supplied wording but did not remedy the repository state | Explanation was treated as sufficient handoff work | Update existing reading entries and replace the obsolete PR queue after content-preservation checks |
+| The result-directory README introduced an early table as the source of every paper number | Historical and current scopes were not separated at the entry point | Link the current primary, corrected-input and component-study results first; identify the earlier table as historical |
+
+### Completed verification
+
+The consolidated branch contains all six source heads: advisor manuscript,
+paper corrections, reviewed-input audit, corrected-input evaluation, program
+corrections with completed controls, and the final manuscript rebuild. Git
+ancestry checks confirmed inclusion. Direct file comparison preserved data,
+primary requests, correction-wave reports, raw archives, program source,
+manuscript sections and native figure masters from their respective final heads.
+
+From this consolidated checkout, all six offline analyses reproduced the
+released measurements with zero model requests. The complete paper target
+regenerated its inputs and reference renders, compiled the 15-page main text
+and 40-page SI, and passed numeric/citation/compilation checks. Root, data,
+result and paper READMEs now provide direct current-material links.
+The shared Overleaf draft was not replaced during this repository cleanup.
+
+### Subsequent collaboration
+
+Keep atomic commits, but organize review units around the collaborator's work.
+For a manuscript/data handoff, maintain one main-targeting PR and one clear
+reading entry. Before describing a child PR as merged or a package as delivered,
+inspect its base and the complete checkout. Close a superseded PR only after
+its content is retained in the replacement; retain branches and commit history.
+Read concurrent Overleaf changes before applying a further edit.
+
+### Repository handoff outcome
+
+PR #67 was retargeted to main and renamed to describe the complete paper/data
+handoff. PRs #59, #62, #63 and #64 were closed with a pointer to #67; their
+remote branches and original commits remain available for recovery. The final
+open-PR listing contained only #67, with the advisor's review request retained
+and no merge conflict. Main has not been changed by this cleanup; one author
+review and merge of #67 will bring in the complete package. Collaborators can
+already use its complete branch. No new model experiment, human reannotation
+or Overleaf replacement was made.

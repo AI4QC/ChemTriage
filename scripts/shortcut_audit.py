@@ -170,6 +170,7 @@ def grouped_text_baseline(
         for sample_id, _, _ in rows
     }
     confusion = {cls: Counter() for cls in CLASSES}
+    predictions: dict[str, str] = {}
 
     for held_family in sorted(set(families.values())):
         train_ids = [sample_id for sample_id in labels if families[sample_id] != held_family]
@@ -194,6 +195,7 @@ def grouped_text_baseline(
                 scores[cls] = score
             guess = max(CLASSES, key=lambda cls: (scores[cls], -CLASSES.index(cls)))
             confusion[labels[sample_id]][guess] += 1
+            predictions[sample_id] = guess
 
     correct = sum(confusion[cls][cls] for cls in CLASSES)
     return {
@@ -201,6 +203,7 @@ def grouped_text_baseline(
         "total": len(rows),
         "accuracy": correct / len(rows),
         "confusion": {cls: dict(confusion[cls]) for cls in CLASSES},
+        "predictions": predictions,
     }
 
 

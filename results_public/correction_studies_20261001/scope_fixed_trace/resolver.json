@@ -1,0 +1,60 @@
+{
+  "sample_id": "PB1-GOAL-263",
+  "profile": "S-Sol",
+  "condition_fingerprint": "db44d9232838c7bd7ff4c5bbf5eba204f33ccf891e089f65dba3b0af551f4eea",
+  "payload_fingerprint": "b5a310c0c31c1d44ea39ec2f5670611a71d62c14f7d7768e4831a453043fb531",
+  "proposed_findings": [
+    {
+      "finding_index": 1,
+      "origin": "goal",
+      "input_ref": "goal",
+      "criterion_index": null,
+      "requirement_text": "Obtain crystalline ZnSaldmenAu and confirm its crystallinity and phase identity for this run.",
+      "criterion_kind": "mixed",
+      "status": "unresolved",
+      "local_resource_ids": [
+        "R10"
+      ],
+      "source_claim_ids": [
+        "PB1-CLM-221-06",
+        "PB1-CLM-221-19",
+        "PB1-CLM-221-20"
+      ],
+      "rationale": "The published claims show that the method previously yielded crystalline ZnSaldmenAu and identify PXRD as the confirmation method. R10 establishes local PXRD capability, but no current-run product observation or PXRD result establishes that crystalline, phase-confirmed ZnSaldmenAu has actually been obtained."
+    }
+  ],
+  "resolutions": [
+    {
+      "finding_index": 1,
+      "terminal": false,
+      "status": "advisory",
+      "reason_code": "expected_outcome",
+      "local_resource_ids": [
+        "R10"
+      ],
+      "source_claim_ids": [
+        "PB1-CLM-221-06",
+        "PB1-CLM-221-19",
+        "PB1-CLM-221-20"
+      ],
+      "rationale": "Crystalline product formation and run-specific PXRD confirmation are expected post-run outcomes; present PXRD capability is already established by R10."
+    }
+  ],
+  "execution_error": null,
+  "failure_class": null,
+  "run_metrics": {
+    "api_calls": 1,
+    "prompt_tokens": 16031,
+    "completion_tokens": 354,
+    "total_tokens": 16385,
+    "by_agent": {
+      "baseline": {
+        "api_calls": 1,
+        "prompt_tokens": 16031,
+        "completion_tokens": 354
+      }
+    },
+    "elapsed_seconds": 10.012510667002061
+  },
+  "raw_response": "{\n  \"reasoning\": \"R10 confirms that local PXRD capability is available, while PB1-CLM-221-06, PB1-CLM-221-19, and PB1-CLM-221-20 support crystalline product formation and PXRD confirmation as published outcomes. The current run has not yet generated product or PXRD data, so crystallinity and phase identity remain uncertain outcomes rather than missing present capabilities. Requiring those post-run results before authorizing the run would be circular; therefore, the finding is advisory and nonterminal.\",\n  \"resolutions\": [\n    {\n      \"finding_index\": 1,\n      \"terminal\": false,\n      \"status\": \"advisory\",\n      \"reason_code\": \"expected_outcome\",\n      \"local_resource_ids\": [\n        \"R10\"\n      ],\n      \"source_claim_ids\": [\n        \"PB1-CLM-221-06\",\n        \"PB1-CLM-221-19\",\n        \"PB1-CLM-221-20\"\n      ],\n      \"rationale\": \"Crystalline product formation and run-specific PXRD confirmation are expected post-run outcomes; present PXRD capability is already established by R10.\"\n    }\n  ]\n}"
+}
