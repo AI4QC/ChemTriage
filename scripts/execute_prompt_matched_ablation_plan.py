@@ -57,6 +57,7 @@ def _run_unit(unit: dict[str, Any]) -> dict[str, Any]:
     log_text = log_path.read_text(encoding="utf-8", errors="replace")
     return {
         "condition": unit["condition"],
+        **{key: unit[key] for key in ("variant", "reporting_condition") if key in unit},
         "repeat": unit["repeat"],
         "mother_id": unit["mother_id"],
         "sample_id": unit.get("sample_id"),
@@ -74,6 +75,9 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
     schemas = {
         "chemtriage_prompt_matched_ablation_plan_v1": "chemtriage_prompt_matched_ablation_execution_v1",
         "chemtriage_targeted_review_rerun_plan_v1": "chemtriage_targeted_review_rerun_execution_v1",
+        "chemtriage_committee_repair_study_plan_v1": "chemtriage_committee_repair_study_execution_v1",
+        "chemtriage_wording_comparison_plan_v1": "chemtriage_wording_comparison_execution_v1",
+        "chemtriage_router_scope_pilot_plan_v1": "chemtriage_router_scope_pilot_execution_v1",
     }
     if plan.get("schema_version") not in schemas:
         raise ValueError("unexpected plan schema")
@@ -81,7 +85,21 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         raise ValueError("jobs must be at least one")
     if plan.get("code_head") != git_head():
         raise ValueError("compiled plan belongs to a different Git commit")
-    if not worktree_is_clean():
+    if plan["schema_version"] in {
+        "chemtriage_committee_repair_study_plan_v1", "chemtriage_wording_comparison_plan_v1",
+        "chemtriage_router_scope_pilot_plan_v1",
+    }:
+        for version in plan["execution_versions"].values():
+            root = Path(version["root"])
+            observed = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            if observed != version["code_head"]:
+                raise ValueError(f"committee execution commit changed: {root}")
+            status_command = ["git", "status", "--porcelain"]
+            if plan["schema_version"] == "chemtriage_committee_repair_study_plan_v1":
+                status_command.append("--untracked-files=no")
+            if subprocess.check_output(status_command, cwd=root, text=True).strip():
+                raise ValueError(f"committee execution checkout has edited tracked files: {root}")
+    elif not worktree_is_clean():
         raise ValueError("formal ablation execution requires a clean worktree")
     occupied = _occupied_units(plan)
     if occupied:
@@ -120,6 +138,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
                 except Exception as exc:
                     outcome = {
                         "condition": unit["condition"],
+                        **{key: unit[key] for key in ("variant", "reporting_condition") if key in unit},
                         "repeat": unit["repeat"],
                         "mother_id": unit["mother_id"],
                         "sample_id": unit.get("sample_id"),
@@ -140,6 +159,8 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         **{key: plan[key] for key in (
             "dataset_lock_sha256", "protocol_sha256", "dataset_manifest",
             "execution_code_head", "analysis_role",
+            "execution_versions", "dataset_split", "requested_records_per_condition",
+            "status", "claim_eligible", "reference_action_review", "rewrite_review",
         ) if key in plan},
         "jobs": jobs,
         "planned_units": planned,
@@ -151,7 +172,7 @@ def execute_plan(plan: dict[str, Any], *, jobs: int) -> dict[str, Any]:
         ),
         "outcomes": sorted(
             outcomes,
-            key=lambda row: (row["repeat"], row["mother_id"], row["condition"], row.get("sample_id") or ""),
+            key=lambda row: (row["repeat"], row["mother_id"], row.get("reporting_condition") or row["condition"], row.get("sample_id") or ""),
         ),
     }
 
