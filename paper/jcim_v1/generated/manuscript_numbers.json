@@ -357,6 +357,25 @@
       ]
     }
   },
+  "correction_metrics": {
+    "corrected_router_cost_reduction_vs_sol": 21.85818446955887,
+    "prompt_router_cost_increase_vs_terra_ledger": 88.35012405565574,
+    "prompt_router_cost_reduction_vs_sol_ledger": 32.86500893525378,
+    "quantity_exclusion_bta_difference": {
+      "ci95": [
+        1.9246031746031775,
+        20.01235941169201
+      ],
+      "one_sided_95": {
+        "lower": 3.188131313131308,
+        "upper": 18.592171717171723
+      },
+      "p_above_zero": 0.989,
+      "p_below_zero": 0.0106,
+      "point": 10.752688172042994
+    },
+    "quantity_exclusion_cost_reduction": 25.60151315807333
+  },
   "dataset": {
     "development_decision_counts": {
       "approve": 10,
