@@ -1176,3 +1176,14 @@ reading entry. Before describing a child PR as merged or a package as delivered,
 inspect its base and the complete checkout. Close a superseded PR only after
 its content is retained in the replacement; retain branches and commit history.
 Read concurrent Overleaf changes before applying a further edit.
+
+### Repository handoff outcome
+
+PR #67 was retargeted to main and renamed to describe the complete paper/data
+handoff. PRs #59, #62, #63 and #64 were closed with a pointer to #67; their
+remote branches and original commits remain available for recovery. The final
+open-PR listing contained only #67, with the advisor's review request retained
+and no merge conflict. Main has not been changed by this cleanup; one author
+review and merge of #67 will bring in the complete package. Collaborators can
+already use its complete branch. No new model experiment, human reannotation
+or Overleaf replacement was made.
