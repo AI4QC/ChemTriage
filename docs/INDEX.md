@@ -6,8 +6,8 @@
 正文、SI、八份可编辑 PPT、主实验数据和补充结果在同一分支中；GitHub 只需
 审阅 PR #67。以下文档保留软件架构、操作方法和历史记录。
 
-All documents are bilingual (English / Chinese).
-所有文档均为中英双语。
+The documentation includes English, Chinese and bilingual guides.
+文档包含中文、英文及双语版本。
 
 ---
 
