@@ -34,12 +34,9 @@ def paired(rows, candidate, baseline):
     return {"chemistry": chemistry, "cost": paired_scalar_bootstrap(cost[candidate], cost[baseline], mothers, DRAWS, SEED)}
 
 
-def main():
-    with (ROOT / "results_public/h3_heldout_r1/runs.csv").open() as handle:
-        primary = list(csv.DictReader(handle))
+def evaluate(primary, wording):
     kept = [r for r in primary if r["mother_id"] != EXCLUDED]
     conditions = sorted({r["condition"] for r in primary})
-    wording = json.loads((ROOT / "results_public/correction_studies_20261001/wording_pair/summary.json").read_text())
     report = {
         "analysis_role": "source-integrity sensitivity; original labels and predictions retained",
         "excluded_family": EXCLUDED, "primary_requested_per_condition": 99,
@@ -60,6 +57,14 @@ def main():
             variant: summary([r for r in wording["rows"] if r["condition"] == condition
                               and r["variant"] == variant and r["mother_id"] != EXCLUDED])
             for variant in ("original", "reworded")}
+    return report
+
+
+def main():
+    with (ROOT / "results_public/h3_heldout_r1/runs.csv").open() as handle:
+        primary = list(csv.DictReader(handle))
+    wording = json.loads((ROOT / "results_public/correction_studies_20261001/wording_pair/summary.json").read_text())
+    report = evaluate(primary, wording)
     out = ROOT / "results_public/correction_studies_20261001/source_quantity_sensitivity"
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
