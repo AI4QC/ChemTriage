@@ -1,20 +1,20 @@
 \section{Interactive review platform}
 \label{sec:platform-si}
 
-\codexdraft{The evaluation software is also available through a Streamlit interface that applies the same three-state output contract to new evidence packets. Users enter the experiment goal, success criteria, fixed constraints, known hazards, task scope, local records, and published-method claims. The interface performs no external retrieval. Under the task contract, an omitted decision-critical fact calls for escalation; this is the intended evidence rule rather than a guarantee that the model will detect every omission.} % [claim:C009] [evidence:E010,E011,E012]
+The evaluation software is also available through a Streamlit interface that applies the same three-state output contract to new evidence packets. Users enter the experiment goal, success criteria, fixed constraints, known hazards, task scope, local records, and published-method claims. The interface performs no external retrieval. Under the task contract, an omitted decision-critical fact calls for escalation; this is the intended evidence rule rather than a guarantee that the model will detect every omission. % [claim:C009] [evidence:E010,E011,E012]
 
-The interface offers a single reviewer, a configurable expert committee, and the Ledger Router. The single-review path accepts one model identifier. The router accepts separate first-review and verification models. The committee accepts a default model, optional role-specific overrides, and a concurrency setting. \claudedraft{Connection settings support the provider route used in this study and locally run open models.} New interface runs remain separate from the frozen manuscript results. % [claim:C009] [evidence:E010,E011]
+The interface offers a single reviewer, a configurable expert committee, and the Ledger Router. The single-review path accepts one model identifier. The router accepts separate first-review and verification models. The committee accepts a default model, optional role-specific overrides, and a concurrency setting. Connection settings support the provider route used in this study and locally run open models. New interface runs remain separate from the frozen manuscript results. % [claim:C009] [evidence:E010,E011]
 
 The result page displays approve, escalate, reject, or an execution failure. Router results include the complete requirement ledger: requirement origin, cited record, evidence state, cited source claim, and rationale. The single-review and committee paths keep the submitted requirements visible and mark absent requirement-level states as unreported by that configuration. Resource tabs show completed calls, tokens, elapsed time, estimated cost, and execution failures. A custom model without a recorded price remains unpriced. % [claim:C009] [evidence:E010,E011,E012]
 
-\claudedraft{Provider credentials are held only for the current session and are excluded from exported reports, which contain the submitted configuration and the public result.} % [claim:C009] [evidence:E010,E012]
+Provider credentials are held only for the current session and are excluded from exported reports, which contain the submitted configuration and the public result. % [claim:C009] [evidence:E010,E012]
 
-\claudedraft{Software tests and a browser-level run with a fixed-response provider verified that requests, evidence states, and results pass correctly through the interface. These tests check software behavior; chemical judgment is evaluated by the benchmark described in the manuscript.} % [claim:C009] [evidence:E012]
+Software tests and a browser-level run with a fixed-response provider verified that requests, evidence states, and results pass correctly through the interface. These tests check software behavior; chemical judgment is evaluated by the benchmark described in the manuscript. % [claim:C009] [evidence:E012]
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figureS1_platform.png}
-  \caption{Interactive three-state review interface. \claudedraft{The result page shows an escalation and the supporting requirement ledger; tabs give resource use and an exportable report. A fixed-response test provider supplied the example response.}}
+  \caption{Interactive three-state review interface. The result page shows an escalation and the supporting requirement ledger; tabs give resource use and an exportable report. A fixed-response test provider supplied the example response.}
   \label{fig:platform-si}
 \end{figure}
 

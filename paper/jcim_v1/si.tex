@@ -31,14 +31,6 @@
   xrightmargin=0.5em
 }
 
-% Claude-drafted additions are shown in blue; set \claudecolor to black to hide.
-\colorlet{claudecolor}{blue!70!black}
-\newenvironment{claudeblock}{\par\color{claudecolor}}{\par}
-\newcommand{\claudedraft}[1]{{\color{claudecolor}#1}}
-\newcommand{\codexdraft}[1]{{\color{claudecolor}#1}}
-\pdfstringdefDisableCommands{\def\codexdraft#1{#1}}
-\newcommand{\authorinput}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_INPUT\_NEEDED: #1]}}}
-
 \input{generated/si_numbers.tex}
 \input{generated/numbers.tex}
 
@@ -62,9 +54,6 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \begin{document}
 \maketitle
 
-% [Claude-drafted] reviewer note; remove before submission
-\begin{claudeblock}\noindent\small\textit{Drafting note (remove before submission).} Blue text contains AI-assisted drafts and revisions by Claude (Anthropic) and Codex (OpenAI) and awaits author verification. Red author-input notes identify facts, interpretations, or validation decisions requiring human review.\end{claudeblock}
-
 \input{sections/supplement_construction}
 
 \clearpage
@@ -74,7 +63,12 @@ Zongmin Zhang\textsuperscript{1,a}, Kexiang Hao\textsuperscript{2,a}, Xinyi Liu\
 \section{Static prompt-source inventory}
 \label{sec:prompts-si}
 
-\codexdraft{The \PromptCount{} static prompt sources below total \PromptCharacters{} characters. They come from source files matching the commit recorded for the primary evaluation and are included in the release materials under \texttt{results\_public/prompts/}. Each entry is labeled as directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts dynamically from runtime context, and their final expanded messages were not retained. Static source code therefore documents the workflow but does not reconstruct every message seen by the committee. Recomputing metrics from recorded decisions and replaying the original model requests are separate reproducibility tasks; the latter is limited by these missing messages and by access to the hosted models.} \authorinput{SI-REPLAY: confirm which raw requests, responses, runtime configurations, code versions, and dynamic messages are available to reviewers; provide the archive or reviewer-access URL and distinguish retained artifacts from material planned for release}.
+The \PromptCount{} static prompt sources below total \PromptCharacters{} characters and match the primary execution code. They are retained under \texttt{results\_public/prompts/}, with each entry labelled directly used, conditional, or a static committee fragment. \DynamicPromptModules{} committee modules construct prompts from runtime context; their expanded per-call messages were not retained. The private repository currently provides these sources, frozen packets, reference actions, recorded decision and resource tables, analysis reports, and source-version metadata to collaborators. The retained primary request table omits raw exchanges and chemical procedure prose. These artifacts support metric recomputation; a complete reconstruction of every original model request is unavailable. Release and reviewer-access details remain to be supplied before public submission.
+
+% Private editorial note, not manuscript text: the retained evidence does not
+% establish the authors' operational rationale for the 5 pp margin, a complete
+% initial-review information-exposure record, or a public raw-transcript archive
+% URL. No new signature or independent review is represented as completed.
 
 The Sol baseline directly used the goal-review entry. The Ledger Router used the requirement-ledger entry for its first and second reviews, with the requirement-gap resolver available only on its conditional route. The remaining entries are static fragments from the frozen committee profile. The individual text files preserve the original Unicode source; the PDF listing transliterates five display glyphs for portable compilation.
 
@@ -84,7 +78,7 @@ The Sol baseline directly used the goal-review entry. The Ledger Router used the
 \input{sections/supplement_results}
 
 \clearpage
-\section{\codexdraft{Chemical evidence in the unsupported approvals}}
+\section{Chemical evidence in the unsupported approvals}
 \label{sec:case-trace}
 \begingroup\footnotesize
 \input{generated/si_case_trace.tex}
@@ -97,5 +91,8 @@ The Sol baseline directly used the goal-review entry. The Ledger Router used the
 \begingroup\small
 \input{sections/platform_si}
 \endgroup
+
+\clearpage
+\input{sections/correction_studies_si}
 
 \end{document}

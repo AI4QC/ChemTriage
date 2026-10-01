@@ -352,8 +352,7 @@ def bibliography(rows: list[dict[str, Any]]) -> str:
             f"  journal = {{{row['journal']}}},\n"
             f"  year = {{{row['year']}}},\n"
             f"  doi = {{{row['doi']}}},\n"
-            f"  note = {{{row['pmcid']}, open access under CC BY; "
-            f"primary-evaluation source identifier {row['mother_id']}}},\n"
+            f"  note = {{{row['pmcid']}, open access under CC BY}},\n"
             f"  url = {{{row['url']}}},\n"
             "}\n"
         )
