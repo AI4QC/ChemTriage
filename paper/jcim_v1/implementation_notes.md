@@ -1102,3 +1102,27 @@ entry point. Its first fixed-trace call supplied one extra positional argument;
 the existing two-argument API was then used and the full offline run completed.
 Do not describe a result as collaborator-recomputable solely because its files
 and aggregate report exist; exercise the command from an independent directory.
+
+### 16.3 Combined-branch manuscript regeneration
+
+The two delivered PR heads were combined in a fresh worktree. Their only merge
+conflict was in these dated notes; the completed-study update was retained.
+The ordinary paper target initially stopped because its prompt builder required
+current prompt files to match the original execution commit. It now reads the
+source directly from that commit and resolves the literal/concatenated strings
+without importing a current experiment runner. All 15 extracted prompt texts
+and ten dynamic-module records matched the previous release exactly.
+
+The paper target now uses the Makefile's existing Python selection, allowing a
+prepared environment to be used without modifying it. The manuscript check was
+updated to recognize the revised prose and distinguish a 95% interval level
+from a measured percentage. Six correction-wave numeric macros now read the
+declared result sources; the quantity-exclusion estimate has the same displayed
+precision in the main text and SI. No primary macro or primary observation was
+changed. Existing native PowerPoint masters and manuscript figure PDFs were
+not overwritten by reference-figure regeneration.
+
+The complete target generated the source tables, numeric outputs and reference
+figures, then compiled a 15-page main text and 40-page SI. Its citation, numeric
+and compilation checks passed. This is a build check for the current artifacts;
+scientific interpretation and final submission remain author review decisions.
