@@ -353,15 +353,15 @@ def build_report() -> dict[str, Any]:
             problems.append(f"prohibited positive claim appears: {pattern}")
 
     required_boundaries = {
-        "unmet strict unsupported-approval criterion": r"zero-increase unsupported-approval criterion (?:remained|was) unmet",
+        "unmet strict unsupported-approval criterion": r"missed its prespecified zero-increase unsupported-approval criterion",
         "original completion criterion became unattainable": r"original full-repeat completion criterion unattainable",
-        "completed human review and sign-off": r"chemistry collaborator .*reviewed and signed off .*final records and reference actions",
+        "completed human review and sign-off": r"Human chemistry review and sign-off are complete",
         "laboratory authorization remains human governance": r"physical authorization remains with .*laboratory personnel",
-        "matched variants retain one source-publication unit": r"treated the publication as the independent source-content unit",
-        "post-hoc mechanism status": r"post-hoc trace analysis",
-        "construction shortcuts limit construct validity": r"template recognition alongside chemical comparison",
-        "full three-state wording baseline is reported": r"predicted .* full three-state actions",
-        "surface-feature use requires a causal test": r"determining whether a reviewer used it requires a causal wording intervention",
+        "matched variants retain one source-publication unit": r"Source publication was the independent content unit",
+        "retained-trace replay identifies the implementation mechanism": r"Offline replay reproduced the checks and report summaries",
+        "construction shortcuts limit construct validity": r"high score establishes an available authoring cue",
+        "three-state wording baseline is reported": r"predicted .* three-state actions",
+        "surface-feature use requires a controlled intervention": r"use by the reviewers requires a controlled intervention",
         "platform cannot authorize experiments": r"leaves physical authorization with .*laboratory personnel",
     }
     for label, pattern in required_boundaries.items():
@@ -372,7 +372,9 @@ def build_report() -> dict[str, Any]:
     raw_result_number = re.compile(
         r"(?<![A-Za-z\\])(?:\d{2,}|\d+\.\d+)\s*(?:\\%|%|USD\b|samples?\b|mothers?\b|calls?\b|~?s\b)"
     )
-    raw_numbers = sorted(set(match.group(0) for match in raw_result_number.finditer(result_text)))
+    # The interval level is an analysis convention, not a measured result.
+    raw_numbers = sorted(set(match.group(0) for match in raw_result_number.finditer(result_text)
+                             if match.group(0) != r"95\%"))
     if raw_numbers:
         problems.append("raw result numbers bypass generated macros: " + ", ".join(raw_numbers))
 
@@ -380,7 +382,7 @@ def build_report() -> dict[str, Any]:
     defined_macros = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", macro_text))
     used_result_macros = set(
         re.findall(
-            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra)[A-Za-z]+)",
+            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra|Control|Corrected|Quantity)[A-Za-z]+)",
             all_sections,
         )
     )
