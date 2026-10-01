@@ -12,6 +12,7 @@ exported from them.
 | `figure4_chemistry_errors.pptx` | Figure 4, errors by evidence state and chemical record |
 | `figure5_main_results.pptx` | Figure 5, decision and resource results |
 | `figure6_error_mechanisms.pptx` | Figure 6, error routes and wording audit |
+| `figureS2_component_controls.pptx` | SI Figure S2, review-interface and stopping-policy controls |
 | `toc_graphic.pptx` | Table of contents graphic (3.25 × 1.75 in) |
 
 ## How the pieces fit
@@ -34,6 +35,12 @@ exported from them.
   then export it. `--force` replaces the deck, so re-apply any hand edits or
   move them into the plotting code first.
 - Without `--force`, the build script never overwrites an existing deck.
+
+SI Figure S2 is generated separately by
+`scripts/plot_jcim_correction_controls.py` from the completed study reports.
+That command replaces its PPTX master as well as its Python renders. Preserve
+any human edits before deliberately rerunning it; the ordinary paper target
+does not invoke it.
 
 Export uses Microsoft PowerPoint (macOS) by default so the PDF embeds Arial.
 `--engine libreoffice` works without PowerPoint but usually substitutes the

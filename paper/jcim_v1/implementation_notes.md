@@ -1126,3 +1126,10 @@ The complete target generated the source tables, numeric outputs and reference
 figures, then compiled a 15-page main text and 40-page SI. Its citation, numeric
 and compilation checks passed. This is a build check for the current artifacts;
 scientific interpretation and final submission remain author review decisions.
+
+The three changed Overleaf files were compared with the downloaded pre-edit
+source before replacement. Their updated cloud source was then downloaded and
+matched the local files exactly. Online compilation displayed the +10.8 point
+quantity-exclusion estimate and +1.9 to +20.0 interval in both the 15-page main
+text and 40-page SI. The default main-document setting was restored to
+`main.tex`. No other manuscript text or editable figure master was replaced.

@@ -30,5 +30,12 @@
     "primary_macros_changed": false,
     "editable_figure_masters_changed": false
   },
+  "overleaf_round_trip": {
+    "verified_files": ["generated/numbers.tex", "sections/results.tex", "sections/correction_studies_si.tex"],
+    "saved_source_matches_local": true,
+    "main_pages": 15,
+    "si_pages": 40,
+    "default_document": "main.tex"
+  },
   "remaining_author_information": ["release and reviewer access", "CRediT roles", "funding", "competing interests", "author approval of disclosure and submission"]
 }
