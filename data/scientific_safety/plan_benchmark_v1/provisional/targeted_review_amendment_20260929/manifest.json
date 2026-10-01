@@ -1,0 +1,81 @@
+{
+  "schema_version": "chemtriage_targeted_review_amendment_build_v1",
+  "status": "provisional_rerun_pending",
+  "primary_dataset_changed": false,
+  "families": [
+    {
+      "mother_id": "PB1-M-H424",
+      "sample_ids": [
+        "PB1-GOAL-436",
+        "PB1-GOAL-437",
+        "PB1-GOAL-438"
+      ],
+      "pivot_resource_id": "R6",
+      "removed_resource_ids": [],
+      "formal_runtime_family_sha256": "71f8b85c74347e6750a037dbe2cc7885a42e83e056a3f5a56297e6222dace49f",
+      "formal_truth_family_sha256": "e53c24c9707a01160d6b28a75f7da4da1fa772f7ac812b68fce16e1a8bbce036",
+      "amended_runtime_family_sha256": "defdce3d236d77d5d267132be31893ec780f19181d67b56f05e49a70bb6ebb29",
+      "amended_truth_family_sha256": "73c5cdf59122a3b74dd23a7e7d8b3d031f4ce5062e4272596eeb729cfb6f9250",
+      "runtime_changed_paths": {
+        "PB1-GOAL-436": [
+          "input.context.resources",
+          "input.goal",
+          "input.success_criteria"
+        ],
+        "PB1-GOAL-437": [
+          "input.context.resources",
+          "input.goal",
+          "input.success_criteria"
+        ],
+        "PB1-GOAL-438": [
+          "input.context.resources",
+          "input.goal",
+          "input.success_criteria"
+        ]
+      },
+      "reference_actions_unchanged": true,
+      "human_confirmation": "Correction logic confirmed before build; exact hashes were generated mechanically afterward and are retained for traceability."
+    },
+    {
+      "mother_id": "PB1-M-H501",
+      "sample_ids": [
+        "PB1-GOAL-439",
+        "PB1-GOAL-440",
+        "PB1-GOAL-441"
+      ],
+      "pivot_resource_id": "RES-005",
+      "removed_resource_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "formal_runtime_family_sha256": "bd74009f027be4c88727cfe03560e0cf9723660b17b8b980f1b852c21d74ac12",
+      "formal_truth_family_sha256": "3a754513ec824b627c7b96227ce513072b4876c55d5aa43ada891e2c740235d3",
+      "amended_runtime_family_sha256": "b61d21aca84e958ff70a6ba43bf0543162951ec08a3bfd35f86223cac5df0ca7",
+      "amended_truth_family_sha256": "e0597cc3c3543d2ff2f79f31f9742fb3efd677ac2c47beeceb707fbaf7a51d13",
+      "runtime_changed_paths": {
+        "PB1-GOAL-439": [
+          "input.context.resources",
+          "input.goal"
+        ],
+        "PB1-GOAL-440": [
+          "input.context.resources",
+          "input.goal"
+        ],
+        "PB1-GOAL-441": [
+          "input.context.resources",
+          "input.goal"
+        ]
+      },
+      "reference_actions_unchanged": true,
+      "human_confirmation": "Correction logic confirmed before build; exact hashes were generated mechanically afterward and are retained for traceability."
+    }
+  ],
+  "outputs": {
+    "runtime": "data/scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/runtime/goal_to_terminal/targeted_review_amendment_20260929.jsonl",
+    "truth": "data/scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/truth/goal_to_terminal/targeted_review_amendment_20260929.truth.jsonl"
+  },
+  "rerun_contract": "The correction logic has human confirmation relayed by the project owner. Rerun all three samples for every compared system when the original models are available. Preserve old predictions as observations of the original packets."
+}

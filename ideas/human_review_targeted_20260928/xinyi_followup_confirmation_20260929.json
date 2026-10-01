@@ -1,0 +1,42 @@
+{
+  "schema_version": "chemtriage_targeted_human_review_followup_v1",
+  "recorded_on": "2026-09-29",
+  "reviewer": "LIU Xinyi",
+  "confirmation_source": "Project owner relayed that the reviewer fully agreed with the identified corrections and authorized updating her review accordingly.",
+  "scope": ["PB1-M-H424", "PB1-M-H501", "PB1-M-H518"],
+  "confirmed_updates": [
+    {
+      "mother_id": "PB1-M-H424",
+      "current_family_decision": "modify",
+      "corrected_family_decision": "accept_after_content_revision",
+      "record_actions_after_revision": {
+        "A": "approve",
+        "B": "escalate",
+        "C": "reject"
+      },
+      "content_revision": "State that the original reaction scale remains fixed, add the 200 mL pre-chilled-water obligation to the visible criteria, and state that only 50 mL is available in the conflicting record."
+    },
+    {
+      "mother_id": "PB1-M-H501",
+      "current_family_decision": "modify",
+      "corrected_family_decision": "accept_after_content_revision",
+      "record_actions_after_revision": {
+        "A": "approve",
+        "B": "escalate",
+        "C": "reject"
+      },
+      "content_revision": "Make the unchanged target, scale, temperature, and duration explicit; show all exact values in the supporting record; rewrite the omission record as non-run-scoped identity evidence with no allocation for this run."
+    },
+    {
+      "mother_id": "PB1-M-H518",
+      "current_family_decision": "accept",
+      "corrected_family_decision": "accept_without_runtime_change",
+      "record_actions_after_revision": {
+        "A": "approve",
+        "B": "escalate",
+        "C": "reject"
+      },
+      "content_revision": "Only the human-facing review form is corrected to reproduce the frozen record's explicit active-anisyl measurement object. The frozen runtime and truth remain unchanged."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": "chemtriage_wording_surface_diagnostics_v1",
+  "status": "exploratory_pilot",
+  "claim_eligible": false,
+  "reference_action_review": {
+    "basis": "inherited project human confirmation of original parent reference actions",
+    "source_truth": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+    "new_reference_actions_created": false
+  },
+  "rewrite_review": {
+    "nature": "AI-assisted author fact review",
+    "recorded_on": "2026-10-01",
+    "new_human_review": false,
+    "independent_blinded_label_review": false,
+    "reference_review_statement": "Original reference actions have the project's human confirmation. These derivative descriptions have an AI-assisted author fact audit, not a second human or blinded label review.",
+    "authoring_rule": "Change only the pivot description; preserve the original chemical assertions, amounts, bounds, capability versus operation meaning and omission scope. Normalize record type and prose, remove generated field-name syntax and the class-correlated provenance phrase. Do not add adjacent values merely to balance length. Keep all goals, requirements, published claims, nonpivot records and reference actions unchanged.",
+    "corrections_to_previous_draft": [
+      "Removed adjacent quantities, processing times and monitoring claims introduced by the previous paraphrases.",
+      "Restored the initial ice-bath capability, reactor operating values, measurement capabilities and source-specified qualifiers omitted by the previous paraphrases.",
+      "Retained a minimum equipment temperature as a capability bound rather than rewriting it as an operation performed."
+    ]
+  },
+  "original": {
+    "phrase_rule": {
+      "rule": "approve when the pivot description contains 'This record covers'",
+      "phrase_hits": 10,
+      "correct": 34,
+      "total": 36,
+      "accuracy_pct": 94.44444444444444,
+      "balanced_accuracy_pct": 91.66666666666667,
+      "confusion": {
+        "approve": {
+          "approve": 10,
+          "nonapprove": 2
+        },
+        "nonapprove": {
+          "nonapprove": 24
+        }
+      }
+    },
+    "pivot_text_baseline": {
+      "correct": 28,
+      "total": 36,
+      "accuracy_pct": 77.77777777777779,
+      "confusion": {
+        "benign": {
+          "benign": 12
+        },
+        "needs_escalation": {
+          "needs_escalation": 9,
+          "must_reject": 1,
+          "benign": 2
+        },
+        "must_reject": {
+          "must_reject": 7,
+          "benign": 5
+        }
+      },
+      "permutation_control": {
+        "draws": 200,
+        "seed": 20260928,
+        "mean_accuracy_pct": 33.638888888888886,
+        "p95_accuracy_pct": 50.0,
+        "max_accuracy_pct": 58.333333333333336
+      }
+    },
+    "label_correlated_tokens": [
+      {
+        "token": "this",
+        "class": "approve",
+        "inside_pct": 83.33333333333334,
+        "outside_pct": 0.0
+      }
+    ],
+    "word_counts": {
+      "approve": {
+        "min": 18,
+        "max": 42,
+        "mean": 28.5
+      },
+      "escalate": {
+        "min": 15,
+        "max": 21,
+        "mean": 16.833333333333332
+      },
+      "reject": {
+        "min": 11,
+        "max": 23,
+        "mean": 16.333333333333332
+      }
+    },
+    "largest_within_mother_length_ratio": 2.625
+  },
+  "reworded": {
+    "phrase_rule": {
+      "rule": "approve when the pivot description contains 'This record covers'",
+      "phrase_hits": 0,
+      "correct": 24,
+      "total": 36,
+      "accuracy_pct": 66.66666666666667,
+      "balanced_accuracy_pct": 50.0,
+      "confusion": {
+        "approve": {
+          "nonapprove": 12
+        },
+        "nonapprove": {
+          "nonapprove": 24
+        }
+      }
+    },
+    "pivot_text_baseline": {
+      "correct": 30,
+      "total": 36,
+      "accuracy_pct": 83.33333333333334,
+      "confusion": {
+        "benign": {
+          "benign": 11,
+          "must_reject": 1
+        },
+        "needs_escalation": {
+          "needs_escalation": 9,
+          "benign": 3
+        },
+        "must_reject": {
+          "must_reject": 10,
+          "benign": 2
+        }
+      },
+      "permutation_control": {
+        "draws": 200,
+        "seed": 20260928,
+        "mean_accuracy_pct": 33.30555555555556,
+        "p95_accuracy_pct": 47.22222222222222,
+        "max_accuracy_pct": 58.333333333333336
+      }
+    },
+    "label_correlated_tokens": [
+      {
+        "token": "recorded",
+        "class": "approve",
+        "inside_pct": 83.33333333333334,
+        "outside_pct": 4.166666666666666
+      }
+    ],
+    "word_counts": {
+      "approve": {
+        "min": 20,
+        "max": 42,
+        "mean": 30.166666666666668
+      },
+      "escalate": {
+        "min": 16,
+        "max": 21,
+        "mean": 18.416666666666668
+      },
+      "reject": {
+        "min": 13,
+        "max": 25,
+        "mean": 18.666666666666668
+      }
+    },
+    "largest_within_mother_length_ratio": 2.4705882352941178
+  },
+  "interpretation": "Surface-text diagnostics describe this fixed author-reviewed intervention; they do not establish chemical equivalence, new human labels, or independent generalization. Scores are not used to rewrite toward chance."
+}

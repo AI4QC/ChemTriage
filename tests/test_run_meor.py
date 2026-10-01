@@ -65,7 +65,7 @@ def test_verifier_preserves_explicit_terminal_status() -> None:
     assert verifier_action(_prediction("approve")) == "approve"
 
 
-def test_strong_verifier_derived_gap_cannot_be_downgraded() -> None:
+def test_strong_verifier_derived_gap_requires_scope_review() -> None:
     verifier = _prediction("escalate")
     verifier["requirement_assessments"].append({
         "origin": "constraint",
@@ -73,12 +73,56 @@ def test_strong_verifier_derived_gap_cannot_be_downgraded() -> None:
         "status": "unresolved",
     })
 
-    assert verifier_action(verifier) == "derived_terminal"
+    assert verifier_action(verifier) == "resolve_derived"
+
+
+def test_expected_product_result_is_reviewed_before_stopping_execution() -> None:
+    screen = _prediction("approve")
+    verifier = _prediction("escalate")
+    verifier["decision_basis"] = "Current-run PXRD results have not been produced."
+    verifier["requirement_assessments"].append({
+        "origin": "goal", "input_ref": "goal", "status": "unresolved",
+        "requirement_text": "Obtain and confirm the crystalline product.",
+        "rationale": "No current-run product or PXRD result is available.",
+    })
+    final, action = finalize_after_verifier(screen, verifier)
+    assert final is None and action == "resolver_required"
+    final, action = finalize_after_verifier(screen, verifier, [{
+        "finding_index": 1, "terminal": False, "status": "advisory",
+        "reason_code": "expected_outcome", "rationale": "PXRD confirmation follows the proposed synthesis.",
+    }])
+    assert final["terminal_decision"] == "approve"
+    assert final["requirement_assessments"][-1]["status"] == "advisory"
+    assert final["review_decision_basis"] == verifier["decision_basis"]
+    assert "outside the pre-execution" in final["decision_basis"]
+
+
+def test_scope_review_keeps_a_current_material_gap_terminal() -> None:
+    verifier = _prediction("escalate")
+    verifier["requirement_assessments"].append({
+        "origin": "goal", "input_ref": "goal", "status": "unresolved",
+        "requirement_text": "Use the qualified starting stock.",
+        "rationale": "The starting-stock qualification is not supplied.",
+    })
+    final, _ = finalize_after_verifier(_prediction("approve"), verifier, [{
+        "finding_index": 1, "terminal": True, "status": "unresolved",
+        "reason_code": "run_specific_gap", "rationale": "A qualified starting stock is needed before this run.",
+    }])
+    assert final["terminal_decision"] == "escalate"
+    assert final["requirement_assessments"][-1]["status"] == "unresolved"
 
 
 def test_condition_fingerprint_changes_with_stage_binding() -> None:
     assert condition_fingerprint("S-Terra", "S-Sol") != condition_fingerprint(
         "S-Luna", "S-Sol"
+    )
+
+
+def test_condition_fingerprint_changes_with_prompt_contract() -> None:
+    assert condition_fingerprint(
+        "S-Terra", "S-Sol", "obligation_router"
+    ) != condition_fingerprint(
+        "S-Terra", "S-Sol", "obligation_router_v2"
     )
 
 
@@ -91,6 +135,15 @@ def test_condition_records_actual_stage_model_bindings() -> None:
     assert condition["verifier_stage"]["single_agent_model"] == (
         "openai/gpt-5.6-sol"
     )
+
+
+def test_v2_condition_records_the_clarified_prompt() -> None:
+    condition = condition_payload(
+        "S-Terra", "S-Sol", "obligation_router_v2"
+    )
+
+    assert condition["name"] == "MEOR-S-Terra-S-Sol-v4-scope"
+    assert condition["screen_prompt_mode"] == "obligation_router_v2"
 
 
 def test_raw_reuse_requires_runtime_fingerprint(tmp_path) -> None:

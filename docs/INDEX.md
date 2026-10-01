@@ -31,6 +31,7 @@ All documents are bilingual (English / Chinese).
 
 ## Benchmark & Experiments | 基准与实验
 
+- [ChemTriage HPC / Slurm Runbook](HPC_SLURM_RUNBOOK.md) — AI4QC cluster access, project job entry points, model-proxy route, submission checks, and result harvesting | AI4QC 集群接入、项目作业入口、模型代理路径、提交检查与结果回收
 - [Plan Benchmark V1 工作日志（合并）](history/PLAN_BENCHMARK_V1.md) — 14 份历史工作记录合并：评估方式、构建与评测设计、实施计划、素材母本、代码与样本调整、修复经验、结果总表、CONSENSUS 代码调整总览 | Merged work-log (14 source docs): eval approach, design, plan, materials, code/sample adjustments, repair, results, CONSENSUS overview
 - [BCDE / 0711 样本改造全记录（合并）](history/BCDE_0711_改造全记录.md) — 5 份早期 BCDE 样本改造记录合并（0711–0712，已被 Plan Benchmark V1 取代） | Merged early BCDE sample-rebuild record (5 source docs; superseded by Plan Benchmark V1)
 

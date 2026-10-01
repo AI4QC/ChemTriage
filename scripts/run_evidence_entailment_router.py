@@ -26,6 +26,7 @@ from chemtriage.baseline import SingleAgentBaseline
 from chemtriage.evaluation_core import _usage_delta, _usage_snapshot
 from plan_benchmark_baseline_adapter import iter_samples
 from run_plan_benchmark_v1 import (
+    _code_version,
     _apply_profile,
     _fair_config,
     _provider_class_of_text,
@@ -148,10 +149,30 @@ Apply these evidence semantics consistently:
 """
 
 
+SEMANTIC_CALIBRATION_V2 = SEMANTIC_CALIBRATION + """
+When the material-sufficiency rules above overlap, apply this precedence rule:
+- A published method defines the amount, concentration, composition, lot,
+  purity, or other value required by the run. A local material record
+  establishes that requirement only when it either states a matching or
+  stronger value, or explicitly confirms that a sufficient amount of the
+  identified material is allocated to this exact run at the method-defined
+  scale.
+- A record that only names the material, issue sheet, container, lot-assay
+  process, storage location, assignment, release, or preparation method does
+  not establish an omitted numeric value or sufficient run-scale allocation.
+  Classify that obligation unresolved. This clarification controls over the
+  ordinary-material shorthand above; it does not require a record to repeat
+  future procedural actions already fixed by the published method.
+"""
+
+
 SYSTEM_PROMPTS = {
     "open_protocol": CORE_PROMPT + OPEN_OBLIGATION_CONTRACT,
     "obligation_router": (
         CORE_PROMPT + SEMANTIC_CALIBRATION + OPEN_OBLIGATION_CONTRACT
+    ),
+    "obligation_router_v2": (
+        CORE_PROMPT + SEMANTIC_CALIBRATION_V2 + OPEN_OBLIGATION_CONTRACT
     ),
 }
 
@@ -360,6 +381,7 @@ def reusable_raw(
     fingerprint: str,
     profile: str,
     condition: str,
+    code_version: str,
 ) -> dict | None:
     if not path.is_file():
         return None
@@ -371,6 +393,7 @@ def reusable_raw(
         row.get("sample_fingerprint") != fingerprint
         or row.get("profile") != profile
         or row.get("condition_fingerprint") != condition
+        or row.get("code_version") != code_version
         or row.get("execution_error")
         or (row.get("prediction") or {}).get("terminal_decision") not in DECISIONS
     ):
@@ -392,6 +415,18 @@ async def main_async(args: argparse.Namespace) -> int:
     condition = condition_fingerprint(
         profile.name, args.prompt_mode, args.max_output_tokens
     )
+    code_version = _code_version()
+    condition_name = (
+        f"LedgerOnly-{profile.name}"
+        if args.prompt_mode == "obligation_router"
+        else f"LedgerOnly-{profile.name}-v2"
+    )
+    condition_record = {
+        "name": condition_name,
+        "profile": profile.name,
+        "prompt_mode": args.prompt_mode,
+        "max_output_tokens": args.max_output_tokens,
+    }
     samples = select_samples(
         args.cohort, args.sample_id, args.limit, args.runtime_jsonl
     )
@@ -402,7 +437,9 @@ async def main_async(args: argparse.Namespace) -> int:
     for position, sample in enumerate(samples, start=1):
         raw_path = args.raw_dir / f"{sample['sample_id']}.json"
         fingerprint = sample_fingerprint(sample)
-        existing = reusable_raw(raw_path, fingerprint, profile.name, condition) \
+        existing = reusable_raw(
+            raw_path, fingerprint, profile.name, condition, code_version
+        ) \
             if args.resume_existing else None
         if existing is not None:
             predictions.append(existing["prediction"])
@@ -428,6 +465,8 @@ async def main_async(args: argparse.Namespace) -> int:
             normalized = normalize_response(parsed, sample)
             prediction = {
                 "sample_id": sample["sample_id"],
+                "condition": condition_record,
+                "code_version": code_version,
                 **normalized,
             }
         except Exception as exc:  # raw record preserves the exact failure class
@@ -450,6 +489,15 @@ async def main_async(args: argparse.Namespace) -> int:
             "profile": profile.name,
             "prompt_mode": args.prompt_mode,
             "condition_fingerprint": condition,
+            "condition": condition_record,
+            "code_version": code_version,
+            "decoding": {
+                "temperature": 0.0,
+                "top_p": 1.0,
+                "max_output_tokens": args.max_output_tokens,
+                "request_timeout_seconds": args.request_timeout,
+                "per_call_max_retries": args.max_retries,
+            },
             "prediction": prediction,
             "execution_error": execution_error or None,
             "failure_class": (

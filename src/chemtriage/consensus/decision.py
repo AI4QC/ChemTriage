@@ -46,6 +46,12 @@ class DecisionEngine:
         # rather than inferring semantics from severity alone.
         if assessment_evidence is not None:
             recommended = assessment_evidence.recommended_decision(decision)
+            if recommended != assessment_evidence.recommended_decision():
+                return (
+                    recommended,
+                    f"[GOAL REVIEW: {recommended.value.upper()}] {reasoning}",
+                    alert_msg,
+                )
             explanation = assessment_evidence.decision_explanation()
             prefix = f"[EVIDENCE POLICY: {recommended.value.upper()}] {explanation}"
             if recommended == ConsensusDecision.ESCALATE:

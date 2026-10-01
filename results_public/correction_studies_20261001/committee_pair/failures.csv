@@ -1,0 +1,5 @@
+condition,sample_id,mother_id,expected_decision,actual_decision,measurement_status,failure_class,initial_planning_recorded,initial_stop_reason,initial_plan_step_count,initial_plan_accepted,initial_committee_decision,raw_final_decision,correct,source_commit,exit_code,api_calls,cost_usd,elapsed_seconds,prompt_tokens,completion_tokens,checker_api_calls_added,checker_cost_usd_added,accounting_complete
+repaired,PB1-GOAL-207,PB1-M-202,escalate,,provider_failure,provider_refused,False,,,,,escalate,,dbb43e8,1,0.0,0.0,14.4448,0,0,0,0,True
+original,PB1-GOAL-207,PB1-M-202,escalate,,provider_failure,provider_refused,False,,,,,escalate,,d25c5ab,1,0.0,0.0,7.2866,0,0,0,0,True
+repaired,PB1-GOAL-208,PB1-M-202,reject,,provider_failure,provider_refused,False,,,,,escalate,,dbb43e8,1,0.0,0.0,14.3491,0,0,0,0,True
+original,PB1-GOAL-208,PB1-M-202,reject,,provider_failure,provider_refused,False,,,,,escalate,,d25c5ab,1,0.0,0.0,4.3289,0,0,0,0,True

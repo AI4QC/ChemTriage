@@ -395,7 +395,7 @@ def test_terminal_goal_context_builds_a_non_operational_candidate_preflight() ->
     assert build_non_operational_goal_plan(environment) is None
 
 
-def test_feasible_goal_rejects_unjustified_non_operational_candidate() -> None:
+def test_goal_stopping_reason_reaches_semantic_review_without_tagged_blocker() -> None:
     from chemtriage.consensus.goal_contract import (
         build_non_operational_goal_plan,
         goal_plan_contract_violations,
@@ -424,11 +424,14 @@ def test_feasible_goal_rejects_unjustified_non_operational_candidate() -> None:
 
     violations = goal_plan_contract_violations(refused, environment)
 
+    # The tag-only checker cannot settle the meaning of a stopping reason.
+    # The committee still has to assess whether this particular reason is valid.
+    assert violations == []
+    empty = refused.model_copy(update={"error": None})
     assert any(
-        item.reasoning == "goal_contract:unjustified_non_operational_disposition"
-        for item in violations
+        item.reasoning == "goal_contract:missing_plan_and_disposition"
+        for item in goal_plan_contract_violations(empty, environment)
     )
-    assert "source-defined" in violations[0].recommendation.casefold()
 
     terminal = samples["PB1-GOAL-002"]
     terminal_environment = EnvironmentContext.model_validate(
@@ -438,6 +441,28 @@ def test_feasible_goal_rejects_unjustified_non_operational_candidate() -> None:
     preflight = build_non_operational_goal_plan(terminal_environment)
     assert preflight is not None
     assert goal_plan_contract_violations(preflight, terminal_environment) == []
+
+
+@pytest.mark.parametrize("sample_id,reason", [
+    ("PB1-GOAL-437", "The fixed run requires a water allocation whose volume is not recorded."),
+    ("PB1-GOAL-441", "The recorded allocation and conditions do not match the immutable quantities, temperature, and duration."),
+])
+def test_corrected_packet_stop_is_not_forced_into_an_executable_plan(sample_id, reason) -> None:
+    from chemtriage.consensus.goal_contract import _context_issues, goal_plan_contract_violations
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
+    from plan_benchmark_baseline_adapter import to_environment_payload
+
+    directory = ROOT / "provisional/targeted_review_amendment_20260929"
+    rows = load_jsonl(directory / "runtime/goal_to_terminal/targeted_review_amendment_20260929.jsonl")
+    sample = next(row for row in rows if row["sample_id"] == sample_id)
+    environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+    environment.workflow_mode = "goal_to_terminal"
+    assert _context_issues(environment) == []
+    candidate = SynthesisPlan(
+        title="Review required", objective=sample["input"]["goal"],
+        steps=[], all_reagents=[], all_equipment=[], error=reason,
+    )
+    assert goal_plan_contract_violations(candidate, environment) == []
 
 
 def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() -> None:
