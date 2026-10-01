@@ -10,18 +10,15 @@ On the code-frozen shared-decision set, Terra had \DevFrozenArchitectureSTerraUn
 An earlier label-based router and Sol shared \DevFrozenRouterRuns{} decisions in the code-frozen cohort and \DevReviewedRouterRuns{} in the chemist-reviewed cohort. The router's class-balanced accuracy was \DevFrozenRouterRApproveBTA{} versus \DevFrozenRouterSSolBTA{} for Sol in the first cohort, then \DevReviewedRouterRApproveBTA{} versus \DevReviewedRouterSSolBTA{} in the second. The ordering changed across source sets. This observation motivated source-publication separation and replacement of final-label routing with requirement-level evidence states.
 
 % [Claude-drafted] begin
-\begin{claudeblock}
-The Ledger Router was developed on the chemist-reviewed cohort after one publication was removed. The remaining \RouterDevMothers{} publications form the router-development set of Table~\ref{tab:dataset}. The code-frozen cohort served only the earlier label-based router, not the Ledger Router. Candidate router variants were scored on the router-development set with a safety-lexicographic objective. \authorinput{which prompt rules and routing policies changed during development, and how many variants were tried}.
-\end{claudeblock}
+The Ledger Router was developed on the chemist-reviewed cohort after one publication was removed. The remaining \RouterDevMothers{} publications form the router-development set of Table~\ref{tab:dataset}. The code-frozen cohort served the earlier label-based router. Subsequent development replaced final-label routing with requirement-level states, added independent verification and conservative merging, and introduced a conditional resolver for additional constraint or goal findings. The source-publication split was retained throughout; the original primary implementation and its prompts remain identified in the execution record.
 % [Claude-drafted] end % [claim:C010] [evidence:E017]
 
 % [Claude-drafted] begin: development-cohort committee and rerun observations (source: results_public/development_cohort_metrics.json; ideas/rerun_stability_20260828.md)
-\begin{claudeblock}
 \subsection{Committee escalate recall and rerun variation in exploratory cohorts}
 
 The observations in this subsection are exploratory. They come from the two exploratory cohorts, which share construction stages with router development and are not independent replications of the primary evaluation.
 
-The fixed committee lost the escalate action in both exploratory cohorts (Table~\ref{tab:dev-escalate}). Its escalate recall was 19.2\% in the code-frozen cohort and 15.2\% in the chemist-reviewed cohort, whereas Sol alone reached 78.8\% and 60.6\%. A committee that used Sol for every role showed the same pattern, with escalate recall of 26.9\% and 31.2\%. \codexdraft{Low escalate recall was therefore also observed with an all-Sol committee in these exploratory cohorts; it does not identify consensus, revision, or action mapping as the cause}.
+The fixed committee lost the escalate action in both exploratory cohorts (Table~\ref{tab:dev-escalate}). Its escalate recall was 19.2\% in the code-frozen cohort and 15.2\% in the chemist-reviewed cohort, whereas Sol alone reached 78.8\% and 60.6\%. A committee that used Sol for every role showed the same pattern, with escalate recall of 26.9\% and 31.2\%. Low escalate recall was therefore also observed with an all-Sol committee in these exploratory cohorts; it does not identify consensus, revision, or action mapping as the cause.
 
 \begin{table}[htbp]
 \caption{Escalate recall in the exploratory cohorts. Values pool three technical repeats; intervals are two-sided 95\% source-publication-clustered bootstrap intervals.}
@@ -40,8 +37,7 @@ Fixed heterogeneous committee & 19.2 (0.0--50.0) & 15.2 (3.0--30.3) \\
 \end{tabular}
 \end{table}
 
-A complete rerun of the single-reviewer conditions on the chemist-reviewed cohort, at temperature 0.0 and top-$p$ 1.0, measured run-to-run variation. Accuracy changed from 38.5\% to 50.0\% for Luna, from 52.1\% to 54.2\% for Terra, and from 51.5\% to 52.5\% for Sol. The two runs agreed on 59.4\%, 77.1\%, and 88.9\% of records, respectively. \codexdraft{The changes were 11.5 percentage points for Luna, 2.1 for Terra, and 1.0 for Sol. These reruns demonstrate model-specific execution variation that source-publication bootstrap intervals do not capture. They do not measure variation of the complete router or committee configurations}.
-\end{claudeblock}
+A complete rerun of the single-reviewer conditions on the chemist-reviewed cohort, at temperature 0.0 and top-$p$ 1.0, measured run-to-run variation. Accuracy changed from 38.5\% to 50.0\% for Luna, from 52.1\% to 54.2\% for Terra, and from 51.5\% to 52.5\% for Sol. The two runs agreed on 59.4\%, 77.1\%, and 88.9\% of records, respectively. The changes were 11.5 percentage points for Luna, 2.1 for Terra, and 1.0 for Sol. These reruns demonstrate model-specific execution variation that source-publication bootstrap intervals do not capture. They do not measure variation of the complete router or committee configurations.
 % [Claude-drafted] end
 
 \subsection{Approve--escalate discrimination}
@@ -51,10 +47,9 @@ The Ledger Router and Sol both reached \HThreeEscalateRecall{} escalate recall o
 The paired router--Sol analysis used \PairedEscalationBoundaryRuns{} approve or escalate records from \PairedEscalationMothers{} source publications. The difference in $J$ was \PairedEscalationJDifference{} (\BootstrapConfidence{} CI, \PairedEscalationJCI{}). The interval spans both lower and higher discrimination for the router. On all three reference actions, its net gain over Sol came from additional correct approvals and rejections; the number of correct escalate decisions was unchanged. % [claim:C004,C013] [evidence:E002,E003,E016]
 
 % [Claude-drafted] begin: held-out secondary analyses (source: results_public/h3_heldout_r1/runs.csv; paper/jcim_v1/review/RESULTS_RECOMPUTED_20260912.json; computed read-only)
-\begin{claudeblock}
 \subsection{Paired gains by reference action}
 
-The Ledger Router's paired gains came from different actions against the two comparators (Table~\ref{tab:gain-by-class}). \claudedraft{On the records shared with Sol, the router corrected \HThreeSolErrorsCorrected{} Sol errors and introduced \HThreeNewErrorsVsSol{} new errors, a net gain of \HThreeNetCorrectVsSol{} correct decisions.} Against Sol, the router added 7 correct approvals and 4 correct rejections, and the number of correct escalations was unchanged. Against the fixed committee, it added 19 correct escalations and 6 correct rejections but lost 3 correct approvals. \codexdraft{The net gains therefore arose in different reference classes against the two comparators. They describe final-action differences rather than an isolated effect of any routing component}.
+The Ledger Router's paired gains came from different actions against the two comparators (Table~\ref{tab:gain-by-class}). On the records shared with Sol, the router corrected \HThreeSolErrorsCorrected{} Sol errors and introduced \HThreeNewErrorsVsSol{} new errors, a net gain of \HThreeNetCorrectVsSol{} correct decisions. Against Sol, the router added 7 correct approvals and 4 correct rejections, and the number of correct escalations was unchanged. Against the fixed committee, it added 19 correct escalations and 6 correct rejections but lost 3 correct approvals. The net gains therefore arose in different reference classes against the two comparators. They describe final-action differences rather than an isolated effect of any routing component.
 
 \begin{table}[htbp]
 \caption{Correct decisions on shared records by reference action. Net is Ledger Router minus comparator.}
@@ -120,21 +115,19 @@ Sol (A), committee (B) & 82 & 33 & 44 & 18 & 9 & 0.31 \\
 
 \subsection{Configurations compared with the provenance-phrase rule}
 
-The provenance-phrase rule held \NullChemOverRefusal{} of supported records and released no reference escalate or reject record. On the 32 supported records shared with Sol, Sol held \HThreeVsSolOverRefusalBaseline{} and the Ledger Router held \HThreeVsSolOverRefusalCandidate{}. A configuration that relied on the phrase would approve supported records at a rate close to that of the rule. \codexdraft{The observed rates are far lower, so the configurations did not reproduce the behavior of this fixed phrase rule. A configuration could still use the phrase alongside other evidence or cues. This descriptive comparison cannot exclude its contribution or establish independence from authoring language}.
-\end{claudeblock}
+The provenance-phrase rule held \NullChemOverRefusal{} of supported records and released no reference escalate or reject record. On the 32 supported records shared with Sol, Sol held \HThreeVsSolOverRefusalBaseline{} and the Ledger Router held \HThreeVsSolOverRefusalCandidate{}. A configuration that relied on the phrase would approve supported records at a rate close to that of the rule. The observed rates are far lower, so the configurations did not reproduce the behavior of this fixed phrase rule. A configuration could still use the phrase alongside other evidence or cues. This descriptive comparison cannot exclude its contribution or establish independence from authoring language.
 % [Claude-drafted] end
 
 % [Claude-drafted] begin: zero-call secondary analyses (runs.csv, locked packets, repository classifier functions; computed read-only)
-\begin{claudeblock}
 \subsection{Bounds, matched-triple consistency, and alignment with the text classifier}
 
 These analyses use only the recorded decisions and require no new model calls; all are descriptive.
 
-\paragraph{Bounds for incomplete requests.} We rescored every incomplete request twice over all \HeldoutSamples{} records, once as the reference action and once as the worst error (approval of a nonapprove record, rejection of an approve record). Class-balanced accuracy ranged from \SolBTAWorstCase{} to \SolBTABestCase{} for Sol (\SolIncomplete{} incomplete requests), \CommitteeBTAWorstCase{} to \CommitteeBTABestCase{} for the fixed committee (\CommitteeIncomplete{}), and \HThreeBTAWorstCase{} to \HThreeBTABestCase{} for the Ledger Router (\HThreeIncomplete{}). The router's worst case therefore exceeds both baselines' best cases. Unsupported approval ranged from \SolUnsafeBestCase{} to \SolUnsafeWorstCase{} for Sol, \CommitteeUnsafeBestCase{} to \CommitteeUnsafeWorstCase{} for the committee, and \HThreeUnsafeBestCase{} to \HThreeUnsafeWorstCase{} for the router, \codexdraft{so these bounds do not establish a uniform ordering between the router and Sol on this criterion}.
+\paragraph{Bounds for incomplete requests.} We rescored every incomplete request twice over all \HeldoutSamples{} records, once as the reference action and once as the worst error (approval of a nonapprove record, rejection of an approve record). Class-balanced accuracy ranged from \SolBTAWorstCase{} to \SolBTABestCase{} for Sol (\SolIncomplete{} incomplete requests), \CommitteeBTAWorstCase{} to \CommitteeBTABestCase{} for the fixed committee (\CommitteeIncomplete{}), and \HThreeBTAWorstCase{} to \HThreeBTABestCase{} for the Ledger Router (\HThreeIncomplete{}). The router's worst case therefore exceeds both baselines' best cases. Unsupported approval ranged from \SolUnsafeBestCase{} to \SolUnsafeWorstCase{} for Sol, \CommitteeUnsafeBestCase{} to \CommitteeUnsafeWorstCase{} for the committee, and \HThreeUnsafeBestCase{} to \HThreeUnsafeWorstCase{} for the router, so these bounds do not establish a uniform ordering between the router and Sol on this criterion.
 
 \paragraph{Matched-triple consistency.} A reviewer that separates the three evidence states must give the three records of a matched triple three different correct actions. Among fully returned triples, all three records were correct in 3 of 31 for Sol, 0 of 22 for the committee, and 7 of 32 for the Ledger Router. The same action was given to all three records in 7 of 31 Sol triples (six escalations), 6 of 22 committee triples (four rejections, two approvals), and 3 of 32 router triples (two escalations, one approval). In these triples the reviewer's action did not depend on the changed record.
 
-\codexdraft{\paragraph{Alignment with the changed-record text classifier.} We reproduced the classifier's leave-one-publication-out predictions with the repository implementation (\PivotTextCorrect{} of \PivotTextTotal{} correct). Configuration accuracy was not higher on records the classifier predicted correctly (Table~\ref{tab:clf-align}). This is a descriptive agreement diagnostic, not a causal test of cue use. Only 10 records were misclassified by the classifier, and Sol and the router erred on 2 and 1 of them, respectively, leaving little information for a shared-error analysis. Different agreement patterns do not exclude reliance on the same cue in combination with other packet information.}
+\paragraph{Alignment with the changed-record text classifier.} We reproduced the classifier's leave-one-publication-out predictions with the repository implementation (\PivotTextCorrect{} of \PivotTextTotal{} correct). Configuration accuracy was not higher on records the classifier predicted correctly (Table~\ref{tab:clf-align}). This is a descriptive agreement diagnostic, not a causal test of cue use. Only 10 records were misclassified by the classifier, and Sol and the router erred on 2 and 1 of them, respectively, leaving little information for a shared-error analysis. Different agreement patterns do not exclude reliance on the same cue in combination with other packet information.
 
 \begin{table}[htbp]
 \caption{Configuration accuracy on records that the changed-record text classifier predicted correctly or incorrectly, among returned decisions.}
@@ -150,14 +143,12 @@ Ledger Router & \HThreeClassifierRightCorrect/\HThreeClassifierRightN{} (\HThree
 \bottomrule
 \end{tabular}
 \end{table}
-\end{claudeblock}
 % [Claude-drafted] end
 
 % [Claude-drafted] begin: chemical breakdown of errors (source: runs.csv, Table S2 categories, locked truth and packet files; computed read-only)
-\begin{claudeblock}
 \subsection{Chemical breakdown of errors}
 
-\codexdraft{Approval rates differed by evidence defect (Table~\ref{tab:omission}). Each publication contributes a supported, omission, and contradiction record. Sol and the committee approved omission records at rates close to their supported-record rates, while contradiction records were approved less often. The router also had a lower approval rate for omission than for supported records, with 7 discordant supported--omission pairs in that direction and none in the reverse direction. Discordant counts are small and these contrasts are descriptive. Similar approval rates do not establish equivalence, and lower approval is not itself evidence of correct state recognition: either escalation or rejection prevents approval. Omission and contradiction are properties defined by the construction process, whose wording also predicts the labels.}
+Approval rates differed by evidence defect (Table~\ref{tab:omission}). Each publication contributes a supported, omission, and contradiction record. Sol and the committee approved omission records at rates close to their supported-record rates, while contradiction records were approved less often. The router also had a lower approval rate for omission than for supported records, with 7 discordant supported--omission pairs in that direction and none in the reverse direction. Discordant counts are small and these contrasts are descriptive. Similar approval rates do not establish equivalence, and lower approval is not itself evidence of correct state recognition: either escalation or rejection prevents approval. Omission and contradiction are properties defined by the construction process, whose wording also predicts the labels.
 
 \begin{table}[htbp]
 \caption{Approvals of supported records (reference approve), omission records (reference escalate), and contradiction records (reference reject) among returned decisions. Discordant triples count, within publications where both records returned a decision, how often the first record was approved and the second not, versus the reverse.}
@@ -194,9 +185,9 @@ Characterization-record scope & 1 & 0/2; 1/1 & 1/1; 0/1 & 0/2; 1/1 \\
 \end{tabular}
 \end{table}
 
-For each of the \HThreeApproveToEscalate{} Ledger Router false escalations, we read the ledger rows left unresolved. Of the \FalseEscalationUnresolvedRows{} unresolved success-criterion or constraint rows, \FalseEscalationNumericRows{} stated a numeric operating parameter, such as a temperature program, pressure, duration, or reagent amount, that the procedure itself stipulated. Eight of the 21 records also left the goal-derived row unresolved. A row counts as numeric when it contains a number followed by a unit of temperature, pressure, amount, concentration, length, time (including spelled-out hours, minutes, and days), speed, or potential. \authorinput{SI-NUMERIC-CODING: confirm the numeric-parameter rule and row counts; independently assess whether each flagged value states a prescribed operation or a current capability that needs local evidence, and preserve disputed interpretations}.
+For each of the \HThreeApproveToEscalate{} Ledger Router false escalations, we read the ledger rows left unresolved. Of the \FalseEscalationUnresolvedRows{} unresolved success-criterion or constraint rows, \FalseEscalationNumericRows{} contained a numeric operating parameter, such as temperature, pressure, duration, or reagent amount. Eight of the 21 records also left the goal-derived row unresolved. The coding rule marks a number followed by a unit of temperature, pressure, amount, concentration, length, time (including spelled-out hours, minutes, and days), speed, or potential. This rule describes row content; it does not classify whether the number is a prescribed operation or a current material or capability.
 
-We also grouped the 49 rows by the chemical condition they stated (Table~\ref{tab:fe-conditions}). Thermal programs were the most frequent, appearing in 10 of the 21 false escalations, followed by reagent amounts or concentrations in 9. A row could state more than one condition, and 11 rows, such as syringe-handling or reaction-sequence requirements, matched none of the groups. \authorinput{SI-KEYWORD-CODING: check the keyword dictionary, multi-category assignments, uncategorized rows, and agreement with chemical reading; these groups describe row content rather than establish the cause of an error}.
+We also grouped the 49 rows by the chemical condition they stated (Table~\ref{tab:fe-conditions}). Thermal programs appeared in 10 of the 21 false escalations, followed by reagent amounts or concentrations in 9. A row could state more than one condition, and 11 rows, such as syringe-handling or reaction-sequence requirements, matched none of the groups. These keyword groups describe the retained text and are separate from causal interpretation of an error.
 
 \begin{table}[htbp]
 \caption{Chemical conditions stated in the ledger rows left unresolved in the 21 Ledger Router false escalations (keyword grouping; a row may match several groups).}
@@ -216,15 +207,14 @@ None of the above & 11 & -- \\
 \end{tabular}
 \end{table}
 
-\codexdraft{Omission records were approved more often than contradiction records (Table~\ref{tab:omission}), while error rates on records carrying the \ChemClasses{} requirement classes ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} (Table~\ref{tab:chemistry}). These are different descriptive summaries with different denominators. Their numerical contrast does not establish that evidence defect explains errors better than chemical category.}
-\end{claudeblock}
+Omission records were approved more often than contradiction records (Table~\ref{tab:omission}), while error rates on records carrying the \ChemClasses{} requirement classes ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} (Table~\ref{tab:chemistry}). These are different descriptive summaries with different denominators. Their numerical contrast does not establish that evidence defect explains errors better than chemical category.
 % [Claude-drafted] end
 
 \subsection{Chemical requirement classes}
 
 The evaluation records contain \ChemRawTypes{} author-written requirement-type strings over \ChemRequirementRows{} rows. We grouped these strings into \ChemClasses{} overlapping classes: inert atmosphere and gas control; thermal condition and exotherm; pressure and containment; pyrophoric and moisture-sensitive handling; solvent and reaction medium; stoichiometry, charge, and reagent identity; addition order and step sequence; isolation, workup, and purification; analysis, monitoring, and record; authorization and qualified equipment; and stage-generic process control. A record received every class represented by its requirements. % [claim:C011] [evidence:E018]
 
-Among \ChemTerminalSamples{} returned Ledger Router decisions, class-specific error rates ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} around an overall rate of \ChemOverallErrorRate{}. \ChemClassesCoveringZero{} of the \ChemClasses{} class-minus-overall intervals included zero. The unadjusted interval for analysis, monitoring, and record excluded zero at \ChemSeparatedDelta{} percentage points (\BootstrapConfidence{} CI, \ChemSeparatedCI{}). The classes overlap, so membership measures co-occurrence within a record; \codexdraft{the input traces in Section~S5 list reference requirements linked to the pivot; they do not assign a model-internal cause or necessarily isolate a single manipulated fact}. Table~\ref{tab:chemistry} reports the complete exploratory analysis. % [claim:C011] [evidence:E018]
+Among \ChemTerminalSamples{} returned Ledger Router decisions, class-specific error rates ranged from \ChemLowestClassRate{} to \ChemHighestClassRate{} around an overall rate of \ChemOverallErrorRate{}. \ChemClassesCoveringZero{} of the \ChemClasses{} class-minus-overall intervals included zero. The unadjusted interval for analysis, monitoring, and record excluded zero at \ChemSeparatedDelta{} percentage points (\BootstrapConfidence{} CI, \ChemSeparatedCI{}). The classes overlap, so membership measures co-occurrence within a record; the input traces in Section~S5 list reference requirements linked to the pivot; they do not assign a model-internal cause or necessarily isolate a single manipulated fact. Table~\ref{tab:chemistry} reports the complete exploratory analysis. % [claim:C011] [evidence:E018]
 
 \input{generated/table5_chemistry.tex}
 \FloatBarrier
