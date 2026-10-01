@@ -1,7 +1,7 @@
 {
   "schema_version": "chemtriage_prompt_source_inventory_v2",
   "execution_source_commit": "d25c5ab",
-  "note": "Static prompt constants from source files that match the execution commit. This inventory is not a complete per-call transcript: committee role activation is sample-dependent and dynamic system-prompt wrappers were not retained in the formal artifacts.",
+  "note": "Static prompt constants read directly from the recorded execution commit. This inventory is not a complete per-call transcript: committee role activation is sample-dependent and dynamic system-prompt wrappers were not retained in the formal artifacts.",
   "prompts": [
     {
       "role": "Single-model reviewer (Sol)",

@@ -11,8 +11,8 @@ category of the record its variants pivot on. All sources are open-access
 Europe PMC records under CC BY, and that attribution obligation is discharged
 by listing them.
 
-The prompt-source inventory. Static prompt constants are read from source files
-that match the execution commit rather than copied by hand. The retained formal
+The prompt-source inventory. Static prompt constants are read directly from the
+execution commit rather than from the current checkout. The retained formal
 results do not contain every expanded request message, and the committee
 constructs several prompts dynamically. The output therefore labels its scope
 instead of presenting the static strings as a complete per-call transcript.
@@ -106,11 +106,18 @@ def to_latex(text: str) -> str:
     return text
 
 
-def string_constants(path: Path) -> dict[str, str]:
+def execution_source(commit: str, relative: str) -> str:
+    return subprocess.run(
+        ["git", "show", f"{commit}:{relative}"], cwd=PROJECT,
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    ).stdout
+
+
+def string_constants(source: str) -> dict[str, str]:
     """Return every module-level or class-level PROMPT string constant."""
 
     found: dict[str, str] = {}
-    tree = ast.parse(path.read_text(encoding="utf-8"))
+    tree = ast.parse(source)
     for node in ast.walk(tree):
         if not isinstance(node, ast.Assign):
             continue
@@ -132,28 +139,35 @@ def string_constants(path: Path) -> dict[str, str]:
     return found
 
 
-def imported_constants(relative: str, symbol: str) -> dict[str, str]:
-    """Resolve a prompt constant by importing the module that defines it.
+def prompt_constants(source: str, symbol: str) -> dict[str, str]:
+    """Resolve literal strings, dictionaries and named concatenated fragments.
 
-    The router prompt is assembled by concatenating three named fragments, so
-    reading the assignment with the AST alone yields an unresolved expression.
-    These modules guard their entry points behind ``__main__``, so importing
-    them has no side effect beyond definition.
+    These are the three forms used by the executed reviewer/router modules.
+    Reading their syntax keeps historical extraction independent of the current
+    runtime dependencies and never executes an experiment entry point.
     """
+    assignments = {
+        target.id: node.value
+        for node in ast.parse(source).body if isinstance(node, ast.Assign)
+        for target in node.targets if isinstance(target, ast.Name)
+    }
 
-    import importlib
-    import sys
+    def resolve(node: ast.expr) -> Any:
+        if isinstance(node, ast.Name):
+            return resolve(assignments[node.id])
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return resolve(node.left) + resolve(node.right)
+        if isinstance(node, ast.Dict):
+            return {ast.literal_eval(key): resolve(value)
+                    for key, value in zip(node.keys, node.values)}
+        return ast.literal_eval(node)
 
-    scripts = str(PROJECT / "scripts")
-    if scripts not in sys.path:
-        sys.path.insert(0, scripts)
-    module = importlib.import_module(Path(relative).stem)
-    value = getattr(module, symbol)
+    value = resolve(assignments[symbol])
     if isinstance(value, str):
         return {symbol: value}
     if isinstance(value, dict):
         return {f"{symbol}[{k!r}]": v for k, v in value.items() if isinstance(v, str)}
-    raise TypeError(f"{relative}:{symbol} is neither a string nor a dict of strings")
+    raise TypeError(f"{symbol} is neither a string nor a dict of strings")
 
 
 def execution_source_commit() -> str:
@@ -165,22 +179,6 @@ def execution_source_commit() -> str:
     if len(commits) != 1:
         raise ValueError(f"expected one execution source commit, found {sorted(commits)}")
     return commits.pop()
-
-
-def verify_prompt_sources_match_execution(commit: str, paths: list[Path]) -> None:
-    relative = [str(path.relative_to(PROJECT)) for path in paths]
-    result = subprocess.run(
-        ["git", "diff", "--quiet", commit, "--", *relative],
-        cwd=PROJECT,
-        check=False,
-    )
-    if result.returncode == 1:
-        raise ValueError(
-            f"current prompt source files differ from execution commit {commit}; "
-            "do not publish current constants as the executed prompt inventory"
-        )
-    if result.returncode != 0:
-        raise RuntimeError(f"git could not compare prompt sources with {commit}")
 
 
 def inventory_scope(relative: str, role: str) -> str:
@@ -201,10 +199,7 @@ def inventory_scope(relative: str, role: str) -> str:
 def collect_prompts() -> tuple[str, list[dict[str, Any]], list[dict[str, str]]]:
     from benchmark_profiles import get_profile
 
-    source_paths = [PROJECT / relative for relative, _, _ in PROMPT_SOURCES]
-    source_paths.extend(PROJECT / relative for _, relative in COMMITTEE_ROLE_SOURCES)
     commit = execution_source_commit()
-    verify_prompt_sources_match_execution(commit, source_paths)
 
     profile_roles = set(get_profile("M-Hetero-Fixed").role_models)
     declared_roles = {role for role, _ in COMMITTEE_ROLE_SOURCES}
@@ -217,7 +212,7 @@ def collect_prompts() -> tuple[str, list[dict[str, Any]], list[dict[str, str]]]:
 
     rows: list[dict[str, Any]] = []
     for relative, symbol, role in PROMPT_SOURCES:
-        for name, text in sorted(imported_constants(relative, symbol).items()):
+        for name, text in sorted(prompt_constants(execution_source(commit, relative), symbol).items()):
             if relative == "scripts/run_plan_benchmark_v1.py" and name != "SINGLE_AGENT_SYSTEM_PROMPTS['goal']":
                 continue
             if relative == "scripts/run_evidence_entailment_router.py" and name != "SYSTEM_PROMPTS['obligation_router']":
@@ -225,8 +220,7 @@ def collect_prompts() -> tuple[str, list[dict[str, Any]], list[dict[str, str]]]:
             rows.append({"role": role, "file": relative, "symbol": name, "text": text})
     dynamic_sources: list[dict[str, str]] = []
     for role_key, relative in COMMITTEE_ROLE_SOURCES:
-        path = PROJECT / relative
-        constants = string_constants(path)
+        constants = string_constants(execution_source(commit, relative))
         if not constants:
             dynamic_sources.append(
                 {
@@ -241,7 +235,7 @@ def collect_prompts() -> tuple[str, list[dict[str, Any]], list[dict[str, str]]]:
                 {
                     "role": COMMITTEE_ROLE,
                     "committee_role": role_key,
-                    "file": str(path.relative_to(PROJECT)),
+                    "file": relative,
                     "symbol": name,
                     "text": text,
                 }
@@ -454,7 +448,7 @@ def main() -> int:
                 "schema_version": "chemtriage_prompt_source_inventory_v2",
                 "execution_source_commit": source_commit,
                 "note": (
-                    "Static prompt constants from source files that match the execution commit. "
+                    "Static prompt constants read directly from the recorded execution commit. "
                     "This inventory is not a complete per-call transcript: committee role "
                     "activation is sample-dependent and dynamic system-prompt wrappers were not "
                     "retained in the formal artifacts."
