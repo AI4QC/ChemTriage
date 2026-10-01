@@ -12,7 +12,10 @@ The current compiled drafts are `build/main.pdf` (15 pages) and `build_si/si.pdf
 
 ## Regenerate the paper
 
-Use the experiment-controls and evidence-story changes together. The latter reads the former's released analysis files under `results_public/correction_studies_20261001/`.
+The manuscript, reviewed inputs, program corrections and recorded analyses are
+included together in this checkout. PR #67 is the single main-branch handoff;
+collaborators no longer need to assemble the earlier stacked PRs. The paper
+reads the released analysis files under `results_public/correction_studies_20261001/`.
 
 From the repository root, prepare the existing project environment and build:
 

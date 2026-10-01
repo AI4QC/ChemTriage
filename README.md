@@ -12,8 +12,43 @@
 
 ---
 
+## 当前论文交付 | Current paper package
+
+导师和合作者请从这里阅读当前稿件、数据和结果。代码、实验材料和论文现在
+收在同一个分支中；[PR #67](https://github.com/AI4QC/ChemTriage/pull/67)
+是唯一需要审阅并合入 `main` 的交付入口。原子提交、旧实验和失败记录都保留。
+
+| 要看什么 | 直接入口 |
+| --- | --- |
+| 共同改稿 | [Overleaf 主稿](https://www.overleaf.com/project/69ad7e303118800983389e1b) |
+| 当前正文和补充材料 | [正文 PDF](paper/jcim_v1/build/main.pdf)、[SI PDF](paper/jcim_v1/build_si/si.pdf) |
+| 馨贻可以直接编辑的图 | [八份 PowerPoint 原稿](paper/jcim_v1/figures/editable/) |
+| 主实验的 34 篇论文、102 条记录及参考答案 | [输入与参考答案](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) |
+| 主实验逐次结果及统计 | [逐次结果](results_public/h3_heldout_r1/)、[正式分析报告](results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json) |
+| 人工确认后的六条修正记录及单独评测 | [修正输入](data/scientific_safety/plan_benchmark_v1/source_bound/targeted_review_amendment_20260929/)、[修正评测](results_public/targeted_review_amendment_20260930/) |
+| 同提示词、委员会修复、文字和范围对照 | [补充实验结果与复算说明](results_public/correction_studies_20261001/README.md) |
+| 论文生成与图的修改方法 | [论文使用说明](paper/jcim_v1/README.md) |
+
+主实验的人工审核已完成。原主实验与后来修正、补充实验分开保存；读结果时
+请保留各自的样本范围和失败分母。正文的科学主线、Results、Discussion 和图
+供作者共同审阅，原始代码及逐次记录用于追溯。后续 Overleaf 编辑先比对
+合作者的改动，再同步到仓库，保留双方的修改。
+
+合入 `main` 前，可直接拉取完整交付分支：
+
+```bash
+git fetch origin
+git switch --track origin/codex/jcim-manuscript-rebuild
+```
+
+以下软件架构和部署说明介绍仓库的功能。当前论文实际评测的范围和结果以
+上面的稿件、输入和实验记录为准。
+
+---
+
 ## Table of Contents | 目录
 
+- [当前论文交付 | Current paper package](#当前论文交付--current-paper-package)
 - [For Chemists | 面向化学家](#for-chemists--面向化学家)
 - [Overview | 概述](#overview--概述)
 - [Three-State Test Platform | 三态测试平台](#three-state-test-platform--三态测试平台)

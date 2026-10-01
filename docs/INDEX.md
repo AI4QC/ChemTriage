@@ -1,5 +1,11 @@
 # Documentation Index | 文档索引
 
+## 当前论文与数据
+
+作者请先看[仓库首页的论文交付入口](../README.md#当前论文交付--current-paper-package)。
+正文、SI、八份可编辑 PPT、主实验数据和补充结果在同一分支中；GitHub 只需
+审阅 PR #67。以下文档保留软件架构、操作方法和历史记录。
+
 All documents are bilingual (English / Chinese).
 所有文档均为中英双语。
 

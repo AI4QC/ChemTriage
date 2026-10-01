@@ -1133,3 +1133,46 @@ matched the local files exactly. Online compilation displayed the +10.8 point
 quantity-exclusion estimate and +1.9 to +20.0 interval in both the 15-page main
 text and 40-page SI. The default main-document setting was restored to
 `main.tex`. No other manuscript text or editable figure master was replaced.
+
+## 17. Collaborator handoff correction (1 October 2026)
+
+### Goal and feedback
+
+The advisor asked which PR to read after seeing several updates, and reported
+merging the two child PRs containing data and manuscript work. The deliverable
+must give her one complete checkout and one review entry, while keeping atomic
+commits and the original research records.
+
+### Specific failures and remedy
+
+| Failure | Cause and effect | Remedy |
+| --- | --- | --- |
+| PRs #59, #62, #63, #64 and #67 remained open across two dependency chains | Submission steps were organized around implementation history; the advisor had to infer which branch contained the complete material | Preserve the commits but collect all material in #67, targeting main |
+| Merged #65 and #66 did not place the complete package in main | Child-branch merges were described without identifying the final entry; a main checkout still lacked the later material | Identify every PR base and provide a complete branch usable before the final main merge |
+| The earlier response supplied wording but did not remedy the repository state | Explanation was treated as sufficient handoff work | Update existing reading entries and replace the obsolete PR queue after content-preservation checks |
+| The result-directory README introduced an early table as the source of every paper number | Historical and current scopes were not separated at the entry point | Link the current primary, corrected-input and component-study results first; identify the earlier table as historical |
+
+### Completed verification
+
+The consolidated branch contains all six source heads: advisor manuscript,
+paper corrections, reviewed-input audit, corrected-input evaluation, program
+corrections with completed controls, and the final manuscript rebuild. Git
+ancestry checks confirmed inclusion. Direct file comparison preserved data,
+primary requests, correction-wave reports, raw archives, program source,
+manuscript sections and native figure masters from their respective final heads.
+
+From this consolidated checkout, all six offline analyses reproduced the
+released measurements with zero model requests. The complete paper target
+regenerated its inputs and reference renders, compiled the 15-page main text
+and 40-page SI, and passed numeric/citation/compilation checks. Root, data,
+result and paper READMEs now provide direct current-material links.
+The shared Overleaf draft was not replaced during this repository cleanup.
+
+### Subsequent collaboration
+
+Keep atomic commits, but organize review units around the collaborator's work.
+For a manuscript/data handoff, maintain one main-targeting PR and one clear
+reading entry. Before describing a child PR as merged or a package as delivered,
+inspect its base and the complete checkout. Close a superseded PR only after
+its content is retained in the replacement; retain branches and commit history.
+Read concurrent Overleaf changes before applying a further edit.
