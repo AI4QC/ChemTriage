@@ -106,8 +106,6 @@ mapped to approve. The call used 16,031 input and 354 output tokens, an estimate
 USD 0.090775 under the frozen 5/30 rate card. `scope_fixed_trace/` preserves its
 input, output and raw resolver record. This is a targeted development intervention.
 
-## Figure source
-
 ## Published source-quantity sensitivity
 
 The original Ge precursor publication itself reports GeCl4 as 25.03 g and
