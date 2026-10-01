@@ -1030,7 +1030,7 @@ statuses, rewrite differences and failures are retained in the result release.
 The condensed main text retains its scientific question, original primary
 results, corrected-input observations and component studies. Numerical and
 execution detail moved to SI. Both documents compile. The main body was reduced
-from 6,657 to 3,847 words using the same counter after the final wording paragraph;
+from 6,657 to 3,992 words using the same counter after all final additions;
 the complete-document count also includes unused generated macro definitions.
 Do not use that latter count as the submitted main-text word count.
 
