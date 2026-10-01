@@ -126,3 +126,23 @@ No new model evaluation or collaborator relabelling was required.
 The corresponding supplemental figure has PDF, SVG, PNG and native editable
 PowerPoint outputs. Its two rows are separate interventions; each panel states
 the appropriate counts and the caption identifies the sampling unit.
+
+## Recompute without model requests
+
+From this repository with its Python dependencies installed, run:
+
+```bash
+python scripts/recompute_correction_studies.py --output-root /path/to/new/recomputed-controls
+```
+
+The command reads the checked-in execution archive, maps its original machine
+paths to a temporary extraction, and calls the same recorded-data evaluators.
+It writes a new set of reports and compares every condition summary, error rate,
+recorded cost, reported clustered interval and paired action change with the
+release. It also repeats the fixed-trace merge and source-quantity sensitivity.
+No model request or credential is needed. Original plans, raw records, labels,
+predictions and failures are left unchanged. Saved raw/log paths are relative
+to the archive contents, so they remain interpretable after the temporary
+extraction is removed. An output directory must be new to retain earlier work.
+
+The independent-directory acceptance run matched all six released analyses.
