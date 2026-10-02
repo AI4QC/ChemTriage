@@ -13,6 +13,7 @@ exported from them.
 | `figure5_main_results.pptx` | Figure 5, decision and resource results |
 | `figure6_error_mechanisms.pptx` | Figure 6, error routes and wording audit |
 | `figureS2_component_controls.pptx` | SI Figure S2, review-interface and stopping-policy controls |
+| `figureS3_review_value.pptx` | SI Figure S3, recorded action changes and later-review costs |
 | `toc_graphic.pptx` | Table of contents graphic (3.25 × 1.75 in) |
 
 ## How the pieces fit
@@ -41,6 +42,11 @@ SI Figure S2 is generated separately by
 That command replaces its PPTX master as well as its Python renders. Preserve
 any human edits before deliberately rerunning it; the ordinary paper target
 does not invoke it.
+
+SI Figure S3 uses `scripts/plot_router_stage_value.py` and the separately
+reported collection waves in `results_public/router_stage_value_20261002/`.
+That command also replaces its native PPTX master. The primary cost panel
+shows an unavailable stage split; it does not estimate costs from call counts.
 
 Export uses Microsoft PowerPoint (macOS) by default so the PDF embeds Arial.
 `--engine libreoffice` works without PowerPoint but usually substitutes the
