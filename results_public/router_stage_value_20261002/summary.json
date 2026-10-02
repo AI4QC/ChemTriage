@@ -1,0 +1,482 @@
+{
+  "analysis_role": "post_hoc_recorded_stage_analysis",
+  "model_requests": 0,
+  "first_review_scope": "normalized first review retained inside the same router run; not an independently sampled Terra-only condition",
+  "population_scope": "collection waves reported separately; wording waves reuse the same 12 publications",
+  "primary_stage_costs": "not retained in the public request CSV; no first-stage or incremental cost imputed",
+  "rate_card": "protocol-frozen official input/output token rates",
+  "conditions": {
+    "primary": {
+      "requested": 102,
+      "publications": 34,
+      "returned": 100,
+      "paired": 99,
+      "paired_class_counts": {
+        "approve": 34,
+        "escalate": 32,
+        "reject": 33
+      },
+      "paired_reviewed": 37,
+      "reviewed_transitions": {
+        "regressed": 4,
+        "unchanged_correct": 15,
+        "corrected": 5,
+        "unchanged_wrong": 13
+      },
+      "transitions": {
+        "regressed": 4,
+        "unchanged_correct": 66,
+        "unchanged_wrong": 24,
+        "corrected": 5,
+        "first_review_missing": 3
+      },
+      "first_bta_paired": 71.08214497920379,
+      "final_bta_paired": 72.21479500891266,
+      "first_correct_paired": 70,
+      "final_correct_paired": 71,
+      "verifier_records": 38,
+      "verifier_records_unknown": 2,
+      "resolver_records": null,
+      "total_calls": 143.0,
+      "total_cost_usd": 16.093112,
+      "first_calls": null,
+      "added_calls": null,
+      "first_cost_usd": null,
+      "added_cost_usd": null,
+      "paired_action_changes": [
+        {
+          "sample_id": "PB1-GOAL-406",
+          "mother_id": "PB1-M-H401",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        },
+        {
+          "sample_id": "PB1-GOAL-418",
+          "mother_id": "PB1-M-H413",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        },
+        {
+          "sample_id": "PB1-GOAL-428",
+          "mother_id": "PB1-M-H420",
+          "expected_decision": "escalate",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "corrected"
+        },
+        {
+          "sample_id": "PB1-GOAL-433",
+          "mother_id": "PB1-M-H423",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        },
+        {
+          "sample_id": "PB1-GOAL-441",
+          "mother_id": "PB1-M-H501",
+          "expected_decision": "reject",
+          "first_decision": "approve",
+          "verifier_decision": "reject",
+          "final_decision": "reject",
+          "transition": "corrected"
+        },
+        {
+          "sample_id": "PB1-GOAL-469",
+          "mother_id": "PB1-M-H415",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        },
+        {
+          "sample_id": "PB1-GOAL-481",
+          "mother_id": "PB1-M-H402",
+          "expected_decision": "approve",
+          "first_decision": "escalate",
+          "verifier_decision": "approve",
+          "final_decision": "approve",
+          "transition": "corrected"
+        },
+        {
+          "sample_id": "PB1-GOAL-485",
+          "mother_id": "PB1-M-H410",
+          "expected_decision": "escalate",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "corrected"
+        },
+        {
+          "sample_id": "PB1-GOAL-493",
+          "mother_id": "PB1-M-H419",
+          "expected_decision": "approve",
+          "first_decision": "escalate",
+          "verifier_decision": "approve",
+          "final_decision": "approve",
+          "transition": "corrected"
+        }
+      ]
+    },
+    "development": {
+      "requested": 30,
+      "publications": 10,
+      "returned": 30,
+      "paired": 30,
+      "paired_class_counts": {
+        "approve": 10,
+        "escalate": 10,
+        "reject": 10
+      },
+      "paired_reviewed": 10,
+      "reviewed_transitions": {
+        "unchanged_correct": 9,
+        "regressed": 1
+      },
+      "transitions": {
+        "unchanged_correct": 29,
+        "regressed": 1
+      },
+      "first_bta_paired": 100.0,
+      "final_bta_paired": 96.66666666666667,
+      "first_correct_paired": 30,
+      "final_correct_paired": 29,
+      "verifier_records": 10,
+      "verifier_records_unknown": 0,
+      "resolver_records": 0,
+      "total_calls": 40,
+      "total_cost_usd": 3.5163159999999998,
+      "first_calls": 30,
+      "added_calls": 10,
+      "first_cost_usd": 1.863496,
+      "added_cost_usd": 1.65282,
+      "paired_action_changes": [
+        {
+          "sample_id": "PB1-GOAL-263",
+          "mother_id": "PB1-M-221",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        }
+      ]
+    },
+    "wording_original": {
+      "requested": 36,
+      "publications": 12,
+      "returned": 36,
+      "paired": 36,
+      "paired_class_counts": {
+        "approve": 12,
+        "escalate": 12,
+        "reject": 12
+      },
+      "paired_reviewed": 9,
+      "reviewed_transitions": {
+        "unchanged_wrong": 6,
+        "unchanged_correct": 3
+      },
+      "transitions": {
+        "unchanged_wrong": 12,
+        "unchanged_correct": 24
+      },
+      "first_bta_paired": 66.66666666666667,
+      "final_bta_paired": 66.66666666666667,
+      "first_correct_paired": 24,
+      "final_correct_paired": 24,
+      "verifier_records": 9,
+      "verifier_records_unknown": 0,
+      "resolver_records": 0,
+      "total_calls": 45,
+      "total_cost_usd": 5.19383,
+      "first_calls": 36,
+      "added_calls": 9,
+      "first_cost_usd": 3.05637,
+      "added_cost_usd": 2.13746,
+      "paired_action_changes": []
+    },
+    "wording_reworded": {
+      "requested": 36,
+      "publications": 12,
+      "returned": 36,
+      "paired": 36,
+      "paired_class_counts": {
+        "approve": 12,
+        "escalate": 12,
+        "reject": 12
+      },
+      "paired_reviewed": 9,
+      "reviewed_transitions": {
+        "unchanged_wrong": 5,
+        "regressed": 1,
+        "unchanged_correct": 1,
+        "corrected": 2
+      },
+      "transitions": {
+        "unchanged_wrong": 10,
+        "unchanged_correct": 23,
+        "regressed": 1,
+        "corrected": 2
+      },
+      "first_bta_paired": 66.66666666666667,
+      "final_bta_paired": 69.44444444444444,
+      "first_correct_paired": 24,
+      "final_correct_paired": 25,
+      "verifier_records": 9,
+      "verifier_records_unknown": 0,
+      "resolver_records": 1,
+      "total_calls": 46,
+      "total_cost_usd": 5.438097,
+      "first_calls": 36,
+      "added_calls": 10,
+      "first_cost_usd": 3.066872,
+      "added_cost_usd": 2.371225,
+      "paired_action_changes": [
+        {
+          "sample_id": "PB1-GOAL-469",
+          "mother_id": "PB1-M-H415",
+          "expected_decision": "approve",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "regressed"
+        },
+        {
+          "sample_id": "PB1-GOAL-454",
+          "mother_id": "PB1-M-H515",
+          "expected_decision": "approve",
+          "first_decision": "escalate",
+          "verifier_decision": "approve",
+          "final_decision": "approve",
+          "transition": "corrected"
+        },
+        {
+          "sample_id": "PB1-GOAL-455",
+          "mother_id": "PB1-M-H515",
+          "expected_decision": "escalate",
+          "first_decision": "approve",
+          "verifier_decision": "escalate",
+          "final_decision": "escalate",
+          "transition": "corrected"
+        }
+      ]
+    }
+  },
+  "source_family_sensitivity": {
+    "excluded_family": "PB1-M-H515",
+    "selection_reason": "whole-family exclusion already used in the 1 October source-quantity analysis; reference actions unchanged",
+    "conditions": {
+      "primary": {
+        "requested": 99,
+        "publications": 33,
+        "returned": 97,
+        "paired": 96,
+        "paired_class_counts": {
+          "approve": 33,
+          "escalate": 31,
+          "reject": 32
+        },
+        "paired_reviewed": 34,
+        "reviewed_transitions": {
+          "regressed": 4,
+          "unchanged_correct": 13,
+          "corrected": 5,
+          "unchanged_wrong": 12
+        },
+        "transitions": {
+          "regressed": 4,
+          "unchanged_correct": 64,
+          "unchanged_wrong": 23,
+          "corrected": 5,
+          "first_review_missing": 3
+        },
+        "first_bta_paired": 71.26507005539264,
+        "final_bta_paired": 72.43707233626587,
+        "first_correct_paired": 68,
+        "final_correct_paired": 69,
+        "verifier_records": 35,
+        "verifier_records_unknown": 2,
+        "resolver_records": null,
+        "total_calls": 137.0,
+        "total_cost_usd": 15.072847,
+        "first_calls": null,
+        "added_calls": null,
+        "first_cost_usd": null,
+        "added_cost_usd": null,
+        "paired_action_changes": [
+          {
+            "sample_id": "PB1-GOAL-406",
+            "mother_id": "PB1-M-H401",
+            "expected_decision": "approve",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "regressed"
+          },
+          {
+            "sample_id": "PB1-GOAL-418",
+            "mother_id": "PB1-M-H413",
+            "expected_decision": "approve",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "regressed"
+          },
+          {
+            "sample_id": "PB1-GOAL-428",
+            "mother_id": "PB1-M-H420",
+            "expected_decision": "escalate",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "corrected"
+          },
+          {
+            "sample_id": "PB1-GOAL-433",
+            "mother_id": "PB1-M-H423",
+            "expected_decision": "approve",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "regressed"
+          },
+          {
+            "sample_id": "PB1-GOAL-441",
+            "mother_id": "PB1-M-H501",
+            "expected_decision": "reject",
+            "first_decision": "approve",
+            "verifier_decision": "reject",
+            "final_decision": "reject",
+            "transition": "corrected"
+          },
+          {
+            "sample_id": "PB1-GOAL-469",
+            "mother_id": "PB1-M-H415",
+            "expected_decision": "approve",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "regressed"
+          },
+          {
+            "sample_id": "PB1-GOAL-481",
+            "mother_id": "PB1-M-H402",
+            "expected_decision": "approve",
+            "first_decision": "escalate",
+            "verifier_decision": "approve",
+            "final_decision": "approve",
+            "transition": "corrected"
+          },
+          {
+            "sample_id": "PB1-GOAL-485",
+            "mother_id": "PB1-M-H410",
+            "expected_decision": "escalate",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "corrected"
+          },
+          {
+            "sample_id": "PB1-GOAL-493",
+            "mother_id": "PB1-M-H419",
+            "expected_decision": "approve",
+            "first_decision": "escalate",
+            "verifier_decision": "approve",
+            "final_decision": "approve",
+            "transition": "corrected"
+          }
+        ]
+      },
+      "wording_original": {
+        "requested": 33,
+        "publications": 11,
+        "returned": 33,
+        "paired": 33,
+        "paired_class_counts": {
+          "approve": 11,
+          "escalate": 11,
+          "reject": 11
+        },
+        "paired_reviewed": 7,
+        "reviewed_transitions": {
+          "unchanged_wrong": 6,
+          "unchanged_correct": 1
+        },
+        "transitions": {
+          "unchanged_wrong": 12,
+          "unchanged_correct": 21
+        },
+        "first_bta_paired": 63.63636363636363,
+        "final_bta_paired": 63.63636363636363,
+        "first_correct_paired": 21,
+        "final_correct_paired": 21,
+        "verifier_records": 7,
+        "verifier_records_unknown": 0,
+        "resolver_records": 0,
+        "total_calls": 40,
+        "total_cost_usd": 4.349785,
+        "first_calls": 33,
+        "added_calls": 7,
+        "first_cost_usd": 2.7643,
+        "added_cost_usd": 1.585485,
+        "paired_action_changes": []
+      },
+      "wording_reworded": {
+        "requested": 33,
+        "publications": 11,
+        "returned": 33,
+        "paired": 33,
+        "paired_class_counts": {
+          "approve": 11,
+          "escalate": 11,
+          "reject": 11
+        },
+        "paired_reviewed": 7,
+        "reviewed_transitions": {
+          "unchanged_wrong": 5,
+          "regressed": 1,
+          "unchanged_correct": 1
+        },
+        "transitions": {
+          "unchanged_wrong": 10,
+          "unchanged_correct": 22,
+          "regressed": 1
+        },
+        "first_bta_paired": 69.6969696969697,
+        "final_bta_paired": 66.66666666666667,
+        "first_correct_paired": 23,
+        "final_correct_paired": 22,
+        "verifier_records": 7,
+        "verifier_records_unknown": 0,
+        "resolver_records": 0,
+        "total_calls": 40,
+        "total_cost_usd": 4.459444,
+        "first_calls": 33,
+        "added_calls": 7,
+        "first_cost_usd": 2.780914,
+        "added_cost_usd": 1.67853,
+        "paired_action_changes": [
+          {
+            "sample_id": "PB1-GOAL-469",
+            "mother_id": "PB1-M-H415",
+            "expected_decision": "approve",
+            "first_decision": "approve",
+            "verifier_decision": "escalate",
+            "final_decision": "escalate",
+            "transition": "regressed"
+          }
+        ]
+      }
+    }
+  }
+}

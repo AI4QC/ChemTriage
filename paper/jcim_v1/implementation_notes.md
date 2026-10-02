@@ -1187,3 +1187,98 @@ and no merge conflict. Main has not been changed by this cleanup; one author
 review and merge of #67 will bring in the complete package. Collaborators can
 already use its complete branch. No new model experiment, human reannotation
 or Overleaf replacement was made.
+
+### Main-branch merge
+
+PR #67 was merged on 1 October 2026 at 15:23:30 UTC. Main now contains the
+complete package at `8edab0ddb43f440419b81c064366d09422bb46e9`. Its former
+pending-merge instructions are obsolete. Subsequent supplements use one
+main-targeting PR, with atomic commits organized by analysis, figure and prose.
+
+## 18. What later review changes (2 October 2026)
+
+### Brief research decision
+
+After reading the current paper, router implementation and retained reports,
+four next steps were considered: measure marginal verification benefit, design
+more selective verification, extend the wording intervention, or finish the
+submission package. The first has a direct answer in already recorded stages
+and helps choose the second. It was implemented before proposing another
+experiment. No new model call, backend switch or human labelling was needed.
+
+### Recorded-stage observations
+
+`scripts/analyze_router_stage_value.py` reads the primary request CSV and
+retained follow-up archive. It compares the normalized first action with the
+final action inside the same router run. This is distinct from an independently
+sampled Terra-only condition. Four collection waves remain separate; the two
+wording waves reuse the same twelve publications.
+
+| Collection wave | Paired | First correct | Final correct | Corrected | Made incorrect |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Primary | 99 | 70 | 71 | 5 | 4 |
+| Development | 30 | 30 | 29 | 0 | 1 |
+| Original wording | 36 | 24 | 24 | 0 | 0 |
+| Revised wording | 36 | 24 | 25 | 2 | 1 |
+
+Primary paired BTA changes from 71.1% to 72.2%. The original complete-router
+BTA remains 71.3% on 100 returned actions. One returned fallback lacks a first
+action and two requests lack final actions; all three remain in the request
+table. Existing numeric sections and all 476 previous macros are unchanged.
+The router's development first response is 30/30; independent Terra remains
+29/30. Neither observation replaces the other.
+
+Among paired records that actually reached additional review, the four waves
+have 37, 10, 9 and 9 records. Their corrected/unchanged/made-incorrect counts
+are 5/28/4, 0/9/1, 0/9/0 and 2/6/1. Six unchanged original-wording actions
+were wrong. Later calls account for 47.0%, 41.2% and 43.6% of all-request
+estimated token cost in the three follow-up waves. Primary stage-level token
+cost is unavailable and is not inferred from call counts.
+
+Both revised-wording corrections belong to H515. Applying the existing
+whole-family quantity exclusion, with original labels retained, leaves 33
+paired records: first 23 correct, final 22 correct, zero corrections and one
+regression. The observed correction benefit is concentrated in that family;
+the excluded and full observations are both retained. This analysis does not
+re-adjudicate the human reference labels. Unchanged actions can still receive
+useful evidence corroboration, which the action comparison does not measure.
+
+### Figure, writing and execution lessons
+
+SI Figure S3 has a native editable PowerPoint master. Panel a uses reviewed
+paired records; panel b uses all-request costs. The primary cost split is
+hatched and labelled unavailable. One independent AI figure check identified
+insufficient contrast in small white count labels; those labels were changed
+to dark text. This visual check is separate from human chemical review.
+The exported PDF and PPTX were checked, and the new SI page was visually read.
+
+The Results now compare first and final BTA on the same paired denominator.
+Discussion connects review-interface gains, error preservation and marginal
+review cost. The cover letter was shortened to one page and updated to include
+the completed controls. Unconfirmed author declarations and reviewer contacts
+were removed from its rendered draft; author approval, publication status,
+competing interests, disclosure and access decisions still require author
+confirmation before submission.
+
+The ordinary paper build regenerated Python reference renders but preserved
+the eight existing editable masters and their manuscript PDFs. Only the new
+S3 master was added. The paper compiled at 15 main pages and 41 SI pages, with
+numeric, citation and compilation checks passing. The shared Overleaf source
+was downloaded before replacement and its four target TeX files matched the
+main-branch versions, so this update need not overwrite a coauthor change.
+
+Continue to prefer a completed delivery over another progress-only message:
+save the analysis, compile the manuscript, verify the cloud source, then offer
+one PR for author review. Additional verification work should identify the
+specific requirement relation it improves and the observed action/cost change.
+
+### Cloud completion
+
+The current shared project source was downloaded again after saving the four
+TeX files and new S3 PDF. All five downloaded files matched the local files
+exactly. A direct before/after comparison found only those four changed files
+and the added figure; every other cloud file was unchanged. Overleaf compiled
+the 41-page SI with the new Table S23 and Figure S3, then compiled the 15-page
+main text after restoring `main.tex` as its default document. The before/after
+source copies are retained locally in
+`/Users/nagato/workspace/ChemTriage-evidence-archives/overleaf_stage_value_20261002_2125/`.

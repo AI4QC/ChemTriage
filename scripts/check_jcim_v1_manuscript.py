@@ -382,7 +382,7 @@ def build_report() -> dict[str, Any]:
     defined_macros = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", macro_text))
     used_result_macros = set(
         re.findall(
-            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra|Control|Corrected|Quantity)[A-Za-z]+)",
+            r"\\((?:HThree|Sol|Committee|Heldout|RouterDev|Dev|Paired|Chem|NullChem|Pivot|Governance|Hazard|UnsafeRelease|Bootstrap|Original|Temperature|TopP|Request|Sample|PerCall|Outer|Luna|Terra|Control|Corrected|Quantity|Stage)[A-Za-z]+)",
             all_sections,
         )
     )
