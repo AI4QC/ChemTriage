@@ -12,8 +12,10 @@
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 
-% Items the authors must confirm before submission; remove the macro once resolved.
-\newcommand{\authorcheck}[1]{\textcolor{red!75!black}{\textbf{[AUTHOR\_CHECK: #1]}}}
+% Author-review draft. Before submission, the authors must confirm publication
+% status, related submissions/preprints, approval, competing interests, the AI
+% disclosure, data access and suggested reviewers. Remaining author information
+% is recorded in paper/jcim_v1/generated/revision_status.json.
 
 % --- HKUST logo top-left (file at hkust_logo.pdf or .png, optional) ---
 \AddToShipoutPictureBG*{%
@@ -35,7 +37,7 @@ Clear Water Bay, Kowloon\\
 Hong Kong SAR, China
 \end{tabular}}
 
-\date{\hfill September 26, 2026}
+\date{\hfill October 2, 2026}
 
 \begin{document}
 
@@ -45,37 +47,19 @@ Hong Kong SAR, China
 
 \opening{Dear Editors,}
 
-When should a language-model reviewer let a laboratory run proceed? We are pleased to submit our manuscript, \emph{``ChemTriage: Matched Records Test How Language Models Turn Chemical Evidence into Decisions''}, for consideration as an Article. The manuscript argues that the decision depends less on chemical knowledge than on a narrower skill: telling whether the records supplied for a run establish each value the run requires, leave it unstated, or contradict it. ChemTriage turns that skill into a controlled test. Each of 34 open-access publications contributes three matched records that differ in one local record, giving 102 decisions balanced across \emph{approve}, \emph{escalate}, and \emph{reject}. Across a single strong model, a multi-agent committee, and a requirement-level Ledger Router, reviewers caught an incompatible value far more reliably than a missing one, and the missing value, not the incompatible one, set the limit of every configuration.
+We submit \emph{``ChemTriage: Matched Records Test How Language Models Turn Chemical Evidence into Decisions''} for consideration as an Article in the \emph{Journal of Chemical Information and Modeling}.
 
-\textbf{Language-model reviewers are moving into experimental chemistry.}
-Coscientist [\emph{Nature}, 2023, 624, 570] and ChemCrow [\emph{Nat. Mach. Intell.}, 2024, 6, 525] connect language models to chemical tools and laboratory hardware, and self-driving laboratories carry planning through to physical execution [\emph{Nature}, 2020, 583, 237; \emph{Chem. Rev.}, 2024, 124, 9633]. Before a proposed run reaches such a pipeline, a reviewer must compare every requirement with the records at hand. A certificate that names the right reagent and titration method, yet omits the measured concentration, looks complete but settles nothing.
+Transferring a published synthesis to a laboratory requires a judgment about the proposed run and its current conditions. A certificate may identify the correct reagent yet omit its measured active concentration. A reviewer must then ask for that value before deciding whether the fixed charge is supported. As language-model agents enter laboratory planning, this connection between chemical requirements and local evidence becomes a practical point of failure.
 
-\textbf{Current evaluations score knowledge and refusal, not evidence sufficiency.}
-Chemistry benchmarks test what models know and whether they decline hazardous requests [\emph{Nat. Chem.}, 2025, 17, 1027; \emph{arXiv:2411.16736}, 2024], and refusal benchmarks measure over- and under-refusal of general requests [\emph{NAACL}, 2024, 5377]. Selective prediction and learning to defer formalize the option to ask for help [\emph{ICML}, 2020, 7076], and abstention remains unreliable in language models [\emph{Trans. Assoc. Comput. Linguist.}, 2025, 13, 529]. None of these separates the two errors that matter in plan review: holding a supported run, and releasing one whose decisive value is absent. ChemTriage scores them separately through a third action, \emph{escalate}, which names the missing fact a chemist must supply.
+ChemTriage tests that judgment with 102 matched records from 34 source publications, balanced across approval, clarification and rejection. We compare a single reviewer, a fixed multi-agent committee and a Ledger Router that links each requirement to its evidence. The committee issued approval or rejection on 24 of 28 records requiring clarification. On 96 shared primary decisions, the router improved class-balanced accuracy over the single reviewer by 11.5 percentage points (95\% CI, 2.5 to 20.4). Across all requests, its estimated token cost was 23.3\% lower.
 
-\textbf{Missing values, not incompatible ones, are the bottleneck.}
-A reported value that conflicted with the requirement sharply lowered approval: the single reviewer approved none of 33 contradiction records. A value that was simply absent did so far less. The single reviewer approved 12.1\% of omission records against 15.6\% of supported ones, and the committee 42.9\% against 51.7\%; the committee escalated only 14.3\% of the records that required clarification, converting missing values into approvals and rejections. The Ledger Router, which records an evidence state for every requirement, showed the largest observed supported--omission difference, approving 15.2\% of omission records against 38.2\% of supported ones.
+Follow-up controls explain how those decisions arise. Requirement-level review improved the same strong model from 25/30 to 29/30 correct actions in the development comparison. Replaying recorded committee traces identified program rules that could replace warranted stopping judgments with approval. Additional router review corrected some initial errors and introduced others; its recorded action gains were small and uneven across the follow-up records. These results connect evaluation to two concrete intervention points: establishing the decisive fact and preserving the resulting judgment through the workflow.
 
-\textbf{Keeping a gap on record helps only after the gap is recognized.}
-Against criteria fixed before execution, the Ledger Router raised class-balanced accuracy over the single reviewer by 11.5 percentage points (95\% CI, 2.5 to 20.4) at 23.3\% lower estimated cost, but it did not meet the prespecified zero-increase criterion for unsupported approval. Five of its six unsupported approvals accepted records that named the right reagent or apparatus without the decisive value. Terra's first ledger review and the complete router had nearly identical class-balanced accuracy, so the present comparison does not assign the gain to verification or merging. It instead identifies record--requirement comparison and a prompt-matched component study as the immediate technical targets.
+The manuscript also examines the measurement itself through human-confirmed input corrections, paired wording controls and a source-quantity sensitivity analysis. Original observations, incomplete requests and later controls are retained separately. The accompanying package contains records, reference actions, prompts, decisions, analysis code and editable figures for author review and subsequent release.
 
-\textbf{The benchmark is audited as part of the measurement.}
-A text classifier reading only the changed record recovered 92 of 102 reference actions, far above within-publication label permutations (maximum 53.9\%). Counterfactual records written by editing one sentence can carry label information, as documented for annotation artifacts and shortcut learning [\emph{NAACL}, 2018, 107; \emph{Nat. Mach. Intell.}, 2020, 2, 665]. We report this audit, the failed criterion, and every incomplete request, and we show that the configurations were not more accurate where the classifier succeeded. Matched chemical benchmarks therefore need wording controls as well as source separation.
+The work offers JCIM readers a controlled study of how AI reviewers use chemical evidence to govern a proposed experiment, together with trace-level explanations and tested program interventions. We hope it will help groups developing chemical agents identify which review steps improve their decisions and where additional review warrants its cost.
 
-\textbf{Fit with the scope of \emph{Journal of Chemical Information and Modeling}.}
-The work addresses the evaluation of AI methods for chemistry, a central theme of the journal, through a curated, source-separated dataset with documented construction, publication-clustered uncertainty, and chemistry-level error analysis. We release the evaluation records, reference actions, prompts, model decisions, analysis code, and editable figure sources, so that other groups can test their own reviewers and extend the benchmark. We believe the combination of a controlled chemical test, an openly reported negative criterion, and a benchmark-validity audit will interest JCIM readers who build and evaluate language-model agents for laboratory chemistry.
-
-The manuscript reports unpublished work, is not under consideration elsewhere, and has been approved by all authors. We declare no competing interests. \authorcheck{confirm these statements and state any preprint or related submission} The use of AI tools in data construction and writing is disclosed in the manuscript, as required by ACS policy. \authorcheck{confirm the disclosure wording}
-
-\textbf{Suggested reviewers}: \authorcheck{confirm relevance, current addresses, and absence of conflicts; add two further candidates}
-
-\begin{enumerate}\itemsep0pt\parsep0pt\topsep2pt
-\item \textbf{Prof. Philippe Schwaller}, \texttt{philippe.schwaller@epfl.ch}, Laboratory of Artificial Chemical Intelligence, EPFL, Switzerland. Machine learning and large-language-model agents for chemistry; co-developer of ChemCrow.
-\item \textbf{Prof. Heather J. Kulik}, \texttt{hjkulik@mit.edu}, Department of Chemical Engineering, MIT, USA. ML-driven discovery of transition-metal catalysts and materials.
-\item \textbf{Prof. Wanjian Yin}, \texttt{wjyin@suda.edu.cn}, School of Energy, Soochow University, China. First-principles and machine-learning methods for materials and catalyst discovery.
-\end{enumerate}
-
-We hope you find this work suitable for the journal and look forward to your response.
+Thank you for considering our manuscript.
 
 \vspace{0.2em}
 \noindent\hfill\begin{tabular}{@{}r@{}}
