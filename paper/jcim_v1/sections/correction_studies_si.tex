@@ -136,3 +136,36 @@ The published germanium-precursor method reports GeCl$_4$ as 25.03~g and 60~mmol
 After exclusion, the primary comparison contains 99 requested records from 33 publications per configuration. Sol, the committee and the router returned 95, 83 and 97 decisions with BTA of 60.6\%, 46.6\% and 71.5\%. On shared records, the router-minus-Sol BTA difference was \QuantityExclusionBTADifference{} percentage points (95\% source-clustered interval, \QuantityExclusionBTACI{}). The all-request cost ratio was 0.744 (0.649 to 0.849), a \QuantityExclusionCostReduction{} point-estimate reduction. These retain the direction of the original comparison.
 
 In the remaining eleven-publication wording subset, compact Sol scored 20/33 and 21/33 under original and revised text; Terra ledger scored 21/33 and 22/32; Sol ledger scored 19/33 and 23/33; and the router scored 21/33 and 22/33. Original and revised BTA were 60.61\% and 63.64\%, 63.64\% and 69.70\%, 57.58\% and 69.70\%, and 63.64\% and 66.67\%, respectively. All observations remain in the release. The exclusion is a sensitivity analysis, with no new model runs or silent input correction.
+
+\clearpage
+\subsection{Recorded changes after the first review}
+\label{sec:stage-value-si}
+
+Table~\ref{tab:stage-value-si} pairs normalized first and final actions retained inside the same router run. Independently sampled Terra-ledger reviews remain separate. Three primary requests lacked a retained first action: one returned a fallback and two had no final action. These requests remain outside the pairing; the complete primary comparison is unchanged.
+
+\begin{table}[htbp]
+\caption{Same-run first-review and final-action comparisons. Corrected means wrong-to-reference action; regressed means reference-to-wrong action. Collection waves remain separate.}
+\label{tab:stage-value-si}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Collection wave & Paired & First correct & Final correct & Corrected & Regressed \\
+\midrule
+Original primary & \StagePrimaryPairs{} & \StagePrimaryFirstCorrect{} & \StagePrimaryFinalCorrect{} & \StagePrimaryCorrected{} & \StagePrimaryRegressed{} \\
+Development control & \StageDevelopmentPairs{} & \StageDevelopmentFirstCorrect{} & \StageDevelopmentFinalCorrect{} & \StageDevelopmentCorrected{} & \StageDevelopmentRegressed{} \\
+Original wording & \StageOriginalPairs{} & \StageOriginalFirstCorrect{} & \StageOriginalFinalCorrect{} & \StageOriginalCorrected{} & \StageOriginalRegressed{} \\
+Revised wording & \StageRevisedPairs{} & \StageRevisedFirstCorrect{} & \StageRevisedFinalCorrect{} & \StageRevisedCorrected{} & \StageRevisedRegressed{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figureS3_review_value.pdf}
+\caption{Action changes and the cost of additional review. (a) Records that reached further review and retained both first and final actions: \StagePrimaryReviewed{}, \StageDevelopmentReviewed{}, \StageOriginalReviewed{} and \StageRevisedReviewed{}, respectively. Counts are printed within the bars. Unchanged actions include both correct and incorrect actions; six of the nine original-wording actions stayed incorrect. (b) Cost shares use all requested records in each wave. Later calls include Sol review and any requirement-scope resolution. Their shares are \StageDevelopmentAddedShare{}, \StageOriginalAddedShare{} and \StageRevisedAddedShare{} in the three follow-up waves. Stage-level primary token usage was not retained in the public request table and is shown as unavailable. Panels describe recorded actions and costs, with no uncertainty intervals. The wording waves reuse the same twelve publications.}
+\label{fig:stage-value-si}
+\end{figure}
+
+Both revised-wording corrections concern the germanium-source family in the published-quantity check above. Its existing whole-family exclusion leaves \StageExcludedPairs{} paired revised records: \StageExcludedFirstCorrect{} first-review and \StageExcludedFinalCorrect{} final actions match the references, with \StageExcludedCorrected{} corrections and \StageExcludedRegressed{} regression. Full and excluded estimates are retained with the original reference actions.
+
+These paired observations describe action changes within recorded runs. Evidence corroboration without an action change and technical-repeat variation were not measured. Reproduction uses \texttt{scripts/analyze\_router\_stage\_value.py}; the per-record table identifies retained raw archive members. Inputs and reference actions were unchanged. % [claim:C021] [evidence:E028,E027]

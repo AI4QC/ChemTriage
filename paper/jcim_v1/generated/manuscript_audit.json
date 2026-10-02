@@ -8,9 +8,9 @@
     "deprecated_term_occurrences": 0,
     "dynamic_prompt_modules_not_reconstructed": 10,
     "evidence_markers": 3,
-    "evidence_sources": 27,
-    "generated_numeric_macros_defined": 476,
-    "generated_numeric_macros_used": 55,
+    "evidence_sources": 28,
+    "generated_numeric_macros_defined": 522,
+    "generated_numeric_macros_used": 56,
     "headline_values": {
       "chemist_reviewed_architecture_runs": 98,
       "chemistry_terminal_samples": 100,

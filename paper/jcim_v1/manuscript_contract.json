@@ -339,6 +339,17 @@
         "Whole-family exclusion sensitivity for primary and wording observations"
       ],
       "verification": "Publisher Section 4.2, Europe PMC XML and NIST molecular weight inspected; existing predictions rescored only"
+    },
+    {
+      "evidence_id": "E028",
+      "kind": "recorded_stage_value",
+      "path": "results_public/router_stage_value_20261002/summary.json",
+      "supports": [
+        "Same-run first-review versus final-action changes, with paired and reviewed populations separated",
+        "Recorded follow-up stage cost shares, with unavailable primary stage costs left unestimated",
+        "Existing source-family exclusion sensitivity applied to recorded review changes"
+      ],
+      "verification": "Released primary CSV and archived follow-up stages inspected; action and cost totals match the existing releases"
     }
   ],
   "claim_intents": [
@@ -524,6 +535,12 @@
         "E027"
       ],
       "analysis_status": "Post hoc source-integrity sensitivity; original reference labels and observations unchanged"
+    },
+    {
+      "claim_id": "C021",
+      "claim": "Retained same-run stages show few action corrections relative to unchanged reviewed records, with 41-47 percent of follow-up token cost spent after the first review; the revised-wording corrections are concentrated in one source family.",
+      "evidence_ids": ["E028", "E027"],
+      "analysis_status": "Post hoc descriptive stage analysis; no independently sampled first-only treatment, new model run or reference-label change"
     }
   ],
   "protected_claim_boundaries": [
@@ -795,12 +812,12 @@
         "S-Luna, S-Terra, S-Sol": "Single-model reviewers.",
         "M-Hetero-Fixed, M-Homo-Sol": "Fixed expert committees.",
         "R-Approve": "A four-stage router over (S-Luna, S-Terra, S-Sol, M-Hetero-Fixed) with an any_approve trigger. It selects which arm answers. Evaluated on the code-frozen and chemist-reviewed discovery cohorts, not the content-held-out cohort.",
-        "H3": "An evidence-preserving router: a Terra screen builds an obligation ledger, states propagate monotonically, and Sol verifies candidate approvals. Evaluated on the content-held-out cohort only."
+        "H3": "The Ledger Router: Terra builds a requirement ledger and Sol reviews selected records. The primary run used the recorded restrictive merge; later controls used their retained execution versions and included explicit requirement-scope resolution. Primary held-out observations and follow-up development/wording observations remain separate."
       },
       "h3_mechanism": {
         "obligation ledger": "One row per supplied success criterion and constraint, each carrying its source input, requirement statement, cited identifiers, and evidence state.",
         "evidence state": "One of established, unresolved, or contradicted.",
-        "monotone state propagation": "When stages disagree on a row, the more restrictive observed state is retained under the ordering established, unresolved, contradicted."
+        "monotone state propagation": "Within the restrictive row merge, the more restrictive observed state is retained under established, unresolved, contradicted. Later requirement-scope resolution is a separately recorded intervention and can revise a concern's applicability."
       },
       "system_names": {
         "Ledger Router": "The H3 system. Canonical prose name; 'the router' is the permitted short form after first use in a section. 'H3' is retained only where it names the released artifact or an interface label. Distinct from the fixed committee's internal 'router' role, which the Methods binds explicitly to the committee."
