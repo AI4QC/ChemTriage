@@ -488,7 +488,7 @@ On the 96 samples where H3 and S-Sol both returned a terminal decision, H3's BTA
 
 在 H3 与 S-Sol 都返回终态的 96 道题上，H3 的 BTA 高 11.46 个百分点（按母本整群 bootstrap 的 95% 区间为 2.55 到 20.38）。同一批共享样本中，H3 的 unsafe release 高 3.13 个百分点（95% 区间为 -6.56 到 14.06）。按全部 102 个 requested samples 计算，H3 的冻结官网价格成本低 23.3%。误放区间不能证明 H3 更差，但原有的零容忍非劣门槛要求单侧区间上界不高于零，因此 H3 没有通过严格的正面 router 主张，其余七项修订后检查均通过。
 
-Primary evidence: [protocol amendment](ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json), [source-bound r1 evaluation](results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json), [secondary error analysis](results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json), and [current manuscript outline](paper/MEOR_JCIM_OUTLINE_20260907.md).
+Primary evidence: [protocol amendment](ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json), [source-bound r1 evaluation](results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json), and [secondary error analysis](results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json).
 
 The benchmark material below predates this content-held-out H3 comparison and remains only as a historical baseline.
 

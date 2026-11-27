@@ -1,10 +1,6 @@
-.PHONY: paper paper-jcim-v1 check-refs check-numbers help setup pull-models start stop logs test clean triage-platform supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: help setup pull-models start stop logs test clean triage-platform supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
-
-# The project venv, so `make paper` does not depend on which python is
-# first on PATH.
-PY ?= .venv/bin/python
 
 help: ## 显示帮助信息
 	@echo ""
@@ -89,47 +85,6 @@ supplier-refresh-dry-run: ## 预览哪些条目需要刷新 (不实际爬取)
 	PYTHONPATH=src python3 -c "from chemtriage.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(dry_run=True); print(json.dumps(r, indent=2, ensure_ascii=False))"
 
 # ─── 清理 ──────────────────────────────────────────────────
-
-paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区间，然后编译
-	@echo "== 表 =="
-	$(PY) scripts/paper_tables.py
-	$(PY) scripts/results_tables.py
-	$(PY) scripts/protocol_report.py
-	$(PY) scripts/error_profile.py
-	$(PY) scripts/method_frontier.py --group frozen
-	$(PY) scripts/method_frontier.py --group human
-	@echo "== 区间（10000 次整群自助，约一分钟）=="
-	$(PY) scripts/uncertainty.py --role held-out
-	$(PY) scripts/uncertainty.py --role human --out tables/uncertainty_human.json
-	@echo "== 图 =="
-	$(PY) scripts/paper_figures.py --lang en --out figures
-	$(PY) scripts/paper_figures.py --lang zh --out figures/zh
-	@echo "== 可发布的逐运行表 =="
-	$(PY) scripts/export_public_results.py
-	@echo "== 核对论文里的数和重算出来的一致 =="
-	$(PY) scripts/check_paper_numbers.py
-	@echo "== 编译 =="
-	cd paper && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null
-	@echo "paper/main.pdf"
-
-paper-jcim-v1: ## 从正式 held-out r1 结果重建 JCIM v1 表、图和 PDF
-	$(PY) scripts/build_jcim_case_audit.py
-	$(PY) scripts/benchmark_construction_audit.py
-	$(PY) scripts/build_supporting_information.py
-	$(PY) scripts/build_jcim_v1_artifacts.py
-	$(PY) scripts/plot_jcim_v1_figures.py
-	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/jcim_v1/main.tex
-	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build_si paper/jcim_v1/si.tex
-	$(PY) scripts/check_jcim_v1_manuscript.py
-	$(PY) scripts/check_jcim_v1_manuscript.py --check
-	@echo "paper/jcim_v1/build/main.pdf"
-	@echo "paper/jcim_v1/build_si/si.pdf"
-
-check-numbers: ## 核对论文里写的数和 tables/ 里重算出来的一致
-	$(PY) scripts/check_paper_numbers.py
-
-check-refs: ## 核对 arXiv 引用，并确认非 arXiv 引用有人工来源记录
-	$(PY) scripts/verify_references.py
 
 clean: ## 清理 Docker 资源 (保留模型数据)
 	cd deployment && docker compose down --rmi local
