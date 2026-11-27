@@ -81,7 +81,7 @@ def main():
              va="top", fontweight="bold")
     fig.text(.24, .47, "Committee correction: 10 shared decisions from 4 publications", fontsize=8,
              va="top", fontweight="bold")
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    (FIGURES / "editable").mkdir(parents=True, exist_ok=True)
     stem = "figureS2_component_controls"
     for suffix in ("pdf", "svg", "png"):
         fig.savefig(FIGURES / f"{stem}.{suffix}", dpi=600, facecolor="white")

@@ -79,7 +79,7 @@ def main():
     panel_letter(actions, "a", dx=-.1, dy=1.02)
     panel_letter(cost, "b", dx=-.1, dy=1.02)
     fig.text(.24, .055, "Counts describe retained actions. Cost includes every requested record in each wave.", fontsize=7)
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    (FIGURES / "editable").mkdir(parents=True, exist_ok=True)
     stem = "figureS3_review_value"
     for suffix in ("pdf", "svg", "png"):
         fig.savefig(FIGURES / f"{stem}.{suffix}", dpi=300, facecolor="white")
