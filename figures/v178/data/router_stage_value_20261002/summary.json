@@ -1,0 +1,25 @@
+{
+  "analysis_role": "Descriptive first-to-final transitions; collections reported separately",
+  "conditions": {
+    "primary": {
+      "paired": 99,
+      "first_correct_paired": 70,
+      "final_correct_paired": 71
+    },
+    "development": {
+      "paired": 30,
+      "first_correct_paired": 30,
+      "final_correct_paired": 29
+    },
+    "wording_original": {
+      "paired": 36,
+      "first_correct_paired": 24,
+      "final_correct_paired": 24
+    },
+    "wording_reworded": {
+      "paired": 36,
+      "first_correct_paired": 24,
+      "final_correct_paired": 25
+    }
+  }
+}

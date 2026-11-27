@@ -1,0 +1,40 @@
+# ChemTriage figure sources
+
+Portable figure assembly and selected statistical plotting code, based on the retained v178 figure set (Figures 1–6 and S1–S5).
+
+## Install and build
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/build.py
+```
+
+Outputs are written to `build/`, including `figures.pdf` and 11 individual PDFs with captions. The build can be run from any working directory.
+
+Arial is used automatically on macOS; DejaVu Sans is supported on Linux. On other systems, set `CHEMTRIAGE_FONT_REGULAR` and `CHEMTRIAGE_FONT_BOLD` to available TrueType font paths. A different font can change text wrapping.
+
+To redraw statistical panels S2–S5 before assembly:
+
+```sh
+python scripts/build.py --redraw-supplements
+```
+
+## What is reproduced
+
+The default build assembles preserved main-panel PDFs and approved artwork, adds the case panels and captions, and uses preserved S2–S5 PDFs. It does **not** redraw all main panels from raw benchmark records. The optional statistical build redraws S2–S5 from the included summaries and reported aggregate counts; several diagnostic values are explicitly encoded in the plotting script. This is not a new statistical evaluation.
+
+`reference/figures_v178.pdf` is the retained reference. v178 is the latest figure-code baseline found locally; later manual manuscript or PowerPoint changes are not certified by this package.
+
+## Layout
+
+- `scripts/build.py`: command-line entry point.
+- `scripts/assemble.py`: v178 figure composition and captions.
+- `scripts/approved_panels.py`: approved case-image placement and labels.
+- `scripts/plot_supplements.py`: statistical plots S2–S5, adapted from v172.
+- `assets/`: retained vector panels, approved illustration and crop boundaries.
+- `data/`: captions and statistical input summaries.
+- `reference/`: retained v178 reference PDF.
+
+See `PROVENANCE.md` for source mapping and limitations. This directory is intended for inclusion in the ChemTriage repository; see its root LICENSE.

@@ -1,0 +1,45 @@
+{
+  "analysis_role": "Descriptive wording comparison; reused sources, author fact review; no independent re-review",
+  "conditions": {
+    "Sol-Compact": {
+      "original": {
+        "bta": 61.111111111111114,
+        "correct": 22
+      },
+      "reworded": {
+        "bta": 61.111111111111114,
+        "correct": 22
+      }
+    },
+    "Terra-Ledger-Only": {
+      "original": {
+        "bta": 63.888888888888886,
+        "correct": 23
+      },
+      "reworded": {
+        "bta": 69.44444444444444,
+        "correct": 24
+      }
+    },
+    "Sol-Ledger-Only": {
+      "original": {
+        "bta": 58.333333333333336,
+        "correct": 21
+      },
+      "reworded": {
+        "bta": 72.22222222222223,
+        "correct": 26
+      }
+    },
+    "Ledger-Router": {
+      "original": {
+        "bta": 66.66666666666667,
+        "correct": 24
+      },
+      "reworded": {
+        "bta": 69.44444444444444,
+        "correct": 25
+      }
+    }
+  }
+}
