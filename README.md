@@ -20,7 +20,7 @@
 | --- | --- |
 | 主实验的 34 篇论文、102 条记录及参考答案 | [输入与参考答案](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) |
 | 主实验逐次结果及统计 | [逐次结果](results_public/h3_heldout_r1/)、[正式分析报告](results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json) |
-| 人工确认后的六条修正记录及单独评测 | [修正输入](data/scientific_safety/plan_benchmark_v1/source_bound/targeted_review_amendment_20260929/)、[修正评测](results_public/targeted_review_amendment_20260930/) |
+| 人工确认后的六条修正记录及单独评测 | [修正输入](data/scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/)、[修正评测](results_public/targeted_review_amendment_20260930/) |
 | 同提示词、委员会修复、文字和范围对照 | [补充实验结果与复算说明](results_public/correction_studies_20261001/README.md) |
 | 额外复核到底改对、改错了多少 | [逐条动作变化与成本](results_public/router_stage_value_20261002/README.md) |
 
