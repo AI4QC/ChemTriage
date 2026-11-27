@@ -51,7 +51,6 @@ escalate。沿用 1 October 数量敏感性分析的 H515 整组排除规则，�
 
 - `per_record.csv`：204 次 router 请求的分阶段动作、错误变化、已保留的调用与成本、原始归档成员位置。
 - `summary.json`：分阶段分母、配对动作变化、成本拆分和整篇文献剔除结果。
-- 研究图及原生可编辑 PowerPoint：`paper/jcim_v1/figures/figureS3_review_value.*` 和 `figures/editable/figureS3_review_value.pptx`。
 
 从仓库根目录运行：
 
