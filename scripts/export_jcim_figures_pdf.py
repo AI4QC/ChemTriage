@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export the editable PowerPoint figure masters to the PDFs LaTeX includes.
 
-Each ``paper/jcim_v1/figures/editable/<stem>.pptx`` becomes
-``paper/jcim_v1/figures/<stem>.pdf`` plus a 300 dpi PNG preview. The default
+Each ``figures/jcim_v1/editable/<stem>.pptx`` becomes
+``figures/jcim_v1/<stem>.pdf`` plus a 300 dpi PNG preview. The default
 engine is Microsoft PowerPoint (macOS, via AppleScript), which embeds the real
 Arial font. LibreOffice is available as a fallback; it usually substitutes the
 metric-compatible Liberation Sans, and the script reports that substitution.
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-FIGURES = PROJECT / "paper" / "jcim_v1" / "figures"
+FIGURES = PROJECT / "figures" / "jcim_v1"
 EDITABLE = FIGURES / "editable"
 
 

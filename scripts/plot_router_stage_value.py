@@ -16,7 +16,7 @@ from scripts.plot_jcim_v1_figures import apply_figure_style, panel_letter, SYSTE
 from scripts.mpl_to_pptx import figure_to_pptx
 
 SOURCE = ROOT / "results_public/router_stage_value_20261002"
-FIGURES = ROOT / "paper/jcim_v1/figures"
+FIGURES = ROOT / "figures/jcim_v1"
 COHORTS = ("primary", "development", "wording_original", "wording_reworded")
 NAMES = ("Primary evaluation", "Development control", "Original wording", "Revised wording")
 

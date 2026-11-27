@@ -16,7 +16,7 @@ from scripts.plot_jcim_v1_figures import apply_figure_style, panel_letter, SYSTE
 from scripts.mpl_to_pptx import figure_to_pptx
 
 SOURCE = PROJECT / "results_public/correction_studies_20261001"
-FIGURES = PROJECT / "paper/jcim_v1/figures"
+FIGURES = PROJECT / "figures/jcim_v1"
 
 
 def main():

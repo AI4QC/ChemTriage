@@ -51,7 +51,7 @@ from scripts import chem_icons as ci  # noqa: E402
 
 MANUSCRIPT = PROJECT / "paper" / "jcim_v1"
 GENERATED = MANUSCRIPT / "generated"
-FIGURES = MANUSCRIPT / "figures"
+FIGURES = PROJECT / "figures" / "jcim_v1"
 RENDERS = FIGURES / "python"  # reference renders; the manuscript uses PDFs exported from figures/editable
 NUMBERS_PATH = GENERATED / "manuscript_numbers.json"
 EXAMPLES_PATH = MANUSCRIPT / "figure_examples.json"
