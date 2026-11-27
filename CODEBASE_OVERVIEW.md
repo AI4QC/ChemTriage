@@ -42,7 +42,6 @@ ChemTriage-20260418/
 ├── tests/                   # 单元测试、集成测试、对抗测试、性质测试
 ├── docs/                    # 项目正式文档
 ├── ideas/                   # 研究计划、数据集构建方案、进度记录
-├── references/              # 参考材料
 ├── results/                 # 实验输出结果
 ├── deployment/              # 部署相关文件
 ├── demo_assets/             # 演示资源

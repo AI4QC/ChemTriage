@@ -289,7 +289,6 @@ NEW_SESSION_HANDOFF_20260720.md
 tests_archive/
 cleanup_archive/
 tables/
-references/over_refusal/pdf/
 data/human_candidates/candidates.jsonl
 data/human_candidates/raw49.jsonl
 data/human_candidates/sheet.md
