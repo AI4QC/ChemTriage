@@ -187,7 +187,7 @@ def main() -> int:
     parser.add_argument(
         "--runs",
         type=Path,
-        default=PROJECT / "results_public/h3_heldout_r1/runs.csv",
+        default=PROJECT / "results/primary/runs.csv",
     )
     parser.add_argument("--exclude", action="append", default=[])
     parser.add_argument("--draws", type=int, default=10000)

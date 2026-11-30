@@ -28,12 +28,12 @@ from plot_jcim_v1_figures import (  # noqa: E402
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = (
     PROJECT
-    / "results_public"
-    / "h3_heldout_r1"
+    / "results"
+    / "primary"
     / "escalation_discrimination_posthoc.json"
 )
 DEFAULT_OUTPUT = (
-    PROJECT / "results_public" / "h3_heldout_r1" / "figure_escalation_discrimination"
+    PROJECT / "results" / "primary" / "figure_escalation_discrimination"
 )
 ORDER = ("H3", "S-Sol", "M-Hetero-Fixed")
 COLOR = {

@@ -10,7 +10,7 @@
     "scope_fixed_trace",
     "source_quantity_sensitivity"
   ],
-  "archive": "results_archives/correction_experiments_20261001_all_attempts.tar.gz",
+  "archive": "results/raw/correction_experiments.tar.gz",
   "raw_and_log_path_base": "archive contents",
   "compared": "condition counts, errors, recorded costs, source-clustered intervals and paired action changes",
   "acceptance_working_directory": "independent managed checkout and temporary extraction",

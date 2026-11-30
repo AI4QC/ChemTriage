@@ -231,7 +231,14 @@ audit_report_*.json
 **/*.faiss
 **/*.ann
 data/thermo/experience/
-results/
+/results/*
+!/results/README.md
+!/results/primary/
+!/results/corrected_inputs/
+!/results/supplementary_studies/
+!/results/router_stage_analysis/
+!/results/prompts/
+!/results/raw/
 tests/.tmp/
 pytest_basetemp/
 tmp_pytest/

@@ -2,9 +2,9 @@
 
 ChemTriage results are organised in four groups:
 
-- [Primary experiment](h3_heldout_r1/): 102 records from 34 publications, one
+- [Primary experiment](primary/): 102 records from 34 publications, one
   attempt per system. `runs.csv` keeps every result and failure; the
-  [formal evaluation](../results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json)
+  [formal evaluation](primary/formal_evaluation/heldout_r1_amended_evaluation.json)
   holds the statistics.
 - [Evaluation after human-confirmed input corrections](corrected_inputs/):
   a separate evaluation of the six corrected records and its comparison with
@@ -19,6 +19,11 @@ ChemTriage results are organised in four groups:
   calls.
 
 The main entry point is the [repository README](../README.md).
+
+The [raw archive](raw/) contains the supplementary experiment records used by
+the recomputation scripts. Original run paths inside archived records and the
+formal evaluation are retained as historical provenance; some raw primary runs
+were not released and cannot be regenerated from this repository.
 
 ## License
 

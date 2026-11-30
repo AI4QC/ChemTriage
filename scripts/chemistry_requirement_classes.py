@@ -34,12 +34,12 @@ TRUTH = PROJECT / (
     "goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 )
 SECONDARY = PROJECT / (
-    "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json"
+    "results/primary/formal_evaluation/heldout_r1_secondary_error_analysis.json"
 )
 PRIMARY = PROJECT / (
-    "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+    "results/primary/formal_evaluation/heldout_r1_amended_evaluation.json"
 )
-OUTPUT = PROJECT / "results_public/h3_heldout_r1/chemistry_requirement_classes.json"
+OUTPUT = PROJECT / "results/primary/chemistry_requirement_classes.json"
 
 DRAWS = 10000
 SEED = 20260830

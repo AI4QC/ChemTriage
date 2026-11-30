@@ -12,7 +12,7 @@ The later confirmed H424/H501 corrections are stored separately under
 `scientific_safety/plan_benchmark_v1/provisional/targeted_review_amendment_20260929/`.
 They do not replace the original primary records. Paired wording-study inputs
 and inherited references are released with
-`../results_public/supplementary_studies/wording_pair/datasets/`.
+`../results/supplementary_studies/wording_pair/datasets/`.
 See the repository README for direct reading links.
 
 The active scientific-safety dataset is `scientific_safety/plan_benchmark_v1/`.

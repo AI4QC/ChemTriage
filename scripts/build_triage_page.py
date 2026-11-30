@@ -33,12 +33,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 # always transforms a pristine page rather than one of its own outputs.
 BASE = PROJECT / "apps/triage/ChemTriage-static.base.html"
 PAGE = PROJECT / "apps/triage/ChemTriage-static.html"
-RUNS = PROJECT / "results_public/h3_heldout_r1/runs.csv"
+RUNS = PROJECT / "results/primary/runs.csv"
 TRUTH = PROJECT / (
     "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/"
     "goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 )
-LOCKED = PROJECT / "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+LOCKED = PROJECT / "results/primary/formal_evaluation/heldout_r1_amended_evaluation.json"
 PANEL = PROJECT / "scripts/templates/triage_live_panel.html"
 
 SLOT = {"S-Sol": "sol", "M-Hetero-Fixed": "committee", "MEOR-S-Terra-S-Sol-v2": "h3"}

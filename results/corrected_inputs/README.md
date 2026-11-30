@@ -86,17 +86,17 @@ committee and router. Their class-balanced accuracies are 61.81%, 46.85% and
 the unsupported-approval difference is -1.56 points with a 95% interval from
 -9.52 to +6.25. Packet content, execution date and account differ for the six
 replacement observations. The original primary table remains unchanged in
-`results_public/h3_heldout_r1/runs.csv`.
+`results/primary/runs.csv`.
 
 From the repository root, using the preserved private run directory:
 
 ```bash
 python scripts/evaluate_targeted_review_rerun.py \
   --run-root results/targeted_review_rerun/current_account_20260930_proxy \
-  --output results_public/corrected_inputs
+  --output results/corrected_inputs
 python scripts/replay_corrected_committee_policy.py \
   --run-root results/targeted_review_rerun/current_account_20260930_proxy \
-  --output results_public/corrected_inputs/committee_policy_replay.json
+  --output results/corrected_inputs/committee_policy_replay.json
 ```
 
 The raw directory contains the plan, two preflight logs, all 18 attempt logs and

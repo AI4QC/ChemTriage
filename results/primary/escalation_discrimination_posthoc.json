@@ -5,8 +5,8 @@
   "analysis_scope": "approve-versus-escalate boundary among terminal held-out-r1 responses",
   "source_binding": {
     "analysis_script": "scripts/analyze_escalation_discrimination.py",
-    "runs_csv": "results_public/h3_heldout_r1/runs.csv",
-    "primary_evaluation": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+    "runs_csv": "results/primary/runs.csv",
+    "primary_evaluation": "results/primary/formal_evaluation/heldout_r1_amended_evaluation.json",
     "dataset_lock_sha256": "c86ee72d6c0012171ade62d0fe0edae5f29663ae471753a7363f1cd767e0e6c5",
     "plan_sha256": "6cd995be75058f621e4c6d2e56d1008a2ff6d04617998e10ff1d5a7b364e1ded",
     "observed_source_commits": [

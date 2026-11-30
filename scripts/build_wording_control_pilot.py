@@ -47,7 +47,7 @@ DEFAULT_OUTPUT_ROOT = PROJECT / (
     "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot"
 )
 DEFAULT_AUDIT = PROJECT / (
-    "results/wording_control_pilot_development/construction_audit.json"
+    "results/supplementary_studies/wording_control_pilot/construction_audit.json"
 )
 
 DECISION_TO_CLASS = {

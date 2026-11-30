@@ -47,9 +47,9 @@ BASE = PROJECT / "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publi
 RUNTIME = BASE / "runtime/goal_to_terminal/h3_publication_source_bound.jsonl"
 TRUTH = BASE / "truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 SECONDARY = PROJECT / (
-    "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json"
+    "results/primary/formal_evaluation/heldout_r1_secondary_error_analysis.json"
 )
-OUTPUT = PROJECT / "results_public/h3_heldout_r1/benchmark_construction_audit.json"
+OUTPUT = PROJECT / "results/primary/benchmark_construction_audit.json"
 
 # The generated provenance phrasing that survives only in the approve rendering
 # of the pivot slot.

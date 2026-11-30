@@ -5,8 +5,8 @@
   "interpretation_boundary": "A class is credited to a sample when any critical requirement of that sample maps to it, and an error is credited to every class its sample carries. These are co-occurrence counts, not attribution: the locked record does not identify which requirement the router misread. Error rates are conditional on a terminal router decision. The two nonterminal sample identifiers come from the locked primary evaluation and are excluded from every class denominator.",
   "sources": {
     "truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
-    "primary_result": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
-    "secondary_result": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json"
+    "primary_result": "results/primary/formal_evaluation/heldout_r1_amended_evaluation.json",
+    "secondary_result": "results/primary/formal_evaluation/heldout_r1_secondary_error_analysis.json"
   },
   "bootstrap": {
     "unit": "source-paper mother",

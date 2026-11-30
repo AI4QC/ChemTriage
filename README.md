@@ -48,9 +48,9 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | Path | Contents |
 |---|---|
 | [Benchmark records](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) | Runtime records, reference answers and `dataset_lock.json` |
-| [`results_public/`](results_public/README.md) | Public result tables for the four result groups |
-| [Formal evaluation](results/h3_publication_locked/formal_heldout_v1/) | Formal evaluation and secondary error analysis |
-| [`results_archives/`](results_archives/) | Raw records of the supplementary experiments |
+| [`results/`](results/README.md) | Public result tables and archived supplementary records |
+| [Formal evaluation](results/primary/formal_evaluation/) | Formal evaluation and secondary error analysis |
+| [Supplementary raw records](results/raw/) | Archived records of the supplementary experiments |
 | [`ideas/`](ideas/) | Preregistration, protocol amendment and frozen data boundary |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
@@ -62,11 +62,11 @@ Each of 34 open-access source publications yields three matched variants (one pe
 
 | Group | Where |
 |---|---|
-| Primary held-out evaluation (102 records) | [Primary results](results_public/h3_heldout_r1/README.md) |
-| Six human-confirmed input corrections, evaluated separately | [Corrected inputs](results_public/corrected_inputs/README.md) |
-| Prompt-matched, committee, wording and scope controls | [Supplementary studies](results_public/supplementary_studies/README.md) |
-| What later router review changed and cost | [Router-stage analysis](results_public/router_stage_analysis/README.md) |
-| Static prompt sources | [`results_public/prompts/`](results_public/prompts/) |
+| Primary held-out evaluation (102 records) | [Primary results](results/primary/README.md) |
+| Six human-confirmed input corrections, evaluated separately | [Corrected inputs](results/corrected_inputs/README.md) |
+| Prompt-matched, committee, wording and scope controls | [Supplementary studies](results/supplementary_studies/README.md) |
+| What later router review changed and cost | [Router-stage analysis](results/router_stage_analysis/README.md) |
+| Static prompt sources | [`results/prompts/`](results/prompts/) |
 
 The primary comparison and the later corrections and controls are kept apart. Read each with its own sample scope and failure denominator.
 

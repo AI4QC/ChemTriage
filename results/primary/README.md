@@ -2,7 +2,7 @@
 
 This directory contains the metadata-only request table for the protocol-amended
 held-out r1 comparison. It is paired with the formal aggregate reports under
-`results/h3_publication_locked/formal_heldout_v1/`.
+`results/primary/formal_evaluation/`.
 
 `runs.csv` has one row for each requested system/sample pair: 102 held-out
 samples for each of S-Sol, M-Hetero-Fixed, and MEOR-S-Terra-S-Sol-v2. Terminal
@@ -41,7 +41,7 @@ Regenerate the JSON and figure with:
 
 ```bash
 uv run --locked --extra paper python scripts/analyze_escalation_discrimination.py \
-  --json-out results_public/h3_heldout_r1/escalation_discrimination_posthoc.json
+  --json-out results/primary/escalation_discrimination_posthoc.json
 uv run --locked --extra paper python scripts/plot_escalation_discrimination.py
 ```
 

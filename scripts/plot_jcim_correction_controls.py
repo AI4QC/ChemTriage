@@ -15,7 +15,7 @@ sys.path.insert(0, str(PROJECT))
 from scripts.plot_jcim_v1_figures import apply_figure_style, panel_letter, SYSTEM_COLOR, SOL, H3
 from scripts.mpl_to_pptx import figure_to_pptx
 
-SOURCE = PROJECT / "results_public/supplementary_studies"
+SOURCE = PROJECT / "results/supplementary_studies"
 FIGURES = PROJECT / "figures/jcim_v1"
 
 

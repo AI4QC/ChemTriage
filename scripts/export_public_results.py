@@ -12,7 +12,7 @@ It is not a substitute for the raw archive; it is the part a reader needs in
 order to check us. The full archive stays available on request and, once the
 cohort is final, goes to a data repository.
 
-    python scripts/export_public_results.py --out results_public/
+    python scripts/export_public_results.py --out results/
 
 Everything downstream of this file is arithmetic: BTA, both error rates, the
 overlap matrix, the frontier and the bootstrap intervals all read only these
@@ -102,7 +102,7 @@ def load_families() -> dict[tuple[str, str, str], str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
-    parser.add_argument("--out", type=Path, default=PROJECT / "results_public")
+    parser.add_argument("--out", type=Path, default=PROJECT / "results")
     args = parser.parse_args()
     roots = args.root or default_roots()
 
