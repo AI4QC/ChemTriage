@@ -1,8 +1,6 @@
 {
   "requirements.txt": "d55bf359736233ec77005566bb4dd766e49f6769e484353f865698190a8404bb",
-  "VALIDATION.md": "06ee84af0ec2e6f568616985990a1fc1e990c2ee58140e1aa6a0c5a7cde34e13",
   "PROVENANCE.md": "a83c8488f8482f85226919a65621e10cae765ab337ff0e5f206b52775357a6fd",
-  "README.md": "2fb41826a53f10ef5fe5b3186b7308f22d2d5c9ef1f8b2cb246844bbcb720df7",
   ".gitignore": "35283988c8eefe9eb195c24f99cfa0afd9ea98456bc9b22ec754824e1d57e3ee",
   "scripts/build.py": "e3dad8b11c4b4e62e669856c48a1fffad9e5fd5f684d85193c43c19e93c23c6e",
   "scripts/font_setup.py": "06836d88725bb01183ebb8517ebd3125a974a9bee27adf7a23b404e02067cd3e",

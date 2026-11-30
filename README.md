@@ -56,7 +56,7 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | `src/chemtriage/` | System implementation (agents, committee, router) |
 | [`figures/`](figures/README.md) | Source package for Figures 1–6 and S1–S5 |
 | `apps/triage/` | Interactive three-state comparison platform |
-| [`docs/`](docs/) | Platform guide and its local validation record |
+| [`docs/`](docs/) | Platform guide |
 
 ## Result groups
 

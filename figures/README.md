@@ -27,6 +27,8 @@ The default build assembles preserved main-panel PDFs and approved artwork, adds
 
 `reference/figures.pdf` is the retained reference rendering of the submitted figures; later manual manuscript or PowerPoint changes are not certified by this package.
 
+The default and optional redraw builds have not been fully validated in a clean environment.
+
 ## Layout
 
 - `scripts/build.py`: command-line entry point.
