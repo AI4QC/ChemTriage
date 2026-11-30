@@ -195,7 +195,7 @@ def main() -> int:
         print(f"\n对照的两个参照点：原冻结集 "
               f"{measure(keys)[0]:.1f}%，人类集 {level:.1f}%")
         pad_level = measure(keys)[1]
-        print("落点读法（预登记 ideas/prereg_padded_control_20260826.md）：")
+        print("落点读法：")
         if pad_level >= measure(keys)[0] - 3:
             print("  → 填充后没掉。长度**和**记录数同时被排除，"
                   "而且记录数是超调到人类集 7 倍的情况下没掉。不需要做 v2。")

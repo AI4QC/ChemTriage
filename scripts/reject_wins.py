@@ -15,9 +15,7 @@ no "what would the committee have said" to guess at, which is where composition
 was last measured to be 7.6 BTA points optimistic.
 
 Selection bias is still present -- the rule was chosen after seeing the table --
-so it is scored leave-one-family-out and on both cohorts. The prediction and the
-three landing zones were written down first, in
-`ideas/prereg_reject_wins_20260827.md`.
+so it is scored leave-one-family-out and on both cohorts. The prediction and the three landing zones were written down first.
 
     python scripts/reject_wins.py
 """
@@ -162,7 +160,7 @@ def main() -> int:
         results[group] = group_out
 
     if len(results) == 2:
-        print("\n落点（预登记 ideas/prereg_reject_wins_20260827.md）")
+        print("\n落点")
         f = results["frozen"]["delta_bta"]["point"]
         h = results["human"]["delta_bta"]["point"]
         print(f"  冻结集 {f:+.1f}   人类集 {h:+.1f}")

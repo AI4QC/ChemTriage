@@ -198,8 +198,7 @@ def main() -> int:
     # makes "composed" an optimistic bound rather than an estimate.
     for name, label in (("R-Disagree", "R-Disagree（真跑）"),
                         ("R-Approve", "R-Approve（真跑）"),
-                        # Pre-registered before it ran, in
-                        # ideas/prereg_allescalate_20260826.md, because it is
+                        # Pre-registered before it ran because it is
                         # the first trigger outside the `any_approve` family
                         # and the composition had only ever been checked
                         # against that family.
