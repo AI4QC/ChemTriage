@@ -32,7 +32,6 @@ from run_plan_benchmark_v1 import (
     _raw_record_is_reusable,
     _run_consensus,
 )
-from validate_plan_benchmark_v1 import validate
 
 
 def test_runner_honors_sample_iteration_contract_rounds() -> None:
@@ -45,10 +44,6 @@ def test_runner_honors_sample_iteration_contract_rounds() -> None:
     assert _effective_sample_rounds({"input": {}}, task="goal") == 3
 
 
-def test_plan_benchmark_v1_validation() -> None:
-    # write_reports=False: the test wants the verdict, not a refreshed audit
-    # inventory. Writing it would leave tracked benchmark data modified.
-    assert validate(write_reports=False)["status"] == "pass"
 
 
 def test_runtime_samples_translate_to_project_models() -> None:

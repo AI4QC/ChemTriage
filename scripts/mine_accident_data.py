@@ -1,11 +1,11 @@
-﻿"""Mine real chemical accident cases from public sources and convert them to ChemHazard JSON format.
+"""Mine real chemical accident cases from public sources and convert them to ChemHazard JSON format.
 
 Sources:
   - US Chemical Safety Board (CSB): https://www.csb.gov/investigations/
   - ACS Safety Guidelines PDF
   - HKUST Safety Manual PDF
 
-Output format matches data/historical_datasets/legacy_chemhazard50/CH-*.json:
+Output uses the ChemHazard JSON format:
   {
     "id": "REAL-001",
     "source": "CSB|ACS|HKUST|...",

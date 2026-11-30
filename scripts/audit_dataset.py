@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Everything that has to hold before this dataset goes anywhere.
 
-`verify_dataset_map.py` asserts the structural claims DATASET.md makes -- group
-sizes, disjointness, the mother overlap. This is the other half: that every
+This historical-cohort audit checks that every
 record validates against its schema, that runtime and truth agree on which
 samples exist, that no result file scores a sample the dataset does not contain,
 and that redistributable content says under what licence.
