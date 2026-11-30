@@ -264,7 +264,7 @@ def main() -> int:
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=PROJECT / "data/protocols/jcim_prompt_matched_ablation_protocol_20260928.json",
+        default=PROJECT / "data/protocols/prompt_matched_ablation_protocol_20260928.json",
     )
     parser.add_argument("--env-file", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)

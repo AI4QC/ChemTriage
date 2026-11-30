@@ -6,7 +6,7 @@
   "claim_eligible": false,
   "source_runtime": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/runtime/goal_to_terminal/h3_publication_source_bound.jsonl",
   "source_truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
-  "selection": "ideas/jcim_wording_control_pilot_20260928.json",
+  "selection": "ideas/wording_control_pilot_20260928.json",
   "authoring_rule": "Within each mother, keep the pivot record type, register and field order stable. The approve record states the decisive value, the escalate record states adjacent identity or scope without that value, and the reject record states a conflicting value. No text announces its own class.",
   "human_semantic_check": {
     "status": "pending",

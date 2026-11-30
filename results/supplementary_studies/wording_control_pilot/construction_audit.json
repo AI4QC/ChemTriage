@@ -154,7 +154,7 @@
   },
   "interpretation": "This is a pre-model construction check. A lower surface baseline would show that the rewrite reduced authoring cues; it would not validate the chemistry or support a manuscript claim until a blinded chemist confirms semantic equivalence.",
   "outputs": {
-    "runtime": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/runtime/goal_to_terminal/jcim_wording_control_pilot_draft.jsonl",
-    "truth": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/truth/goal_to_terminal/jcim_wording_control_pilot_draft.truth.jsonl"
+    "runtime": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/runtime/goal_to_terminal/wording_control_pilot_draft.jsonl",
+    "truth": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/truth/goal_to_terminal/wording_control_pilot_draft.truth.jsonl"
   }
 }

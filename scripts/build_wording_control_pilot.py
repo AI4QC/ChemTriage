@@ -38,10 +38,10 @@ DEFAULT_RUNTIME = SOURCE_BASE / (
 DEFAULT_TRUTH = SOURCE_BASE / (
     "truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 )
-DEFAULT_PROTOCOL = PROJECT / "data/protocols/jcim_wording_control_protocol_20260928.json"
-DEFAULT_SELECTION = PROJECT / "data/protocols/jcim_wording_control_pilot_20260928.json"
+DEFAULT_PROTOCOL = PROJECT / "data/protocols/wording_control_protocol_20260928.json"
+DEFAULT_SELECTION = PROJECT / "data/protocols/wording_control_pilot_20260928.json"
 DEFAULT_REWRITES = PROJECT / (
-    "data/protocols/jcim_wording_control_rewrites_draft_20260928.json"
+    "data/protocols/wording_control_rewrites_draft_20260928.json"
 )
 DEFAULT_OUTPUT_ROOT = PROJECT / (
     "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot"
@@ -313,10 +313,10 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     matched_pivot_views(_labeled_rows(derived_runtime, selected_truth))
 
     runtime_path = args.output_root / (
-        "runtime/goal_to_terminal/jcim_wording_control_pilot_draft.jsonl"
+        "runtime/goal_to_terminal/wording_control_pilot_draft.jsonl"
     )
     truth_path = args.output_root / (
-        "truth/goal_to_terminal/jcim_wording_control_pilot_draft.truth.jsonl"
+        "truth/goal_to_terminal/wording_control_pilot_draft.truth.jsonl"
     )
     _write_jsonl(runtime_path, [derived_runtime[key] for key in sorted(derived_runtime)])
     _write_jsonl(truth_path, [selected_truth[key] for key in sorted(selected_truth)])

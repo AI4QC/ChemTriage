@@ -120,12 +120,11 @@ is +10.75 points (95% interval +1.92 to +20.01), with all-request cost ratio
 0.7440 (0.6494 to 0.8489). The wording sensitivity is recorded separately.
 No new model evaluation or collaborator relabelling was required.
 
-## Figure source
+## Figures
 
-`figure_source.json` is written by `scripts/plot_jcim_correction_controls.py`.
-The corresponding supplemental figure has PDF, SVG, PNG and native editable
-PowerPoint outputs. Its two rows are separate interventions; each panel states
-the appropriate counts and the caption identifies the sampling unit.
+These studies appear in manuscript Figure 7 and Supporting Information Figures
+S1 and S2 (see [`../../figures/`](../../figures/README.md)). `make figures` checks
+those figures against the files in this directory.
 
 ## Recompute without model requests
 

@@ -3,7 +3,7 @@
   "recorded_on": "2026-10-01",
   "analysis_role": "author_assisted_lexical_intervention_pilot",
   "claim_eligible": false,
-  "selection": "ideas/jcim_wording_control_pilot_20260928.json",
+  "selection": "ideas/wording_control_pilot_20260928.json",
   "source_runtime": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/runtime/goal_to_terminal/h3_publication_source_bound.jsonl",
   "source_truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
   "reference_review": "Original reference actions have the project's human confirmation. These derivative descriptions have an AI-assisted author fact audit, not a second human or blinded label review.",

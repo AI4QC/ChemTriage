@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/logo.svg" alt="ChemTriage three-robot laboratory safety consensus logo with wordmark" width="240">
+</p>
+
 # ChemTriage
 
 **Matched records test how language models turn chemical evidence into decisions**
@@ -13,17 +17,17 @@ This repository holds the data, code and results of ChemTriage.
 
 Reviewing a laboratory plan means deciding whether the records **support** a stated condition, **contradict** it, or leave a decision-critical fact **unresolved**. ChemTriage scores these three outcomes as `approve`, `reject` and `escalate`.
 
-Each of 34 open-access source publications yields three matched variants (one per outcome), giving 102 content-held-out records. Three systems are compared on the same records:
+Each of 34 open-access source publications yields three matched variants (one per outcome), giving 102 content-held-out records. Three review workflows are compared on the same records. The manuscript and figures use the workflow names; the data files and scripts use the run identifiers.
 
-| System | Description |
-|---|---|
-| **S-Sol** | One model reviews the plan |
-| **M-Hetero-Fixed** | Fixed heterogeneous multi-agent committee |
-| **H3 Ledger Router** | Builds a requirement ledger and sends only uncertain cases to a stronger reviewer |
+| Workflow | Run identifier | Description |
+|---|---|---|
+| **Sol single model** | `S-Sol` | One model reviews the plan |
+| **ChemConsensus** | `M-Hetero-Fixed` | Fixed heterogeneous multi-agent committee |
+| **ChemTriage** | `H3` (Ledger Router) | Builds a requirement ledger and sends only uncertain cases to a stronger reviewer |
 
 ## Main result (held-out r1)
 
-| Metric | S-Sol | M-Hetero-Fixed | H3 router |
+| Metric | Sol single model | ChemConsensus | ChemTriage |
 |---|---:|---:|---:|
 | Terminal decisions / 102 | 98 | 86 | 100 |
 | Class-balanced accuracy (BTA) | 59.8% | 47.3% | **71.3%** |
@@ -32,9 +36,9 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | Successful model calls | 98 | 1,487 | 143 |
 | Frozen official-price cost (USD) | 20.99 | 186.94 | **16.09** |
 
-- On the 96 records where both returned a decision, the router's BTA was 11.5 points higher than S-Sol (95% source-clustered CI +2.5 to +20.4), at 23.3% lower cost over all 102 requests.
-- The router **failed** the preregistered zero-margin unsafe-release check, so the strict positive router claim does not hold.
-- The committee recovered only 14.3% of `escalate` records; most were turned into definite approve or reject decisions.
+- On the 96 records where both returned a decision, ChemTriage's BTA was 11.5 points higher than the Sol single model (95% source-clustered CI +2.5 to +20.4), at 23.3% lower cost over all 102 requests.
+- ChemTriage **failed** the preregistered zero-margin unsafe-release check, so the strict positive router claim does not hold.
+- The ChemConsensus committee recovered only 14.3% of `escalate` records; most were turned into definite approve or reject decisions.
 
 ## Limits
 
@@ -55,7 +59,7 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | [Review records](data/review/) | Benchmark and targeted human-review materials |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
-| [`figures/`](figures/README.md) | Final manuscript figure PDFs |
+| [`figures/`](figures/README.md) | Final manuscript figure PDFs and the scripts that check them |
 | `apps/triage/` | Interactive three-state comparison platform |
 | [`docs/`](docs/) | Platform guide |
 
@@ -99,7 +103,7 @@ make figures
 
 - `make test-public` checks the public table `runs.csv` against the formal evaluation.
 - `make recompute` reruns the post-hoc analyses and numerical diagnostics, and recomputes the six supplementary studies from the archived raw records. Every output goes under `OUT`.
-- `make figures` redraws earlier reference panels under `figures/jcim_v1/`; these are not a rebuild of the final manuscript figures in [`figures/`](figures/README.md).
+- `make figures` checks every plotted value in the eleven manuscript figures against the released results; `make figures FIG_OUT=<dir>` also exports them. See [`figures/`](figures/README.md).
 - The full test suite (`uv run pytest`) also checks the numerical diagnostics against the reported intervals and aggregate counts.
 
 The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
@@ -117,7 +121,7 @@ its hash is recorded in the published results.
 
 ## Interactive platform
 
-The platform runs a single model, a configurable committee, or the H3 router on the same closed evidence packet, and exports a credential-free JSON result.
+The platform runs a single model, a configurable committee, or the ChemTriage router on the same closed evidence packet, and exports a credential-free JSON result.
 
 ```bash
 make triage-platform

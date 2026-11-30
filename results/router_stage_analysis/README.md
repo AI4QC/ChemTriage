@@ -73,11 +73,11 @@ From the repository root:
 
 ```bash
 python scripts/analyze_router_stage_value.py
-python scripts/plot_router_stage_value.py
 ```
 
-The first step reads only the released CSV, the reference answers and the
-retained raw archive, then writes this directory's derived reports. The second
-step updates only this analysis's figure. This is a post-hoc descriptive
+This reads only the released CSV, the reference answers and the retained raw
+archive, then writes this directory's derived reports. The manuscript shows these
+transitions in Figure 7; `make figures` checks that figure against
+`summary.json`. This is a post-hoc descriptive
 analysis: paired action changes within one technical run cannot replace
 repeated runs or confirmation on new sources.

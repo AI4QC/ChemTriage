@@ -3,7 +3,7 @@
   "recorded_at": "2026-09-28T23:12:00+08:00",
   "experiment": "prompt-matched component development pilot",
   "frozen_code_commit": "2d2d1802279992ce5d63b1bce614bd9b38458ea5",
-  "protocol": "ideas/jcim_prompt_matched_development_pilot_20260928.json",
+  "protocol": "ideas/prompt_matched_development_pilot_20260928.json",
   "dataset_split": "development",
   "planned_units": 40,
   "benchmark_units_submitted": 0,

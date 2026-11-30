@@ -59,7 +59,7 @@ def main() -> int:
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=PROJECT / "data/protocols/jcim_wording_control_protocol_20260928.json",
+        default=PROJECT / "data/protocols/wording_control_protocol_20260928.json",
     )
     parser.add_argument(
         "--construction-audit",

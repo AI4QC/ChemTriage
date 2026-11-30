@@ -14,6 +14,9 @@ def resolve_study_path(path_text: str, root: Path) -> Path:
     path = Path(path_text)
     if path.parts and path.parts[0] == "ideas":
         remainder = path.parts[1:]
+        if remainder and remainder[-1].startswith("jcim_"):
+            # Released files dropped the former "jcim_" name prefix.
+            remainder = (*remainder[:-1], remainder[-1][len("jcim_"):])
         if remainder and remainder[0] == "human_review_targeted_20260928":
             return root / "data/review/targeted" / Path(*remainder[1:])
         if remainder and remainder[0] == "provider_failures":

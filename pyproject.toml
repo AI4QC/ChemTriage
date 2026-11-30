@@ -94,11 +94,9 @@ dev = [
     "respx>=0.21.0",
     "hypothesis>=6.151.9",
 ]
-# Reproducible manuscript tables and vector/raster figures.
+# Checking and exporting the manuscript figures (figures/scripts).
 paper = [
-    "matplotlib>=3.8,<4",
-    "lxml>=5",
-    "python-pptx>=1.0",
+    "pymupdf>=1.24,<2",
 ]
 # Full install: everything
 full = [

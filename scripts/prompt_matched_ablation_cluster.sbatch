@@ -15,7 +15,7 @@ set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
 LOCK="data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/dataset_lock.json"
-PROTOCOL="ideas/jcim_prompt_matched_ablation_protocol_20260928.json"
+PROTOCOL="ideas/prompt_matched_ablation_protocol_20260928.json"
 DATASET_SPLIT="heldout"
 REPEATS=3
 JOBS=8

@@ -3,7 +3,7 @@ from pathlib import Path
 import csv, hashlib, importlib.util, json
 
 PACKAGE = Path(__file__).resolve().parent
-REPO = PACKAGE.parent
+REPO = PACKAGE.parents[1]
 INPUTS = {}
 STATES = ('approve', 'escalate', 'reject')
 METHODS = ('S-Sol', 'M-Hetero-Fixed', 'MEOR-S-Terra-S-Sol-v2')

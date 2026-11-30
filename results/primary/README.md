@@ -37,12 +37,11 @@ them (32 per class) from 33 informative mothers. The H3-minus-Sol J difference
 is +18.8 percentage points with a 95% interval of -3.1 to +41.5. The point
 estimate favors H3; the direct interval includes zero.
 
-Regenerate the JSON and figure with:
+Regenerate the JSON with:
 
 ```bash
-uv run --locked --extra paper python scripts/analyze_escalation_discrimination.py \
+uv run --locked python scripts/analyze_escalation_discrimination.py \
   --json-out results/primary/escalation_discrimination_posthoc.json
-uv run --locked --extra paper python scripts/plot_escalation_discrimination.py
 ```
 
 This analysis does not modify the frozen primary evaluator or its result.

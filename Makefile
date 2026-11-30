@@ -22,8 +22,6 @@ recompute: ## Recompute reported numbers into OUT (a new directory; no model cal
 	uv run --locked python scripts/analyze_numerical_diagnostics.py --output "$(OUT)/numerical_diagnostics.json"
 	uv run --locked python scripts/recompute_correction_studies.py --output-root "$(OUT)/supplementary_studies"
 
-figures: ## Redraw reference figures
-	uv run --locked --extra paper python scripts/plot_escalation_discrimination.py
-	uv run --locked --extra paper python scripts/plot_router_stage_value.py
-	uv run --locked --extra paper python scripts/plot_jcim_correction_controls.py
-	uv run --locked --extra paper python scripts/plot_jcim_v1_figures.py
+figures: ## Check the manuscript figures against the results; set FIG_OUT=<dir> to also export them
+	uv run --locked --extra paper python figures/scripts/build.py --check
+	@if [ -n "$(FIG_OUT)" ]; then uv run --locked --extra paper python figures/scripts/build.py --out "$(FIG_OUT)"; fi
