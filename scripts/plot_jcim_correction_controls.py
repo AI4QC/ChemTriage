@@ -16,7 +16,7 @@ from scripts.plot_jcim_v1_figures import apply_figure_style, panel_letter, SYSTE
 from scripts.mpl_to_pptx import figure_to_pptx
 
 SOURCE = PROJECT / "results_public/correction_studies_20261001"
-FIGURES = PROJECT / "paper/jcim_v1/figures"
+FIGURES = PROJECT / "figures/jcim_v1"
 
 
 def main():
@@ -81,7 +81,7 @@ def main():
              va="top", fontweight="bold")
     fig.text(.24, .47, "Committee correction: 10 shared decisions from 4 publications", fontsize=8,
              va="top", fontweight="bold")
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    (FIGURES / "editable").mkdir(parents=True, exist_ok=True)
     stem = "figureS2_component_controls"
     for suffix in ("pdf", "svg", "png"):
         fig.savefig(FIGURES / f"{stem}.{suffix}", dpi=600, facecolor="white")

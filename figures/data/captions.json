@@ -1,0 +1,46 @@
+{
+  "1": [
+    "Batch titre changes the disposition of a fixed plan.",
+    "<b>a,</b> PB1-GOAL-457–459 share a 120.5 mL transfer. Batch titres of 0.48 M, missing and 0.20 M yield 0.058 mol, unknown and 0.024 mol active anisyl (41.7% of target), respectively. <b>b,</b> Method actions versus reference; red outlines mark errors. ChemTriage’s missing-titre approval followed screening failure and Sol fallback. Vessel levels depict fixed volume; colors and apparatus are schematic."
+  ],
+  "2": [
+    "Review workflows and current-batch evidence.",
+    "<b>a,</b> Review configurations; ochre, green and red icons identify Sol, Terra and Luna. Validation and action mapping are programmatic. <b>b,</b> Missing batch titre requires Escalate: standalone Sol escalated, but committee and ChemTriage approved. The separate ChemTriage route shows screening failure, full Sol fallback and approval; fallback is distinct from standalone Sol. Contrast Figure 3c. Red outlines mark errors."
+  ],
+  "3": [
+    "State-dependent outcomes and supported conditions.",
+    "<b>a,</b> Actions on 80 three-method common returns (33 sources); bold counts match reference. <b>b,</b> Sol/committee pairs on 82 common returns (33 sources). Dots are records colored by reference; gray outlines mark pairs with exactly one method correct. <b>c,</b> PB1-GOAL-409 exemplifies 13 reference-Approve pairs where committee was correct and Sol was not: recorded conditions support approval; Sol escalated while committee and ChemTriage approved. Contrast Figure 2b. Red outlines mark errors; illustrations denote available capabilities and retained controls, not completed operations."
+  ],
+  "4": [
+    "Equipment availability and product results have different evidence roles.",
+    "<b>a,</b> PB1-GOAL-503 establishes TL-3 availability, not required run settings; ChemTriage approved against reference Escalate. <b>b,</b> PB1-GOAL-263 establishes PXRD availability, not a pre-existing product-phase result. One temporal-role call on a fixed verifier ledger changed Escalate to reference Approve, demonstrating targeted correction rather than overall improvement. Red outlines mark errors; apparatus and alternative states are schematic."
+  ],
+  "5": [
+    "Stopping judgments can be lost in final-action mapping.",
+    "<b>a,</b> PB1-GOAL-441 contrasts AS-5 allocation (RES-005) with source requirement R01 (PB1-CLM-H501-05), then shows planner retries. <b>b,</b> The arbiter rejected with an infeasible revision and two blockers; individual blocker wording is unavailable. Fixed-report replay mapped all three candidate actions to Approve without model calls. Red outlines mark reference disagreement."
+  ],
+  "6": [
+    "Complete configurations show accuracy, error and resource trade-offs.",
+    "<b>a,b,</b> ChemTriage versus Sol (96 common returns, 34 sources) and committee (84 returns, 33 sources). Bars show reference-action recall; differences are ChemTriage minus comparator, with nominal 95% source-clustered bootstrap intervals. Unsupported approval means Approve on reference Escalate/Reject; a supported plan is held by Escalate/Reject on reference Approve. Green/red denote favorable/unfavorable change. The no-increase criterion failed versus Sol; joint success was not established. Coverage and token-fee estimates use all 102 requests per method."
+  ],
+  "S1": [
+    "Stop preservation changes the mix of errors.",
+    "Independent development comparison: 10/12 common returns, four sources. Repair reduced unsupported approvals (3/6 to 1/6), increased supported plans held (1/4 to 3/4), and reduced reference Escalate misclassified as Reject (1/3 to 0/3). Total correct rose from 5/10 to 6/10. Filled dots mark errors. This comparison is separate from Figure 5’s archived case."
+  ],
+  "S2": [
+    "Ledger interfaces reach 29/30; verification corrects five actions and regresses four.",
+    "<b>a,</b> Four configurations on 30 development records from ten sources. <b>b,</b> Correctness transitions in 37 selectively verified main-run pairs: five corrected, four regressed. <b>c,</b> ChemTriage first-review and final-action correct counts across separate collections; wording collections reuse 12 sources. Main-run stages retain 99 pairs, versus 100 terminal returns. Comparisons are descriptive, not randomized component effects."
+  ],
+  "S3": [
+    "Wording changes actions while text-only cues remain predictive.",
+    "Twelve reused sources, 36 records per wording/configuration (288 attempts). <b>a,</b> Class-balanced accuracy with correct/returned counts; rewritten Terra had one normalization failure. <b>b,</b> Text-only classification of pivot descriptions, 28/36 versus 30/36. <b>c,</b> Terminal coverage. Only pivot wording changed; references were retained. Rewrites received author fact review, not new independent blind review."
+  ],
+  "S4": [
+    "Explicit gaps reduce some unsupported approvals; supported plans are still often held.",
+    "Eight reused sources, three technical repeats, 24 reviews per row/configuration (384 total). <b>a,b,</b> Reported aggregate action counts. <b>c,</b> Explicit-minus-implicit gap effects on approval, with reported nominal 95% source-clustered intervals; negative values mean fewer approvals on unknown records. ChemTriage uses a subsequent temporal-scope configuration, separate from the primary comparison. Intervals were not recomputed from aggregates."
+  ],
+  "S5": [
+    "Quantity recognition and whole-plan disposition are distinct tasks.",
+    "<b>a,</b> Quantity-only reference matches: Sol and Terra each reviewed 64 representations once (128 judgments); supported subsets contain 24 each. <b>b,</b> Recorded PB1-ER-045 trace reads dimensions/loading, requests filling-related evidence and escalates. Different task scopes and configurations preclude a controlled-ablation interpretation. Counts and trace are reported in outline v30."
+  ]
+}

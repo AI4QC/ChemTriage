@@ -1,65 +1,83 @@
-# 额外复核的作用与成本
+# What later router review changed and cost
 
-这项分析读取已有记录，比较同一次 router 运行中保留的初审与最终动作。
-没有重新调用模型，没有修改输入或参考答案。四个收集阶段分开报告；两组
-文字版本重复使用同样的十二篇论文，不作为独立文献样本合并。
+This analysis reads existing records and compares the retained first-review
+action with the final action within the same router run. No model was called
+again, and no input or reference answer was changed. The four collection waves
+are reported separately. The two wording versions reuse the same twelve
+publications and are not pooled as independent source samples.
 
-## 所有初审和最终动作均保留的记录
+## Records with both a first-review and a final action
 
-| 阶段 | 配对记录 | 初审正确 | 最终正确 | 纠错 | 改错 |
+| Wave | Paired records | First review correct | Final correct | Corrected | Made wrong |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 原主实验 | 99 | 70 | 71 | 5 | 4 |
-| 开发对照 | 30 | 30 | 29 | 0 | 1 |
-| 文字对照：原文 | 36 | 24 | 24 | 0 | 0 |
-| 文字对照：改写 | 36 | 24 | 25 | 2 | 1 |
+| Original primary experiment | 99 | 70 | 71 | 5 | 4 |
+| Development control | 30 | 30 | 29 | 0 | 1 |
+| Wording control: original | 36 | 24 | 24 | 0 | 0 |
+| Wording control: rewritten | 36 | 24 | 25 | 2 | 1 |
 
-主实验仍有 102 次请求、100 个最终动作；其中一个最终动作没有可配对的初审，
-另外两次请求没有最终动作。三条缺失初审记录均单独保留。配对 BTA 为
-71.1% 到 72.2%，与整套 router 在 100 个最终动作上的 71.3% 属于不同分母。
-原论文和原主实验表中的总体指标不被替换。
+The primary experiment still has 102 requests and 100 final actions. One final
+action has no pairable first review, and two requests have no final action. The
+three records without a first review are kept separately. The paired BTA of
+71.1% to 72.2% uses a different denominator from the complete router's 71.3%
+over 100 final actions. The overall metrics in the original primary table are
+not replaced.
 
-开发对照的 30/30 是 router 内部的初审。独立采样的 Terra-ledger 基线依旧是
-原来的 29/30；两者不能合并成一次运行或互相替换。
+The development control's 30/30 is the router's internal first review. The
+independently sampled Terra-ledger baseline remains 29/30; the two cannot be
+merged into one run or substituted for each other.
 
-## 实际接受额外复核的配对记录
+## Paired records that actually received later review
 
-| 阶段 | 配对复核记录 | 纠错 | 动作未变 | 改错 | 全部请求的额外调用 | 额外估算成本（USD） | 占该阶段总成本 |
+| Wave | Paired reviewed records | Corrected | Action unchanged | Made wrong | Extra calls, all requests | Extra estimated cost (USD) | Share of wave cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 原主实验 | 37 | 5 | 28 | 4 | 未保留阶段拆分 | 未保留阶段拆分 | 未保留阶段拆分 |
-| 开发对照 | 10 | 0 | 9 | 1 | 10 | 1.652820 | 47.0% |
-| 原文字 | 9 | 0 | 9 | 0 | 9 | 2.137460 | 41.2% |
-| 改写文字 | 9 | 2 | 6 | 1 | 10 | 2.371225 | 43.6% |
+| Original primary experiment | 37 | 5 | 28 | 4 | stage split not retained | stage split not retained | stage split not retained |
+| Development control | 10 | 0 | 9 | 1 | 10 | 1.652820 | 47.0% |
+| Original wording | 9 | 0 | 9 | 0 | 9 | 2.137460 | 41.2% |
+| Rewritten wording | 9 | 2 | 6 | 1 | 10 | 2.371225 | 43.6% |
 
-“动作未变”同时包括原本正确和原本错误的情况。原文字的九条复核记录中，
-三条保持正确，六条保持错误。额外调用包括 Sol 复核和实际调用的要求范围
-解析。成本按原官方输入／输出单价计算，保留全部请求分母；它不是订阅账单。
-主实验公开请求表没有分阶段 token，阶段成本留空，没有按调用数推算。
+"Action unchanged" covers both records that were already correct and records
+that stayed wrong. Of the nine reviewed original-wording records, three stayed
+correct and six stayed wrong. Extra calls include the Sol review and any
+requirement-scope resolution that was actually called. Cost uses the original
+official input/output token prices over all requests; it is not a subscription
+bill. The primary public request table has no per-stage token counts, so stage
+costs are left blank rather than inferred from call counts.
 
-## 已有文献数量问题的整组剔除分析
+## Excluding the source with a quantity problem
 
-改写组两次纠错都在 H515：454 从 escalate 改为 approve，455 从 approve 改为
-escalate。沿用 1 October 数量敏感性分析的 H515 整组排除规则，保持所有原标签，
-改写组剩下 33 条记录，初审 23 条正确、最终 22 条正确；七条配对复核记录中，
-零次纠错、一次改错。原文字剩下 33 条记录，初审和最终都为 21 条正确。
-全部结果和剔除结果并列保存，不用后者替换前者。
+Both corrections in the rewritten wave are in H515: record 454 changed from
+escalate to approve and 455 from approve to escalate. Applying the H515
+whole-source exclusion rule from the 1 October source-quantity sensitivity
+analysis, with all original labels kept, the rewritten wave has 33 records
+left: 23 correct at first review and 22 at the final action. Among its seven
+paired reviewed records there are no corrections and one made wrong. The
+original wording also has 33 records left, with 21 correct at both first review
+and final action. Full and exclusion results are stored side by side; the
+latter does not replace the former.
 
-这说明该收集阶段的动作纠错收益集中在一篇来源中。它没有否定该篇论文的
-人工参考答案，也不能由此推断其他论文上的复核作用。初审与终稿的配对分析
-刻画动作层面的边际变化，未衡量不改变动作的证据核实或其他潜在收益。
+So the action-correction benefit in this wave is concentrated in one source.
+This does not invalidate that publication's human reference answers, and it
+does not tell us what later review does on other publications. The paired
+first-review/final analysis describes the marginal change in actions; it does
+not measure evidence verification or other benefits that leave the action
+unchanged.
 
-## 文件及复算
+## Files and recomputation
 
-- `per_record.csv`：204 次 router 请求的分阶段动作、错误变化、已保留的调用与成本、原始归档成员位置。
-- `summary.json`：分阶段分母、配对动作变化、成本拆分和整篇文献剔除结果。
-- 研究图及原生可编辑 PowerPoint：`paper/jcim_v1/figures/figureS3_review_value.*` 和 `figures/editable/figureS3_review_value.pptx`。
+- `per_record.csv`: staged actions, error changes, retained calls and costs,
+  and the original archive member location for all 204 router requests.
+- `summary.json`: per-wave denominators, paired action changes, cost split and
+  the whole-source exclusion result.
 
-从仓库根目录运行：
+From the repository root:
 
 ```bash
 python scripts/analyze_router_stage_value.py
 python scripts/plot_router_stage_value.py
 ```
 
-第一步只读已发布 CSV、参考答案及保留的原始归档，再生成本目录的衍生报告。
-第二步只更新本分析的新图，不覆盖已有八份 PPT 原稿。它是事后描述性分析，
-一次技术运行的配对动作变化不能替代重复运行或新来源的确认实验。
+The first step reads only the released CSV, the reference answers and the
+retained raw archive, then writes this directory's derived reports. The second
+step updates only this analysis's figure. This is a post-hoc descriptive
+analysis: paired action changes within one technical run cannot replace
+repeated runs or confirmation on new sources.

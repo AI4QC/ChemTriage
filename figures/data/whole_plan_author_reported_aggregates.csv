@@ -1,0 +1,17 @@
+reference_state,representation,configuration,approve,escalate,reject,evidence_level
+supported,original,requirement_sol,4,20,0,author-reported aggregate from outline_v30; not observation-level data
+supported,original,subsequent_triage,4,19,1,author-reported aggregate from outline_v30; not observation-level data
+supported,same_unit,requirement_sol,5,16,3,author-reported aggregate from outline_v30; not observation-level data
+supported,same_unit,subsequent_triage,3,17,4,author-reported aggregate from outline_v30; not observation-level data
+supported,equivalent_unit,requirement_sol,5,19,0,author-reported aggregate from outline_v30; not observation-level data
+supported,equivalent_unit,subsequent_triage,3,20,1,author-reported aggregate from outline_v30; not observation-level data
+unresolved,implicit,requirement_sol,5,19,0,author-reported aggregate from outline_v30; not observation-level data
+unresolved,implicit,subsequent_triage,4,20,0,author-reported aggregate from outline_v30; not observation-level data
+unresolved,explicit,requirement_sol,2,22,0,author-reported aggregate from outline_v30; not observation-level data
+unresolved,explicit,subsequent_triage,3,20,1,author-reported aggregate from outline_v30; not observation-level data
+conflict,original,requirement_sol,0,0,24,author-reported aggregate from outline_v30; not observation-level data
+conflict,original,subsequent_triage,0,0,24,author-reported aggregate from outline_v30; not observation-level data
+conflict,same_unit,requirement_sol,0,0,24,author-reported aggregate from outline_v30; not observation-level data
+conflict,same_unit,subsequent_triage,0,2,22,author-reported aggregate from outline_v30; not observation-level data
+conflict,equivalent_unit,requirement_sol,0,0,24,author-reported aggregate from outline_v30; not observation-level data
+conflict,equivalent_unit,subsequent_triage,0,0,24,author-reported aggregate from outline_v30; not observation-level data

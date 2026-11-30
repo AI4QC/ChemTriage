@@ -28,7 +28,7 @@ from execute_prompt_matched_ablation_plan import git_head  # noqa: E402
 SCHEMA = "chemtriage_wording_comparison_plan_v1"
 VARIANTS = ("original", "reworded")
 EXECUTION_HEAD = "dbb43e8233cbf639cc8b1168e3f5820e0f17d9bc"
-DEFAULT_EXECUTION_ROOT = Path("/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus")
+DEFAULT_EXECUTION_ROOT = PROJECT
 DEFAULT_REWRITES = PROJECT / "ideas/wording_control_fact_preserving_20261001.json"
 DECISIONS = {"approve", "escalate", "reject"}
 FROZEN_CONDITION_NAMES = {

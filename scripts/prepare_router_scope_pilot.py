@@ -22,8 +22,8 @@ SCHEMA = "chemtriage_router_scope_pilot_plan_v1"
 CANDIDATE_HEAD = "21960ed3ea5dcf453825fe4ad0eefff287f70286"
 CANDIDATE_CONDITION = "MEOR-S-Terra-S-Sol-v4-scope"
 BASELINE_CONDITION = "MEOR-S-Terra-S-Sol-v3"
-DEFAULT_EXECUTION_ROOT = Path("/Users/nagato/.codex/worktrees/chemtriage-scope-validation/ChemConsensus")
-DEFAULT_BASELINE_PLAN = Path("/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/plan.json")
+DEFAULT_EXECUTION_ROOT = PROJECT
+DEFAULT_BASELINE_PLAN = PROJECT / "results/prompt_matched_ablation/current_account_20261001/plan.json"
 DEFAULT_OUTPUT_ROOT = PROJECT / "results/correction_experiments_20261001/router_scope"
 
 

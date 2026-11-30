@@ -34,7 +34,7 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 
 from benchmark_profiles import PROFILES, estimate_usd, get_profile  # noqa: E402
 
-# Frozen in docs/experiments/FIXED_HETEROGENEOUS_PROTOCOL.md section 3.
+# Development set frozen before the runs.
 # Five contrastive pairs: the six historical failures plus their partners, so a
 # degenerate "always reject" fix cannot pass.
 DEV_SAMPLES_BY_COHORT: dict[str, tuple[str, ...]] = {

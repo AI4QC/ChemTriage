@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the editable PowerPoint master for every JCIM figure.
 
-The PowerPoint files under ``paper/jcim_v1/figures/editable/`` are the master
+The PowerPoint files under ``figures/jcim_v1/editable/`` are the master
 copies of the manuscript figures. This script creates them from the
 matplotlib figures in ``plot_jcim_v1_figures.py``: every text, line, patch,
 marker, and arrow becomes a native PowerPoint object, grouped by panel, so
@@ -22,7 +22,7 @@ import types
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-EDITABLE = PROJECT / "paper" / "jcim_v1" / "figures" / "editable"
+EDITABLE = PROJECT / "figures" / "jcim_v1" / "editable"
 
 
 def _load_module(name: str, path: Path):

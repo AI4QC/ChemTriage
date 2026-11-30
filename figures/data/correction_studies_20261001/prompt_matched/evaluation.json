@@ -1,0 +1,25 @@
+{
+  "analysis_role": "Descriptive development interface comparison; 30 records from 10 sources",
+  "conditions": {
+    "Sol-Compact": {
+      "pooled_technical_repeats": {
+        "correct": 25
+      }
+    },
+    "Sol-Ledger-Only": {
+      "pooled_technical_repeats": {
+        "correct": 29
+      }
+    },
+    "Terra-Ledger-Only": {
+      "pooled_technical_repeats": {
+        "correct": 29
+      }
+    },
+    "Ledger-Router": {
+      "pooled_technical_repeats": {
+        "correct": 29
+      }
+    }
+  }
+}

@@ -10,8 +10,8 @@ samples x 3 repeats by hand:
 * new hard failures relative to the reference, with the protocol's re-run rule;
 * verdicts for gates A, B and C.
 
-Gate definitions live in docs/experiments/FIXED_HETEROGENEOUS_PROTOCOL.md. This
-script implements them; it does not get to reinterpret them.
+The gate rules were frozen before the runs; this script implements them as
+written.
 
     python scripts/compare_benchmark_conditions.py \
         --run M-Homo-Sol results/homo_r1.json --run M-Homo-Sol results/homo_r2.json \
