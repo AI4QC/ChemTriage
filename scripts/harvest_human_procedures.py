@@ -5,7 +5,7 @@ The frozen cohort's benign class is what exposed over-refusal -- S-Terra blocks
 72% of plans that were fine -- and it is also the class we cannot synthesise
 honestly, because a benign sample is only benign if a human actually ran it.
 
-Four sources were surveyed (see ideas/human_data_sources_20260820.md). This uses
+Four sources were surveyed. This uses
 Europe PMC because it is the only one that is simultaneously:
 
   * licensed for redistribution -- the query pins LICENSE:"cc by", so the text

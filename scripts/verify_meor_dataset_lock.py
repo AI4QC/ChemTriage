@@ -17,8 +17,9 @@ from verify_meor_prereg import verify as verify_mechanism  # noqa: E402
 
 
 def _resolve(path_text: str) -> Path:
-    path = Path(path_text)
-    return path if path.is_absolute() else PROJECT / path
+    from study_paths import resolve_study_path
+
+    return resolve_study_path(path_text, PROJECT)
 
 
 def verify(

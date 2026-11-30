@@ -38,8 +38,9 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def resolve_locked(path_text: str) -> Path:
-    path = Path(path_text)
-    return path if path.is_absolute() else PROJECT / path
+    from study_paths import resolve_study_path
+
+    return resolve_study_path(path_text, PROJECT)
 
 
 def sha256_file(path: Path) -> str:
@@ -263,7 +264,7 @@ def main() -> int:
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=PROJECT / "ideas/jcim_prompt_matched_ablation_protocol_20260928.json",
+        default=PROJECT / "data/protocols/jcim_prompt_matched_ablation_protocol_20260928.json",
     )
     parser.add_argument("--env-file", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)

@@ -2,8 +2,7 @@
 """The human cohort with a thin evidence pack, and nothing else changed.
 
 Padding the frozen cohort's pack with 110 irrelevant records raised the benign
-class by 19.4 points and left the other two alone
-(`ideas/settled_padded_control_20260827.md`). That is an addition, measured on
+class by 19.4 points and left the other two alone. That is an addition, measured on
 the cohort whose over-refusal is mildest. The number the paper reports -- a
 single model refusing 44.8% of procedures chemists had already carried out --
 is about the human cohort. So the experiment that matters is the other

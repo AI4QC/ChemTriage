@@ -239,7 +239,7 @@ def main() -> int:
         # answers the arms gave on other runs, not by running the rule. The one
         # composed value that has since been run end to end came in 7.6 BTA
         # points below its composition (R-AllEscalate on human_v1: composed
-        # 55.1, measured 47.5, settled in ideas/settled_allescalate_20260826.md).
+        # 55.1, measured 47.5).
         # Within the `any_approve` family the same composer was off by -0.8 and
         # +1.1, so the error is not a constant to subtract; it is a warning that
         # the composition does not carry across trigger families. Read this line
@@ -247,7 +247,7 @@ def main() -> int:
         print("   ⚠️  以上全是**组合值**，不是真跑出来的。唯一一条后来真跑过的"
               "（all_escalate，人类集）实测低于它的组合值，而且从最好单臂"
               "之上掉到了之下。那次的差是 7.6 分，但重跑噪声底本身就有"
-              "6–12 分（ideas/rerun_stability_20260828.md），所以幅度只是"
+              "6–12 分，所以幅度只是"
               "一次观测，方向才是结论。把这一行读成「有 %d 条值得真跑」，"
               "不要读成「有 %d 条能赢」。" % (len(beat), len(beat)))
     else:

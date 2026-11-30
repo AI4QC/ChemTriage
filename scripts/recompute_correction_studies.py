@@ -43,7 +43,9 @@ def relocate(value, extracted):
         for prefix in ("data/", "ideas/"):
             marker = "/" + prefix
             if marker in value:
-                return str(ROOT / prefix / value.split(marker, 1)[1])
+                from study_paths import resolve_study_path
+
+                return str(resolve_study_path(prefix + value.split(marker, 1)[1], ROOT))
     return value
 
 

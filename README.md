@@ -51,7 +51,8 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | [`results/`](results/README.md) | Public result tables and archived supplementary records |
 | [Formal evaluation](results/primary/formal_evaluation/) | Formal evaluation and secondary error analysis |
 | [Supplementary raw records](results/raw/) | Archived records of the supplementary experiments |
-| [`ideas/`](ideas/) | Preregistration, protocol amendment and frozen data boundary |
+| [Study protocols](data/protocols/) | Preregistration, amendments and frozen data boundary |
+| [Review records](data/review/) | Benchmark and targeted human-review materials |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
 | [`figures/`](figures/README.md) | Source package for Figures 1–6 and S1–S5 |

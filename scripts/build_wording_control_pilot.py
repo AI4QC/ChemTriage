@@ -38,10 +38,10 @@ DEFAULT_RUNTIME = SOURCE_BASE / (
 DEFAULT_TRUTH = SOURCE_BASE / (
     "truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl"
 )
-DEFAULT_PROTOCOL = PROJECT / "ideas/jcim_wording_control_protocol_20260928.json"
-DEFAULT_SELECTION = PROJECT / "ideas/jcim_wording_control_pilot_20260928.json"
+DEFAULT_PROTOCOL = PROJECT / "data/protocols/jcim_wording_control_protocol_20260928.json"
+DEFAULT_SELECTION = PROJECT / "data/protocols/jcim_wording_control_pilot_20260928.json"
 DEFAULT_REWRITES = PROJECT / (
-    "ideas/jcim_wording_control_rewrites_draft_20260928.json"
+    "data/protocols/jcim_wording_control_rewrites_draft_20260928.json"
 )
 DEFAULT_OUTPUT_ROOT = PROJECT / (
     "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot"
