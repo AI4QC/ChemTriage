@@ -68,10 +68,10 @@
     "usage_reset_used": false
   },
   "raw_artifacts": [
-    "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/prompt_matched_ablation/2d2d18022799/development-job-localdev20260928/preflight-round-1.log",
-    "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/local-preflight-round-1.log",
-    "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/remote-via-local-preflight-round-1.log",
-    "/Users/nagato/workspace/ChemTriage-prompt-dev-local/results/remote-via-local-refreshed-preflight-round-1.log"
+    "results/prompt_matched_ablation/2d2d18022799/development-job-localdev20260928/preflight-round-1.log",
+    "results/local-preflight-round-1.log",
+    "results/remote-via-local-preflight-round-1.log",
+    "results/remote-via-local-refreshed-preflight-round-1.log"
   ],
   "cleanup": {
     "remote_config_restored": true,

@@ -30,8 +30,8 @@ set -uo pipefail
 # leave the job running in the wrong tree instead of stopping.
 cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
-LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
-LOGIN_PORT="${LOGIN_PORT:-9933}"
+LOGIN_HOST="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
 JUDGE_MODEL="${JUDGE_MODEL:-gpt-5.6-terra}"
 REPEAT="${REPEAT:-r1}"
 PY=.venv/bin/python

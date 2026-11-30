@@ -2,7 +2,7 @@
   "schema_version": "chemtriage_targeted_review_adjudication_v1",
   "recorded_on": "2026-09-29",
   "status": "human_followup_confirmed",
-  "source_submission": "ideas/human_review_targeted_20260928/xinyi_submission_20260928.json",
+  "source_submission": "ideas/human_review_targeted_20260928/reviewer_submission_20260928.json",
   "rule": "Preserve the reviewer's displayed-record judgments. Compare them with the exact frozen runtime before changing any reference action, because the junior-review form used simplified paraphrases.",
   "families": [
     {
@@ -49,5 +49,5 @@
     "excluded_mothers": ["PB1-M-H424", "PB1-M-H501"],
     "purpose": "Measure dependence of reported system comparisons on the two families whose visible packets require revision; this does not replace the primary analysis."
   },
-  "application_status": "The project owner has relayed Xinyi's agreement with the corrections. H424 and H501 are built and ready for rerun; another human signature is not requested. H515, H518 and H527 keep their existing input and action labels. Original source files and the initial reviewer submission remain archived."
+  "application_status": "The project owner has relayed Reviewer's agreement with the corrections. H424 and H501 are built and ready for rerun; another human signature is not requested. H515, H518 and H527 keep their existing input and action labels. Original source files and the initial reviewer submission remain archived."
 }

@@ -2,7 +2,7 @@
   "schema_version": "chemtriage_targeted_review_amendment_spec_v1",
   "recorded_on": "2026-09-29",
   "status": "human_agreed_correction_logic",
-  "source_review": "ideas/human_review_targeted_20260928/xinyi_followup_confirmation_20260929.json",
+  "source_review": "ideas/human_review_targeted_20260928/reviewer_followup_confirmation_20260929.json",
   "families": [
     {
       "mother_id": "PB1-M-H424",

@@ -24,17 +24,18 @@ set -uo pipefail
 # leave the job running in the wrong tree instead of stopping.
 cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
-LOGIN=172.16.108.7
+LOGIN="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
 # The login node has the same home; the checkout there carries whatever name
 # this one does, so ask this tree instead of hard-coding either name.
-BRANCH="${BRANCH:-claude/full-matrix-runner}"
+BRANCH="${BRANCH:-$(git rev-parse --abbrev-ref HEAD)}"
 WAIT_MINUTES="${WAIT_MINUTES:-720}"
 
-KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+KEY=$(ssh -p "$LOGIN_PORT" -o BatchMode=yes "$LOGIN" \
   "sed -n '/^api-keys:/,/^[^ ]/p' ~/.cli-proxy-api/config.yaml | sed -n 's/^ *- *\"\(.*\)\"/\1/p' | head -1")
 [ -n "$KEY" ] || { echo "no proxy key"; exit 1; }
 PORT=$(.venv/bin/python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
-ssh -p 9933 -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
+ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
 SSH_PID=$!
 trap 'kill $SSH_PID 2>/dev/null' EXIT INT TERM
 sleep 5
@@ -114,7 +115,7 @@ echo "=== 3/4 take the veto fix ==="
 # Compute nodes have no route out: `git fetch` here waits two minutes for
 # github.com and dies. The login node has one, and the checkout is shared, so
 # fetch over there and check out locally.
-ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+ssh -p "$LOGIN_PORT" -o BatchMode=yes "$LOGIN" \
   "cd $(basename "$PWD") && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
 git rev-parse --verify --quiet FETCH_HEAD >/dev/null || { echo "no FETCH_HEAD"; exit 1; }
 git checkout --quiet --force FETCH_HEAD || { echo "checkout failed"; exit 1; }

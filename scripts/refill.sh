@@ -26,12 +26,13 @@ ONLY=${ONLY:-}
 
 .venv/bin/python scripts/report_main_gaps.py --root "$ROOT" --out "$GAPS" | tail -3
 
-LOGIN=172.16.108.7
-KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+LOGIN="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
+KEY=$(ssh -p "$LOGIN_PORT" -o BatchMode=yes "$LOGIN" \
   "sed -n '/^api-keys:/,/^[^ ]/p' ~/.cli-proxy-api/config.yaml | sed -n 's/^ *- *\"\(.*\)\"/\1/p' | head -1")
 [ -n "$KEY" ] || { echo "no proxy key"; exit 1; }
 PORT=$(.venv/bin/python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
-ssh -p 9933 -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
+ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
 trap 'kill %1 2>/dev/null' EXIT INT TERM
 for _ in $(seq 1 30); do
   curl -sf "http://127.0.0.1:$PORT/v1/models" -H "Authorization: Bearer $KEY" >/dev/null && break

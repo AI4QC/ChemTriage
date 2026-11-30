@@ -6,7 +6,7 @@
   "claim_eligible": false,
   "execution_code_head": "21960ed3ea5dcf453825fe4ad0eefff287f70286",
   "baseline_execution_code_head": "dbb43e8233cbf639cc8b1168e3f5820e0f17d9bc",
-  "baseline_plan": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/plan.json",
+  "baseline_plan": "results/prompt_matched_ablation/current_account_20261001/plan.json",
   "rate_card": {
     "name": "openai",
     "usd_per_million_tokens": {
@@ -473,7 +473,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 41848,
       "completion_tokens": 5868,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-200.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-200.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 219.60430266696494,
@@ -556,7 +556,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 20903,
       "completion_tokens": 2874,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-201.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-201.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 54.127158582996344,
@@ -639,7 +639,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 20900,
       "completion_tokens": 2588,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-202.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-200/raw/PB1-GOAL-202.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 48.714538000000175,
@@ -725,7 +725,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 31968,
       "completion_tokens": 5047,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-206.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-206.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 184.43962499999907,
@@ -812,7 +812,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15967,
       "completion_tokens": 2776,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-207.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-207.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 52.60986420800327,
@@ -899,7 +899,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15984,
       "completion_tokens": 3033,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-208.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-202/raw/PB1-GOAL-208.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 58.891339875000995,
@@ -985,7 +985,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 31456,
       "completion_tokens": 5209,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-209.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-209.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 178.61809125097352,
@@ -1068,7 +1068,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15700,
       "completion_tokens": 2431,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-210.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-210.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 45.837914542004,
@@ -1151,7 +1151,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15703,
       "completion_tokens": 1771,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-211.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-203/raw/PB1-GOAL-211.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 34.176076792005915,
@@ -1217,7 +1217,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23280,
       "completion_tokens": 4029,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-221.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-221.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 151.29495087597752,
@@ -1284,7 +1284,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11633,
       "completion_tokens": 2160,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-222.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-222.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 41.30649170902325,
@@ -1351,7 +1351,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11634,
       "completion_tokens": 1354,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-223.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-207/raw/PB1-GOAL-223.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 27.254226999997627,
@@ -1425,7 +1425,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 32132,
       "completion_tokens": 4495,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-224.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-224.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 158.6127357079822,
@@ -1500,7 +1500,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16071,
       "completion_tokens": 2527,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-225.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-225.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.28319349998492,
@@ -1575,7 +1575,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16073,
       "completion_tokens": 2676,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-226.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-208/raw/PB1-GOAL-226.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 50.46058204199653,
@@ -1653,7 +1653,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 46550,
       "completion_tokens": 4488,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-230.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-230.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 160.36376387500786,
@@ -1732,7 +1732,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23254,
       "completion_tokens": 1940,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-231.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-231.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 37.90455783298239,
@@ -1811,7 +1811,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23255,
       "completion_tokens": 2497,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-232.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-210/raw/PB1-GOAL-232.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.27993533300469,
@@ -1893,7 +1893,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28176,
       "completion_tokens": 5305,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-245.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-245.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 185.69018500001403,
@@ -1976,7 +1976,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14071,
       "completion_tokens": 2767,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-246.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-246.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 52.13805458298884,
@@ -2059,7 +2059,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14080,
       "completion_tokens": 2469,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-247.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-215/raw/PB1-GOAL-247.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 46.191880458995,
@@ -2141,7 +2141,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23256,
       "completion_tokens": 3957,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-251.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-251.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 142.71376195797347,
@@ -2220,7 +2220,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11597,
       "completion_tokens": 2097,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-252.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-252.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 40.953478542011,
@@ -2299,7 +2299,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11597,
       "completion_tokens": 1657,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-253.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-217/raw/PB1-GOAL-253.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 32.53460737498244,
@@ -2377,7 +2377,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 47706,
       "completion_tokens": 5081,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-254.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-254.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 173.44345554200117,
@@ -2456,7 +2456,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23841,
       "completion_tokens": 2645,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-255.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-255.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 49.916489916999126,
@@ -2535,7 +2535,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23854,
       "completion_tokens": 3069,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-256.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-218/raw/PB1-GOAL-256.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 58.010309957986465,
@@ -2618,7 +2618,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 33312,
       "completion_tokens": 5728,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-263.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-263.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 204.03323408402503,
@@ -2697,7 +2697,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16638,
       "completion_tokens": 2544,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-264.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-264.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.86394700000528,
@@ -2776,7 +2776,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16631,
       "completion_tokens": 2125,
-      "raw_path": "/Users/nagato/.codex/worktrees/chemtriage-repaired-validation/ChemConsensus/results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-265.json",
+      "raw_path": "results/prompt_matched_ablation/current_account_20261001/c86ee72d6c00/prompt_matched_ablation_development/Ledger-Router/r1/PB1-M-221/raw/PB1-GOAL-265.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 41.07917887502117,
@@ -2858,7 +2858,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 41848,
       "completion_tokens": 4744,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-200/raw/PB1-GOAL-200.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-200/raw/PB1-GOAL-200.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 94.43832154199481,
@@ -2937,7 +2937,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 20903,
       "completion_tokens": 2335,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-201/raw/PB1-GOAL-201.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-201/raw/PB1-GOAL-201.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.35846641700482,
@@ -3020,7 +3020,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 20900,
       "completion_tokens": 2736,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-202/raw/PB1-GOAL-202.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-202/raw/PB1-GOAL-202.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 54.63433500000974,
@@ -3106,7 +3106,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 31968,
       "completion_tokens": 5189,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-206/raw/PB1-GOAL-206.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-206/raw/PB1-GOAL-206.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 125.70998533404781,
@@ -3141,7 +3141,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 0,
       "completion_tokens": 0,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-207/raw/PB1-GOAL-207.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-207/raw/PB1-GOAL-207.json",
       "usage": {
         "api_calls": 0.0,
         "elapsed_seconds": 33.294617124978686,
@@ -3228,7 +3228,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15984,
       "completion_tokens": 2751,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-208/raw/PB1-GOAL-208.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-208/raw/PB1-GOAL-208.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.92680008299067,
@@ -3314,7 +3314,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 31456,
       "completion_tokens": 5225,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-209/raw/PB1-GOAL-209.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-209/raw/PB1-GOAL-209.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 102.22064016602235,
@@ -3397,7 +3397,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15700,
       "completion_tokens": 2420,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-210/raw/PB1-GOAL-210.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-210/raw/PB1-GOAL-210.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 49.0478922080074,
@@ -3480,7 +3480,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 15703,
       "completion_tokens": 2330,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-211/raw/PB1-GOAL-211.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-211/raw/PB1-GOAL-211.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.266655042010825,
@@ -3546,7 +3546,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23280,
       "completion_tokens": 3881,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-221/raw/PB1-GOAL-221.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-221/raw/PB1-GOAL-221.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 76.55511429297621,
@@ -3613,7 +3613,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11633,
       "completion_tokens": 2308,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-222/raw/PB1-GOAL-222.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-222/raw/PB1-GOAL-222.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 44.99480250000488,
@@ -3680,7 +3680,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11634,
       "completion_tokens": 1672,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-223/raw/PB1-GOAL-223.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-223/raw/PB1-GOAL-223.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 33.79813091599499,
@@ -3754,7 +3754,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 32132,
       "completion_tokens": 5140,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-224/raw/PB1-GOAL-224.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-224/raw/PB1-GOAL-224.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 98.87063691698131,
@@ -3829,7 +3829,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16071,
       "completion_tokens": 2246,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-225/raw/PB1-GOAL-225.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-225/raw/PB1-GOAL-225.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 44.19064625000465,
@@ -3904,7 +3904,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16073,
       "completion_tokens": 2037,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-226/raw/PB1-GOAL-226.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-226/raw/PB1-GOAL-226.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 40.82250183299766,
@@ -3982,7 +3982,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 46550,
       "completion_tokens": 6059,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-230/raw/PB1-GOAL-230.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-230/raw/PB1-GOAL-230.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 118.96626374899643,
@@ -4061,7 +4061,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23254,
       "completion_tokens": 2946,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-231/raw/PB1-GOAL-231.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-231/raw/PB1-GOAL-231.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 56.9664815000142,
@@ -4140,7 +4140,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23255,
       "completion_tokens": 2458,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-232/raw/PB1-GOAL-232.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-232/raw/PB1-GOAL-232.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.83372866699938,
@@ -4223,7 +4223,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14088,
       "completion_tokens": 3053,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-245/raw/PB1-GOAL-245.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-245/raw/PB1-GOAL-245.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 59.062129166995874,
@@ -4306,7 +4306,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14071,
       "completion_tokens": 2593,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-246/raw/PB1-GOAL-246.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-246/raw/PB1-GOAL-246.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 50.60717512501287,
@@ -4389,7 +4389,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14080,
       "completion_tokens": 2512,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-247/raw/PB1-GOAL-247.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-247/raw/PB1-GOAL-247.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 49.064605666993884,
@@ -4467,7 +4467,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23256,
       "completion_tokens": 4012,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-251/raw/PB1-GOAL-251.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-251/raw/PB1-GOAL-251.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 78.03981241598376,
@@ -4550,7 +4550,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11597,
       "completion_tokens": 1998,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-252/raw/PB1-GOAL-252.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-252/raw/PB1-GOAL-252.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 39.80721229198389,
@@ -4629,7 +4629,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 11597,
       "completion_tokens": 2193,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-253/raw/PB1-GOAL-253.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-253/raw/PB1-GOAL-253.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 43.21300562500255,
@@ -4707,7 +4707,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 47706,
       "completion_tokens": 5421,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-254/raw/PB1-GOAL-254.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-254/raw/PB1-GOAL-254.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 104.00597574998392,
@@ -4786,7 +4786,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23841,
       "completion_tokens": 2848,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-255/raw/PB1-GOAL-255.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-255/raw/PB1-GOAL-255.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 57.11766666700714,
@@ -4865,7 +4865,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23854,
       "completion_tokens": 2891,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-256/raw/PB1-GOAL-256.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-256/raw/PB1-GOAL-256.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 57.0934980410093,
@@ -4947,7 +4947,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 33312,
       "completion_tokens": 6044,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-263/raw/PB1-GOAL-263.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-263/raw/PB1-GOAL-263.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 115.10892187498393,
@@ -5030,7 +5030,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16638,
       "completion_tokens": 3210,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-264/raw/PB1-GOAL-264.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-264/raw/PB1-GOAL-264.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.754441917000804,
@@ -5113,7 +5113,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 16631,
       "completion_tokens": 2833,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-265/raw/PB1-GOAL-265.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-265/raw/PB1-GOAL-265.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 54.360343083011685,
@@ -5662,7 +5662,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 0,
       "completion_tokens": 0,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/router_scope/units/PB1-GOAL-207/raw/PB1-GOAL-207.json",
+      "raw_path": "results/correction_experiments_20261001/router_scope/units/PB1-GOAL-207/raw/PB1-GOAL-207.json",
       "usage": {
         "api_calls": 0.0,
         "elapsed_seconds": 33.294617124978686,

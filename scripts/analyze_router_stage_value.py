@@ -30,7 +30,10 @@ LABELS = {
 
 
 def archived_path(path):
-    return "results/" + str(path).split("/results/", 1)[1]
+    path = str(path)
+    if path.startswith("results/"):
+        return path
+    return "results/" + path.split("/results/", 1)[1]
 
 
 def archive_json(archive, path):

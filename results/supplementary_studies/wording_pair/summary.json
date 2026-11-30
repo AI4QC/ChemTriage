@@ -5,7 +5,7 @@
   "analysis_role": "author_assisted_lexical_intervention_pilot",
   "reference_action_review": {
     "basis": "inherited project human confirmation of original parent reference actions",
-    "source_truth": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+    "source_truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
     "new_reference_actions_created": false
   },
   "rewrite_review": {
@@ -2361,7 +2361,7 @@
     "technical_repeats": 1,
     "correctness_and_coverage_bootstrap_units": "percent"
   },
-  "surface_diagnostics_file": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/surface_diagnostics.json",
+  "surface_diagnostics_file": "results/correction_experiments_20261001/wording_pair/surface_diagnostics.json",
   "interpretation": "Exploratory wording intervention with inherited parent reference actions. Chemistry and correctness pairing use shared terminal records; coverage includes all requested records and measured costs include failed attempts. The inherited and AI-assisted author reviews are not a new independent blinded label review.",
   "rows": [
     {
@@ -2387,7 +2387,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23291,
       "completion_tokens": 4760,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Compact__original/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Compact__original/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.9945,
@@ -2418,7 +2418,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23286,
       "completion_tokens": 5514,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Compact__reworded/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Compact__reworded/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 104.157,
@@ -2449,7 +2449,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22344,
       "completion_tokens": 2934,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Terra-Ledger-Only__original/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Terra-Ledger-Only__original/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 57.821230833011214,
@@ -2480,7 +2480,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22339,
       "completion_tokens": 2886,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Terra-Ledger-Only__reworded/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Terra-Ledger-Only__reworded/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 56.9055972089991,
@@ -2511,7 +2511,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22344,
       "completion_tokens": 3765,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Ledger-Only__original/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Ledger-Only__original/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 72.2779995840101,
@@ -2542,7 +2542,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22339,
       "completion_tokens": 3849,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Ledger-Only__reworded/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Sol-Ledger-Only__reworded/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.90641666698502,
@@ -2573,7 +2573,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 44688,
       "completion_tokens": 6282,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Ledger-Router__original/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Ledger-Router__original/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 120.52575733297272,
@@ -2604,7 +2604,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 44678,
       "completion_tokens": 8145,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Ledger-Router__reworded/raw/PB1-GOAL-406.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-406/Ledger-Router__reworded/raw/PB1-GOAL-406.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 153.98995233397,
@@ -2635,7 +2635,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23257,
       "completion_tokens": 3934,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Compact__original/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Compact__original/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 75.15,
@@ -2666,7 +2666,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23260,
       "completion_tokens": 4017,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Compact__reworded/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Compact__reworded/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 76.6703,
@@ -2697,7 +2697,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 3835,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Terra-Ledger-Only__original/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Terra-Ledger-Only__original/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.31452583300415,
@@ -2728,7 +2728,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 3648,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Terra-Ledger-Only__reworded/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Terra-Ledger-Only__reworded/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.53903241700027,
@@ -2759,7 +2759,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 4244,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Ledger-Only__original/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Ledger-Only__original/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 80.41708158300025,
@@ -2790,7 +2790,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 3859,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Ledger-Only__reworded/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Sol-Ledger-Only__reworded/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.69260970901814,
@@ -2821,7 +2821,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 2147,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Ledger-Router__original/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Ledger-Router__original/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 42.405227541021304,
@@ -2852,7 +2852,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 3425,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Ledger-Router__reworded/raw/PB1-GOAL-407.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-407/Ledger-Router__reworded/raw/PB1-GOAL-407.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 65.9467988749966,
@@ -2883,7 +2883,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23257,
       "completion_tokens": 2526,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Compact__original/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Compact__original/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 50.3842,
@@ -2914,7 +2914,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23260,
       "completion_tokens": 2100,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Compact__reworded/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Compact__reworded/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 42.4005,
@@ -2945,7 +2945,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 3871,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Terra-Ledger-Only__original/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Terra-Ledger-Only__original/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.29971045898856,
@@ -2976,7 +2976,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 3311,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Terra-Ledger-Only__reworded/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Terra-Ledger-Only__reworded/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 63.41048929101089,
@@ -3007,7 +3007,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 3371,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Ledger-Only__original/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Ledger-Only__original/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.1395747079805,
@@ -3038,7 +3038,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 4322,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Ledger-Only__reworded/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Sol-Ledger-Only__reworded/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.52400154201314,
@@ -3069,7 +3069,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22310,
       "completion_tokens": 3397,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Ledger-Router__original/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Ledger-Router__original/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.71697891599615,
@@ -3100,7 +3100,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22313,
       "completion_tokens": 2368,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Ledger-Router__reworded/raw/PB1-GOAL-408.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-408/Ledger-Router__reworded/raw/PB1-GOAL-408.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 46.57995216699783,
@@ -3131,7 +3131,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13657,
       "completion_tokens": 4648,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Compact__reworded/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Compact__reworded/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 88.02,
@@ -3162,7 +3162,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13653,
       "completion_tokens": 4420,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Compact__original/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Compact__original/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.2242,
@@ -3193,7 +3193,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13434,
       "completion_tokens": 4274,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Terra-Ledger-Only__reworded/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Terra-Ledger-Only__reworded/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.3049653749913,
@@ -3224,7 +3224,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13430,
       "completion_tokens": 4386,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Terra-Ledger-Only__original/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Terra-Ledger-Only__original/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.51994541700697,
@@ -3255,7 +3255,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13434,
       "completion_tokens": 6028,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Ledger-Only__reworded/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Ledger-Only__reworded/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 112.755678290996,
@@ -3286,7 +3286,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13430,
       "completion_tokens": 4514,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Ledger-Only__original/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Sol-Ledger-Only__original/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 85.42651312498492,
@@ -3317,7 +3317,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13434,
       "completion_tokens": 3650,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Ledger-Router__reworded/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Ledger-Router__reworded/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 69.500761333009,
@@ -3348,7 +3348,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13430,
       "completion_tokens": 4383,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Ledger-Router__original/raw/PB1-GOAL-418.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-418/Ledger-Router__original/raw/PB1-GOAL-418.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.25268750000396,
@@ -3379,7 +3379,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13647,
       "completion_tokens": 5073,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Compact__reworded/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Compact__reworded/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.7746,
@@ -3410,7 +3410,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13643,
       "completion_tokens": 4438,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Compact__original/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Compact__original/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.6555,
@@ -3441,7 +3441,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13424,
       "completion_tokens": 4739,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Terra-Ledger-Only__reworded/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Terra-Ledger-Only__reworded/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 88.70238520798739,
@@ -3472,7 +3472,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13420,
       "completion_tokens": 4273,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Terra-Ledger-Only__original/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Terra-Ledger-Only__original/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 80.04821149999043,
@@ -3503,7 +3503,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13424,
       "completion_tokens": 4844,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Ledger-Only__reworded/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Ledger-Only__reworded/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.57546849999926,
@@ -3534,7 +3534,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13420,
       "completion_tokens": 6243,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Ledger-Only__original/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Sol-Ledger-Only__original/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 117.39051716701942,
@@ -3565,7 +3565,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13424,
       "completion_tokens": 4421,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Ledger-Router__reworded/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Ledger-Router__reworded/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 84.44074308298877,
@@ -3596,7 +3596,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13420,
       "completion_tokens": 4903,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Ledger-Router__original/raw/PB1-GOAL-419.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-419/Ledger-Router__original/raw/PB1-GOAL-419.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 92.17911733299843,
@@ -3627,7 +3627,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13644,
       "completion_tokens": 4578,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Compact__reworded/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Compact__reworded/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 86.0202,
@@ -3658,7 +3658,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13641,
       "completion_tokens": 3632,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Compact__original/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Compact__original/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.8455,
@@ -3689,7 +3689,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13421,
       "completion_tokens": 5249,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Terra-Ledger-Only__reworded/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Terra-Ledger-Only__reworded/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 98.50682420798694,
@@ -3720,7 +3720,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13418,
       "completion_tokens": 3932,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Terra-Ledger-Only__original/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Terra-Ledger-Only__original/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 75.7909338749887,
@@ -3751,7 +3751,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13421,
       "completion_tokens": 4774,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Ledger-Only__reworded/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Ledger-Only__reworded/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 89.57101679200423,
@@ -3782,7 +3782,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13418,
       "completion_tokens": 5446,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Ledger-Only__original/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Sol-Ledger-Only__original/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 101.71359941698029,
@@ -3813,7 +3813,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13421,
       "completion_tokens": 3827,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Ledger-Router__reworded/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Ledger-Router__reworded/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.83963475000928,
@@ -3844,7 +3844,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 13418,
       "completion_tokens": 3267,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Ledger-Router__original/raw/PB1-GOAL-420.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-420/Ledger-Router__original/raw/PB1-GOAL-420.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 62.54787462501554,
@@ -3875,7 +3875,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23872,
       "completion_tokens": 4122,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Terra-Ledger-Only__original/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Terra-Ledger-Only__original/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 77.9335842919827,
@@ -3906,7 +3906,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23877,
       "completion_tokens": 4678,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Terra-Ledger-Only__reworded/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Terra-Ledger-Only__reworded/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 88.4763107500039,
@@ -3937,7 +3937,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23872,
       "completion_tokens": 4553,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Ledger-Only__original/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Ledger-Only__original/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 86.10797166600241,
@@ -3968,7 +3968,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23877,
       "completion_tokens": 5295,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Ledger-Only__reworded/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Ledger-Only__reworded/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 101.08892549999291,
@@ -3999,7 +3999,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 47744,
       "completion_tokens": 8889,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Ledger-Router__original/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Ledger-Router__original/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 166.3753463329922,
@@ -4030,7 +4030,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 47754,
       "completion_tokens": 9596,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Ledger-Router__reworded/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Ledger-Router__reworded/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 179.46352854199358,
@@ -4061,7 +4061,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24926,
       "completion_tokens": 4209,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Compact__original/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Compact__original/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.758,
@@ -4092,7 +4092,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24931,
       "completion_tokens": 5288,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Compact__reworded/raw/PB1-GOAL-421.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-421/Sol-Compact__reworded/raw/PB1-GOAL-421.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 99.1217,
@@ -4123,7 +4123,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23864,
       "completion_tokens": 4216,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__original/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__original/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.92819929201505,
@@ -4154,7 +4154,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23869,
       "completion_tokens": 3910,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 74.90087558398955,
@@ -4185,7 +4185,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23864,
       "completion_tokens": 4974,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Ledger-Only__original/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Ledger-Only__original/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 93.52614762500161,
@@ -4216,7 +4216,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23869,
       "completion_tokens": 4844,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 91.16577299998607,
@@ -4247,7 +4247,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23864,
       "completion_tokens": 4088,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Ledger-Router__original/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Ledger-Router__original/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 78.11812791699776,
@@ -4278,7 +4278,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23869,
       "completion_tokens": 4005,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Ledger-Router__reworded/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Ledger-Router__reworded/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 75.71627337500104,
@@ -4309,7 +4309,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24918,
       "completion_tokens": 6214,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Compact__original/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Compact__original/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 116.7855,
@@ -4340,7 +4340,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24923,
       "completion_tokens": 4609,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Compact__reworded/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Sol-Compact__reworded/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 86.6451,
@@ -4371,7 +4371,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23860,
       "completion_tokens": 4772,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Terra-Ledger-Only__original/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Terra-Ledger-Only__original/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 89.52087491599377,
@@ -4402,7 +4402,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23867,
       "completion_tokens": 5058,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Terra-Ledger-Only__reworded/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Terra-Ledger-Only__reworded/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.74427879098221,
@@ -4433,7 +4433,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23860,
       "completion_tokens": 6069,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Ledger-Only__original/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Ledger-Only__original/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 113.83066483298899,
@@ -4464,7 +4464,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23867,
       "completion_tokens": 4748,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Ledger-Only__reworded/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Ledger-Only__reworded/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.14687537500868,
@@ -4495,7 +4495,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23860,
       "completion_tokens": 4379,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Ledger-Router__original/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Ledger-Router__original/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.59190104098525,
@@ -4526,7 +4526,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23867,
       "completion_tokens": 5254,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Ledger-Router__reworded/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Ledger-Router__reworded/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 98.29001516700373,
@@ -4557,7 +4557,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24914,
       "completion_tokens": 2326,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Compact__original/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Compact__original/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 45.7167,
@@ -4588,7 +4588,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 24921,
       "completion_tokens": 2386,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Compact__reworded/raw/PB1-GOAL-423.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-423/Sol-Compact__reworded/raw/PB1-GOAL-423.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 46.6569,
@@ -4619,7 +4619,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18861,
       "completion_tokens": 3560,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Terra-Ledger-Only__reworded/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Terra-Ledger-Only__reworded/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 68.06353237500298,
@@ -4650,7 +4650,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18857,
       "completion_tokens": 3232,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Terra-Ledger-Only__original/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Terra-Ledger-Only__original/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 62.59418529100367,
@@ -4681,7 +4681,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18861,
       "completion_tokens": 3347,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Ledger-Only__reworded/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Ledger-Only__reworded/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.45176404199447,
@@ -4712,7 +4712,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18857,
       "completion_tokens": 3797,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Ledger-Only__original/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Ledger-Only__original/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 72.87465145799797,
@@ -4743,7 +4743,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37722,
       "completion_tokens": 6203,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Ledger-Router__reworded/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Ledger-Router__reworded/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 119.26660920900758,
@@ -4774,7 +4774,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37714,
       "completion_tokens": 7842,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Ledger-Router__original/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Ledger-Router__original/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 147.21817491701222,
@@ -4805,7 +4805,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19477,
       "completion_tokens": 6088,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Compact__reworded/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Compact__reworded/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 113.3415,
@@ -4836,7 +4836,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19473,
       "completion_tokens": 5696,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Compact__original/raw/PB1-GOAL-469.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-469/Sol-Compact__original/raw/PB1-GOAL-469.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 107.1711,
@@ -4867,7 +4867,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18831,
       "completion_tokens": 3526,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Terra-Ledger-Only__reworded/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Terra-Ledger-Only__reworded/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 67.89272920798976,
@@ -4898,7 +4898,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18828,
       "completion_tokens": 3318,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Terra-Ledger-Only__original/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Terra-Ledger-Only__original/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.2856496250024,
@@ -4929,7 +4929,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18831,
       "completion_tokens": 4188,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Ledger-Only__reworded/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Ledger-Only__reworded/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.25597358300001,
@@ -4960,7 +4960,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18828,
       "completion_tokens": 5414,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Ledger-Only__original/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Ledger-Only__original/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 101.85801720799645,
@@ -4991,7 +4991,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18831,
       "completion_tokens": 3739,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Ledger-Router__reworded/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Ledger-Router__reworded/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.80591012499644,
@@ -5022,7 +5022,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18828,
       "completion_tokens": 3537,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Ledger-Router__original/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Ledger-Router__original/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 68.04850841700681,
@@ -5053,7 +5053,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19447,
       "completion_tokens": 2589,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Compact__reworded/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Compact__reworded/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 50.6004,
@@ -5084,7 +5084,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19444,
       "completion_tokens": 3431,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Compact__original/raw/PB1-GOAL-470.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-470/Sol-Compact__original/raw/PB1-GOAL-470.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 67.6167,
@@ -5115,7 +5115,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18833,
       "completion_tokens": 2541,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Terra-Ledger-Only__reworded/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Terra-Ledger-Only__reworded/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 49.60718999998062,
@@ -5146,7 +5146,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18829,
       "completion_tokens": 3302,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Terra-Ledger-Only__original/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Terra-Ledger-Only__original/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.05810987501172,
@@ -5177,7 +5177,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18833,
       "completion_tokens": 3216,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Ledger-Only__reworded/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Ledger-Only__reworded/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.74529383299523,
@@ -5208,7 +5208,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18829,
       "completion_tokens": 2942,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Ledger-Only__original/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Ledger-Only__original/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 56.78043124999385,
@@ -5239,7 +5239,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18833,
       "completion_tokens": 3236,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Ledger-Router__reworded/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Ledger-Router__reworded/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 62.11318845799542,
@@ -5270,7 +5270,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18829,
       "completion_tokens": 3347,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Ledger-Router__original/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Ledger-Router__original/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.27610587500385,
@@ -5301,7 +5301,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19449,
       "completion_tokens": 2147,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Compact__reworded/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Compact__reworded/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 43.6208,
@@ -5332,7 +5332,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19445,
       "completion_tokens": 1992,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Compact__original/raw/PB1-GOAL-471.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-471/Sol-Compact__original/raw/PB1-GOAL-471.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 39.6221,
@@ -5363,7 +5363,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10943,
       "completion_tokens": 3515,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Ledger-Only__original/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Ledger-Only__original/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.86490254101227,
@@ -5394,7 +5394,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10908,
       "completion_tokens": 3196,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Ledger-Only__reworded/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Ledger-Only__reworded/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.78852325002663,
@@ -5425,7 +5425,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21886,
       "completion_tokens": 4345,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Ledger-Router__original/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Ledger-Router__original/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 86.36717899999348,
@@ -5456,7 +5456,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21816,
       "completion_tokens": 5370,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Ledger-Router__reworded/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Ledger-Router__reworded/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 103.88784141599899,
@@ -5487,7 +5487,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10925,
       "completion_tokens": 5195,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Compact__original/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Compact__original/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 97.8965,
@@ -5518,7 +5518,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10890,
       "completion_tokens": 3447,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Compact__reworded/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Sol-Compact__reworded/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 65.5148,
@@ -5549,7 +5549,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10943,
       "completion_tokens": 2267,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Terra-Ledger-Only__original/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Terra-Ledger-Only__original/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 44.38300487500965,
@@ -5580,7 +5580,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10908,
       "completion_tokens": 3070,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Terra-Ledger-Only__reworded/raw/PB1-GOAL-490.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-490/Terra-Ledger-Only__reworded/raw/PB1-GOAL-490.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 59.56620450000628,
@@ -5611,7 +5611,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10880,
       "completion_tokens": 3013,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Ledger-Only__original/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Ledger-Only__original/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 57.99840320899966,
@@ -5642,7 +5642,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10882,
       "completion_tokens": 3534,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Ledger-Only__reworded/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Ledger-Only__reworded/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 67.488911249995,
@@ -5673,7 +5673,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10880,
       "completion_tokens": 2040,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Ledger-Router__original/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Ledger-Router__original/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 40.32241754201823,
@@ -5704,7 +5704,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10882,
       "completion_tokens": 3469,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Ledger-Router__reworded/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Ledger-Router__reworded/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.00902616599342,
@@ -5735,7 +5735,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10862,
       "completion_tokens": 3147,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Compact__original/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Compact__original/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.5433,
@@ -5766,7 +5766,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10864,
       "completion_tokens": 6404,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Compact__reworded/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Sol-Compact__reworded/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 120.8476,
@@ -5797,7 +5797,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10880,
       "completion_tokens": 2825,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Terra-Ledger-Only__original/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Terra-Ledger-Only__original/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 54.56994575000135,
@@ -5828,7 +5828,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10882,
       "completion_tokens": 1894,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Terra-Ledger-Only__reworded/raw/PB1-GOAL-491.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-491/Terra-Ledger-Only__reworded/raw/PB1-GOAL-491.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 38.05648199998541,
@@ -5859,7 +5859,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10883,
       "completion_tokens": 3511,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Ledger-Only__original/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Ledger-Only__original/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 68.65293429198209,
@@ -5890,7 +5890,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10891,
       "completion_tokens": 3459,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Ledger-Only__reworded/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Ledger-Only__reworded/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.20367850002367,
@@ -5921,7 +5921,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10883,
       "completion_tokens": 2801,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Ledger-Router__original/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Ledger-Router__original/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 53.69463562499732,
@@ -5952,7 +5952,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10891,
       "completion_tokens": 3441,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Ledger-Router__reworded/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Ledger-Router__reworded/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.02200295799412,
@@ -5983,7 +5983,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10865,
       "completion_tokens": 4496,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Compact__original/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Compact__original/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 84.5363,
@@ -6014,7 +6014,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10873,
       "completion_tokens": 3184,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Compact__reworded/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Sol-Compact__reworded/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 60.8994,
@@ -6045,7 +6045,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10883,
       "completion_tokens": 2396,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Terra-Ledger-Only__original/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Terra-Ledger-Only__original/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 49.138374542002566,
@@ -6076,7 +6076,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 10891,
       "completion_tokens": 3110,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Terra-Ledger-Only__reworded/raw/PB1-GOAL-492.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-492/Terra-Ledger-Only__reworded/raw/PB1-GOAL-492.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 59.74157300000661,
@@ -6107,7 +6107,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14501,
       "completion_tokens": 4183,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Ledger-Only__reworded/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Ledger-Only__reworded/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.47561362499255,
@@ -6138,7 +6138,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14504,
       "completion_tokens": 3921,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Ledger-Only__original/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Ledger-Only__original/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 74.84089595801197,
@@ -6169,7 +6169,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14501,
       "completion_tokens": 3604,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Ledger-Router__reworded/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Ledger-Router__reworded/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 68.74410258300486,
@@ -6200,7 +6200,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14504,
       "completion_tokens": 3591,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Ledger-Router__original/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Ledger-Router__original/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 68.71569075001753,
@@ -6231,7 +6231,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14886,
       "completion_tokens": 5455,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Compact__reworded/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Compact__reworded/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 102.2602,
@@ -6262,7 +6262,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14889,
       "completion_tokens": 3799,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Compact__original/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Sol-Compact__original/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.633,
@@ -6293,7 +6293,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14501,
       "completion_tokens": 2998,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Terra-Ledger-Only__reworded/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Terra-Ledger-Only__reworded/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 57.45197116700001,
@@ -6324,7 +6324,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14504,
       "completion_tokens": 3568,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Terra-Ledger-Only__original/raw/PB1-GOAL-430.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-430/Terra-Ledger-Only__original/raw/PB1-GOAL-430.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.19213420798769,
@@ -6355,7 +6355,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14493,
       "completion_tokens": 4916,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Ledger-Only__reworded/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Ledger-Only__reworded/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 92.93969470798038,
@@ -6386,7 +6386,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14488,
       "completion_tokens": 5036,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Ledger-Only__original/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Ledger-Only__original/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.29977175002568,
@@ -6417,7 +6417,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14493,
       "completion_tokens": 4137,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Ledger-Router__reworded/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Ledger-Router__reworded/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 78.44526408298407,
@@ -6448,7 +6448,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14488,
       "completion_tokens": 3678,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Ledger-Router__original/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Ledger-Router__original/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.46410645797732,
@@ -6479,7 +6479,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14878,
       "completion_tokens": 6050,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Compact__reworded/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Compact__reworded/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 113.7366,
@@ -6510,7 +6510,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14873,
       "completion_tokens": 6391,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Compact__original/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Sol-Compact__original/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 118.6469,
@@ -6541,7 +6541,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14493,
       "completion_tokens": 4149,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Terra-Ledger-Only__reworded/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Terra-Ledger-Only__reworded/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 78.74217725000926,
@@ -6572,7 +6572,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14488,
       "completion_tokens": 4202,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Terra-Ledger-Only__original/raw/PB1-GOAL-431.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-431/Terra-Ledger-Only__original/raw/PB1-GOAL-431.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.29759483301314,
@@ -6603,7 +6603,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14485,
       "completion_tokens": 4051,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Ledger-Only__reworded/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Ledger-Only__reworded/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 76.88343712501228,
@@ -6634,7 +6634,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14480,
       "completion_tokens": 4246,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Ledger-Only__original/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Ledger-Only__original/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 80.87673791599809,
@@ -6665,7 +6665,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14485,
       "completion_tokens": 2873,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Ledger-Router__reworded/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Ledger-Router__reworded/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 56.70135170899448,
@@ -6696,7 +6696,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14480,
       "completion_tokens": 4466,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Ledger-Router__original/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Ledger-Router__original/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 84.25854066602187,
@@ -6727,7 +6727,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14870,
       "completion_tokens": 2432,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Compact__reworded/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Compact__reworded/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 47.3502,
@@ -6758,7 +6758,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14865,
       "completion_tokens": 1926,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Compact__original/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Sol-Compact__original/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 38.4329,
@@ -6789,7 +6789,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14485,
       "completion_tokens": 3404,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Terra-Ledger-Only__reworded/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Terra-Ledger-Only__reworded/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 65.85635887499666,
@@ -6820,7 +6820,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 14480,
       "completion_tokens": 3705,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Terra-Ledger-Only__original/raw/PB1-GOAL-432.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-432/Terra-Ledger-Only__original/raw/PB1-GOAL-432.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.44074879199616,
@@ -6851,7 +6851,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 34962,
       "completion_tokens": 10336,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Ledger-Router__original/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Ledger-Router__original/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 195.34590241601109,
@@ -6882,7 +6882,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 34962,
       "completion_tokens": 11978,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Ledger-Router__reworded/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Ledger-Router__reworded/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 222.16838166699745,
@@ -6913,7 +6913,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17964,
       "completion_tokens": 4584,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Compact__original/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Compact__original/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 88.3949,
@@ -6944,7 +6944,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17964,
       "completion_tokens": 5095,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Compact__reworded/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Compact__reworded/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.1939,
@@ -6975,7 +6975,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17481,
       "completion_tokens": 4790,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Terra-Ledger-Only__original/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Terra-Ledger-Only__original/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.42760724999243,
@@ -7006,7 +7006,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17481,
       "completion_tokens": 5446,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Terra-Ledger-Only__reworded/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Terra-Ledger-Only__reworded/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 102.71006620800472,
@@ -7037,7 +7037,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17481,
       "completion_tokens": 7186,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Ledger-Only__original/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Ledger-Only__original/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 133.3843324999907,
@@ -7068,7 +7068,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17481,
       "completion_tokens": 5921,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Ledger-Only__reworded/raw/PB1-GOAL-448.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-448/Sol-Ledger-Only__reworded/raw/PB1-GOAL-448.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 110.20750995900016,
@@ -7099,7 +7099,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17461,
       "completion_tokens": 4931,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Ledger-Router__original/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Ledger-Router__original/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 92.86938687501242,
@@ -7130,7 +7130,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17468,
       "completion_tokens": 4817,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Ledger-Router__reworded/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Ledger-Router__reworded/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.9948432079982,
@@ -7161,7 +7161,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17944,
       "completion_tokens": 5208,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Compact__original/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Compact__original/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 98.2128,
@@ -7192,7 +7192,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17951,
       "completion_tokens": 5336,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Compact__reworded/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Compact__reworded/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 99.6223,
@@ -7223,7 +7223,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17461,
       "completion_tokens": 5281,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Terra-Ledger-Only__original/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Terra-Ledger-Only__original/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 99.04267345799599,
@@ -7254,7 +7254,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17468,
       "completion_tokens": 5164,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Terra-Ledger-Only__reworded/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Terra-Ledger-Only__reworded/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 96.79307233399595,
@@ -7285,7 +7285,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17461,
       "completion_tokens": 6358,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Ledger-Only__original/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Ledger-Only__original/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 118.16746779100504,
@@ -7316,7 +7316,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17468,
       "completion_tokens": 5951,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Ledger-Only__reworded/raw/PB1-GOAL-449.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-449/Sol-Ledger-Only__reworded/raw/PB1-GOAL-449.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 111.748803666007,
@@ -7347,7 +7347,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17464,
       "completion_tokens": 4422,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Ledger-Router__original/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Ledger-Router__original/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.19034979099524,
@@ -7378,7 +7378,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17469,
       "completion_tokens": 4185,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Ledger-Router__reworded/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Ledger-Router__reworded/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 78.87654295802349,
@@ -7409,7 +7409,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17947,
       "completion_tokens": 2594,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Compact__original/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Compact__original/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 51.8746,
@@ -7440,7 +7440,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17952,
       "completion_tokens": 2212,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Compact__reworded/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Compact__reworded/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 45.843,
@@ -7471,7 +7471,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17464,
       "completion_tokens": 4855,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Terra-Ledger-Only__original/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Terra-Ledger-Only__original/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 91.65476729199872,
@@ -7502,7 +7502,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17469,
       "completion_tokens": 4583,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Terra-Ledger-Only__reworded/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Terra-Ledger-Only__reworded/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 86.41714487501304,
@@ -7533,7 +7533,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17464,
       "completion_tokens": 6306,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Ledger-Only__original/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Ledger-Only__original/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 117.70849883402116,
@@ -7564,7 +7564,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 17469,
       "completion_tokens": 6722,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Ledger-Only__reworded/raw/PB1-GOAL-450.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-450/Sol-Ledger-Only__reworded/raw/PB1-GOAL-450.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 124.82680295899627,
@@ -7595,7 +7595,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21480,
       "completion_tokens": 5363,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Ledger-Router__reworded/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Ledger-Router__reworded/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 100.82121854199795,
@@ -7626,7 +7626,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21472,
       "completion_tokens": 6416,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Ledger-Router__original/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Ledger-Router__original/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 119.70579058400472,
@@ -7657,7 +7657,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22284,
       "completion_tokens": 6474,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Compact__reworded/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Compact__reworded/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 120.3653,
@@ -7688,7 +7688,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22276,
       "completion_tokens": 7067,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Compact__original/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Compact__original/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 134.2534,
@@ -7719,7 +7719,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21480,
       "completion_tokens": 4632,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Terra-Ledger-Only__reworded/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Terra-Ledger-Only__reworded/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 87.70304087499972,
@@ -7750,7 +7750,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21472,
       "completion_tokens": 5119,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Terra-Ledger-Only__original/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Terra-Ledger-Only__original/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 96.26998874999117,
@@ -7781,7 +7781,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21480,
       "completion_tokens": 6339,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Ledger-Only__reworded/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Ledger-Only__reworded/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 119.93696129100863,
@@ -7812,7 +7812,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21472,
       "completion_tokens": 6894,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Ledger-Only__original/raw/PB1-GOAL-499.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-499/Sol-Ledger-Only__original/raw/PB1-GOAL-499.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 128.46136041698628,
@@ -7843,7 +7843,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21438,
       "completion_tokens": 5050,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Ledger-Router__reworded/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Ledger-Router__reworded/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.0268990409968,
@@ -7874,7 +7874,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21434,
       "completion_tokens": 5178,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Ledger-Router__original/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Ledger-Router__original/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 96.99884874999407,
@@ -7905,7 +7905,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22242,
       "completion_tokens": 5946,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Compact__reworded/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Compact__reworded/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 110.744,
@@ -7936,7 +7936,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22238,
       "completion_tokens": 8436,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Compact__original/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Compact__original/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 155.5198,
@@ -7967,7 +7967,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21438,
       "completion_tokens": 5047,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Terra-Ledger-Only__reworded/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Terra-Ledger-Only__reworded/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.85907958299504,
@@ -7998,7 +7998,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21434,
       "completion_tokens": 5489,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Terra-Ledger-Only__original/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Terra-Ledger-Only__original/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 105.04307554100524,
@@ -8029,7 +8029,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21438,
       "completion_tokens": 6428,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Ledger-Only__reworded/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Ledger-Only__reworded/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 120.04291970899794,
@@ -8060,7 +8060,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21434,
       "completion_tokens": 6184,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Ledger-Only__original/raw/PB1-GOAL-500.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-500/Sol-Ledger-Only__original/raw/PB1-GOAL-500.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 116.02271837499575,
@@ -8091,7 +8091,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21451,
       "completion_tokens": 5078,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Ledger-Router__reworded/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Ledger-Router__reworded/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.18509891699068,
@@ -8122,7 +8122,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21443,
       "completion_tokens": 4284,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Ledger-Router__original/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Ledger-Router__original/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.45892699999968,
@@ -8153,7 +8153,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22255,
       "completion_tokens": 5751,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Compact__reworded/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Compact__reworded/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 107.0671,
@@ -8184,7 +8184,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 22247,
       "completion_tokens": 7143,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Compact__original/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Compact__original/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 131.9256,
@@ -8215,7 +8215,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21451,
       "completion_tokens": 5073,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Terra-Ledger-Only__reworded/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Terra-Ledger-Only__reworded/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.43384695900022,
@@ -8246,7 +8246,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21443,
       "completion_tokens": 6022,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Terra-Ledger-Only__original/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Terra-Ledger-Only__original/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 111.83942649999517,
@@ -8277,7 +8277,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21451,
       "completion_tokens": 6000,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Ledger-Only__reworded/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Ledger-Only__reworded/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 113.25260333300685,
@@ -8308,7 +8308,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 21443,
       "completion_tokens": 6059,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Ledger-Only__original/raw/PB1-GOAL-501.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-501/Sol-Ledger-Only__original/raw/PB1-GOAL-501.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 113.63168033299735,
@@ -8339,7 +8339,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28208,
       "completion_tokens": 4758,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Compact__original/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Compact__original/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 172.9136,
@@ -8370,7 +8370,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28210,
       "completion_tokens": 4638,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Compact__reworded/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Compact__reworded/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 87.8604,
@@ -8401,7 +8401,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26849,
       "completion_tokens": 3426,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Terra-Ledger-Only__original/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Terra-Ledger-Only__original/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 65.10573995800223,
@@ -8432,7 +8432,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26851,
       "completion_tokens": 3507,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Terra-Ledger-Only__reworded/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Terra-Ledger-Only__reworded/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 131.22041358301067,
@@ -8463,7 +8463,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26849,
       "completion_tokens": 4722,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Ledger-Only__original/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Ledger-Only__original/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 88.54325145902112,
@@ -8494,7 +8494,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26851,
       "completion_tokens": 4900,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Ledger-Only__reworded/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Sol-Ledger-Only__reworded/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 93.31561308397795,
@@ -8525,7 +8525,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 53698,
       "completion_tokens": 6689,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Ledger-Router__original/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Ledger-Router__original/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 127.01106995801092,
@@ -8556,7 +8556,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 79799,
       "completion_tokens": 8486,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Ledger-Router__reworded/raw/PB1-GOAL-454.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-454/Ledger-Router__reworded/raw/PB1-GOAL-454.json",
       "usage": {
         "api_calls": 3.0,
         "elapsed_seconds": 161.94904879198293,
@@ -8587,7 +8587,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28181,
       "completion_tokens": 3580,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Compact__original/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Compact__original/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.1758,
@@ -8618,7 +8618,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28186,
       "completion_tokens": 3378,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Compact__reworded/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Compact__reworded/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.8867,
@@ -8649,7 +8649,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26822,
       "completion_tokens": 3391,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Terra-Ledger-Only__original/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Terra-Ledger-Only__original/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 65.17149291600799,
@@ -8680,7 +8680,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26827,
       "completion_tokens": 3194,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Terra-Ledger-Only__reworded/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Terra-Ledger-Only__reworded/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 62.05260150000686,
@@ -8711,7 +8711,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26822,
       "completion_tokens": 4160,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Ledger-Only__original/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Ledger-Only__original/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.28692887502257,
@@ -8742,7 +8742,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26827,
       "completion_tokens": 4435,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Ledger-Only__reworded/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Sol-Ledger-Only__reworded/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.54816720899544,
@@ -8773,7 +8773,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 53644,
       "completion_tokens": 9351,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Ledger-Router__original/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Ledger-Router__original/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 176.8886537090002,
@@ -8804,7 +8804,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 53654,
       "completion_tokens": 8066,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Ledger-Router__reworded/raw/PB1-GOAL-455.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-455/Ledger-Router__reworded/raw/PB1-GOAL-455.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 150.38604262497392,
@@ -8835,7 +8835,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28185,
       "completion_tokens": 1955,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Compact__original/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Compact__original/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 40.5819,
@@ -8866,7 +8866,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 28194,
       "completion_tokens": 2699,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Compact__reworded/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Compact__reworded/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 53.1647,
@@ -8897,7 +8897,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26826,
       "completion_tokens": 3027,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Terra-Ledger-Only__original/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Terra-Ledger-Only__original/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 58.20682966700406,
@@ -8928,7 +8928,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26835,
       "completion_tokens": 3496,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Terra-Ledger-Only__reworded/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Terra-Ledger-Only__reworded/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.91975508301402,
@@ -8959,7 +8959,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26826,
       "completion_tokens": 4372,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Ledger-Only__original/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Ledger-Only__original/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.80012858400005,
@@ -8990,7 +8990,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26835,
       "completion_tokens": 4341,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Ledger-Only__reworded/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Sol-Ledger-Only__reworded/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.46560200001113,
@@ -9021,7 +9021,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26826,
       "completion_tokens": 4337,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Ledger-Router__original/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Ledger-Router__original/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.99457374998019,
@@ -9052,7 +9052,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 26835,
       "completion_tokens": 3653,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Ledger-Router__reworded/raw/PB1-GOAL-456.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-456/Ledger-Router__reworded/raw/PB1-GOAL-456.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 69.61738325000624,
@@ -9083,7 +9083,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19111,
       "completion_tokens": 5285,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Compact__reworded/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Compact__reworded/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 99.136,
@@ -9114,7 +9114,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19125,
       "completion_tokens": 6632,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Compact__original/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Compact__original/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 123.5781,
@@ -9145,7 +9145,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18767,
       "completion_tokens": 5022,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Terra-Ledger-Only__reworded/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Terra-Ledger-Only__reworded/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.11745137500111,
@@ -9176,7 +9176,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18781,
       "completion_tokens": 4917,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Terra-Ledger-Only__original/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Terra-Ledger-Only__original/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 92.72755983402021,
@@ -9207,7 +9207,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18767,
       "completion_tokens": 7558,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Ledger-Only__reworded/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Ledger-Only__reworded/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 141.87615475000348,
@@ -9238,7 +9238,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18781,
       "completion_tokens": 6471,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Ledger-Only__original/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Sol-Ledger-Only__original/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 120.3311131670198,
@@ -9269,7 +9269,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18767,
       "completion_tokens": 5399,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Ledger-Router__reworded/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Ledger-Router__reworded/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 101.02983379201032,
@@ -9300,7 +9300,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18781,
       "completion_tokens": 4734,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Ledger-Router__original/raw/PB1-GOAL-475.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-475/Ledger-Router__original/raw/PB1-GOAL-475.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 91.09639995900216,
@@ -9331,7 +9331,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19071,
       "completion_tokens": 7759,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Compact__reworded/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Compact__reworded/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 143.8944,
@@ -9362,7 +9362,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19069,
       "completion_tokens": 6765,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Compact__original/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Compact__original/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 125.9355,
@@ -9393,7 +9393,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18727,
       "completion_tokens": 5882,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Terra-Ledger-Only__reworded/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Terra-Ledger-Only__reworded/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 109.49270995799452,
@@ -9424,7 +9424,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18725,
       "completion_tokens": 3197,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Terra-Ledger-Only__original/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Terra-Ledger-Only__original/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.379611833021045,
@@ -9455,7 +9455,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18727,
       "completion_tokens": 5977,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Ledger-Only__reworded/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Ledger-Only__reworded/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 111.46245745901251,
@@ -9486,7 +9486,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18725,
       "completion_tokens": 6261,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Ledger-Only__original/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Sol-Ledger-Only__original/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 116.9533519159886,
@@ -9517,7 +9517,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18727,
       "completion_tokens": 5820,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Ledger-Router__reworded/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Ledger-Router__reworded/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 108.36907004198292,
@@ -9548,7 +9548,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18725,
       "completion_tokens": 5213,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Ledger-Router__original/raw/PB1-GOAL-476.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-476/Ledger-Router__original/raw/PB1-GOAL-476.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 97.50181137499749,
@@ -9579,7 +9579,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19093,
       "completion_tokens": 4782,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Compact__reworded/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Compact__reworded/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.2292,
@@ -9610,7 +9610,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19088,
       "completion_tokens": 7187,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Compact__original/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Compact__original/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 133.0162,
@@ -9641,7 +9641,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18749,
       "completion_tokens": 5928,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Terra-Ledger-Only__reworded/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Terra-Ledger-Only__reworded/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 110.7075981250091,
@@ -9672,7 +9672,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18744,
       "completion_tokens": 4783,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Terra-Ledger-Only__original/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Terra-Ledger-Only__original/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 91.37707245798083,
@@ -9703,7 +9703,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18749,
       "completion_tokens": 5786,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Ledger-Only__reworded/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Ledger-Only__reworded/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 108.14603145801811,
@@ -9734,7 +9734,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18744,
       "completion_tokens": 6951,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Ledger-Only__original/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Sol-Ledger-Only__original/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 128.73390458300128,
@@ -9765,7 +9765,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18749,
       "completion_tokens": 4426,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Ledger-Router__reworded/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Ledger-Router__reworded/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 85.01630004198523,
@@ -9796,7 +9796,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18744,
       "completion_tokens": 5131,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Ledger-Router__original/raw/PB1-GOAL-477.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-477/Ledger-Router__original/raw/PB1-GOAL-477.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 97.01085304201115,
@@ -9827,7 +9827,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18948,
       "completion_tokens": 4362,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Terra-Ledger-Only__original/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Terra-Ledger-Only__original/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 82.25662400000147,
@@ -9858,7 +9858,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18946,
       "completion_tokens": 3926,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Terra-Ledger-Only__reworded/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Terra-Ledger-Only__reworded/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 75.06145433301572,
@@ -9889,7 +9889,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18948,
       "completion_tokens": 5037,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Ledger-Only__original/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Ledger-Only__original/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.2295015839918,
@@ -9920,7 +9920,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18946,
       "completion_tokens": 4572,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Ledger-Only__reworded/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Ledger-Only__reworded/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 85.87394324998604,
@@ -9951,7 +9951,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37896,
       "completion_tokens": 8849,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Ledger-Router__original/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Ledger-Router__original/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 166.62098454197985,
@@ -9982,7 +9982,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37892,
       "completion_tokens": 9668,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Ledger-Router__reworded/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Ledger-Router__reworded/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 180.39195262498106,
@@ -10013,7 +10013,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19448,
       "completion_tokens": 6265,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Compact__original/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Compact__original/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 122.4759,
@@ -10044,7 +10044,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19446,
       "completion_tokens": 5221,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Compact__reworded/raw/PB1-GOAL-463.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-463/Sol-Compact__reworded/raw/PB1-GOAL-463.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 97.5373,
@@ -10075,7 +10075,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18921,
       "completion_tokens": 3985,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Terra-Ledger-Only__original/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Terra-Ledger-Only__original/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 75.24059775000205,
@@ -10106,7 +10106,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 4256,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Terra-Ledger-Only__reworded/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Terra-Ledger-Only__reworded/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 80.68009637499927,
@@ -10137,7 +10137,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18921,
       "completion_tokens": 4710,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Ledger-Only__original/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Ledger-Only__original/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 89.53213495801901,
@@ -10168,7 +10168,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 5501,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Ledger-Only__reworded/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Ledger-Only__reworded/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 102.81628533400362,
@@ -10199,7 +10199,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18921,
       "completion_tokens": 4307,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Ledger-Router__original/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Ledger-Router__original/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 80.8653347910149,
@@ -10230,7 +10230,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 3672,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Ledger-Router__reworded/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Ledger-Router__reworded/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 70.2836517499818,
@@ -10261,7 +10261,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19421,
       "completion_tokens": 5510,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Compact__original/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Compact__original/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 102.9126,
@@ -10292,7 +10292,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19423,
       "completion_tokens": 8186,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Compact__reworded/raw/PB1-GOAL-464.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-464/Sol-Compact__reworded/raw/PB1-GOAL-464.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 152.1576,
@@ -10323,7 +10323,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 4352,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Terra-Ledger-Only__original/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Terra-Ledger-Only__original/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.72011441699578,
@@ -10354,7 +10354,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18926,
       "completion_tokens": 3527,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Terra-Ledger-Only__reworded/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Terra-Ledger-Only__reworded/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 67.8622955000028,
@@ -10385,7 +10385,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 5664,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Ledger-Only__original/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Ledger-Only__original/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 108.33552375002182,
@@ -10416,7 +10416,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18926,
       "completion_tokens": 4853,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Ledger-Only__reworded/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Ledger-Only__reworded/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 91.28604274999816,
@@ -10447,7 +10447,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18923,
       "completion_tokens": 4930,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Ledger-Router__original/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Ledger-Router__original/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 92.62020354100969,
@@ -10478,7 +10478,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18926,
       "completion_tokens": 4278,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Ledger-Router__reworded/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Ledger-Router__reworded/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.28665704201558,
@@ -10509,7 +10509,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19423,
       "completion_tokens": 3312,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Compact__original/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Compact__original/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 63.6923,
@@ -10540,7 +10540,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19426,
       "completion_tokens": 3383,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Compact__reworded/raw/PB1-GOAL-465.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-465/Sol-Compact__reworded/raw/PB1-GOAL-465.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.9306,
@@ -10571,7 +10571,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18898,
       "completion_tokens": 4434,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Terra-Ledger-Only__reworded/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Terra-Ledger-Only__reworded/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 83.69498045899672,
@@ -10602,7 +10602,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18892,
       "completion_tokens": 3688,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Terra-Ledger-Only__original/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Terra-Ledger-Only__original/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 69.40726687500137,
@@ -10633,7 +10633,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18898,
       "completion_tokens": 5090,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Ledger-Only__reworded/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Ledger-Only__reworded/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 95.29141908398014,
@@ -10664,7 +10664,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18892,
       "completion_tokens": 5578,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Ledger-Only__original/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Ledger-Only__original/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 104.28320595802506,
@@ -10695,7 +10695,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37796,
       "completion_tokens": 8269,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Ledger-Router__reworded/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Ledger-Router__reworded/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 156.27748308400624,
@@ -10726,7 +10726,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 37784,
       "completion_tokens": 8217,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Ledger-Router__original/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Ledger-Router__original/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 2.0,
         "elapsed_seconds": 154.64147508199676,
@@ -10757,7 +10757,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19626,
       "completion_tokens": 5244,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Compact__reworded/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Compact__reworded/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 98.0404,
@@ -10788,7 +10788,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19620,
       "completion_tokens": 6169,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Compact__original/raw/PB1-GOAL-505.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-505/Sol-Compact__original/raw/PB1-GOAL-505.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 114.4036,
@@ -10819,7 +10819,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18883,
       "completion_tokens": 4347,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Terra-Ledger-Only__reworded/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Terra-Ledger-Only__reworded/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 81.64800933300285,
@@ -10850,7 +10850,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18876,
       "completion_tokens": 3895,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Terra-Ledger-Only__original/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Terra-Ledger-Only__original/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.44498504200601,
@@ -10881,7 +10881,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18883,
       "completion_tokens": 5715,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Ledger-Only__reworded/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Ledger-Only__reworded/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 107.11987762499484,
@@ -10912,7 +10912,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18876,
       "completion_tokens": 4855,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Ledger-Only__original/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Ledger-Only__original/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 90.84330654202495,
@@ -10943,7 +10943,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18883,
       "completion_tokens": 3973,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Ledger-Router__reworded/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Ledger-Router__reworded/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 74.83830779101118,
@@ -10974,7 +10974,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18876,
       "completion_tokens": 3864,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Ledger-Router__original/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Ledger-Router__original/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.61453416600125,
@@ -11005,7 +11005,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19611,
       "completion_tokens": 6732,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Compact__reworded/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Compact__reworded/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 124.9323,
@@ -11036,7 +11036,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19604,
       "completion_tokens": 4961,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Compact__original/raw/PB1-GOAL-506.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-506/Sol-Compact__original/raw/PB1-GOAL-506.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.6409,
@@ -11067,7 +11067,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18877,
       "completion_tokens": 3863,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Terra-Ledger-Only__reworded/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Terra-Ledger-Only__reworded/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 73.27690574998269,
@@ -11098,7 +11098,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18871,
       "completion_tokens": 4051,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Terra-Ledger-Only__original/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Terra-Ledger-Only__original/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 76.2562819159939,
@@ -11129,7 +11129,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18877,
       "completion_tokens": 4129,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Ledger-Only__reworded/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Ledger-Only__reworded/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 79.17957362500601,
@@ -11160,7 +11160,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18871,
       "completion_tokens": 5027,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Ledger-Only__original/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Ledger-Only__original/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 94.0733756669797,
@@ -11191,7 +11191,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18877,
       "completion_tokens": 3399,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Ledger-Router__reworded/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Ledger-Router__reworded/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 64.52292675001081,
@@ -11222,7 +11222,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 18871,
       "completion_tokens": 3465,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Ledger-Router__original/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Ledger-Router__original/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 66.70161670900416,
@@ -11253,7 +11253,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19605,
       "completion_tokens": 3121,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Compact__reworded/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Compact__reworded/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 61.2379,
@@ -11284,7 +11284,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 19599,
       "completion_tokens": 3706,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Compact__original/raw/PB1-GOAL-507.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-507/Sol-Compact__original/raw/PB1-GOAL-507.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 72.0599,
@@ -14055,7 +14055,7 @@
       "resolver_failure_class": null,
       "prompt_tokens": 23869,
       "completion_tokens": 3910,
-      "raw_path": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
+      "raw_path": "results/correction_experiments_20261001/wording_pair/units/PB1-GOAL-422/Terra-Ledger-Only__reworded/raw/PB1-GOAL-422.json",
       "usage": {
         "api_calls": 1.0,
         "elapsed_seconds": 74.90087558398955,

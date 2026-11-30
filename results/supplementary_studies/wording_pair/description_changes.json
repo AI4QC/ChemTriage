@@ -3,7 +3,7 @@
   "claim_eligible": false,
   "reference_action_review": {
     "basis": "inherited project human confirmation of original parent reference actions",
-    "source_truth": "/Users/nagato/workspace/ChemTriage-jcim-evidence-audit/data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+    "source_truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
     "new_reference_actions_created": false
   },
   "rewrite_review": {

@@ -1,7 +1,7 @@
 {
   "schema_version": "chemtriage_targeted_human_review_followup_v1",
   "recorded_on": "2026-09-29",
-  "reviewer": "LIU Xinyi",
+  "reviewer": "Reviewer",
   "confirmation_source": "Project owner relayed that the reviewer fully agreed with the identified corrections and authorized updating her review accordingly.",
   "scope": ["PB1-M-H424", "PB1-M-H501", "PB1-M-H518"],
   "confirmed_updates": [

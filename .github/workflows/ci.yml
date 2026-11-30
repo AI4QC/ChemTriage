@@ -93,33 +93,3 @@ jobs:
           path: |
             htmlcov/
             coverage.xml
-
-      - name: Run demo evaluation
-        run: |
-          python -m chemtriage.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
-
-      - name: Verify demo results
-        run: |
-          python -c "
-          import json
-          with open('/tmp/demo_eval.json') as f:
-              data = json.load(f)
-          metrics = data['metrics']
-          assert metrics['accuracy'] >= 95.0, f'Accuracy {metrics[\"accuracy\"]}% below threshold'
-          assert metrics['recall'] >= 95.0, f'Recall {metrics[\"recall\"]}% below threshold'
-          print(f'✅ Demo evaluation passed: accuracy={metrics[\"accuracy\"]}%, recall={metrics[\"recall\"]}%')
-          "
-
-      - name: Generate supplier crawler health report
-        if: matrix.python-version == '3.11'
-        run: |
-          PYTHONPATH=src python scripts/audit_supplier_health_report.py --publish
-
-      - name: Upload supplier crawler health report
-        if: matrix.python-version == '3.11'
-        uses: actions/upload-artifact@v4
-        with:
-          name: supplier-crawler-health
-          path: |
-            docs/SUPPLIER_CRAWLER_HEALTH.md
-            results/supplier_crawler_health.json

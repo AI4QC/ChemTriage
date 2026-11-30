@@ -19,8 +19,8 @@ PROTOCOL="ideas/jcim_prompt_matched_ablation_protocol_20260928.json"
 DATASET_SPLIT="heldout"
 REPEATS=3
 JOBS=8
-LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
-LOGIN_PORT="${LOGIN_PORT:-9933}"
+LOGIN_HOST="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
 REMOTE_PROXY_PORT=8317
 
 while [ $# -gt 0 ]; do

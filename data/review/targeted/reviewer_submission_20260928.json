@@ -1,13 +1,13 @@
 {
   "schema_version": "chemtriage_targeted_human_review_submission_v1",
-  "reviewer": "LIU Xinyi",
+  "reviewer": "Reviewer",
   "reviewer_type": "human",
   "source": {
     "original_filename": "论文标注copy.docx",
-    "repository_copy": "ideas/human_review_targeted_20260928/submissions/20260928_xinyi_targeted_review.docx",
+    "repository_copy": "ideas/human_review_targeted_20260928/submissions/20260928_reviewer_targeted_review.docx",
     "document_created_utc": "2026-09-28T15:03:00Z",
     "document_modified_utc": "2026-09-28T15:03:00Z",
-    "last_modified_by": "LIU Xinyi",
+    "last_modified_by": "Reviewer",
     "pages": 5,
     "tracked_insertions": 0,
     "tracked_deletions": 0,

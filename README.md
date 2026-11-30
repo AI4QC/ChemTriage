@@ -3,7 +3,7 @@
 **Matched records test how language models turn chemical evidence into decisions**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.10--3.12-brightgreen.svg)](https://python.org)
 
 This repository holds the data, code and results of ChemTriage.
 
@@ -55,7 +55,7 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | [Review records](data/review/) | Benchmark and targeted human-review materials |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
-| [`figures/`](figures/README.md) | Current manuscript figure PDFs and earlier figure-assembly sources |
+| [`figures/`](figures/README.md) | Final manuscript figure PDFs |
 | `apps/triage/` | Interactive three-state comparison platform |
 | [`docs/`](docs/) | Platform guide |
 
@@ -98,16 +98,22 @@ make figures
 ```
 
 - `make test-public` checks the public table `runs.csv` against the formal evaluation.
-- `make recompute` reruns the post-hoc analyses and recomputes the six supplementary studies from the archived raw records.
-- `make figures` redraws earlier reference panels under `figures/jcim_v1/`; these are not a complete rebuild of the current manuscript figures.
-- The [numerical diagnostics](results/numerical_diagnostics/README.md) can be recomputed separately from their released decision tables.
-- The current figure PDFs and the limits of the earlier assembly package are described in [`figures/`](figures/README.md).
+- `make recompute` reruns the post-hoc analyses and numerical diagnostics, and recomputes the six supplementary studies from the archived raw records. Every output goes under `OUT`.
+- `make figures` redraws earlier reference panels under `figures/jcim_v1/`; these are not a rebuild of the final manuscript figures in [`figures/`](figures/README.md).
+- The full test suite (`uv run pytest`) also checks the numerical diagnostics against the reported intervals and aggregate counts.
 
 The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
 
 The current source includes maintenance changes made after the recorded runs.
 It should not be treated as the exact frozen execution snapshot; the retained
 historical records describe the original runs.
+
+For the same reason, `scripts/verify_meor_dataset_lock.py` reports differences
+against `dataset_lock.json`: the condition and runtime fingerprints reflect the
+later code, and `data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/human_v1.truth.jsonl`
+was edited after locking to replace a reviewer's name with `Reviewer`. No label
+or other field in that file changed. The lock itself is kept unchanged because
+its hash is recorded in the published results.
 
 ## Interactive platform
 

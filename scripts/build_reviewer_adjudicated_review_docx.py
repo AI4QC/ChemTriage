@@ -153,7 +153,7 @@ def build(source: Path, output: Path) -> None:
     )
 
     doc.core_properties.last_modified_by = (
-        "ChemTriage adjudication after LIU Xinyi follow-up confirmation"
+        "ChemTriage adjudication after Reviewer follow-up confirmation"
     )
     doc.core_properties.modified = datetime.now(timezone.utc)
     output.parent.mkdir(parents=True, exist_ok=True)

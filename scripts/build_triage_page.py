@@ -29,7 +29,7 @@ import re
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-# The upstream bundle as Codex built it, kept as the build input so this script
+# The original upstream bundle, kept as the build input so this script
 # always transforms a pristine page rather than one of its own outputs.
 BASE = PROJECT / "apps/triage/ChemTriage-static.base.html"
 PAGE = PROJECT / "apps/triage/ChemTriage-static.html"

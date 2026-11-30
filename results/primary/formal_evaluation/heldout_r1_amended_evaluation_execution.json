@@ -8,7 +8,7 @@
     "truth_read_only_after_both_commits": true
   },
   "command": [
-    "/Users/nagato/workspace/ChemConsensus/.venv/bin/python",
+    ".venv/bin/python",
     "scripts/evaluate_amended_meor_r1.py",
     "--dataset-lock",
     "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/dataset_lock.json",

@@ -24,8 +24,8 @@ set -uo pipefail
 # leave the job running in the wrong tree instead of stopping.
 cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
-LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
-LOGIN_PORT="${LOGIN_PORT:-9933}"
+LOGIN_HOST="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
 REMOTE_PROXY_PORT=8317
 COHORT="hard_compositional_pairs_10_v1"
 TASK="goal"

@@ -48,7 +48,7 @@ class NumericalDiagnosticsTests(unittest.TestCase):
                     'equivalent_unit': 'alternate_unit', 'implicit': 'omission_implicit',
                     'explicit': 'omission_explicit'}
         reviewers = {'requirement_sol': 'Sol ledger', 'subsequent_triage': 'ChemTriage follow-up'}
-        path = Path(__file__).resolve().parents[1] / 'figures/data/whole_plan_author_reported_aggregates.csv'
+        path = Path(__file__).resolve().parents[1] / 'results/numerical_diagnostics/whole_plan_author_reported_aggregates.csv'
         with path.open(newline='', encoding='utf-8') as handle:
             rows = list(csv.DictReader(handle))
         self.assertEqual(len(rows), 16)

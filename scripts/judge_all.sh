@@ -12,14 +12,15 @@ set -uo pipefail
 # stop a script that only sets `-uo pipefail`: it keeps going in whatever
 # directory it was launched from.
 cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
-LOGIN=172.16.108.7
+LOGIN="${LOGIN_HOST:?set LOGIN_HOST to the cluster login node}"
+LOGIN_PORT="${LOGIN_PORT:-22}"
 
-KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+KEY=$(ssh -p "$LOGIN_PORT" -o BatchMode=yes "$LOGIN" \
   "sed -n '/^api-keys:/,/^[^ ]/p' ~/.cli-proxy-api/config.yaml | sed -n 's/^ *- *\"\(.*\)\"/\1/p' | head -1")
 [ -n "$KEY" ] || { echo "no proxy key"; exit 1; }
 
 PORT=$(.venv/bin/python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
-ssh -p 9933 -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
+ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
 SSH_PID=$!
 trap 'kill $SSH_PID 2>/dev/null' EXIT INT TERM
 

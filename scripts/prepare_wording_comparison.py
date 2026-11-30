@@ -38,8 +38,9 @@ FROZEN_CONDITION_NAMES = {
 
 
 def resolve_source(path: str | Path) -> Path:
-    path = Path(path)
-    return (path if path.is_absolute() else PROJECT / path).resolve()
+    from study_paths import resolve_study_path
+
+    return resolve_study_path(str(path), PROJECT).resolve()
 
 
 def reporting_condition(condition: str, variant: str) -> str:
