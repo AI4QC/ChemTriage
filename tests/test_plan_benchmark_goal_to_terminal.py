@@ -130,7 +130,12 @@ def test_existing_review_and_repair_records_keep_version_100() -> None:
 
 def test_goal_runtime_contains_no_private_truth() -> None:
     from plan_benchmark_baseline_adapter import iter_samples
-    from validate_plan_benchmark_v1 import walk_keys
+    def walk_keys(value):
+        if isinstance(value, dict):
+            return set(value).union(*(walk_keys(item) for item in value.values()))
+        if isinstance(value, list):
+            return set().union(*(walk_keys(item) for item in value))
+        return set()
 
     forbidden = {
         "stratum",

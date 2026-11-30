@@ -30,5 +30,5 @@ def test_cluster_order_depends_on_members_not_mother_names() -> None:
 
 
 def test_committed_class_artifact_is_current() -> None:
-    path = PROJECT / "results_public" / "h3_heldout_r1" / "chemistry_requirement_classes.json"
+    path = PROJECT / "results" / "primary" / "chemistry_requirement_classes.json"
     assert json.loads(path.read_text(encoding="utf-8")) == build()

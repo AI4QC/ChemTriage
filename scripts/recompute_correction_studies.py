@@ -17,7 +17,7 @@ from evaluate_wording_comparison import evaluate as evaluate_wording
 from run_obligation_gap_resolver import merge_prediction
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "results_public/correction_studies_20261001"
+RELEASE = ROOT / "results/supplementary_studies"
 
 
 def read_json(path):
@@ -43,7 +43,9 @@ def relocate(value, extracted):
         for prefix in ("data/", "ideas/"):
             marker = "/" + prefix
             if marker in value:
-                return str(ROOT / prefix / value.split(marker, 1)[1])
+                from study_paths import resolve_study_path
+
+                return str(resolve_study_path(prefix + value.split(marker, 1)[1], ROOT))
     return value
 
 
@@ -138,7 +140,7 @@ def run(archive, output):
             "frozen_rate_cost_usd": (usage["prompt_tokens"] * 5 + usage["completion_tokens"] * 30) / 1e6,
         }
 
-        with (ROOT / "results_public/h3_heldout_r1/runs.csv").open() as handle:
+        with (ROOT / "results/primary/runs.csv").open() as handle:
             report = evaluate_quantity(list(csv.DictReader(handle)), evidence["wording_pair"])
         compare(report, read_json(RELEASE / "source_quantity_sensitivity/summary.json"), "source_quantity")
         evidence["source_quantity_sensitivity"] = report
@@ -155,7 +157,7 @@ def run(archive, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "results_archives/correction_experiments_20261001_all_attempts.tar.gz")
+    parser.add_argument("--archive", type=Path, default=ROOT / "results/raw/correction_experiments.tar.gz")
     parser.add_argument("--output-root", type=Path, required=True, help="a new directory for derived reports")
     args = parser.parse_args()
     try:

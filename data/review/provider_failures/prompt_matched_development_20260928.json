@@ -1,0 +1,83 @@
+{
+  "schema_version": "chemtriage_provider_failure_record_v1",
+  "recorded_at": "2026-09-28T23:12:00+08:00",
+  "experiment": "prompt-matched component development pilot",
+  "frozen_code_commit": "2d2d1802279992ce5d63b1bce614bd9b38458ea5",
+  "protocol": "ideas/jcim_prompt_matched_development_pilot_20260928.json",
+  "dataset_split": "development",
+  "planned_units": 40,
+  "benchmark_units_submitted": 0,
+  "predictions_written": 0,
+  "slurm": {
+    "job_id": 9437,
+    "final_state": "cancelled_before_start",
+    "elapsed": "00:00:00",
+    "reason": "Both CPU nodes were held by 96-CPU jobs with 365-day or unlimited time limits; the provider preflight was then reproduced locally and shown to be invalid for the frozen Sol condition."
+  },
+  "provider": {
+    "name": "CLIProxyAPI",
+    "openrouter_used": false,
+    "usage_reset_used": false,
+    "price_card_changed": false,
+    "remote_proxy_process_count_after_cleanup": 1
+  },
+  "observations": [
+    {
+      "stage": "remote proxy through a local SSH forward",
+      "result": "failed before benchmark submission",
+      "detail": "Terra, Sol and Luna returned auth_unavailable while the remote host also reset direct TLS connections to chatgpt.com."
+    },
+    {
+      "stage": "local CLIProxyAPI v8.0.3 after successful OAuth refresh",
+      "result": "failed before benchmark submission",
+      "detail": "Terra and Luna passed. Sol was absent from the exposed model catalog and returned model_not_found."
+    },
+    {
+      "stage": "local CLIProxyAPI v7.2.135 with online catalog refresh blocked",
+      "result": "failed before benchmark submission",
+      "detail": "The embedded catalog still did not expose Sol; no substitute model was used."
+    },
+    {
+      "stage": "remote CLIProxyAPI v7.2.135 with network routed through a local reverse SOCKS tunnel and refreshed same-account OAuth credentials",
+      "result": "failed before benchmark submission",
+      "detail": "Terra and Luna passed. After the refreshed auth client was loaded, Sol returned model_not_found."
+    }
+  ],
+  "decision": "Do not run or score the 40-unit pilot with a replacement model. Resume only when gpt-5.6-sol is exposed by the official Codex credential and two consecutive full M-Hetero-Fixed probes pass, or after an explicit protocol amendment that defines a new comparison.",
+  "diagnosis_update_20260929": {
+    "method": "Read the refreshed credential's plan claim and the original CLIProxyAPI model-registration code; no model inference call.",
+    "token_plan_type": "free",
+    "proxy_version": "7.2.135",
+    "proxy_commit": "856ddd8df746a38a6033dbbf6c140974bf5aea0f",
+    "config_has_codex_exclusions_or_aliases": false,
+    "registration_path": "internal/watcher/synthesizer/file.go extracts chatgpt_plan_type from id_token into plan_type; sdk/cliproxy/service_models.go selects GetCodexFreeModels() for free.",
+    "conclusion": "Sol was filtered by the current credential's Free plan registration. The prior diagnosis attributing its absence to global model withdrawal or catalog updates was not established.",
+    "next_action": "Confirm the intended experiment account and refresh its official login when paid access is available; then check the model catalog and perform two successful full-profile probes."
+  },
+  "current_account_access_update_20260930": {
+    "authorization": "The project owner relayed the supervisor's instruction to use the account currently signed into Codex.",
+    "same_as_previous_credential": false,
+    "token_plan_type": "pro",
+    "proxy_version": "7.2.135",
+    "network_resolution": "Use the desktop's existing localhost:7890 HTTP proxy explicitly in CLIProxyAPI and the experiment environment.",
+    "full_profile_probe_rounds_passed": 2,
+    "actual_models": ["gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna"],
+    "evidence_directory": "results/targeted_review_rerun/current_account_20260930_proxy",
+    "scope": "Access was restored for the original three-model profile. The 18 corrected-packet evaluations were launched; this update does not count the separate 40-unit component pilot as executed.",
+    "openrouter_used": false,
+    "usage_reset_used": false
+  },
+  "raw_artifacts": [
+    "results/prompt_matched_ablation/2d2d18022799/development-job-localdev20260928/preflight-round-1.log",
+    "results/local-preflight-round-1.log",
+    "results/remote-via-local-preflight-round-1.log",
+    "results/remote-via-local-refreshed-preflight-round-1.log"
+  ],
+  "cleanup": {
+    "remote_config_restored": true,
+    "reverse_socks_closed": true,
+    "local_forward_closed": true,
+    "temporary_secret_files_removed": true,
+    "remote_cli_proxy_process_preserved": true
+  }
+}

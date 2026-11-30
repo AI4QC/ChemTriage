@@ -29,7 +29,7 @@ SCHEMA = "chemtriage_wording_comparison_plan_v1"
 VARIANTS = ("original", "reworded")
 EXECUTION_HEAD = "dbb43e8233cbf639cc8b1168e3f5820e0f17d9bc"
 DEFAULT_EXECUTION_ROOT = PROJECT
-DEFAULT_REWRITES = PROJECT / "ideas/wording_control_fact_preserving_20261001.json"
+DEFAULT_REWRITES = PROJECT / "data/protocols/wording_control_fact_preserving_20261001.json"
 DECISIONS = {"approve", "escalate", "reject"}
 FROZEN_CONDITION_NAMES = {
     "Sol-Compact": "S-Sol", "Terra-Ledger-Only": "LedgerOnly-S-Terra-v2",
@@ -38,8 +38,9 @@ FROZEN_CONDITION_NAMES = {
 
 
 def resolve_source(path: str | Path) -> Path:
-    path = Path(path)
-    return (path if path.is_absolute() else PROJECT / path).resolve()
+    from study_paths import resolve_study_path
+
+    return resolve_study_path(str(path), PROJECT).resolve()
 
 
 def reporting_condition(condition: str, variant: str) -> str:

@@ -102,8 +102,8 @@ def amend_mother(spec: dict[str, Any]) -> dict[str, Any]:
         "recorded_on": "2026-09-29",
         "status": "human_agreed_correction_logic_mechanically_built",
         "source_review": (
-            "ideas/human_review_targeted_20260928/"
-            "xinyi_followup_confirmation_20260929.json"
+            "data/review/targeted/"
+            "reviewer_followup_confirmation_20260929.json"
         ),
         "removed_resource_ids": list(spec.get("remove_resource_ids") or []),
     }

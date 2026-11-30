@@ -71,7 +71,7 @@ def test_paired_difference_compares_systems_directly() -> None:
 
 def test_real_report_uses_only_boundary_truths_for_cluster_counts() -> None:
     report = build_report(
-        load_runs(ROOT / "results_public/h3_heldout_r1/runs.csv"),
+        load_runs(ROOT / "results/primary/runs.csv"),
         draws=100,
         seed=20260830,
     )

@@ -20,21 +20,16 @@ from chemtriage.consensus.protocol import ConsensusProtocol
 from chemtriage.models.schemas import ConsensusDecision, EnvironmentContext, HazardEntry
 from chemtriage.paths import (
     DATA_ROOT,
-    LEGACY_500_SCENARIOS_DIR,
-    LEGACY_CHEMHAZARD50_DIR,
     SCIENTIFIC_SAFETY_CATEGORY_DIRS,
-    SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR,
-    SCIENTIFIC_SAFETY_TRUTH_500_DIR,
 )
 
 logger = logging.getLogger(__name__)
 console = Console(highlight=False, emoji_variant="text")
 
-DEFAULT_DATA_DIR = (
-    SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR
-    if SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR.exists()
-    else (SCIENTIFIC_SAFETY_TRUTH_500_DIR if SCIENTIFIC_SAFETY_TRUTH_500_DIR.exists() else LEGACY_500_SCENARIOS_DIR)
-)
+# The historical scenario datasets are not included in the paper repository.
+# This optional location is for user-supplied HazardEntry scenario files;
+# the paper's matched-record JSONL has a different schema and evaluation route.
+DEFAULT_DATA_DIR = DATA_ROOT / "scenarios"
 SCENARIO_BUCKETS = (
     "chemhazard50",
     "industry_accident_atlas",
@@ -117,33 +112,15 @@ EXPERT_OUTPUT_LABELS: dict[str, set[str]] = {
 }
 
 
-def _fallback_data_dir() -> Path | None:
-    for candidate in (
-        SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR,
-        SCIENTIFIC_SAFETY_TRUTH_500_DIR,
-        LEGACY_500_SCENARIOS_DIR,
-        DATA_ROOT / "scenarios",
-        DATA_ROOT / "chemhazard_real",
-        LEGACY_CHEMHAZARD50_DIR,
-        DATA_ROOT / "chemhazard50",
-    ):
-        if candidate.exists():
-            return candidate
-    return None
-
-
 def _resolve_data_dir(data_dir: Path) -> Path | None:
     if not data_dir.is_absolute():
         data_dir = (Path.cwd() / data_dir).resolve()
 
-    if data_dir.exists():
+    if data_dir.is_dir():
         return data_dir
 
-    logger.error("Data directory does not exist: %s", data_dir)
-    fallback = _fallback_data_dir()
-    if fallback is not None:
-        logger.info("Found alternative data directory: %s", fallback)
-    return fallback
+    logger.error("Data directory does not exist or is not a directory: %s. Supply a scenario dataset explicitly.", data_dir)
+    return None
 
 
 def _collect_json_files(data_dir: Path) -> list[Path]:

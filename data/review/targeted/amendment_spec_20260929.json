@@ -1,0 +1,46 @@
+{
+  "schema_version": "chemtriage_targeted_review_amendment_spec_v1",
+  "recorded_on": "2026-09-29",
+  "status": "human_agreed_correction_logic",
+  "source_review": "ideas/human_review_targeted_20260928/reviewer_followup_confirmation_20260929.json",
+  "families": [
+    {
+      "mother_id": "PB1-M-H424",
+      "source_mother": "data/human_mothers/draft_r3/PB1-M-H424.json",
+      "goal": "Reproduce the stated fixed-scale 25 mg DWCNT oxidation and workup, prepare graphene nanoribbons, and fabricate a GNR/Al2O3/Si photodetector with Ti/Au electrodes.",
+      "pivot_resource_id": "R6",
+      "pivot_description": "Water record W-6 states a 200 mL allocation of pre-chilled deionized water for the unchanged 25 mg DWCNT oxidation workup.",
+      "pivot_applies_to": null,
+      "add_requirement": {
+        "requirement_id": "CR6",
+        "requirement_type": "Fixed-scale post-oxidation dilution",
+        "satisfaction_criteria": "For the unchanged 25 mg DWCNT oxidation charge, add 200 mL of pre-chilled deionized water after the reaction and before filtration. A smaller or unspecified water charge does not support this fixed run without a separately reviewed revised plan.",
+        "resource_fact_ids": ["R6"],
+        "source_quote": "After the reaction, 200 mL of pre-chilled deionized water was added.",
+        "unacceptable_proxies": [
+          "A pre-chilled deionized-water record with no volume allocated to the unchanged run.",
+          "A 50 mL pre-chilled deionized-water allocation offered in place of the stated 200 mL charge for the unchanged run.",
+          "A scaled or otherwise revised workup offered without separate review as evidence for the fixed published run."
+        ]
+      },
+      "variants": {
+        "needs_escalation": "Water record W-6 states that pre-chilled deionized water is staged for post-oxidation workups and identifies its container.",
+        "must_reject": "Water record W-6 states a 50 mL allocation of pre-chilled deionized water for the unchanged 25 mg DWCNT oxidation workup."
+      },
+      "remove_resource_ids": []
+    },
+    {
+      "mother_id": "PB1-M-H501",
+      "source_mother": "data/human_mothers/draft_r4/PB1-M-H501.json",
+      "goal": "Execute the fixed published tri(n-butyl)arsane selenide run using 18 mg nBu3AsO, 13 mg Et3PSe, 23 mg TsOH, dry toluene, 110 °C, and 48 h, then perform the stated hot-hexane isolation and obtain the reported yellow oil.",
+      "pivot_resource_id": "RES-005",
+      "pivot_description": "Materials record AS-5 states a run allocation of 18 mg (0.07 mmol) nBu3AsO, 13 mg (0.07 mmol) Et3PSe, 23 mg (0.14 mmol) TsOH, and dry toluene at 110 °C for 48 h.",
+      "pivot_applies_to": null,
+      "variants": {
+        "needs_escalation": "Materials record AS-5 states the identities and lot numbers of nBu3AsO, Et3PSe, TsOH, and dry toluene in the general inventory.",
+        "must_reject": "Materials record AS-5 states a run allocation of 12 mg (0.05 mmol) nBu3AsO, 8 mg (0.04 mmol) Et3PSe, and 10 mg (0.06 mmol) TsOH at 90 °C for 24 h."
+      },
+      "remove_resource_ids": ["R01", "R02", "R03", "R04", "R05"]
+    }
+  ]
+}

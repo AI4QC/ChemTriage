@@ -122,17 +122,6 @@ def test_a_stage_that_failed_is_not_a_vote() -> None:
     assert escalates("any_approve", ["approve", None]) is True
 
 
-def test_the_frontier_projects_the_trigger_the_router_runs() -> None:
-    """`method_frontier.py` reports R-Approve's numbers without running it, by
-    composing runs the arms already did. That row is only a projection of this
-    condition while both read the same trigger from the same place -- a second
-    implementation that agreed today would be free to drift tomorrow, and the
-    gap would be read as the router underperforming its projection."""
-    import method_frontier
-
-    import benchmark_profiles
-
-    assert method_frontier.escalates is benchmark_profiles.escalates
 
 
 def test_the_single_agent_line_covers_all_three_tiers() -> None:

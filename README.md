@@ -3,7 +3,7 @@
 **Matched records test how language models turn chemical evidence into decisions**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.10--3.12-brightgreen.svg)](https://python.org)
 
 This repository holds the data, code and results of ChemTriage.
 
@@ -47,26 +47,28 @@ Each of 34 open-access source publications yields three matched variants (one pe
 
 | Path | Contents |
 |---|---|
-| [`data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/`](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) | Runtime records, reference answers and `dataset_lock.json` |
-| [`results_public/`](results_public/README.md) | Public result tables for the four result groups |
-| [`results/h3_publication_locked/formal_heldout_v1/`](results/h3_publication_locked/formal_heldout_v1/) | Formal evaluation and secondary error analysis |
-| [`results_archives/`](results_archives/) | Raw records of the supplementary experiments |
-| [`ideas/`](ideas/) | Preregistration, protocol amendment and frozen data boundary |
+| [Benchmark records](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) | Runtime records, reference answers and `dataset_lock.json` |
+| [`results/`](results/README.md) | Public result tables and archived supplementary records |
+| [Formal evaluation](results/primary/formal_evaluation/) | Formal evaluation and secondary error analysis |
+| [Supplementary raw records](results/raw/) | Archived records of the supplementary experiments |
+| [Study protocols](data/protocols/) | Preregistration, amendments and frozen data boundary |
+| [Review records](data/review/) | Benchmark and targeted human-review materials |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
-| [`figures/`](figures/README.md) | Source package for Figures 1–6 and S1–S5 |
+| [`figures/`](figures/README.md) | Final manuscript figure PDFs |
 | `apps/triage/` | Interactive three-state comparison platform |
-| [`docs/`](docs/) | Platform guide and its local validation record |
+| [`docs/`](docs/) | Platform guide |
 
 ## Result groups
 
 | Group | Where |
 |---|---|
-| Primary held-out evaluation (102 records) | [`results_public/h3_heldout_r1/`](results_public/h3_heldout_r1/README.md) |
-| Six human-confirmed input corrections, evaluated separately | [`results_public/targeted_review_amendment_20260930/`](results_public/targeted_review_amendment_20260930/README.md) |
-| Prompt-matched, committee, wording and scope controls | [`results_public/correction_studies_20261001/`](results_public/correction_studies_20261001/README.md) |
-| What later router review changed and cost | [`results_public/router_stage_value_20261002/`](results_public/router_stage_value_20261002/README.md) |
-| Static prompt sources | [`results_public/prompts/`](results_public/prompts/) |
+| Primary held-out evaluation (102 records) | [Primary results](results/primary/README.md) |
+| Six human-confirmed input corrections, evaluated separately | [Corrected inputs](results/corrected_inputs/README.md) |
+| Prompt-matched, committee, wording and scope controls | [Supplementary studies](results/supplementary_studies/README.md) |
+| What later router review changed and cost | [Router-stage analysis](results/router_stage_analysis/README.md) |
+| Numerical representation and isolated-quantity diagnostics | [Numerical diagnostics](results/numerical_diagnostics/README.md) |
+| Static prompt sources | [`results/prompts/`](results/prompts/) |
 
 The primary comparison and the later corrections and controls are kept apart. Read each with its own sample scope and failure denominator.
 
@@ -74,7 +76,10 @@ The primary comparison and the later corrections and controls are kept apart. Re
 
 ## Reproduce
 
-All reported numbers can be recomputed from the released data without any model call.
+The commands below recompute the documented analyses from released data without
+model calls. The original primary formal evaluation cannot be regenerated because
+its raw provider runs are not included; its public table can be checked against
+the retained evaluation instead.
 
 ```bash
 uv sync --locked --extra dev
@@ -93,11 +98,22 @@ make figures
 ```
 
 - `make test-public` checks the public table `runs.csv` against the formal evaluation.
-- `make recompute` reruns the post-hoc analyses and recomputes the six supplementary studies from the archived raw records.
-- `make figures` redraws the reference figures under `figures/jcim_v1/`.
-- The figures are assembled from [`figures/`](figures/README.md); see its README for the build command.
+- `make recompute` reruns the post-hoc analyses and numerical diagnostics, and recomputes the six supplementary studies from the archived raw records. Every output goes under `OUT`.
+- `make figures` redraws earlier reference panels under `figures/jcim_v1/`; these are not a rebuild of the final manuscript figures in [`figures/`](figures/README.md).
+- The full test suite (`uv run pytest`) also checks the numerical diagnostics against the reported intervals and aggregate counts.
 
 The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
+
+The current source includes maintenance changes made after the recorded runs.
+It should not be treated as the exact frozen execution snapshot; the retained
+historical records describe the original runs.
+
+For the same reason, `scripts/verify_meor_dataset_lock.py` reports differences
+against `dataset_lock.json`: the condition and runtime fingerprints reflect the
+later code, and `data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/human_v1.truth.jsonl`
+was edited after locking to replace a reviewer's name with `Reviewer`. No label
+or other field in that file changed. The lock itself is kept unchanged because
+its hash is recorded in the published results.
 
 ## Interactive platform
 

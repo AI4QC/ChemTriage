@@ -18,7 +18,7 @@ from pathlib import Path
 from benchmark_profiles import RATE_CARDS
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "results_public/correction_studies_20261001"
+RELEASE = ROOT / "results/supplementary_studies"
 DECISIONS = ("approve", "escalate", "reject")
 ROUTER = "MEOR-S-Terra-S-Sol-v2"
 LABELS = {
@@ -30,7 +30,10 @@ LABELS = {
 
 
 def archived_path(path):
-    return "results/" + str(path).split("/results/", 1)[1]
+    path = str(path)
+    if path.startswith("results/"):
+        return path
+    return "results/" + path.split("/results/", 1)[1]
 
 
 def archive_json(archive, path):
@@ -127,7 +130,7 @@ def summarize(rows):
 
 def analyze(archive_path):
     rows = []
-    with (ROOT / "results_public/h3_heldout_r1/runs.csv").open() as handle:
+    with (ROOT / "results/primary/runs.csv").open() as handle:
         for row in csv.DictReader(handle):
             if row["condition"] != ROUTER:
                 continue
@@ -146,7 +149,7 @@ def analyze(archive_path):
                 "first_calls": None, "added_calls": None, "total_calls": float(row["api_calls"]),
                 "first_cost_usd": None, "added_cost_usd": None,
                 "total_cost_usd": float(row["priced_cost_usd"]),
-                "raw_member": "results_public/h3_heldout_r1/runs.csv", "execution_code": row["source_commit"],
+                "raw_member": "results/primary/runs.csv", "execution_code": row["source_commit"],
             })
     with tarfile.open(archive_path) as archive:
         prompt_root = "results/prompt_matched_ablation/current_account_20261001/"
@@ -183,8 +186,8 @@ def analyze(archive_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "results_archives/correction_experiments_20261001_all_attempts.tar.gz")
-    parser.add_argument("--output", type=Path, default=ROOT / "results_public/router_stage_value_20261002")
+    parser.add_argument("--archive", type=Path, default=ROOT / "results/raw/correction_experiments.tar.gz")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/router_stage_analysis")
     args = parser.parse_args()
     rows, summary, sensitivity = analyze(args.archive)
     args.output.mkdir(parents=True, exist_ok=True)

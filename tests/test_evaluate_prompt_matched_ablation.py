@@ -56,6 +56,9 @@ def _write_unit(tmp_path, condition: str, repeat: str, mother: str, samples: lis
         }
         if decoding is not None:
             raw["decoding"] = decoding
+            if condition in {"Terra-Ledger-Only", "Sol-Ledger-Only"}:
+                # The ledger-only runners record the prompt mode at the top level.
+                raw["prompt_mode"] = "obligation_router_v2"
         (raw_dir / f"{sample_id}.json").write_text(json.dumps(raw))
         predictions.append(prediction)
     prediction_path = run_dir / "predictions.jsonl"

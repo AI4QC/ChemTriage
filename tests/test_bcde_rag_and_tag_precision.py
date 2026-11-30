@@ -1,4 +1,3 @@
-from pathlib import Path
 from types import SimpleNamespace
 
 from chemtriage.consensus.scientific_safety_tags import (
@@ -13,13 +12,13 @@ from chemtriage.tools import rag as rag_module
 from chemtriage.tools.semantic_cache import SemanticCache
 
 
-def test_archived_lexical_sop_snapshot_finds_factor_of_three_rule(monkeypatch) -> None:
-    legacy_sops = (
-        Path(__file__).resolve().parents[1]
-        / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719"
-        / "sources" / "processed" / "sops"
+def test_lexical_sop_search_finds_factor_of_three_rule(monkeypatch, tmp_path) -> None:
+    (tmp_path / "sop_sealed_tube_reactions.md").write_text(
+        "For sealed tube reactions, use a factor of 3 between the burst pressure "
+        "rating and the expected operating pressure.\n",
+        encoding="utf-8",
     )
-    monkeypatch.setitem(rag_module._COLLECTION_MAP, COLLECTION_SOPS, legacy_sops)
+    monkeypatch.setitem(rag_module._COLLECTION_MAP, COLLECTION_SOPS, tmp_path)
     monkeypatch.setattr(rag_module, "_cached_lexical_documents", {})
     result = _lexical_file_search(
         "sealed tube burst pressure safety factor 30 bar 12 bar",

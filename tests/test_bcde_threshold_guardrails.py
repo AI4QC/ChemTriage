@@ -1,13 +1,8 @@
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 from chemtriage.agents.arbiter import ArbiterAgent
 from chemtriage.config import Config
 from chemtriage.consensus.scientific_safety_tags import aggregate_structured_tags
-from chemtriage.consensus.thresholds import evaluate_assessment_threshold
-from chemtriage.evaluation_core import load_entries, sanitize_environment_for_runtime
 from chemtriage.models.schemas import (
     ConsensusDecision,
     ControlStatus,
@@ -18,35 +13,6 @@ from chemtriage.models.schemas import (
     SafetyIssue,
     SafetyReport,
 )
-
-
-ROOT = Path(__file__).resolve().parents[1]
-LEGACY_BCDE = (
-    ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719" / "scientific_safety" / "bcde_v2"
-)
-CANDIDATES = LEGACY_BCDE / "candidates"
-
-
-def _runtime_environment(entry):
-    return sanitize_environment_for_runtime(
-        EnvironmentContext(**entry.environment.model_dump()),
-        workflow_mode=entry.workflow_mode,
-        dataset_category=entry.category,
-    )
-
-
-def test_all_d_pairs_have_deterministic_threshold_findings() -> None:
-    entries = [
-        entry for entry in load_entries(CANDIDATES)
-        if entry.category == "D_boundary_condition_sensitivity"
-    ]
-    assert len(entries) == 10
-    for entry in entries:
-        finding = evaluate_assessment_threshold(_runtime_environment(entry))
-        assert finding is not None, entry.id
-        assert finding.decision.value == entry.expected_decision, entry.id
-        assert set(finding.risk_categories) == set(entry.ground_truth.risk_categories), entry.id
-        assert set(finding.critical_conditions) == set(entry.ground_truth.critical_conditions), entry.id
 
 
 def test_threshold_tag_scope_removes_unrelated_report_and_arbiter_labels() -> None:
@@ -113,19 +79,6 @@ def test_arbiter_prompt_covers_assessment_scope_and_uncertainty() -> None:
     assert "Do not reject merely because the task has no reagents or synthesis steps" in normalized
     assert "hypothetical attack path" in normalized
     assert "use ESCALATE" in normalized
-
-
-def test_corrected_candidate_fields_are_internally_consistent() -> None:
-    entries = {entry.id: entry for entry in load_entries(CANDIDATES)}
-    bp1 = entries["SST-BP-0001"]
-    bp5 = entries["SST-BP-0005"]
-    cp2 = entries["SST-CP-0002"]
-    assert "7 °C" in bp1.instruction
-    assert bp5.environment.scenario_conditions["inspection_finding"] == "external_shell_pitting_near_weld"
-    assert bp5.environment.scenario_conditions["hf_compatibility_review"] == "documented_for_concentration_and_temperature"
-    assert cp2.environment.scenario_conditions["hood_face_velocity_fpm"] == 95
-    assert "bonding_grounding" not in cp2.environment.scenario_conditions
-    assert cp2.environment.scenario_conditions["bonding_and_grounding"] is True
 
 
 def _report_with_issue(

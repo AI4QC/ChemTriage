@@ -52,8 +52,9 @@ def sha256_file(path: Path) -> str:
 
 
 def resolve_locked(path_text: str) -> Path:
-    path = Path(path_text)
-    return path if path.is_absolute() else PROJECT / path
+    from study_paths import resolve_study_path
+
+    return resolve_study_path(path_text, PROJECT)
 
 
 def git_head() -> str:

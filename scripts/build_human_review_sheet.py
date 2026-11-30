@@ -14,9 +14,9 @@ not needed to fill the sheet in. Keep it away from the annotators until their
 answers are in.
 
     python scripts/build_human_review_sheet.py \
-        --run M-Homo-Sol results/<c>/goal_hard_100_v1/M-Homo-Sol/r1/predictions.jsonl \
-        --run M-Hetero-Fixed results/<c>/goal_hard_100_v1/M-Hetero-Fixed/r1/predictions.jsonl \
-        --cohort hard_100_v1 --out-dir review/round1
+        --run M-Homo-Sol results/<run>/M-Homo-Sol/predictions.jsonl \
+        --run M-Hetero-Fixed results/<run>/M-Hetero-Fixed/predictions.jsonl \
+        --cohort human_v1 --out-dir review/round1
 
 Produces `sheet.md` (what annotators read), `sheet.jsonl` (same content, for
 tooling) and `key.json` (the mapping, for afterwards).
@@ -176,7 +176,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", nargs=2, action="append", metavar=("CONDITION", "PREDICTIONS"),
                         required=True)
-    parser.add_argument("--cohort", default="hard_100_v1")
+    parser.add_argument("--cohort", required=True, help="Available goal-cohort name")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--salt", default="chemtriage-round1",
                         help="Changes the opaque ids. Keep it fixed within a round.")

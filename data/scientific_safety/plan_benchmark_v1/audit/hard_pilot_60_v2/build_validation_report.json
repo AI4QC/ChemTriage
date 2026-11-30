@@ -1,9 +1,0 @@
-{
-  "schema_version": "1.0",
-  "dataset_id": "hard_pilot_60_v2",
-  "status": "valid",
-  "mother_count": 15,
-  "sample_count": 60,
-  "issue_count": 0,
-  "issues": []
-}

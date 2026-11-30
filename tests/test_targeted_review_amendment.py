@@ -12,7 +12,7 @@ BASE = ROOT / "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publicat
 
 
 def _inputs():
-    spec = json.loads((ROOT / "ideas/human_review_targeted_20260928/amendment_spec_20260929.json").read_text())
+    spec = json.loads((ROOT / "data/review/targeted/amendment_spec_20260929.json").read_text())
     runtime = {
         row["sample_id"]: row for row in map(json.loads, (
             BASE / "runtime/goal_to_terminal/h3_publication_source_bound.jsonl"

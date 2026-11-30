@@ -59,12 +59,12 @@ def main() -> int:
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=PROJECT / "ideas/jcim_wording_control_protocol_20260928.json",
+        default=PROJECT / "data/protocols/jcim_wording_control_protocol_20260928.json",
     )
     parser.add_argument(
         "--construction-audit",
         type=Path,
-        default=PROJECT / "results_public/h3_heldout_r1/benchmark_construction_audit.json",
+        default=PROJECT / "results/primary/benchmark_construction_audit.json",
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

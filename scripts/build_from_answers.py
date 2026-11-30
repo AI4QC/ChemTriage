@@ -77,7 +77,7 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--cohort", default="human_v1",
                         help="names the two output files")
-    parser.add_argument("--validated-by", default="xinyi")
+    parser.add_argument("--validated-by", default="reviewer")
     parser.add_argument(
         "--reviewer-type",
         choices=("human", "ai_surrogate", "source_bound_author_ai_audit"),

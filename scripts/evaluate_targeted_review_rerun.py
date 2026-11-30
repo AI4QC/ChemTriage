@@ -215,7 +215,7 @@ def evaluate(run_root: Path, original: Path, output: Path, *, draws: int, seed: 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-root", type=Path, required=True)
-    parser.add_argument("--original", type=Path, default=PROJECT / "results_public/h3_heldout_r1/runs.csv")
+    parser.add_argument("--original", type=Path, default=PROJECT / "results/primary/runs.csv")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20260930)

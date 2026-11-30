@@ -117,12 +117,8 @@ ROUTER_TRIGGERS = ("disagree", "any_approve", "all_escalate")
 def escalates(trigger: str, decisions: Sequence[str | None]) -> bool:
     """Whether the cheap stages' answers are enough to spend the committee.
 
-    This lives here rather than inside the runner because two things have to
-    agree on it and they run in different places: the live router, and
-    `method_frontier.py`, which composes the same rule out of runs the arms
-    already did. The frontier is what says this trigger is worth measuring, so
-    if the two ever drifted we would be comparing a measured router against a
-    projection of a different router and reading the gap as noise.
+    This shared definition keeps router trigger decisions consistent across
+    callers.
 
     A stage that failed returns None. None is not an approval, and it is not a
     disagreement either -- otherwise a timeout would escalate a sample the

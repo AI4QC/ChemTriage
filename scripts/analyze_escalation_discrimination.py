@@ -263,8 +263,8 @@ def build_report(
         "analysis_scope": "approve-versus-escalate boundary among terminal held-out-r1 responses",
         "source_binding": {
             "analysis_script": "scripts/analyze_escalation_discrimination.py",
-            "runs_csv": "results_public/h3_heldout_r1/runs.csv",
-            "primary_evaluation": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+            "runs_csv": "results/primary/runs.csv",
+            "primary_evaluation": "results/primary/formal_evaluation/heldout_r1_amended_evaluation.json",
             "dataset_lock_sha256": dataset_locks[0],
             "plan_sha256": plan_hashes[0],
             "observed_source_commits": source_commits,
@@ -302,7 +302,7 @@ def main() -> int:
     parser.add_argument(
         "--runs",
         type=Path,
-        default=PROJECT / "results_public" / "h3_heldout_r1" / "runs.csv",
+        default=PROJECT / "results" / "primary" / "runs.csv",
     )
     parser.add_argument("--draws", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=20260830)

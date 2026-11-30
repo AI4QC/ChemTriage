@@ -100,12 +100,18 @@ def dataset_categories(name: str) -> tuple[str, ...]:
 
 
 def dataset_path(name: str) -> Path:
-    """Resolve a named dataset from the local registry."""
+    """Resolve an available named dataset; historical datasets are optional."""
     try:
-        return DATASET_REGISTRY[name]
+        path = DATASET_REGISTRY[name]
     except KeyError as exc:
         known = ", ".join(sorted(DATASET_REGISTRY))
         raise ValueError(f"Unknown dataset {name!r}. Known datasets: {known}") from exc
+    if not path.is_dir():
+        raise FileNotFoundError(
+            f"Dataset {name!r} is not available at {path}. Historical datasets "
+            "are not bundled; supply the dataset using CHEMTRIAGE_DATA_DIR."
+        )
+    return path
 
 
 def _deep_merge(base: dict[str, Any], update: dict[str, Any]) -> dict[str, Any]:

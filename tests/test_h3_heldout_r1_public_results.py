@@ -14,8 +14,8 @@ from scripts.run_locked_meor_matrix import EXPECTED_CONDITIONS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / "results_public/h3_heldout_r1"
-FORMAL = ROOT / "results/h3_publication_locked/formal_heldout_v1"
+PUBLIC = ROOT / "results/primary"
+FORMAL = ROOT / "results/primary/formal_evaluation"
 
 
 def test_committed_r1_public_rows_match_the_formal_evaluation() -> None:

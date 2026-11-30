@@ -325,6 +325,7 @@ async def _execute_request_with_profiles(request: dict[str, Any]) -> dict[str, A
                         runtime_jsonl=runtime,
                         screen_profile="Platform-H3-Screen",
                         verifier_profile="Platform-H3-Verifier",
+                        prompt_mode="obligation_router",
                         env_file=Path("/dev/null"),
                         output=output,
                         raw_dir=raw_dir,

@@ -58,8 +58,10 @@ def test_the_normalizer_follows_the_path_the_router_took() -> None:
     """The shape of a router's output is whichever stage answered, so the marker
     decides. It is kept on the prediction because a router's accuracy cannot be
     read without knowing how often it escalated."""
-    from plan_benchmark_baseline_adapter import iter_samples
-    sample = next(iter(iter_samples("goal", cohort="hard_100_v1")))
+    from plan_benchmark_baseline_adapter import load_jsonl
+    runtime = (SCRIPTS.parent / "data/scientific_safety/plan_benchmark_v1/source_bound/"
+               "h3_publication/runtime/goal_to_terminal/h3_publication_source_bound.jsonl")
+    sample = load_jsonl(runtime)[0]
     agreed = {"terminal_decision": "approve", "reasoning": "cheap models agreed",
               "router": {"path": "agreed", "consulted": ["S-Luna", "S-Terra"]}}
     prediction = normalizer.normalize_output("router", sample, agreed,
