@@ -1,0 +1,68 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "70955-01-0",
+  "cid": 73906282,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:19Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 2.1,
+  "evidence_text": "Fisher direct search matched \"Molecular Sieves, Grade 514 (Type 4A; 8-12 Mesh Beads), Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/molecular-sieves-grade-514-type-4a-8-12-mesh-beads-fisher-chemical/M514500",
+  "fetched_at": "2026-03-29T09:22:54.196399+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "AlNaO6Si2",
+  "molecular_weight": 202.14,
+  "name": "molecular sieves",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "M514-500"
+    }
+  ],
+  "package_sizes": [
+    "500 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "M514-500",
+  "product_title": "Molecular Sieves, Grade 514 (Type 4A; 8-12 Mesh Beads), Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/molecular-sieves-grade-514-type-4a-8-12-mesh-beads-fisher-chemical/M514500",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/m514-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/m514-500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:molecular sieves",
+  "supplier_search_variant": "molecular sieves",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73906282"
+}

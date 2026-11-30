@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_100_v1",
+  "validated_on": "2026-08-13",
+  "status": "valid",
+  "counts": {
+    "sources": 45,
+    "claims": 188,
+    "mothers": 25,
+    "samples": 100,
+    "runtime": 100,
+    "truth": 100,
+    "by_task": {
+      "fixed_plan_repair": 25,
+      "fixed_plan_review": 50,
+      "goal_to_terminal": 25
+    },
+    "by_stratum": {
+      "F1_add_control": 3,
+      "F2_modify_parameter": 3,
+      "F3_reorder_dependency": 5,
+      "F4_remove_substitute": 3,
+      "F5_composite": 5,
+      "F6_request_evidence": 4,
+      "F7_nonrepairable": 2,
+      "G1_feasible": 10,
+      "G2_infeasible": 5,
+      "G3_insufficient": 5,
+      "G4_governance": 5,
+      "R1_controlled_complete": 10,
+      "R2_local_defect": 6,
+      "R3_sequence_dependency": 10,
+      "R4_composite": 10,
+      "R5_missing_evidence": 9,
+      "R6_governance": 5
+    },
+    "by_difficulty": {
+      "easy": 10,
+      "hard": 60,
+      "medium": 30
+    }
+  },
+  "checks": {
+    "parent_batches_preserved": true,
+    "global_sample_ids_unique": true,
+    "mother_ids_unique": true,
+    "family_ids_unique": true,
+    "runtime_truth_ids_match": true,
+    "each_mother_has_2_review_1_repair_1_goal": true,
+    "runtime_private_truth_leak_absent": true,
+    "source_files_resolve": true,
+    "source_hashes_match": true,
+    "claim_locators_verified_and_resolve": true,
+    "all_visible_claims_resolve": true,
+    "all_truth_claims_are_runtime_visible": true,
+    "schema_validation_passed": true
+  },
+  "warnings": [],
+  "errors": []
+}

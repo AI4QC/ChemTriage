@@ -1,0 +1,92 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "10099-74-8",
+  "cid": 24924,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:42Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 4.53,
+  "evidence_text": "Fisher direct search matched \"Lead(II) nitrate, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lead-ii-nitrate-acs-reagent-thermo-scientific/AC423855000",
+  "fetched_at": "2026-03-26T06:46:01.762094+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H332",
+    "H317",
+    "H318",
+    "H351",
+    "H360",
+    "H372",
+    "H373",
+    "H400"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Use personal protective equipment as required. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell. Do not breathe dust/fume"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "Pb(NO 3 ) 2",
+  "molecular_weight": 331.2,
+  "name": "lead nitrate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423855000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423850050"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423850025"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "5 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystalline Powder",
+  "product_code": "AC423855000",
+  "product_title": "Lead(II) nitrate, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/lead-ii-nitrate-acs-reagent-thermo-scientific/AC423855000",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac423855000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac423855000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:lead(II) nitrate",
+  "supplier_search_variant": "lead(II) nitrate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924"
+}

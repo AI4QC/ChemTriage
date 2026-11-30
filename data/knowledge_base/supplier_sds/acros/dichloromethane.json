@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 39.75,
+  "capture_confidence": 0.82,
+  "cas_number": "75-09-2, 513-35-9",
+  "cid": 6344,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:23Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.325,
+  "evidence_text": "Fisher direct search matched \"Dichloromethane, 99.9%, Extra Dry, anhydrous, SC, AcroSeal™, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dichloromethane-99-9-extra-dry-anhydrous-sc-acroseal-thermo-scientific/AC610931000",
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-26T06:36:47.353806+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H351",
+    "H302",
+    "H315",
+    "H319",
+    "H336",
+    "H341",
+    "H373",
+    "H332",
+    "H350",
+    "H361"
+  ],
+  "grade": "Extra Dry",
+  "handling_notes": [
+    "GHS P Statement Use personal protective equipment as required. Obtain special instructions before use. Do not handle until all safety precautions have been read and understood. Avoid breathing dust/fume/gas/mist/vapors/spray. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If exposed or you feel unwell: Call a POISON CENTRE or doctor/physician. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 1600000.0,
+  "molecular_formula": "CH 2 Cl 2",
+  "molecular_weight": 84.93,
+  "name": "dichloromethane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle in Tin Can",
+      "product_code": "AC610931000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL"
+  ],
+  "product_code": "AC610931000",
+  "product_title": "Dichloromethane, 99.9%, Extra Dry, anhydrous, SC, AcroSeal™, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/dichloromethane-99-9-extra-dry-anhydrous-sc-acroseal-thermo-scientific/AC610931000",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac610931000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac610931000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:dichloromethane",
+  "supplier_search_variant": "dichloromethane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6344"
+}

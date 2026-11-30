@@ -1,0 +1,79 @@
+{
+  "boiling_point_c": 178.7,
+  "capture_confidence": 0.99,
+  "cas_number": "100-52-7",
+  "cid": 240,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.014,
+  "evidence_text": "Sigma search matched \"Benzaldehyde= 98 , FG, FCC 100-52-7\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/w212709",
+  "fetched_at": "2026-03-26T06:40:24.214844+00:00",
+  "flash_point_c": 63.0,
+  "ghs_hazard_codes": [
+    "GHS08",
+    "GHS07",
+    "GHS09"
+  ],
+  "grade": "FG, Halal, Kosher",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 1300000.0,
+  "molecular_formula": "C7H6O",
+  "molecular_weight": 106.12,
+  "name": "benzaldehyde",
+  "needs_review": false,
+  "package_sizes": [
+    "1 kg",
+    "25 kg",
+    "10 kg"
+  ],
+  "physical_form": "liquid",
+  "product_code": "w212709",
+  "product_title": "Benzaldehyde= 98 , FG, FCC 100-52-7",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/w212709",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/w212709.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/w212709.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/w212709",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"benzaldehyde\" \"Sigma-Aldrich\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1C - Combustible acute toxic Cat.3 / toxic compounds or compounds which causing chronic effects",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "W212709-1KG-K",
+    "W212709-25KG-K",
+    "W212709-SAMPLE-K",
+    "W212709-10KG-K",
+    "W212709-SAMPLE",
+    "W212709-1KG",
+    "W212709-25KG",
+    "W212709-10KG"
+  ],
+  "synonyms": [
+    "Bitter almond"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/240"
+}

@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 57.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-77-4",
+  "cid": 6397,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:35Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.85,
+  "evidence_text": "Fisher direct search matched \"Chlorotrimethylsilane, 98%, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chlorotrimethylsilane-98-acroseal-thermo-scientific/AC426431000",
+  "fetched_at": "2026-03-26T06:50:53.323745+00:00",
+  "flash_point_c": 28.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H312",
+    "H314",
+    "H331",
+    "H351",
+    "H318",
+    "H371"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if pre"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 SiCl",
+  "molecular_weight": 108.64,
+  "name": "trimethylsilyl chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC426431000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC426431000",
+  "product_title": "Chlorotrimethylsilane, 98%, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/chlorotrimethylsilane-98-acroseal-thermo-scientific/AC426431000",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac426431000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac426431000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:chlorotrimethylsilane",
+  "supplier_search_variant": "chlorotrimethylsilane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6397"
+}

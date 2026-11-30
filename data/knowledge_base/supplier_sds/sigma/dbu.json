@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 80.0,
+  "capture_confidence": 0.875,
+  "cas_number": "6674-22-2",
+  "cid": 81184,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.019,
+  "evidence_text": "Sigma search matched \"1,8-Diazabicyclo 5.4.0undec-7-ene 986674-22-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/LC/en/product/aldrich/139009",
+  "fetched_at": "2026-03-29T09:11:48.582923+00:00",
+  "flash_point_c": 116.0,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS05"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C9H16N2",
+  "molecular_weight": 152.24,
+  "name": "dbu",
+  "needs_review": false,
+  "package_sizes": [
+    "100 g",
+    "2.5 kg",
+    "500 g",
+    "2 x 2 g",
+    "25 g"
+  ],
+  "physical_form": "liquid",
+  "product_code": "139009",
+  "product_title": "1,8-Diazabicyclo 5.4.0undec-7-ene 986674-22-2",
+  "product_url": "https://www.sigmaaldrich.com/LC/en/product/aldrich/139009",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/139009.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/139009.html",
+  "sds_url": "https://www.sigmaaldrich.com/LC/en/sds/aldrich/139009",
+  "sigma_search_query": "1,8-diazabicyclo[5.4.0]undec-7-ene Sigma-Aldrich 6674-22-2 site:sigmaaldrich.com",
+  "sigma_search_variant": "1,8-diazabicyclo[5.4.0]undec-7-ene",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1A - Combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "139009-100G",
+    "139009-2.5KG",
+    "139009-500G",
+    "139009-2X2G",
+    "139009-25G"
+  ],
+  "synonyms": [
+    "2,3,4,6,7,8,9,10-Octahydropyrimidol[1,2- a ]azepine",
+    "DBU"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/81184"
+}

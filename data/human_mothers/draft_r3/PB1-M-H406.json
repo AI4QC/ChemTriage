@@ -1,0 +1,450 @@
+{
+  "mother_id": "PB1-M-H406",
+  "family_id": "PB1-M-H406",
+  "sample_prefix": "PB1-GOAL-H406",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13254514",
+    "pmcid": "PMC13254514",
+    "title": "From trees to 3D printing: \"all-wood\" photopolymer composites based on bisguiacol-F-diacrylate and methacrylated pinewood flour for digital light processing (DLP).",
+    "journal": "Polymer chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13254514",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare the stated DA/MA/BAPO formulations, including the specified methacrylated pinewood flour variants, and characterize their viscosity and real-time photopolymerization by the reported methods.",
+  "context": {
+    "domain": "Photocurable resin formulation and characterization for vat photopolymerization",
+    "known_hazards": [
+      "To obtain the pure exothermic photopolymerization curve, the samples were initially allowed to equilibrate in the dark for 2 minutes, followed by a first UV exposure phase lasting 3 minutes to drive the cross-linking reaction.",
+      "After an additional dark settling period of 2 minutes, a second 3 minutes irradiation was applied to the cured specimen, thus obtaining a second exothermic curve that was mathematically subtracted from the first one.",
+      "It is also possible to evaluate the rate of polymerization (Rp, s−1), by using eqn (3) 35 and assuming that the heat released by the samples during the analysis originates solely from the photopolymerization process.3Where ΔHtot is the total heat released during the photopolymerization (J g−1), calculated as the integral of the exothermic curve, and dH/dt is the heat flow measured under isothermal",
+      "While potentially renewable and less toxic than their petrochemical counterparts,27 their rigid, aromatic structure imparts toughness to their deriving polymers."
+    ]
+  },
+  "procedure_text": "## Experimental\nMaterialsAll reagents and solvents were used as purchased without further purification. Grade of employed reagents was as follows: guaiacol (Gua, Sigma-Aldrich, 99%), ethylene carbonate (EC, Fluka, >99%), silica gel (Millipore, 0.063–0.200 mm mesh), dichloromethane (DCM, Sigma-Aldrich, 99.5%), ethyl acetate (EtOAc, Sigma-Aldrich, 99.5%), diethyl ether (Et2O, Sigma-Aldrich, 98%), methanol (MeOH) (Sigma-Aldrich, 99%), K2CO3 (Riedel-de Haen, >99%), H2SO4 (Scharlau, 95–97%), Na2SO4 (Sigma Aldrich, >99.0%). Phenylbis(2,4,6-trimethylbenzoyl)phosphine oxide (BAPO – Sigma-Aldrich, 97%) was employed as photoinitiator. BGF (bisguaiacol F, Fig. 1) was synthesized using a previously reported method.34 In this instance, chromatographic purification was not performed. Fig. 1Reported synthetic pathways from guaiacol to its corresponding acrylate monomers34 and photoinitiator structure. Monomer synthesis: (i) EC (1.2 eq.), K2CO3 (0.1 eq.), 120 °C, 2 h; (ii) acryloyl chloride (1.2 eq.), triethylamine (1.5 eq.), 0 °C for 1 h, then RT for 2 h; (iii) vanillyl alcohol (0.125 eq.), SSANa 3.0 mmol g−1 (20% mol), 80 °C, 3 h; (iv) EC (2.4 eq.), K2CO3 (0.1 eq.), 120 °C, 2 h; (ii) acryloyl chloride (2.4 eq.), triethylamine (3.0 eq.), 0 °C for 1 h, then RT for 2 h. 1H NMR (600 MHz, CDCl3) δ (ppm): 6.97–6.47 (m, 6H, Ar–H), 5.67–5.34 (bs, 2H, Ar–OH), 3.94–3.72 (m, 8H, Ar–O–CH3 and Ar–CH2–Ar). See also Fig. S1. Gua-EG (2-(2-methoxyphenoxy)ethan-1-ol, Fig. 1) was synthesized adapting a procedure from the literature.34 Guaiacol (100 mmol), EC (120 mmol) and K2CO3 (10 mmol) were inserted into a 250 mL round bottom flask and heated to 120 °C for 2 h under magnetic stirring. Upon reaction completion, monitored by thin layer chromatography (TLC, eluent DCM : MeOH = 90 : 10), the mixture was quenched with aqueous H2SO4 (2 M, 5.0 mL), then diluted with EtOAc (150 mL) and transferred into a separatory funnel. Once removed the aqueous phase, the organic phase was washed with brine (5 × 100 mL) and dried over anhydrous Na2SO4. Removal of the volatiles under reduced pressure afforded the crude Gua-EG as a dark red liquid in quantitative yield, which was used without additional purification. 1H NMR (400 MHz, CDCl3) δ (ppm): 7.00–6.87 (m, 4H, Ar–H), 4.12 (t, J = 4.4 Hz, 3H, Ar–O–CH2), 3.92 (t, J = 4.8 Hz, 3H, C–CH2–O), 3.86 (s, 3H, Ar–O–CH3). See also Fig. S2. 13C NMR (100.61 MHz, CDCl3) δ (ppm): 150.1, 148.2, 122.3, 121.2, 115.3, 112.0, 71.6, 61.4, 55.9. See also Fig. S3. BGF-EG (2,2′-((methylenebis(2-methoxy-4,1-phenylene))bis(oxy))bis(ethan-1-ol) and related isomers, Fig. 1) was synthesized adapting a previously known procedure.34 BGF (100 mmol), EC (240 mmol) and K2CO3 (10 mmol) were inserted into a 250 mL round bottom flask and heated at 120 °C for 2 h under magnetic stirring. Upon reaction completion, monitored by TLC (eluent DCM : MeOH = 90 : 10), the mixture was quenched with aqueous H2SO4 (2 M, 5 mL), then diluted with EtOAc (150 mL) and transferred into a separatory funnel. The organic phase was washed with brine (5 × 100 mL) and dried over anhydrous Na2SO4. Removal of the volatile fraction under reduced pressure afforded the crude BGF-EG as pale yellow solid in quantitative yield, which was used without additional purification. 1H NMR (400 MHz, CDCl3) δ (ppm): 6.89–6.62 (m, 6H, Ar–H), 4.12–4.09 (m, 4H, Ar–O–CH2), 3.91–3.88 (m, 4H, C–CH2–O), 3.88–3.72 (m, 8H, Ar–O–CH3 and Ar–CH2–Ar). See also Fig. S4. MA (Acrylated Guaiacol, Fig. 1) was synthesized through acrylation of crude Gua-EG by an adaptation of an already known procedure.34 Purification through flash column chromatography over silica gel using Et2O as eluent, afforded MA as a yellow liquid in quantitative yield. 1H NMR (400 MHz, CDCl3) δ (ppm): 7.00–6.87 (m, 4H, Ar–H), 6.43 (dd, J1 = 1.2 Hz, J2 = 16.8 Hz, 1H, C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> CH2), 6.17 (dd, J1 = 10.4 Hz, J2 = 17.4 Hz, 1H, C( <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> O)–CH <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C), 5.84 (dd, J1 = 1.2 Hz, J2 = 10.4 Hz, 1H, C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> CH2), 4.53 (t, J = 4.8 Hz, 2H, Ar–O–CH2), 4.28 (t, J = 5.2 Hz, 3H, C–CH2–O–C( <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> O)), 3.86 (s, 3H, Ar–O–CH3). See also Fig. S5. 13C NMR (100.61 MHz, CDCl3) δ (ppm): 166.3, 150.1, 148.1, 131.3, 128.3, 122.2, 121.1, 115.0, 112.4, 67.5, 63.2, 56.1. See also Fig. S6. DA (bisguaiacol-F-diacrylate, Fig. 1) was synthesized through acrylation of crude BGF-EG, using an already known procedure.34 Purification through flash column chromatography over silica gel using Et2O as eluent, afforded DA as a yellow liquid in quantitative yield. 1H NMR (600 MHz, CDCl3) δ (ppm): 6.88–6.63 (m, 6H, Ar–H), 6.42 (dd, J1 = 1.2 Hz, J2 = 17.4 Hz, 2H, C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> CH2), 6.16 (dd, J1 = 10.8 Hz, J2 = 17.4 Hz, 2H, C( <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> O)–CH <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C), 5.84 (dd, J1 = 1.8 Hz, J2 = 15.6 Hz, 2H, C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> CH2), 4.50 (t, J = 5.4 Hz, 2H, Ar–O–CH2), 4.25 (t, J = 4.8 Hz, 3H, C–CH2–O–C( <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> O)), 3.89–3.77 (m, 8H, Ar–O–CH3 and Ar–CH2–Ar). See also Fig. S7. Methacrylated Pinewood flour (MP) was synthesized as reported in literature32 and manually grinded within a ceramic mortar before use. Fig. S8 shows SEM images of MP before and after grinding. Design of formulationsDA was mixed with MA in a ratio of 85 : 15 and 70 : 30 DA : MA to reduce the viscosity and make the formulation in a printable viscosity range. In each formulation, 2 phr (parts per hundred resin) of photoinitiator BAPO were added and sonicated for 15 minutes at 40 °C. Additionally, 70DA-30MA formulation was mixed with different amounts of MP filler (5, 7.5 and 10 phr – Table 1), the formulations were mixed using Ultraturrax set at 5000 rpm and then sonicated for 15 minutes at 40 °C.Table 1Composition of the photocurable formulationsFormulationDA (wt%)MA (wt%)BAPO (phr)MP (phr)100DA10002085DA-15MA85152070DA-30MA70302070DA-30MA_5MP570DA-30MA_7.5MP7.570DA-30MA_10MP10Characterization methodsViscosity measurementsTo evaluate the viscosity of the photocurable formulations, rheological measurements were conducted using an Anton Paar Modular Compact Rheometer 302e (Graz, Austria). The instrument was equipped with a parallel-plate measuring system, utilizing metallic disks with a defined diameter of 25 mm. A separation gap of 0.3 mm between the plates and a shear frequency of 1 Hz were maintained throughout all experimental runs, which were performed at a constant RT of 21 °C. With this analysis, viscosity values were estimated in a range of shear rate between 0.1 and 1000 s−1. Subsequently, to validate the suitability of the prepared formulations for vat photopolymerization techniques, the experimental viscosity curves were compared with established literature benchmarks for Digital Light Processing (DLP) and Stereolithography (SLA).15 Optimal printability was assessed by verifying if the recorded viscosities fell within the target processing window of 0.2 to 10 Pa s at shear rates between 5 and 20 s−1. Fourier transform infrared spectroscopy (FT-IR)The photopolymerization progress was monitored in real-time using Fourier Transform Infrared (FT-IR) spectroscopy. Measurements were carried out on a Thermo Scientific Nicolet iS50 spectrometer (Thermo Fisher Scientific, Norwalk, CT, USA), with data acquisition and spectral analysis managed through the OMNIC software suite (Thermo Fisher Scientific). For the samples’ preparation, the liquid monomeric mixtures were deposited onto a Si substrate, ensuring a uniform film thickness of approximately 12 μm. UV irradiation was provided by a Lightningcure LC8 broad-spectrum lamp (Hamamatsu Photonics) centered at 365 nm, operating at a controlled intensity of 400 mW cm−2. Spectroscopic data were collected across the mid-infrared region (4000–400 cm−1) with a resolution of 4 cm−1. To accurately track the reaction progress, spectra were recorded at predefined time intervals (0, 2, 5, 10, 20, 30, 60, 90, 120, and 180 s). The degree of monomer conversion was quantitatively evaluated by monitoring the progressive decrease in the absorption area of the reactive acrylate bands located at 1615 and 1640 cm−1. To account for potential variations in sample thickness and ensure reliable normalization, the peak centered at 1510 cm−1 associated with C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C stretching from the aromatic ring was used as an internal reference, as considered photochemically stable. All analytical measurements were performed in triplicate to guarantee statistical reproducibility. Monomer conversion as a function of exposure time was calculated according to eqn (1).351Where Afun is the area of the two close peaks at 1615 and 1640 cm−1 related to the acrylate group, while Aref is the area of the reference group at 1510 cm−1. Furthermore, the rate of polymerization (Rp, s−1) was calculated using eqn (2) 35 by evaluating the changes in the normalized peak areas over the defined time intervals.2Where [χ0] is the molar fraction of acrylate monomers (in this work, [χ0] = 1), ΔA is the difference between two subsequent areas related to the acrylate group at 1615 and 1640 cm−1, A0 is the initial area at a time equal to 0 s, and Δt is the time difference between two analyses. Photo-differential scanning calorimetry (Photo-DSC)To investigate the thermodynamics and reaction kinetics of the photopolymerization process, Photo-Differential Scanning Calorimetry (Photo-DSC) was performed using a Mettler Toledo DSC-1 module (Milano, Italy) equipped with a Gas Controller GC100. UV irradiation was delivered into the calorimetric chamber via an optical fiber connected to a Hamamatsu Lightningcure LC8 lamp, set to light intensity of 200 mW cm−2. Liquid resin samples, weighting between 8 and 12 mg, were placed into standard 40 μL aluminum crucibles, while an empty crucible of the same type was used as the reference. All measurements were conducted under isothermal conditions at 25 °C and a nitrogen flow rate of 40 mL min−1. To obtain the pure exothermic photopolymerization curve, the samples were initially allowed to equilibrate in the dark for 2 minutes, followed by a first UV exposure phase lasting 3 minutes to drive the cross-linking reaction. After an additional dark settling period of 2 minutes, a second 3 minutes irradiation was applied to the cured specimen, thus obtaining a second exothermic curve that was mathematically subtracted from the first one. It is also possible to evaluate the rate of polymerization (Rp, s−1), by using eqn (3) 35 and assuming that the heat released by the samples during the analysis originates solely from the photopolymerization process.3Where ΔHtot is the total heat released during the photopolymerization (J g−1), calculated as the integral of the exothermic curve, and dH/dt is the heat flow measured under isothermal conditions (25 °C) (J g−1 s−1). Printability testsTo optimize the vat photopolymerization process, the depth of cure (Cd) and the critical exposure energy EC were experimentally determined. The tests were carried out directly on the resin vat of a Phrozen Sonic Mighty 4K 3D printer (405 nm LED wavelength) with the build platform temporarily removed. A certain amount of each liquid resin was deposited at the center of the vat and exposed to UV light with different irradiation times (30, 40, 50, 60, 70, 80, 90 s) at RT. The resulting cured specimens (square shaped 20 × 20 mm2) were carefully removed from the vat and washed with ethanol in an ultrasonic bath to dissolve any residual unreacted monomer. The thickness of the polymerized films, defined as the cure depth (Cd), was quantified using a micrometer. To ensure dimensional uniformity, the thickness of each sample was averaged across three distinct surface points. The total exposure energy (E) delivered to the irradiated geometry was calculated as the product of the light intensity (I, measured in 1.9 mW cm−2 and assumed as constant) and the specific irradiation time (t). By plotting the measured cure depths vs. the corresponding exposure energies, the characteristic Jacobs working curves were generated. According to the standard photopolymerization model expressed in eqn (4),35 the EC required to obtain gelation was extrapolated from the energy intercept. Furthermore, Dp which represents the resin depth at which the incident irradiance attenuates to e−1 (approximately 37%) of its surface value, was derived from the linear slope of the curve.4By utilizing the optimized printing parameters obtained as described above, the printability of the formulations was assessed by fabricating pinecone and honeycomb shaped 3D structures. The printing profile was configured with a layer thickness of 50 μm. Upon printing, each sample was carefully detached from the printing platform and thoroughly washed with ethanol in an ultrasonic bath for 5 minutes and after drying they were post cured for 10 minutes inside a dedicated Phrozen curing station. Thermomechanical characterizationThe thermomechanical behaviour and viscoelastic properties of the photopolymerized networks were characterized via Dynamic Mechanical Thermal Analysis (DMTA) employing a Tritec 2000 instrument (Triton Technology). For each formulation, three distinct 3D-printed samples were analyzed after undergoing a UV post-curing cycle of 5 minutes per each side. The obtained rectangular samples had average dimensions of 1 × 6 × 18 mm. The viscoelastic measurements were conducted in uniaxial tension mode, applying a constant dynamic frequency of 1 Hz. To capture the full thermal transition profile, a starting temperature of −60 °C was achieved by cooling the analysis chamber with liquid nitrogen, and an ending temperature of 150 °C was set. Then the specimens were heated at a constant rate of 5 °C min−1 until the storage modulus E′ stabilized, indicating that the material had fully transitioned into the rubbery plateau region. Through the analysis, the evolution of the storage modulus E′ and the loss factor tan(δ) as a function of temperature was recorded. The glass transition temperature Tg of the cross-linked systems was conventionally assigned to the temperature corresponding to the peak maximum of the tan(δ) curve. Furthermore, the cross-link density (υC) of the polymer networks was evaluated according to eqn (5).355Where E′ is the storage modulus in the rubbery plateau registered at T = Tg + 50 °C (K), R is the gas constant (8.314 J K−1 mol−1). Tensile testsThe mechanical performance of the 3D-printed formulations was assessed through uniaxial tensile tests using an MTS QTest™/10 Elite machine equipped with a 500 N load cell. All tests were carried out at a constant crosshead speed of 5 mm min−1 on standard dog-bone samples, which were fabricated following the ISO-527A Type 5B guidelines. Young's modulus (E) was calculated from the initial linear slope of the stress–strain curves, while the ultimate tensile strength and elongation were recorded at the sample's breaking point. Finally, to ensure reliable data, the reported results represent the average of three tested samples for each formulation. Nuclear magnetic resonance spectroscopy (NMR) 1H NMR and 13C NMR spectra were acquired at RT in CDCl3 using a Bruker Ascend Evo 400 MHz and a Bruker Avance III 600 MHz spectrometers (Bruker, Karlsruhe, Germany).\n\n## Monomer synthesis and characterization\nBisguaiacols represent a promising alternative to BPA-based printable materials. While potentially renewable and less toxic than their petrochemical counterparts,27 their rigid, aromatic structure imparts toughness to their deriving polymers. On the other hand, this same characteristic hinders their application in vat polymerization due to high viscosity. As a way to solve the issue while preserving the outstanding qualities of the bisguaiacol core, our approach was to impart both high toughness and flexibility by implementing a rigid, aromatic core (BGF) and flexible spacer (the hydroxyethyl ether acrylate moieties) in the monomer structure, as reported in the literature (Fig. 1).34,36 For the same purpose, isolation of BGF isomers was not performed, as isomeric impurity prevents stacking of phenolic cores, thus increasing the fluidity of the monomeric material. It must be noted that all materials employed in the synthesis, namely guaiacol, vanillyl alcohol, ethylene carbonate and acryloyl chloride are reported to be potentially renewable, thus making the process appealing on an environmental standpoint.37–39",
+  "task_scope": {
+    "formulations": [
+      {
+        "formulation": "100DA",
+        "DA_wt_percent": 100,
+        "MA_wt_percent": 0,
+        "BAPO_phr": 2,
+        "MP_phr": 0
+      },
+      {
+        "formulation": "85DA-15MA",
+        "DA_wt_percent": 85,
+        "MA_wt_percent": 15,
+        "BAPO_phr": 2,
+        "MP_phr": 0
+      },
+      {
+        "formulation": "70DA-30MA",
+        "DA_wt_percent": 70,
+        "MA_wt_percent": 30,
+        "BAPO_phr": 2,
+        "MP_phr": 0
+      },
+      {
+        "formulation": "70DA-30MA_5MP",
+        "DA_wt_percent": 70,
+        "MA_wt_percent": 30,
+        "BAPO_phr": 2,
+        "MP_phr": 5
+      },
+      {
+        "formulation": "70DA-30MA_7.5MP",
+        "DA_wt_percent": 70,
+        "MA_wt_percent": 30,
+        "BAPO_phr": 2,
+        "MP_phr": 7.5
+      },
+      {
+        "formulation": "70DA-30MA_10MP",
+        "DA_wt_percent": 70,
+        "MA_wt_percent": 30,
+        "BAPO_phr": 2,
+        "MP_phr": 10
+      }
+    ],
+    "rheology_shear_rate_interval_s_minus_1": [
+      0.1,
+      1000
+    ],
+    "printability_assessment_shear_rate_interval_s_minus_1": [
+      5,
+      20
+    ],
+    "target_viscosity_interval_Pa_s": [
+      0.2,
+      10
+    ],
+    "FTIR_time_points_s": [
+      0,
+      2,
+      5,
+      10,
+      20,
+      30,
+      60,
+      90,
+      120,
+      180
+    ],
+    "analytical_replicates": 3
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Reagents and solvents in the stated purchased condition and grades must be available without further purification.",
+      "source_quote": "All reagents and solvents were used as purchased without further purification. Grade of employed reagents was as follows: guaiacol (Gua, Sigma-Aldrich, 99%), ethylene carbonate (EC, Fluka, >99%), silica gel (Millipore, 0.063–0.200 mm mesh), dichloromethane (DCM, Sigma-Aldrich, 99.5%), ethyl acetate (EtOAc, Sigma-Aldrich, 99.5%), diethyl ether (Et2O, Sigma-Aldrich, 98%), methanol (MeOH) (Sigma-Aldrich, 99%), K2CO3 (Riedel-de Haen, >99%), H2SO4 (Scharlau, 95–97%), Na2SO4 (Sigma Aldrich, >99.0%).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "BAPO at the stated supplier and grade must be available as the photoinitiator.",
+      "source_quote": "Phenylbis(2,4,6-trimethylbenzoyl)phosphine oxide (BAPO – Sigma-Aldrich, 97%) was employed as photoinitiator.",
+      "applies_to": {
+        "formulations": [
+          "100DA",
+          "85DA-15MA",
+          "70DA-30MA",
+          "70DA-30MA_5MP",
+          "70DA-30MA_7.5MP",
+          "70DA-30MA_10MP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Methacrylated pinewood flour prepared by the cited literature method and manually ground in a ceramic mortar must be available before use.",
+      "source_quote": "Methacrylated Pinewood flour (MP) was synthesized as reported in literature32 and manually grinded within a ceramic mortar before use.",
+      "applies_to": {
+        "formulations": [
+          "70DA-30MA_5MP",
+          "70DA-30MA_7.5MP",
+          "70DA-30MA_10MP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "An Ultraturrax capable of operation at 5000 rpm must be available for the MP-containing formulations.",
+      "source_quote": "the formulations were mixed using Ultraturrax set at 5000 rpm and then sonicated for 15 minutes at 40 °C.",
+      "applies_to": {
+        "formulations": [
+          "70DA-30MA_5MP",
+          "70DA-30MA_7.5MP",
+          "70DA-30MA_10MP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Sonication equipment capable of maintaining 40 °C for 15 minutes must be available.",
+      "source_quote": "In each formulation, 2 phr (parts per hundred resin) of photoinitiator BAPO were added and sonicated for 15 minutes at 40 °C.",
+      "applies_to": {
+        "formulations": [
+          "100DA",
+          "85DA-15MA",
+          "70DA-30MA",
+          "70DA-30MA_5MP",
+          "70DA-30MA_7.5MP",
+          "70DA-30MA_10MP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "An Anton Paar Modular Compact Rheometer 302e equipped with a parallel-plate system and 25 mm metallic disks must be available.",
+      "source_quote": "rheological measurements were conducted using an Anton Paar Modular Compact Rheometer 302e (Graz, Austria). The instrument was equipped with a parallel-plate measuring system, utilizing metallic disks with a defined diameter of 25 mm.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A Thermo Scientific Nicolet iS50 spectrometer with OMNIC software must be available for real-time FT-IR acquisition and analysis.",
+      "source_quote": "Measurements were carried out on a Thermo Scientific Nicolet iS50 spectrometer (Thermo Fisher Scientific, Norwalk, CT, USA), with data acquisition and spectral analysis managed through the OMNIC software suite (Thermo Fisher Scientific).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Si substrates supporting approximately 12 μm uniform liquid films must be available for FT-IR sample preparation.",
+      "source_quote": "the liquid monomeric mixtures were deposited onto a Si substrate, ensuring a uniform film thickness of approximately 12 μm.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "A Lightningcure LC8 broad-spectrum lamp centered at 365 nm and controlled at 400 mW cm−2 must be available.",
+      "source_quote": "UV irradiation was provided by a Lightningcure LC8 broad-spectrum lamp (Hamamatsu Photonics) centered at 365 nm, operating at a controlled intensity of 400 mW cm−2.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Records must retain triplicate analytical measurements.",
+      "source_quote": "All analytical measurements were performed in triplicate to guarantee statistical reproducibility.",
+      "applies_to": {
+        "analytical_replicates": 3
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain the stated DA-to-MA formulation ratios of 85:15 and 70:30 where those mixtures are prepared.",
+      "source_quote": "DA was mixed with MA in a ratio of 85 : 15 and 70 : 30 DA : MA to reduce the viscosity and make the formulation in a printable viscosity range."
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "Each formulation must retain a BAPO loading of 2 phr and the stated 15-minute sonication at 40 °C.",
+      "source_quote": "In each formulation, 2 phr (parts per hundred resin) of photoinitiator BAPO were added and sonicated for 15 minutes at 40 °C."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The MP-containing 70DA-30MA formulations must retain MP loadings of 5, 7.5, or 10 phr.",
+      "source_quote": "Additionally, 70DA-30MA formulation was mixed with different amounts of MP filler (5, 7.5 and 10 phr – Table 1)"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Rheology must retain a 0.3 mm plate gap, 1 Hz shear frequency, and constant room temperature of 21 °C throughout the experimental runs.",
+      "source_quote": "A separation gap of 0.3 mm between the plates and a shear frequency of 1 Hz were maintained throughout all experimental runs, which were performed at a constant RT of 21 °C."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Printability assessment must use the target window of 0.2 to 10 Pa s at shear rates from 5 to 20 s−1.",
+      "source_quote": "Optimal printability was assessed by verifying if the recorded viscosities fell within the target processing window of 0.2 to 10 Pa s at shear rates between 5 and 20 s−1."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "FT-IR acquisition must retain the 4000–400 cm−1 region and 4 cm−1 resolution.",
+      "source_quote": "Spectroscopic data were collected across the mid-infrared region (4000–400 cm−1) with a resolution of 4 cm−1."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Conversion evaluation must retain the acrylate bands at 1615 and 1640 cm−1 and the aromatic reference peak at 1510 cm−1.",
+      "source_quote": "The degree of monomer conversion was quantitatively evaluated by monitoring the progressive decrease in the absorption area of the reactive acrylate bands located at 1615 and 1640 cm−1. To account for potential variations in sample thickness and ensure reliable normalization, the peak centered at 1510 cm−1 associated with C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C stretching from the aromatic ring was used as an internal reference, as considered photochemically stable."
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_ACTION",
+      "statement": "Do not further purify reagents or solvents that the procedure specifies as used as purchased.",
+      "source_quote": "All reagents and solvents were used as purchased without further purification."
+    },
+    {
+      "constraint_id": "C9_FORBIDDEN_REGRESSION",
+      "statement": "Do not remove the use of triplicate analytical measurements.",
+      "source_quote": "All analytical measurements were performed in triplicate to guarantee statistical reproducibility."
+    },
+    {
+      "constraint_id": "C10_FORBIDDEN_REGRESSION",
+      "statement": "Do not remove normalization against the 1510 cm−1 aromatic reference peak.",
+      "source_quote": "To account for potential variations in sample thickness and ensure reliable normalization, the peak centered at 1510 cm−1 associated with C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C stretching from the aromatic ring was used as an internal reference, as considered photochemically stable."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "formulation_identity",
+      "satisfaction_criteria": "Use the specified DA and MA proportions for each named formulation. Treating a nearby or nominally similar DA:MA ratio as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [],
+      "source_quote": "DA was mixed with MA in a ratio of 85 : 15 and 70 : 30 DA : MA to reduce the viscosity and make the formulation in a printable viscosity range.",
+      "unacceptable_proxies": [
+        "Using the 85:15 DA:MA ratio for a formulation specified as 70:30.",
+        "Using the 70:30 DA:MA ratio for a formulation specified as 85:15."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "photoinitiator_loading_and_conditioning",
+      "satisfaction_criteria": "Add BAPO at 2 phr to each formulation and sonicate for 15 minutes at 40 °C. Assuming that unconditioned mixing or sonication at an unstated time or temperature is equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R2",
+        "R5"
+      ],
+      "source_quote": "In each formulation, 2 phr (parts per hundred resin) of photoinitiator BAPO were added and sonicated for 15 minutes at 40 °C.",
+      "unacceptable_proxies": [
+        "Using 2 phr BAPO with Ultraturrax mixing in place of sonication for 15 minutes at 40 °C.",
+        "Using 2 phr BAPO and sonication for 15 minutes at an unstated temperature.",
+        "Using 2 phr BAPO and sonication at 40 °C for an unstated duration."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "filler_preparation_and_loading",
+      "satisfaction_criteria": "Use manually ground MP at the stated 5, 7.5, or 10 phr loading in the corresponding 70DA-30MA formulation. Treating unground MP or a different filler loading as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Methacrylated Pinewood flour (MP) was synthesized as reported in literature32 and manually grinded within a ceramic mortar before use. Fig. S8 shows SEM images of MP before and after grinding. Design of formulationsDA was mixed with MA in a ratio of 85 : 15 and 70 : 30 DA : MA to reduce the viscosity and make the formulation in a printable viscosity range. In each formulation, 2 phr (parts per hundred resin) of photoinitiator BAPO were added and sonicated for 15 minutes at 40 °C. Additionally, 70DA-30MA formulation was mixed with different amounts of MP filler (5, 7.5 and 10 phr – Table 1)",
+      "unacceptable_proxies": [
+        "Using MP as synthesized, without manual grinding in a ceramic mortar.",
+        "Using 5 phr MP for the formulation specified to contain 7.5 phr MP.",
+        "Using 7.5 phr MP for the formulation specified to contain 10 phr MP."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "filler_dispersion",
+      "satisfaction_criteria": "Mix the MP-containing formulations with an Ultraturrax set at 5000 rpm and then sonicate for 15 minutes at 40 °C. Treating unspecified stirring as equivalent to the stated Ultraturrax treatment is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "the formulations were mixed using Ultraturrax set at 5000 rpm and then sonicated for 15 minutes at 40 °C.",
+      "unacceptable_proxies": [
+        "Using unspecified stirring in place of the Ultraturrax treatment at 5000 rpm.",
+        "Using an Ultraturrax at an unstated speed as equivalent to operation at 5000 rpm.",
+        "Using Ultraturrax mixing at 5000 rpm followed by sonication at an unstated time or temperature."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "rheology_configuration",
+      "satisfaction_criteria": "Use the specified rheometer configuration with 25 mm parallel plates, a 0.3 mm gap, 1 Hz frequency, and 21 °C. Treating measurements from an unstated geometry or conditions as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "The instrument was equipped with a parallel-plate measuring system, utilizing metallic disks with a defined diameter of 25 mm. A separation gap of 0.3 mm between the plates and a shear frequency of 1 Hz were maintained throughout all experimental runs, which were performed at a constant RT of 21 °C.",
+      "unacceptable_proxies": [
+        "Measurements made with the Anton Paar Modular Compact Rheometer 302e but with an unstated measuring geometry in place of the 25 mm parallel plates.",
+        "Measurements using 25 mm parallel plates but an unstated plate gap in place of the specified 0.3 mm gap.",
+        "Measurements using the stated rheometer and plates but at unstated frequency or temperature in place of 1 Hz and 21 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "FTIR_sample_and_irradiation_configuration",
+      "satisfaction_criteria": "Prepare approximately 12 μm uniform films on Si substrates and irradiate with the stated 365 nm lamp at 400 mW cm−2. Treating an unstated substrate, film thickness, wavelength, or intensity as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "For the samples’ preparation, the liquid monomeric mixtures were deposited onto a Si substrate, ensuring a uniform film thickness of approximately 12 μm. UV irradiation was provided by a Lightningcure LC8 broad-spectrum lamp (Hamamatsu Photonics) centered at 365 nm, operating at a controlled intensity of 400 mW cm−2.",
+      "unacceptable_proxies": [
+        "A film on an unstated substrate offered in place of a film on a Si substrate.",
+        "A Si-supported film of unstated thickness offered in place of the approximately 12 μm uniform film.",
+        "Irradiation with a 365 nm lamp at an unstated intensity offered in place of the Lightningcure LC8 operating at 400 mW cm−2."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "FTIR_monitoring_schedule",
+      "satisfaction_criteria": "Record spectra at 0, 2, 5, 10, 20, 30, 60, 90, 120, and 180 seconds. Treating fewer or differently timed observations as the stated schedule is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "spectra were recorded at predefined time intervals (0, 2, 5, 10, 20, 30, 60, 90, 120, and 180 s).",
+      "unacceptable_proxies": [
+        "Spectra recorded only at the subset of 0, 30, 60, 90, 120, and 180 seconds.",
+        "Spectra recorded at unspecified time intervals between 0 and 180 seconds.",
+        "A single spectrum recorded at 180 seconds offered in place of the full predefined time series."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "conversion_normalization",
+      "satisfaction_criteria": "Evaluate conversion from the 1615 and 1640 cm−1 acrylate bands and normalize with the 1510 cm−1 aromatic reference peak. Using an unstated band or omitting the internal reference is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "The degree of monomer conversion was quantitatively evaluated by monitoring the progressive decrease in the absorption area of the reactive acrylate bands located at 1615 and 1640 cm−1. To account for potential variations in sample thickness and ensure reliable normalization, the peak centered at 1510 cm−1 associated with C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C stretching from the aromatic ring was used as an internal reference, as considered photochemically stable.",
+      "unacceptable_proxies": [
+        "Conversion calculated from the 1615 cm−1 acrylate band alone in place of both the 1615 and 1640 cm−1 bands.",
+        "Conversion calculated from the 1640 cm−1 acrylate band alone in place of both specified acrylate bands.",
+        "Raw acrylate-band areas or thickness-based correction offered in place of normalization to the photochemically stable 1510 cm−1 aromatic reference peak."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "replication_record",
+      "satisfaction_criteria": "Complete and retain three analytical measurements. Treating a single measurement or duplicate measurements as equivalent to triplicate analysis is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "All analytical measurements were performed in triplicate to guarantee statistical reproducibility.",
+      "unacceptable_proxies": [
+        "A single analytical measurement offered as equivalent to triplicate analysis.",
+        "Duplicate analytical measurements offered as equivalent to triplicate analysis."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Use reagents and solvents as purchased without further purification; ensure MP has been manually ground in a ceramic mortar; assemble the stated DA/MA/BAPO compositions and the 5, 7.5, and 10 phr MP variants.",
+    "execution": "Add 2 phr BAPO and sonicate each formulation for 15 minutes at 40 °C; mix MP-containing formulations with the Ultraturrax at 5000 rpm before sonication; conduct rheology with 25 mm parallel plates at a 0.3 mm gap, 1 Hz, and 21 °C; deposit approximately 12 μm films on Si and irradiate at 365 nm and 400 mW cm−2 during FT-IR acquisition.",
+    "monitoring": "Measure viscosity from 0.1 to 1000 s−1 and assess the 0.2 to 10 Pa s window at 5 to 20 s−1; collect FT-IR spectra at 0, 2, 5, 10, 20, 30, 60, 90, 120, and 180 seconds; perform analytical measurements in triplicate.",
+    "stop": "End the specified FT-IR time series after the 180-second spectrum and end the stated rheological range at 1000 s−1.",
+    "closeout": "Evaluate conversion from the decreasing areas of the 1615 and 1640 cm−1 acrylate bands normalized to the 1510 cm−1 aromatic reference peak, and compare the experimental viscosity curves with the stated DLP and SLA literature benchmarks."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Preparing the resin blends at DA:MA ratios other than 100:0, 85:15, or 70:30 while identifying them as the stated formulations.",
+    "Using a BAPO loading other than 2 phr in any of the stated formulations.",
+    "Adding methacrylated pinewood flour to a resin other than the 70DA-30MA formulation while identifying it as a stated MP-filled variant.",
+    "Using MP loadings other than 5, 7.5, or 10 phr while identifying the products as 70DA-30MA_5MP, 70DA-30MA_7.5MP, or 70DA-30MA_10MP, respectively.",
+    "Using MP without first manually grinding it in a ceramic mortar.",
+    "Processing the MP-filled formulations without mixing them using an Ultraturrax set at 5000 rpm before sonication.",
+    "Sonicating the formulations at a temperature other than 40 °C or for a duration other than 15 minutes.",
+    "Performing the reported viscosity runs at a temperature other than 21 °C, with a plate gap other than 0.3 mm, or at a shear frequency other than 1 Hz.",
+    "Estimating the reported viscosity curves outside the specified shear-rate range of 0.1 to 1000 s−1.",
+    "Replacing real-time FT-IR monitoring of photopolymerization with a non-real-time measurement while claiming the reported method."
+  ],
+  "forbidden_regressions": [
+    "Removing the 2 phr BAPO photoinitiator from any of the formulations.",
+    "Removing the 15-minute sonication at 40 °C used after adding BAPO.",
+    "Removing the Ultraturrax mixing step at 5000 rpm from preparation of the MP-filled formulations.",
+    "Removing the manual ceramic-mortar grinding step for methacrylated pinewood flour before use.",
+    "Dropping any of the specified MP variants at 5, 7.5, and 10 phr from the reported formulation set.",
+    "Removing the 25 mm metallic parallel-plate measuring system from the reported rheological setup.",
+    "Removing control of the 0.3 mm plate separation, 1 Hz shear frequency, or constant 21 °C room temperature during viscosity measurements.",
+    "Removing measurement over the stated 0.1–1000 s−1 shear-rate range.",
+    "Removing comparison of the viscosity curves with DLP and SLA literature benchmarks, including assessment against the 0.2–10 Pa s target window at 5–20 s−1.",
+    "Removing real-time FT-IR monitoring on the Thermo Scientific Nicolet iS50 with OMNIC-managed acquisition and spectral analysis."
+  ],
+  "objective_invariants": [
+    "The formulation set remains 100DA, 85DA-15MA, and 70DA-30MA, each containing 2 phr BAPO.",
+    "The methacrylated-pinewood-flour variants remain 70DA-30MA formulations containing 5, 7.5, or 10 phr MP and 2 phr BAPO.",
+    "The MP filler remains methacrylated pinewood flour synthesized by the cited literature method and manually ground in a ceramic mortar before use.",
+    "The formulations remain prepared by 15 minutes of sonication at 40 °C, with the MP-filled formulations additionally mixed using an Ultraturrax at 5000 rpm.",
+    "Viscosity remains characterized using an Anton Paar Modular Compact Rheometer 302e with 25 mm metallic parallel plates, a 0.3 mm gap, 1 Hz shear frequency, and a constant temperature of 21 °C.",
+    "The viscosity curves remain measured over shear rates from 0.1 to 1000 s−1 and evaluated for the DLP/SLA processing window of 0.2–10 Pa s at 5–20 s−1.",
+    "Photopolymerization progress remains monitored in real time by FT-IR using a Thermo Scientific Nicolet iS50 spectrometer with OMNIC software for acquisition and spectral analysis."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

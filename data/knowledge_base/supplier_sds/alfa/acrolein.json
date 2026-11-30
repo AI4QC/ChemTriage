@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 124.0,
+  "capture_confidence": 0.82,
+  "cas_number": "3054-95-3",
+  "cid": 7847,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.852,
+  "evidence_text": "Fisher direct search matched \"Acrolein diethyl acetal, 96%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acrolein-diethyl-acetal-96-thermo-scientific/AAB2482118",
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-29T09:25:20.428572+00:00",
+  "flash_point_c": 13.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319"
+  ],
+  "handling_notes": [
+    "P210-P233-P240-P241-P242-P243-P280-P303+P361+P353-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: 3,3-DIETHOXYPROPENE"
+  ],
+  "ld50_oral_rat_mg_kg": 30.0,
+  "molecular_weight": 130.19,
+  "name": "acrolein",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AAB2482118"
+    },
+    {
+      "package_size": "10 g",
+      "product_code": "AAB2482109"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "10 g"
+  ],
+  "product_code": "AAB2482118",
+  "product_title": "Acrolein diethyl acetal, 96%",
+  "product_url": "https://www.fishersci.com/shop/products/acrolein-diethyl-acetal-96-thermo-scientific/AAB2482118",
+  "purity": "96%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aab2482118.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aab2482118.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:acrolein",
+  "supplier_search_variant": "acrolein",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "3,3-DIETHOXYPROPENE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7847"
+}

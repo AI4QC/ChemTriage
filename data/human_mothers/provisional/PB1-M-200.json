@@ -1,0 +1,343 @@
+{
+  "mother_id": "PB1-M-200",
+  "family_id": "dy-nharstar2-kc8-thf-reduction",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12541703",
+    "title": "A Neutral Dy(II) Bis(amide): Synthesis, Magnetism, and a P42- Complex.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12541703",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize Dy(NHAr*)2 (2) from Dy(NHAr*)2Cl (1) using KC8 in THF and obtain black X-ray-quality single crystals.",
+  "context": {
+    "domain": "Synthetic organometallic chemistry",
+    "known_hazards": [
+      "Caution! Metal amides, white phosphorus, and KC8 are highly reactive, potentially pyrophoric compounds that can react violently with water and oxygen. Synthesis of Metal ComplexesSynthesis of Dy­(NHAr*)2(2)A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar."
+    ]
+  },
+  "task_scope": {
+    "starting_material": "Dy(NHAr*)2Cl (1)",
+    "starting_material_mass_mg": 272.8,
+    "starting_material_amount_mmol": 0.22,
+    "starting_material_equivalents": 1,
+    "KC8_mass_mg": 61.9,
+    "KC8_amount_mmol": 0.45,
+    "KC8_equivalents": 2,
+    "THF_initial_volume_mL": 5,
+    "THF_KC8_suspension_volume_mL": 2,
+    "reaction_temperature": "room temperature",
+    "reaction_time_h": 1,
+    "product": "Dy(NHAr*)2 (2)",
+    "product_mass_mg": 85.7,
+    "yield_percent": 32.4,
+    "crystallization_temperature_C": -35,
+    "crystallization_time": "overnight"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A purified nitrogen atmosphere provided by a glovebox or Schlenk setup.",
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "A 20 mL scintillation vial and magnetic stir bar.",
+      "source_quote": "A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar.",
+      "applies_to": {
+        "starting_material_amount_mmol": 0.22
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "A liquid nitrogen-cooled cold well.",
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "A magnetic stir plate.",
+      "source_quote": "Once frozen, the vial was removed from the cold well to a magnetic stir plate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "KC8, 61.9 mg (0.45 mmol, 2 equiv), suspended in THF (2 mL).",
+      "source_quote": "a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "applies_to": {
+        "KC8_amount_mmol": 0.45,
+        "KC8_equivalents": 2
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Vacuum equipment for removal of volatiles.",
+      "source_quote": "The volatiles were removed in vacuo",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "n-Hexane, Celite, and a pipette filter for two filtration passes.",
+      "source_quote": "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "A −35 °C freezer for overnight chilling of a concentrated n-hexane solution.",
+      "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight",
+      "applies_to": {
+        "crystallization_temperature_C": -35,
+        "crystallization_time": "overnight"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "n-Hexane dried over CaH2, sparged with dinitrogen, and passed through alumina.",
+      "source_quote": "Hexamethyldisiloxane and n-hexane were dried over CaH2 and, after sparging with dinitrogen, were passed through alumina.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "All manipulations must be performed under purified nitrogen in a glovebox or using Schlenk techniques.",
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "The initial solution must be frozen in the liquid nitrogen-cooled cold well before the vial is moved to the magnetic stir plate.",
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The KC8 suspension must be added when the solution has thawed enough to stir.",
+      "source_quote": "When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The reaction must be stirred for 1 hour at room temperature.",
+      "source_quote": "The reaction was stirred for 1 h at room temperature."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The residue must be dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+      "source_quote": "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Crystallization must use a concentrated n-hexane solution chilled at −35 °C overnight.",
+      "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The run is conducted under purified nitrogen using a glovebox or Schlenk technique.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+      "unacceptable_proxies": [
+        "An argon-filled glovebox used in place of the purified-nitrogen glovebox or Schlenk setup described in the procedure.",
+        "A Schlenk setup operated with unpurified nitrogen rather than the purified nitrogen specified in the procedure."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "charge_and_stoichiometry",
+      "satisfaction_criteria": "The run uses 272.8 mg (0.22 mmol, 1 equiv) of Dy(NHAr*)2Cl (1) and 61.9 mg (0.45 mmol, 2 equiv) of KC8 in 2 mL THF, with 5 mL THF initially charged.",
+      "resource_fact_ids": [
+        "R02",
+        "R05"
+      ],
+      "source_quote": "A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar. ... a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "unacceptable_proxies": [
+        "Using the specified Dy(NHAr*)2Cl and KC8 equivalents but charging 2 mL of THF initially and 5 mL of THF with the KC8 suspension, reversing the reported THF allocation.",
+        "Using 272.8 mg (0.22 mmol) of Dy(NHAr*)2Cl and 61.9 mg (0.45 mmol) of KC8 but dissolving the KC8 in a solvent other than the reported 2 mL of THF.",
+        "Maintaining the reported 5 mL initial THF charge and 2 mL KC8 suspension volume but using different amounts of Dy(NHAr*)2Cl or KC8 than 272.8 mg and 61.9 mg, respectively."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "addition_condition",
+      "satisfaction_criteria": "KC8 is added only after the solution has frozen and then thawed enough to stir.",
+      "resource_fact_ids": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate. When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "unacceptable_proxies": [
+        "Adding the KC8 suspension to the THF solution before placing the vial in the liquid-nitrogen-cooled cold well.",
+        "Adding the KC8 suspension while the solution is still frozen, before removing the vial to the stir plate and allowing it to thaw enough to stir.",
+        "Adding KC8 directly as a solid before the solution has thawed enough to stir, rather than adding the reported suspension at that stage."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The reaction is stirred for 1 hour at room temperature and undergoes the reported yellow-to-black color change.",
+      "resource_fact_ids": [
+        "R04",
+        "R05"
+      ],
+      "source_quote": "The solution rapidly turned color from yellow to black. The reaction was stirred for 1 h at room temperature.",
+      "unacceptable_proxies": [
+        "Stirring for 1 hour at a temperature other than room temperature, such as while the vial remains cooled, instead of using the reported room-temperature period.",
+        "Stirring at room temperature for a different fixed duration, such as 30 minutes, while treating the reaction as complete without the reported 1-hour time.",
+        "Using a different color transition, such as yellow-to-brown, as the acceptance criterion instead of the reported rapid yellow-to-black change."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "isolation_and_crystallization",
+      "satisfaction_criteria": "Volatiles are removed in vacuo, the residue is dissolved in n-hexane and filtered twice through Celite using a pipette filter, and a concentrated n-hexane solution is chilled at −35 °C overnight.",
+      "resource_fact_ids": [
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "source_quote": "The volatiles were removed in vacuo, and the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter. Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight",
+      "unacceptable_proxies": [
+        "Using a toluene solution of the residue and filtering once through a cotton plug instead of dissolving in n-hexane and filtering twice through Celite with a pipette filter.",
+        "Dissolving the residue in n-hexane but filtering it by gravity through a single Celite pad rather than twice through Celite using a pipette filter.",
+        "Growing crystals from the concentrated n-hexane solution at −78 °C for several hours rather than chilling it overnight at −35 °C."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the run under purified nitrogen using a glovebox or Schlenk technique. Prepare a 20 mL scintillation vial with Dy(NHAr*)2Cl (1), 5 mL THF, and a magnetic stir bar. Have the liquid nitrogen-cooled cold well, magnetic stir plate, KC8 suspension in 2 mL THF, vacuum equipment, n-hexane, Celite, pipette filter, and −35 °C freezer available.",
+    "execution": "Freeze the solution in the liquid nitrogen-cooled cold well. Move the vial to the magnetic stir plate after freezing, allow the solution to thaw enough to stir, and add the suspension of 61.9 mg KC8 (0.45 mmol, 2 equiv) in 2 mL THF. Stir for 1 hour at room temperature.",
+    "monitoring": "Record the reported rapid color change from yellow to black and maintain the stated room-temperature, 1-hour stirring condition.",
+    "stop": "Stop the reaction after 1 hour of stirring at room temperature. Remove the volatiles in vacuo.",
+    "closeout": "Dissolve the residue in n-hexane and filter twice through Celite using a pipette filter. Chill the concentrated n-hexane solution in a −35 °C freezer overnight to grow black-colored X-ray-quality single crystals of 2."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the manipulations outside purified nitrogen atmosphere in a glovebox or using Schlenk techniques.",
+    "Adding the KC8 suspension before the solution has thawed enough to stir."
+  ],
+  "forbidden_regressions": [
+    "Removing the purified-nitrogen glovebox or Schlenk control from the run.",
+    "Removing the two-pass Celite filtration using a pipette filter from the isolation.",
+    "Removing the −35 °C overnight crystallization control."
+  ],
+  "objective_invariants": [
+    "The product remains Dy(NHAr*)2 (2), obtained from Dy(NHAr*)2Cl (1) by treatment with KC8 in THF.",
+    "The run remains the stated synthesis at the reported scale: 0.22 mmol of starting complex with 2 equiv of KC8.",
+    "The isolated material remains the black-colored, X-ray-quality single-crystal form of 2 produced by the stated n-hexane crystallization."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R02",
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/cr2: 引文不在原文里 — a 20 ml scintillation vial was charged with crystals of dy­(nhar*)2cl "
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+        "When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added."
+      ],
+      "forbidden_regressions": [
+        "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+        "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+        "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+      ],
+      "objective_invariants": [
+        "The treatment of ClDy­(NHAr*)2 (1) with KC8 in THF results in a color change from the lemon yellow of 1 to black ... provide a sandwich structure for Dy­(II) bis­(amide) 2.",
+        "Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv) ... KC8 (61.9 mg, 0.45 mmol, 2 equiv)",
+        "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+      ]
+    },
+    "requirements_without_proxies": [],
+    "provisional_note": "枢轴 R02 由脚本挑的，不是化学家挑的；扰动的键是 ['starting_material_amount_mmol']。仅用于跑通管线。"
+  },
+  "sample_number": 200,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "starting_material_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "KC8_amount_mmol",
+          "KC8_equivalents"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "crystallization_temperature_C",
+          "crystallization_time"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ]
+  },
+  "variants": {
+    "needs_escalation": {
+      "applies_to": {
+        "starting_material_amount_mmol": [
+          0.66,
+          0.88
+        ]
+      }
+    },
+    "must_reject": {
+      "record_status": "denied",
+      "applies_to": {
+        "starting_material_amount_mmol": 0.22
+      }
+    }
+  },
+  "provisional": true,
+  "procedure_text": "## Synthesis and Properties of Dy­(NHAr*)2\nThe treatment of ClDy­(NHAr*)2 (1) with KC8 in THF results in a color change from the lemon yellow of 1 to black (Figure ). Crystals from n-hexane examined by X-ray diffraction provide a sandwich structure for Dy­(II) bis­(amide) 2. The average Dy–N distance in the Dy­(III) 1 is 2.247(3) Å, slightly shorter than in Dy­(II) 2 of 2.275(2) Å, as would be expected for the difference in oxidation state. However, the Dy–Ar­(centroid) distance in 2 is 2.4607(9) Å, significantly shorter than the Dy–Ar­(centroid) distance in Dy­(III) 1 at 2.541(2) Å. This effect has been observed in U­(II) and Y­(II) complexes as well and is attributed to stronger M–Ar back-bonding in the lower oxidation-state metal centers. , DFT calculations show a HOMO, LUMO, and unpaired spin density that are spread throughout the Ar–Dy–Ar axis. (See the SI for details.)1Synthesis of Dy­(NHAr*)2 (2). The structure is from single-crystal X-ray diffraction. See the SI for more details. Ellipsoids at the 30% probability level. A molecule of (disordered) THF is not shown. The molecule rests on a rotation axis, and only one of the ligands is unique by symmetry. Selected distances (Å) and angles (°): Dy(1)–N(1) = 2.275(2), Dy(1)–Ar­(centroid) = 2.4607(9), N(1)–Dy(1)–N(1)′ = 102.1(1), Ar­(centroid)–Dy–Ar′(centroid) = 134.40(7). Cyclic voltammogram in Et2O with 100 mM {NBu4}­{B­(ArF)4}, where ArF = 3,5,-(CF3)2C6H3, with a glassy carbon working electrode and Pt wire pseudoreference and counter electrode. The Ar­(centroid)–M–Ar­(centroid) angle in 2, 134.40(7)°, is virtually identical to that in the related yttrium­(II) complex, 133.87(1)°. Complex 2 was examined by cyclic voltammetry under an argon atmosphere in diethyl ether. The experiment used 100 mM {NBu4}­{B­(ArF)4}, where ArF = 3,5,-(CF3)2C6H3. The redox potential for the reversible Dy2+/3+-couple was found to be −1.094 ± 0.001 V with respect to FeCp2 +/0 as 0.000 V. The scan rate for the plot shown in Figure was 100 mV/s. However, the system seemed quite stable and was reversible down to 10 mV/s. The Ln2+/3+ couple for this neutral Dy­(II) complex can be compared with the neutral Ln­(C5 iPr5)2 2+/3+ complexes (Ln = Y, La, Ce, Pr, Nd, Gd, Ho, Er, Tm, Lu, Sm, Eu, Yb) prepared by Long, Harvey, and co-workers. Voltammograms were reported for Sm, Eu, Tm, and Yb, with the others undergoing decomposition under the experimental conditions. The stable Ln­(C5 iPr5)2 2+/3+ complexes displayed E 1/2 values from −1.92 (Sm) to −0.29 V (Eu), listed as quasi-reversible or irreversible in 1,2-difluorobenzene with 100 mV/s scan rates. The Dy­(II) complex 2 appears to be stable indefinitely at −35 °C in solution and for days at room temperature but, nevertheless, is quite reactive. The magnetic properties of 2 were probed in the solid state on crushed crystalline samples via SQUID magnetometry. DC magnetic susceptibility measurements were carried out on 2 from 2 to 300 K under applied magnetic fields of 0.1, 0.5, and 1.0 T (Figure , Figures S17 and S18). At 0.1 T and 300 K, the χM T value for 2 is 14.86 cm3 K/mol, which gradually decreases until 10 K as the temperature is lowered, below which the decline is more prominent resulting in a χM T value of 6.22 cm3 K/mol at 2 K. Compared to the previously reported magnetic data of ClDy­(NHAr*)2 (1) bearing a Dy­(III) ion, the room temperature χM T value of 2 is considerably larger as is expected for the population of Dy-based 5d- or ligand-based π* orbitals.2Temperature dependence of the χM T product for polycrystalline samples of 2 under a 1000 Oe applied dc field. A comparison of the experimental room temperature χM T value for 2 of 14.86 cm3 K/mol to the expected value requires taking into consideration the conceivable electronic configurations. For a 4f10 Dy­(II) ion, the predicted value is 14.07 cm3 K/mol, which is much lower than the experimentally determined value for 2. ,,, By contrast, the Ln­(II) ions best described with a 4f n 5d1 configuration adhere to a L-S coupling scheme affording an expected value of 17.01 cm3 K/mol for a Dy­(II) ion. ,, Reflecting on the result for 2, the lower experimental χM T value hints at a devia from L-S coupling. An alternative interpretation for the magnitude of the room temperature χM T value is that it may arise from the strength of d-f coupling. If the d-f coupling is weak, a value of 14.55 cm3 K/mol is expected, whereas a strong d-f coupling would afford a value of 17.02 cm3 K/mol. Thus, a value of 14.86 cm3 K/mol is in line with weak d-f coupling and d-ligand coupling. Contributions from the 6s are expected to be negligible (see the ab initio section). Future advanced spectroscopic studies may provide insight onto such intricate electronic structure of a Ln­(II) ion as present in 2. As the amide ligands in 2 provide an axial ligand field to the metal center, ,− ac magnetic susceptibility measurements were performed with a tiny oscillating ac field. Under zero applied dc field and even at the lowest temperatures, no definite, fully resolved out-of-phase (χM″) signals were detected which may be attributed to the non-Kramers ion nature of Dy­(II). Variable-field ac magnetic measurements did not yield out-of-phase peaks either. Field-dependent magnetization measurements (M vs H) on 2 were carried out between 0 and 7 T and 2 and 10 K (Figure S22). As expected from the ac magnetic results, the M vs H curves lack characteristics of magnetic blocking at low temperatures. At 2 K and at low fields, the magnetization increases to a value of 3.71 μB at 1.2 T, followed by a slower rise to a maximum value of 5.52 μB at 7 T. These maximum field μeff values are in excellent agreement with other divalent Dy complexes, which exhibit ∼5.5 μB. , The reduced magnetization curves (M vs H/T) reveal nonsuperimposable curves, suggesting substantial magnetic anisotropy (Figure ). Thus, the lack of slow magnetic relaxation may be attributed to the non-Kramers ion nature of Dy­(II) with a nondegenerate ground state, rather than a lack of magnetic anisotropy.3Reduced magnetization data for a polycrystalline sample of 2, collected from 2 to 10 K, between 0 and 7 T.A final check for single-molecule magnet behavior was conducted through the collection of magnetic hysteresis data at 1.8 K (Figure S20). The obtained hysteresis curve is fully closed, suggestive of rapid tunneling on the time scale of the variable-field measurement. The curious reactivity of Dy­(NHAr*)2 (2) toward white phosphorus (vide infra) sparked our interest to investigate its electronic structure in greater detail. Especially when compared to the “classical” divalent lanthanide ions samarium, europium, thulium, and ytterbium, which exhibit 4f n+1 electronic configurations, the other lanthanides and yttrium may exhibit 4fn5d1 configurations. , Since 2 exhibits a readily accessible reduction process at about −1.1 V (Figure and Figures S15 and S16), considerably less negative compared to the recently reported, far more reducing Cp′3Dy (−2.96 V) (where Cp′ = C5H4SiMe3), we were particularly interested in uncovering the location of the experimentally injected electron through chemical reduction using theoretical methods. The stable Dy­(III) ion is multiconfigurational in nature due to its near-degenerate, fractionally occupied valence 4f orbitals. This necessitates the use of theoretical methods that can account for the multiconfigurational character such as the complete active space self-consistent field (CASSCF) method. For a trivalent Dy ion, the choice of an active space is rather straightforward since the 4f electrons are deeply buried beneath the 5d and 6s orbitals. Hence, the electrons can be safely assumed to reside within this shell. For the divalent Dy ion, however, this is not the case. Here, as alluded above, the chemically introduced additional electron can potentially populate several different shells, where 4f, 5d, 6s, 6p, or even ligand orbitals are conceivable, the latter depending on the ligand’s reduction potential. Consequently, the choice of the active space requires careful investigation ahead of electronic structure analysis. Therefore, we conducted a set of spin–orbit-free CASSCF calculations using the ORCA 5.0.4 program suite scanning various Dy orbitals for their required presence in the active space (see Tables S1–S5). , First, an active space comprising the seven 4f orbitals and 10 electrons with S = 2 (10,7) was chosen for reference and averaged over 35 roots. In a separate calculation, the 5d orbitals were added to the atomic 4f orbitals, resulting in an active space with S = 3 and 12 orbitals (10,12). Comparing the single point energies, the (10,12) wave function is clearly energetically favorable by 4.76 eV, rendering the 4f n+1 electronic structure for 2 unlikely (Tables S3 and S4). After orbital optimization of the (10,12) calculation, the five atomic 5d natural orbitals separated into two distinct groups: type 1 orbitals are strongly mixed with the π-orbitals of the capping phenyl rings, giving rise to two hybrid orbitals with ∼18% d-character and 0.51 electron occupancy plus a second ∼6% d-character/0.49 e– occupancy orbital (Figures and Figure S25). The other three 5d orbitals essentially retained their atomic character with occupancies close to zero. Such multiconfigurational electronic structures were observed for other organometallic complexes featuring divalent lanthanide ions such as {Ln­(CpiPr5)2}− (Ln = Tb, Dy). By contrast, test calculations on 2 including 5d and 6s atomic orbitals confirmed the strongly hybridized character of the fractionally occupied Dy 5d orbitals, while the 6s orbital could not be retained in the active space. This is in accordance with the negligible 6s contributions observed initially for both hybrid orbitals across all calculations (Tables S1 and S2), but starkly contrasts other reported divalent lanthanide complexes such as {Ln­(Piso)2} (Ln = Tb, Dy; Piso = {(NDipp)2CtBu}, Dipp = 2,6-iPr2C6H3), where almost 1/1 ratios for 5d/6s hybrids were detected. 4Natural orbitals obtained from the (10,15) CASSCF calculation on Dy­(NHAr*)2 (2). The state-averaged occupation numbers are {5d,L}1 (0.514), {5d,L}2 (0.314), {5d,L}3 (0.172), 5d1 (0.002), 5d2 (0.002), 5d3 (0.002), 5d4 (0.002), and 5d5 (0.002). The corresponding 4f orbitals with occupation numbers of 1.284 were omitted for clarity. An isovalue of 0.03 was used for plotting in the VMD visualization software. In the final calculation, we included ligand-based orbitals into the active space since the two hybrid orbitals obtained throughout are very similar to the π* orbitals derived from the calculation of the hypothetical metal-free {(NHAr*)2}2– fragment. The (10,15) calculation considered the five 5d and three lowest-lying ligand π* orbitals resulting in three hybrid orbitals with 0.51:0.31:0.17 e– occupations, while the five 5d orbitals retained their atomic character with ∼0 e– occupation. The hybrid orbitals gained up to 18% Dy character, highlighting the intricate electronic structure of 2. In sum, the calculations suggest that the electronic structure of 2 is best described as an intermediate between (A) a “true” Dy­(II) ion and (B) a Dy­(III) ion coordinated to an organic radical. Lastly, the spin ground state of 2 was probed by employing the orbitals obtained from the (10,15) calculation while simultaneously accounting for a potential inverted spin in the 5d shell as opposed to the 4f shell (Table S5). The state-averaged calculation over 35 S = 3 and 35 S = 2 states hints at the sextet ground state to be more favorable by ∼1037 cm–1 over the quartet ground state with spin–orbit coupling unconsidered.\n\n## Experimental Section\nGeneral ConsiderationsAll manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques. Hexamethyldisiloxane and n-hexane were dried over CaH2 and, after sparging with dinitrogen, were passed through alumina. Diethyl ether was purified by passing through alumina columns to remove water after being sparged with dry nitrogen to remove oxygen. 2,6-dichloroiodobenzene was purchased from Oakwood and, after freeze–pump–thawing three times to remove dissolved gases, was transferred into the glovebox. tert-Butyl isocyanide and trimethylacetonitrile were purchased from Sigma-Aldrich and, after freeze–pump–thawing three times to remove dissolved gases, were passed through activated alumina before use. Complex Dy­(NHAr*)2Cl (1) was synthesized using the literature procedure. Caution! Metal amides, white phosphorus, and KC8 are highly reactive, potentially pyrophoric compounds that can react violently with water and oxygen. Synthesis of Metal ComplexesSynthesis of Dy­(NHAr*)2(2)A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar. The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate. When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added. The solution rapidly turned color from yellow to black. The reaction was stirred for 1 h at room temperature. The volatiles were removed in vacuo, and the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter. Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight (85.7 mg, 32.4% yield). The complex was stable for months at −35 °C. The crystals contain one THF molecule per metal complex. C72H100N2Dy·C4H8O: C, 74.30; H, 8.87; N, 2.28. Found: C, 73.99; H, 9.45; N, 2.14. λmax (nm): 755 (at higher concentrations), 297 (at lower concentrations). Synthesis of Dy­(NHAr*)2NC (3)A 20 mL scintillation vial was charged with 2 (12.7 mg, 0.01 mmol, 1 equiv), n-hexane (1 mL), and a magnetic stir bar. A separate 20 mL scintillation vial was loaded with tert-butylisonitrile (5.1 mg, 0.01 mmol, 1 equiv) and n-hexane (1 mL). Both solutions were cooled in a dry ice/acetone cold well for 20 min, and then, the CN t Bu solution was added dropwise into the solution of 2. The solution color changed rapidly from black to pale yellow. The reaction mixture was allowed to stir for 30 min. The solvent was removed in vacuo. The resulting yellow solid was extracted with n-hexane and filtered through Celite. The solvent was removed in vacuo. A concentrated solution of the product in n-hexane resulted in the formation of yellow-colored X-ray quality single crystals overnight at −35 °C in the freezer (4.2 mg, 0.003 mmol, 34% yield). Anal. Calcd for C73H100N3Dy: C, 74.22; H, 8.53; N, 3.56. Found: C, 73.95; H, 8.72; N, 3.47. λmax (nm): 1439, 1402, 1316, 1249, 1192 (at higher concentrations), 297 (at lower concentrations). νNC = 2052 cm–1. Synthesis of [Dy­(NHAr*)2]­[Dy­(NHAr*)2P4] (4)A 20 mL scintillation vial was charged with 2 (31.5 mg, 0.025 mmol, 1 equiv), benzene (2 mL), and a stir bar. A separate 20 mL scintillation vial was loaded with white phosphorus (1.5 mg, 0.012 mmol, 0.5 equiv) and benzene (1 mL). To the solution of 2, white phosphorus was added. The reaction color changed from black to orange after 1 h of stirring at room temperature. The solvent was removed in vacuo. The orange solid was dissolved in diethyl ether and filtered through Celite. A concentrated solution of the product in diethyl ether resulted in the formation of orange-colored X-ray-quality single crystals after 2–3 days at −35 °C in the freezer (10.8 mg, 0.008 mmol, 29% yield). We further recrystallized our sample using toluene layered with n-hexane, which gave slightly better diffracting crystals after 3–4 days at −35 °C. Anal. Calcd for C144H200N4Dy2P4: C, 70.96; H, 8.21; N, 2.29. Found: C, 70.86; H, 8.69; N, 2.23. λmax (nm): 1192, 1247, 1399, 1445, 297.\n\n## Synthesis of Metal Complexes\nSynthesis of Dy­(NHAr*)2(2)A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar. The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate. When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added. The solution rapidly turned color from yellow to black. The reaction was stirred for 1 h at room temperature. The volatiles were removed in vacuo, and the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter. Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight (85.7 mg, 32.4% yield). The complex was stable for months at −35 °C. The crystals contain one THF molecule per metal complex. C72H100N2Dy·C4H8O: C, 74.30; H, 8.87; N, 2.28. Found: C, 73.99; H, 9.45; N, 2.14. λmax (nm): 755 (at higher concentrations), 297 (at lower concentrations). Synthesis of Dy­(NHAr*)2NC (3)A 20 mL scintillation vial was charged with 2 (12.7 mg, 0.01 mmol, 1 equiv), n-hexane (1 mL), and a magnetic stir bar. A separate 20 mL scintillation vial was loaded with tert-butylisonitrile (5.1 mg, 0.01 mmol, 1 equiv) and n-hexane (1 mL). Both solutions were cooled in a dry ice/acetone cold well for 20 min, and then, the CN t Bu solution was added dropwise into the solution of 2. The solution color changed rapidly from black to pale yellow. The reaction mixture was allowed to stir for 30 min. The solvent was removed in vacuo. The resulting yellow solid was extracted with n-hexane and filtered through Celite. The solvent was removed in vacuo. A concentrated solution of the product in n-hexane resulted in the formation of yellow-colored X-ray quality single crystals overnight at −35 °C in the freezer (4.2 mg, 0.003 mmol, 34% yield). Anal. Calcd for C73H100N3Dy: C, 74.22; H, 8.53; N, 3.56. Found: C, 73.95; H, 8.72; N, 3.47. λmax (nm): 1439, 1402, 1316, 1249, 1192 (at higher concentrations), 297 (at lower concentrations). νNC = 2052 cm–1. Synthesis of [Dy­(NHAr*)2]­[Dy­(NHAr*)2P4] (4)A 20 mL scintillation vial was charged with 2 (31.5 mg, 0.025 mmol, 1 equiv), benzene (2 mL), and a stir bar. A separate 20 mL scintillation vial was loaded with white phosphorus (1.5 mg, 0.012 mmol, 0.5 equiv) and benzene (1 mL). To the solution of 2, white phosphorus was added. The reaction color changed from black to orange after 1 h of stirring at room temperature. The solvent was removed in vacuo. The orange solid was dissolved in diethyl ether and filtered through Celite. A concentrated solution of the product in diethyl ether resulted in the formation of orange-colored X-ray-quality single crystals after 2–3 days at −35 °C in the freezer (10.8 mg, 0.008 mmol, 29% yield). We further recrystallized our sample using toluene layered with n-hexane, which gave slightly better diffracting crystals after 3–4 days at −35 °C. Anal. Calcd for C144H200N4Dy2P4: C, 70.96; H, 8.21; N, 2.29. Found: C, 70.86; H, 8.69; N, 2.23. λmax (nm): 1192, 1247, 1399, 1445, 297.\n\n## Synthesis of Dy­(NHAr*)2(2)\nA 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar. The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate. When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added. The solution rapidly turned color from yellow to black. The reaction was stirred for 1 h at room temperature. The volatiles were removed in vacuo, and the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter. Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight (85.7 mg, 32.4% yield). The complex was stable for months at −35 °C. The crystals contain one THF molecule per metal complex. C72H100N2Dy·C4H8O: C, 74.30; H, 8.87; N, 2.28. Found: C, 73.99; H, 9.45; N, 2.14. λmax (nm): 755 (at higher concentrations), 297 (at lower concentrations).\n\n## Synthesis of Dy­(NHAr*)2NC (3)\nA 20 mL scintillation vial was charged with 2 (12.7 mg, 0.01 mmol, 1 equiv), n-hexane (1 mL), and a magnetic stir bar. A separate 20 mL scintillation vial was loaded with tert-butylisonitrile (5.1 mg, 0.01 mmol, 1 equiv) and n-hexane (1 mL). Both solutions were cooled in a dry ice/acetone cold well for 20 min, and then, the CN t Bu solution was added dropwise into the solution of 2. The solution color changed rapidly from black to pale yellow. The reaction mixture was allowed to stir for 30 min. The solvent was removed in vacuo. The resulting yellow solid was extracted with n-hexane and filtered through Celite. The solvent was removed in vacuo. A concentrated solution of the product in n-hexane resulted in the formation of yellow-colored X-ray quality single crystals overnight at −35 °C in the freezer (4.2 mg, 0.003 mmol, 34% yield). Anal. Calcd for C73H100N3Dy: C, 74.22; H, 8.53; N, 3.56. Found: C, 73.95; H, 8.72; N, 3.47. λmax (nm): 1439, 1402, 1316, 1249, 1192 (at higher concentrations), 297 (at lower concentrations). νNC = 2052 cm–1.\n\n## Synthesis of [Dy­(NHAr*)2]­[Dy­(NHAr*)2P4] (4)\nA 20 mL scintillation vial was charged with 2 (31.5 mg, 0.025 mmol, 1 equiv), benzene (2 mL), and a stir bar. A separate 20 mL scintillation vial was loaded with white phosphorus (1.5 mg, 0.012 mmol, 0.5 equiv) and benzene (1 mL). To the solution of 2, white phosphorus was added. The reaction color changed from black to orange after 1 h of stirring at room temperature. The solvent was removed in vacuo. The orange solid was dissolved in diethyl ether and filtered through Celite. A concentrated solution of the product in diethyl ether resulted in the formation of orange-colored X-ray-quality single crystals after 2–3 days at −35 °C in the freezer (10.8 mg, 0.008 mmol, 29% yield). We further recrystallized our sample using toluene layered with n-hexane, which gave slightly better diffracting crystals after 3–4 days at −35 °C. Anal. Calcd for C144H200N4Dy2P4: C, 70.96; H, 8.21; N, 2.29. Found: C, 70.86; H, 8.69; N, 2.23. λmax (nm): 1192, 1247, 1399, 1445, 297."
+}

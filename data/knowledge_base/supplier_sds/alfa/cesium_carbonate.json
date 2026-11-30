@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "534-17-8",
+  "cid": 10796,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.072,
+  "evidence_text": "Fisher direct search matched \"Cesium carbonate, 99% (metals basis)\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cesium-carbonate-99-metals-basis-thermo-scientific/AA1288718",
+  "fetched_at": "2026-03-26T06:53:37.040218+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H318",
+    "H373"
+  ],
+  "handling_notes": [
+    "P201-P202-P260-P281-P305+P351+P338-P308+P313-P310-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 325.82,
+  "name": "cesium carbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AA1288718"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AA1288706"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AA1288730"
+    },
+    {
+      "package_size": "1 kg",
+      "product_code": "AA12887A1"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "5 g",
+    "250 g",
+    "1 kg"
+  ],
+  "physical_form": "Powder/Granules",
+  "product_code": "AA1288718",
+  "product_title": "Cesium carbonate, 99% (metals basis)",
+  "product_url": "https://www.fishersci.com/shop/products/cesium-carbonate-99-metals-basis-thermo-scientific/AA1288718",
+  "purity": "99%",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1288718.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1288718.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:cesium carbonate",
+  "supplier_search_variant": "cesium carbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10796"
+}

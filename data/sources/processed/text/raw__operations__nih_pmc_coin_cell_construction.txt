@@ -1,0 +1,412 @@
+﻿
+
+Non-aqueous Electrode Processing and Construction of Lithium-ion Coin Cells - PMC
+
+Skip to main content
+
+An official website of the United States government
+ 
+ Here's how you know 
+
+Here's how you know 
+
+Official websites use .gov 
+ 
+ A
+ .gov website belongs to an official
+ government organization in the United States.
+
+Secure .gov websites use HTTPS 
+ 
+ A lock (
+
+Lock 
+ 
+ Locked padlock icon
+
+) or https:// means you've safely
+ connected to the .gov website. Share sensitive
+ information only on official, secure websites.
+
+Search
+
+Log in 
+
+Dashboard
+
+Publications
+
+Account settings
+
+Log out
+
+Search鈥? 
+
+Search NCBI
+
+Primary site navigation
+
+Search
+
+Logged in as:
+
+Dashboard
+
+Publications
+
+Account settings
+
+Log in
+
+Search PMC Full-Text Archive 
+
+Search in PMC 
+
+Journal List
+
+User Guide
+
+PERMALINK 
+
+Copy 
+
+As a library, NLM provides access to scientific literature. Inclusion in an NLM database does not imply endorsement of, or agreement with,
+ the contents by NLM or the National Institutes of Health. 
+ Learn more:
+ PMC Disclaimer 
+ |
+ 
+ PMC Copyright Notice
+
+J Vis Exp . 2016 Feb 1;(108):53490. doi: 10.3791/53490 
+
+Search in PMC 
+ Search in PubMed 
+ View in NLM Catalog 
+ Add to search 
+ 
+ Non-aqueous Electrode Processing and Construction of Lithium-ion Coin Cells 
+ Malcolm Stein IV 
+ Malcolm Stein IV 
+ 
+ 1 Department of Mechanical Engineering, Texas A&M University 
+ Find articles by Malcolm Stein IV 
+
+1 , Chien-Fan Chen 
+ Chien-Fan Chen 
+ 
+ 1 Department of Mechanical Engineering, Texas A&M University 
+ Find articles by Chien-Fan Chen 
+
+1 , Daniel J Robles 
+ Daniel J Robles 
+ 
+ 1 Department of Mechanical Engineering, Texas A&M University 
+ Find articles by Daniel J Robles 
+
+1 , Christopher Rhodes 
+ Christopher Rhodes 
+ 
+ 2 Department of Chemistry and Biochemistry, Texas State University 
+ Find articles by Christopher Rhodes 
+
+2 , Partha P Mukherjee 
+ Partha P Mukherjee 
+ 
+ 1 Department of Mechanical Engineering, Texas A&M University 
+ Find articles by Partha P Mukherjee 
+
+1 
+
+Author information 
+ Article notes 
+ Copyright and License information 
+
+1 Department of Mechanical Engineering, Texas A&M University 
+ 
+ 2 Department of Chemistry and Biochemistry, Texas State University 
+ Correspondence to: Partha P. Mukherjee at pmukherjee@tamu.edu 
+ 
+ Collection date 2016. 
+ 
+ Copyright 漏 2016, Journal of Visualized Experiments 
+ PMC Copyright notice 
+
+PMCID: PMC4781721聽聽PMID: 26863503 
+ 
+ Abstract 
+ Research into new and improved materials to be utilized in lithium-ion batteries (LIB) necessitates an experimental counterpart to any computational analysis. Testing of lithium-ion batteries in an academic setting has taken on several forms, but at the most basic level lies the coin cell construction. In traditional LIB electrode preparation, a multi-phase slurry composed of active material, binder, and conductive additive is cast out onto a substrate. An electrode disc can then be punched from the dried sheet and used in the construction of a coin cell for electrochemical evaluation. Utilization of the potential of the active material in a battery is critically dependent on the microstructure of the electrode, as an appropriate distribution of the primary components are crucial to ensuring optimal electrical conductivity, porosity, and tortuosity, such that electrochemical and transport interaction is optimized. Processing steps ranging from the combination of dry powder, wet mixing, and drying can all critically affect multi-phase interactions that influence the microstructure formation. Electrochemical probing necessitates the construction of electrodes and coin cells with the utmost care and precision. This paper aims at providing a step-by-step guide of non-aqueous electrode processing and coin cell construction for lithium-ion batteries within an academic setting and with emphasis on deciphering the influence of drying and calendaring. 
+ Keywords: Engineering, Issue 108, Lithium-ion battery, non-aqueous electrode processing, drying, calendaring, coin cell construction, electrochemical testing 
+ 
+ Your browser is not supporting the HTML5 <video> element. 
+ You may download that video as a file and play it with a player of you choice. 
+ Download video stream . 
+
+Download video file (37.5MB, mp4) 
+ 
+ Open in a new tab Introduction 
+ Lithium-ion batteries represent a promising source to fulfill the ever increasing requirements of energy storage devices 1-4 . Improvements in the capacity of LIBs would not only improve the effective range of electric vehicles 5,6 , but also improve their cycle life by reducing the depth of discharge, which in turn increases the viability of LIBs for use in grid energy storage applications 7 . 
+ Originally used for hearing aids in the 1970s 8 , coin cells today are commonly used in the development and evaluation of new and existing electrode materials. As one of the smallest form factors for batteries, these cells represent a simple and effective way to create batteries in an academic research setting. A typical Lithium-Ion battery consists of a cathode, anode, current collectors, and a porous separator that prevents shorting of the anode and cathode. During the operation of a Lithium-Ion battery, ions and electrons are mobile. During discharge, ions travel from the negative electrode (anode) through the porous separator and into the positive electrode, or cathode. Meanwhile, electrons travel through the current collector, across the external circuit, finally recombining with the ions on the cathode side. In order to reduce any resistances associated with ion and electron transfer, the components need to be properly oriented 鈥?the distance ions travel should be minimized. Typically these components are combined a "sandwich" configuration. Batteries used in electric vehicles, cell phones, and consumer electronics consist of large sandwiches that are spirally wound or folded, depending on the form factor of the battery. These types of cells can be very difficult to manufacture on small scales without incurring high costs. However, in a coin cell there is only a single sandwich within the cell. Although specialized equipment is still necessary to create the electrodes in coin cells, the cells themselves can be quickly assembled by hand and sealed within a controlled environment. 
+ The performance of batteries, regardless of type, is dependent on the materials that form the positive and negative electrode, the choice of electrolyte, and the cell architecture 4,9-13 . A typical LIB electrode is composed of a combination of Li-containing active material, conductive additive, polymeric binder, and void space that is filled with an electrolyte. Electrode processing can be organized into five main steps: dry powder mixing, wet mixing, substrate preparation, film application, and drying聽鈥?a step that is often given little attention. When producing an electrode using these processing steps, the end goal is to achieve a uniform electrode film consisting of the active material, conductive additive, binder. This uniform distribution is critical to optimal performance of LIBs 14-18 . 
+ This guide represents the steps utilized at Texas A&M in the Energy and Transport Sciences Laboratory (ETSL) and at Texas State University to manufacture coin cells for the evaluation of new and existing electrode materials. Beyond the basic steps found documented in many sources, we have included our own expertise at critical steps, noting important details that are often left out of similar methods documents and many publications. Additionally, the primary physical and electrochemical methods utilized in our lab (galvanostatic cycling and Electrochemical Impedance Spectroscopy (EIS)) are elucidated within. Protocol 
+ Caution should be exercised when using any of the solvents, reagents, or dry powders utilized in this protocol. Read all MSDS sheets and take appropriate safety measures. Standard safety equipment includes gloves, safety glasses, and a lab coat. 
+ 1. Cathode Preparation 
+ Note: The schematic overview of the cathode fabrication process is presented in Figure 1 . 
+ Figure 1. Schematic overview of the steps utilized in the ETSL to create cathodes. The main process includes preparation and casting of the electrode slurry onto a cleaned aluminum substrate, followed by drying of the electrode sheet and incorporation into coin cells. Please click here to view a larger version of this figure. 
+
+Aluminum Substrate Preparation 
+ 
+ Cut a 4.5" by 12" sheet of 15 碌m thick aluminum (Al) foil using a paper cutter or scissors. 
+ Spray acetone on the surface of a clean plastic board to adhere the foil to the board and then place the foil sheet onto the board. 
+ Spray a generous amount of acetone on the surface of the foil and begin to scrub the entire surface using a scotch pad with small semi-circle motions. Spray additional acetone on the surface and wipe down residue with a paper towel. 
+ Repeat steps 1.1.2-1.1.3 for the opposite side and then repeat once more for the casting side. 
+ Wash etched Al sheet with deionized (DI) water on casting side first, then flip and repeat with opposite side. Re-scrub the surface of the Al foil as the DI water displays poor wettability and does not flow off the surface of the sheet without forming droplets. Repeat rinsing with isopropyl alcohol. 
+ Transfer the cleaned Al sheet between two paper towels and allow to dry for approximately 20 min under compression between two flat planes and paper towels. 
+
+Slurry Preparation 
+ 
+ Choose the weights of active material, conductive additive and binder based on the desired composition of the electrode sheet. Choose a total dry powder weight of 1.25 g, with 70 wt% lithium-manganese-cobalt-oxide, LiNi 1/3 Mn 1/3 Co 1/3 O 2 (NMC, active material), 20 wt% carbon black (conductive additive) and 10% Polyvinylidene Difluoride (PVDF, binder). 
+ Measure out 0.875 g of NMC and 0.25 g of carbon black and place into an agate mortar and pestle. Lightly mix the materials together without grinding. After a mixture starts to form, mill by hand in the mortar and pestle for 3-5 min, until a uniform powder is visually observed. 
+ Transfer the mixed powder into a disposable mixing tube with a piece of weigh paper. Add 16 glass balls (6 mm diameter) to the powder, along with 5.5 ml of 1-methyl-2-pyrrolidinone (NMP), the non-aqueous solvent. 
+ Place the disposable tube onto the tube drive station and lock into place. Turn the drive on and slowly increase to the maximum speed. Allow contents to mix for 15 min. 
+ Add 1.25 g of a 10% PVDF in NMP solution directly to the tube. Place the tube back onto the drive and allow mixing for 8 min, following the same procedure in 1.2.4. If the tube is allowed to sit for more than 5 min prior to casting (below), mix the contents for an additional 15 min. 
+
+Casting and Drying 
+ 
+ Clean the metal surface of the automatic film applicator with isopropyl alcohol and a paper towel. Ensure that the doctor blade is clean, and is set to the desired casting height (200 碌m). 
+ Apply a layer of isopropyl alcohol to the surface of the film applicator and place the dried aluminum substrate shiny-side down onto the surface. Press out the excess isopropyl alcohol with a folded paper towel until all wrinkles and isopropyl are removed. Take care to avoid tearing the substrate by firmly holding one of the substrate in place. 
+ Remove the mixing tube from the tube drive and open the container. Pour the slurry onto the surface of the substrate in a 2-3 inch line approximately 1 inch from the top (initial casting side) of the substrate. Remove any glass balls from the sheet with clean metallic tweezers. 
+ Set the casting speed to 20 mm/sec, and activate the casting arm of the film applicator. 
+ Lift the cast electrode from the surface of the film applicator using a thin piece of cardboard to ensure no wrinkles form on the sheet. 
+ Allow the electrode sheet to dry for 16 hr at RT (~24 掳C) followed by drying at 70 掳C for ~3 hr or until the sheet is dry. Ensure that the electrode is environmentally isolated in a fume hood or sealed chamber to prevent non-uniform drying. 
+
+Cathode Electrode Punching 
+ 
+ Place the dried electrode sheet onto a cleaned sheet of aluminum metal. Take out a 陆" hole punch and place it gently onto a region of the sheet with a uniform surface (edges may appear non-uniform). Slowly apply pressure to the punch (by hand) and "roll" the pressure around the edges of the punch to ensure a clean cut. 
+ (Alternative) Cut out an electrode disc utilizing a precise disc cutter in lieu of manual punching. 
+ Remove the electrode from the sheet with cleaned, plastic tweezers and place it into a labeled vial, with the electrode surface facing up. Repeat twice. 
+ (Optional) Place a punched electrode onto the surface of the lab press. Apply pressure of roughly 4 MPa (the optimal pressure will vary based on the press utilized). Repeat for the remaining electrodes. 
+ Place the vials in a vacuum oven and allow the electrodes to further dry at 120 掳C at -0.1 MPa for 12 hr to remove any remaining moisture. After, remove the electrodes and weigh them within 0.0001 g. 
+ Open the antechamber of the glovebox and place the vials onto the tray. Close the chamber the door and ensure a tight seal by using two fingers to tighten antechamber hatch. 
+ Bring the vacuum down to -0.1 MPa, and then fill with Argon. Repeat this process 1-2 more times, depending on the samples transported into the glovebox. 
+
+2. Anode Sheet for Full Cell 
+ Repeat section 1 except using 9 碌m thick copper foil as the substrate instead of aluminum foil. The composition of the sheet may be altered to fit specific needs. 3. Coin Cell Pre-assembly 
+ Caution: The construction of coin cells is performed within an inert (Argon) environment within a glovebox. Extreme caution must be taken to minimize exposure of the internal environment to external atmosphere. Work with sharp materials within the glovebox should be minimized if possible. As a general rule, a task within the glovebox should take 3 times longer than the speed at which the task would be performed outside. Gloves should also be worn over the glovebox gloves to minimize exposure when working with different substances. 
+ Note: The components needed for the construction of the coin cell, including the cap, case, wave springs, gaskets, spacers, lithium ribbon, electrolyte and remaining tools such as plastic tweezers (for component placement) are contained within an Argon-filled glovebox with O 2 and H 2 O levels maintained below 0.5 parts per million. All components inserted into the glovebox (including lint-free task wipes) should be heated O/N in a vacuum oven at 120聽掳C at a pressure of -0.1 MPa to remove any moisture. 
+
+Counter-electrode Preparation 
+ 
+ Within the glovebox, remove lithium ribbon (0.75 mm thick) from sealed container and roll out a portion onto the surface of a plastic block. Using a razor blade, carefully scrape away any black-colored oxidation from the foil surface. Take extreme caution to avoid cutting the gloves. 
+ Take a 9/16" hole punch and punch out a disk of the lithium ribbon. Use a finger (separated from the lithium by rubber gloves within glovebox) or other blunt tool to push the lithium disk out of the punch. 
+ Take a 0.5 mm thick spacer and gently apply the lithium disc to the surface between fingers. Ensure the lithium disc sticks to the center of the spacer and is flat 鈥?an uneven surface can cause uneven current distributions. 
+
+Electrolyte Preparation 
+ 
+ Store the electrolyte of choice (in this case 1 M LiPF 6 in EC/DEC 1:1 by vol) within the glovebox at all times in an aluminum container, as the electrolyte is photosensitive. 
+ Remove a small amount of electrolyte from the source container into a working container. 
+
+Celgard Separator Preparation 
+ 
+ Place a sheet of the separator membrane between a folded sheet of printer paper. Place the folded paper and membrane onto a sheet of aluminum metal. 
+ Place a cushioning layer on top of the hole punch and use a hammer to punch out a 戮" diameter separator membrane. 
+ Transfer the punched separator discs into the glovebox utilizing the procedures outlined in 1.4.6-1.4.7. Note: It is recommended to perform this step in bulk to avoid having to punch out individual separators for each coin cell being constructed. 
+
+4. Coin Cell Assembly 
+ Note: The configuration of the coin cell is presented in Figure 2 . 
+ Figure 2. Coin cell components displayed in order of placement within cell. Placement of the cathode is followed by the separator, gasket, counter electrode and wave spring, followed by sealing of the cell. Please click here to view a larger version of this figure. 
+ 
+ Open the interior antechamber door. Pull any components within the antechamber into the glovebox and reseal the interior antechamber door. 
+ Place a coin cell case into a small weigh boat. Place the cathode into the center of the coin cell case. Apply 1-2 ~30 碌l drops of electrolyte to the center of the electrode and apply 1 drop on opposite sides of the rim of the case. 
+ Place a single 戮" separator onto the surface of the electrode. Force out any bubbles that become trapped using the flat edge of a pair of tweezers, and re-center the cathode by grabbing the case by the lip and lightly tapping the electrode into place. Apply an additional 1-2 drops of electrolyte to allow for better movement of the electrode if it sticks to its original position. 
+ Place the gasket into the case, with the flat side facing down and the lipped side facing up. Confirm the orientation of the gasket by holding up to the light prior to cell insertion. 
+ Apply 2-3 ~30 碌l drops of electrolyte to the center of the cell, and place the prepared counter electrode onto the center with the lithium facing down. Place the wave spring on top of the centered counter electrode. 
+ Fill the cell to the brim (~0.7 ml) with electrolyte until it forms a curved, convex meniscus that covers most of the wave spring surface. 
+ Carefully place the coin cell cap on top of the cell utilizing the tweezers to hold the cap centered vertically over the cell. Take care to center the cap to avoid excessive loss of electrolyte. 
+ Press down on the cap (by hand) until it sets into the lip of the gasket. Transfer the cell to the crimper and ensure that the cell is centered in the groove of the crimping die. Crimp the cell to a pressure of ~ 6.2 MPa (900 psi) and release. 
+ Remove the cell from the crimper (by hand), and clean off any excess electrolyte. Repeat steps 4.2- 4.9 until all desired cells are constructed. Clean any spilled electrolyte, place trash into an appropriate container. Transfer the cells out of the glovebox and label them. 
+ 5. Electrochemical Evaluation 
+ 
+ Connect the cleaned cells to the battery cycler. Ensure the terminals are correctly connected by measuring the open circuit potential. If not positive, reverse the connections. 
+ Calculate the desired current based on the weight of the dried electrode on the surface of the aluminum substrate, the known mass of the aluminum, the active material percentage by weight, and the rated specific capacity of the active material utilized. With a measured electrode mass of 0.0090 g, aluminum disc mass of 0.0054 g, and rated capacity of 155 mAh/g, determine the desired current as (0.0090 g - 0.0054 g) 脳 0.70 脳 155 mAh/g = 0.3906 mAh. For discharge at the current required to fully discharge the cell in 1 hr (1C), the applied current is 0.3906 mA. 
+ 
+ Set the schedule on the cycler to charge/discharge the cell between the upper and lower voltage levels of 4.2 V and 2.8 V. Cycle the cell 4 times at a rate of C/10 (galvanostatic, constant current). Then charge the cell once at C/10. 
+ After the 5 th C/10 charge, remove the cell from the cycler (if necessary) and perform Electrochemical Impedance Spectroscopy 19 (EIS) on the cell, after resting for 1 hr. Place the cell back on the cycler and discharge at C/10. Perform EIS once more after resting for 1 hr. 
+ Place the cell back onto the cycler and cycle the cell 5 times at rates of C/5, C, 2C, 5C, and 10C, followed by 100 1C cycles. 
+ Determine the specific capacity of the cells at each C-rate by dividing the capacity in mAh by the mass of active material present in the cathode. Calculate the capacity retention by dividing the average specific capacity of the last 5 1C cycles by the average specific capacity of the first 5 1C cycles. 
+ Representative Results 
+ A properly cast electrode sheet should appear uniform in surface appearance and properly adhere to the current collector. Typically flaking of the electrode sheet is caused by either poor etching of the substrate, or having to little NMP in the initial mixing stage. Alternatively, too much NMP can cause the sheet to display a higher degree of porosity, which is not desirable. Lastly, a third pattern can be observed on the electrode surface, where pooling appears to occur. Interactions with the ambient conditions of the room (humidity, temperature, and any air movement) are the most likely causes for this behavior. Isolation within a fume hood can prevent this behavior. These scenarios can be seen in Figure 3 . 
+ The coin cell should appear as shown in Figure 4 , with no broken edges. When the cell is not properly sealed, exposure to the atmosphere will cause swelling of the lithium, which will cause the cell to pop open. It is also possible to crush the cell when crimping. To prevent this the crimping pressure needs to be optimized for the chosen crimper and cell components. 
+ Scanning electron microscope (SEM) imaging of the electrode surface ( Figure 5 ) reveals the complexity of a cathode utilized in the construction of a coin cell. The large particles shown are the active material. The remaining material is a combination of PVDF and carbon black. 
+ The structure itself is stochastic in nature, but proper processing influences the distribution of particles within the sheet. Drying can cause a poor distribution of binder and conductive additive that can negatively affect cell performance. Shown in Figure 6 are representative cycling results for a sheet that was dried too fast and a sheet that was properly dried utilizing the two-stage process presented. 
+ This cycling data allows us to view the performance (in terms of specific capacity) of the cells at various rates, and allows us to look at capacity retention after extended cycling. Discharge curves such as those shown in Figure 7 can be utilized to view the specific energy of the cells, which is determined as the area underneath the discharge curve. 
+ The EIS data for the cells under consideration can be used to further characterize the cells. A representative EIS spectrum can be seen in Figure 8 . 
+ When comparing EIS spectra, two primary components (for a discharged cell) are the (i) high frequency semicircle, and (ii) the low frequency tail. The slope of the tail indicates resistance due to diffusion, and the semicircle represents a number of resistances due to charge transfer resistance, and several other contributions, depending on the frequency range. In the case of the differently dried electrodes, the quickly dried sheet has a larger radius indicating higher charge transfer resistance. 
+ Representative results for the impact of porosity and electrode thickness are additionally shown below in Figure 9 . 
+ A thinner sheet allows for shorter diffusion distances, and the porosity can be optimized to additionally allow for more efficient transfer. It is important, however, to recognize that these parameters are not absolute, as tradeoffs will exist 19,20 . The casting thickness, slurry viscosity and composition, and the degree of calendaring all have a direct impact on the porosity and thickness of a sheet. Thus by carefully manipulating the steps outlined in this document, microstructural characteristics can be controlled. 
+ Figure 3. Electrode sheets: (A) with too little NMP, (B) with too much NMP, and (C) with non-uniform drying . Each condition results in poor mechanical stability and reduced electrochemical performance as a result. Typically flaking of the electrode sheet is caused by either poor etching of the substrate, or having to little NMP in the initial mixing stage (a). Alternatively, too much NMP can cause the sheet to display a higher degree of porosity, which is not desirable (b). Lastly, an non-uniform surface can appear that is similar in appearance to material pooling during drying (c). Please click here to view a larger version of this figure. 
+ Figure 4. Coin cell that has been properly crimped (left) and improperly crimped (right). An improperly crimped cell will be noticeably open immediately after crimping or can pop over several hours later. Please click here to view a larger version of this figure. 
+ Figure 5. SEM image of the surface of uncalendered NMC cathode. The active material (NMC) can be seen as the large spherical particles (~10 碌m diameter) with the binder/additive (PVDF/carbon black) composite surrounding the active material particles. The scale for the left image is 50 碌m and is the right is 10 碌m. Please click here to view a larger version of this figure. 
+ Figure 6. Cycling data shown for an electrode dried too quickly (improperly) and a lower rate utilizing a two-stage dry. The specific capacity of the cells at rates of C/10, C/5, C, 2C, 5C, and 10C followed by long-term cycling at 1C. The cells were cycled at RT聽(~22 掳C) with cells consisting of NMC - Li cells with the material loadings depicted in the protocol. C-rate is determined with respect to the rated capacity of the NMC, approximately 150 mAh/g. Please click here to view a larger version of this figure. 
+ Figure 7. Discharge curve shown for an electrode dried too quickly (improperly) and a lower rate utilizing a two-stage dry. The discharge curves for rates of 1C and 5C are shown. The specific energy of the cell can be determined as the area underneath the discharge curve. Please click here to view a larger version of this figure. 
+ Figure 8. Example EIS spectrum for a scanning frequency range of 1 MHz to 100 mHz. Data is shown after the 5 th C/10 discharge for the same cases presented in Figures 7 and 8 . Please click here to view a larger version of this figure. 
+ Figure 9. Impact of electrode thickness (A) and porosity (B) on discharge performance. Each of these parameters can be altered by controlling the steps discussed in this technique (calendering, casting thickness, slurry viscosity, etc. ). Please click here to view a larger version of this figure. Discussion 
+ The optimization of the wet mixing stages are crucial to the slurry viscosity and coating ability, which impacts the uniformity and adhesion of the electrode. Here a high-shear mixing method is utilized, where the solvent, additive, binder, and active material are mixed together utilizing the kinetic motions of the glass balls present in the vials. This mixing technique offers the benefit of much more rapid mixing times as compared to a magnetic stirrer method. Beyond this, this high shear mixing allows for more viscous solutions to be effectively mixed, and provides the energy necessary to mix more difficult binders such as xanthan gum in water. As the abrasive nature of the mixing can cause glass impurities to mix into the electrode slurry, used glass balls should be discarded so as to minimize this effect. The minimum quantity of glass balls needed is dependent on the mixing ability of the components within the vial. However, an upper limit exists due to the loss of slurry coating the glass balls after mixing. With too little slurry or too many balls, it will not be possible to extract enough of the electrode slurry to cast an electrode. The amount of NMP required is based on the total surface area of the particles present in the dry mixture 21 . For example, if the desired dry weight ratio of components was adjusted to include 10% carbon black as opposed to 20% (with 80% NMC and 10% PVDF), a significantly lower amount of NMP would be required: 2.0 ml (with a dry powder mass of 1 g). Further, with a composition of 94% active material, 3% conductive additive and 3% binder, 1.5 ml of NMP is required (again with 1 g dry powder mass). This owes primarily to the fact that the Brunauer-Emmet-Teller (BET) surface area of carbon black is much higher than that of the remaining components. Thus the determination of the appropriate solvent content in the initial mixing stage must be carefully determined when working with new desired sheet compositions. The ideal observed viscosity for the composition noted herein is 0.11 Pa路sec. It should be noted that the composition of the electrode sheet utilized should be adjusted to fit the specific needs and performance of the materials utilized. Typically, a higher active material content is utilized to reduce the amount of inactive material present in electrodes. However tradeoffs exist in terms of cell performance at increased rates. 
+ Even with a perfect slurry it is possible to obtain a bad electrode sheet due to the adhesion to the current collector. During the manufacturing process, the aluminum foil is coated with a thin layer of oil to prevent self-adhesion when rolling the material. If not properly cleaned, this remaining residue will reduce the electrode adhesion. During cleaning, extra emphasis should be taken towards ensuring the cleanliness of the electrode substrate. The order in which the sheet is cleaned (casting side, then button side, followed by casting) is to ensure that the casting surface is as clean as possible. Care should be taken to use paper towels that are soft enough (and sufficiently free of lint) such that the surface of the current collector is not deformed and remains free of surface pitting. The electrode flaking displayed in Figure 3A is representative of the resulting adhesion from utilizing an improperly cleaned substrate. This could occur from not scrubbing enough (and thus resulting in poor wettability) or scrubbing too hard (which can result in visually observable pitting of the substrate surface). The etching method utilized here is sufficient for good adhesion with the non-aqueous solvent and binder utilized. Different binders and solvent might require alternative methods to achieve adhesion, such as corona discharge or pre-heat treatment of the current collector. For example, although the flow of DI water over the surface of the electrode with minimal recession and low wetting angle indicates a sufficient casting surface, the provided wettability is not sufficient for aqueous processing. 
+ A step that is often paid little attention is electrode drying. Here the final microstructure of the cell is set as the solvent evaporates. The vertical migration of mobile electrode constituents (binder and additive) can cause a vertical distribution of these materials to develop 22 . In practice, rapid evaporation of the solvent from the electrode surface results in the deposition of concentrated binder (present in the liquid solution of solvent) and carbon (the conductive additive) at the surface of the electrode. Although this effect occurs at any drying speed, at higher rates there is not sufficient time for the redistribution of these components via diffusion. The two-stage drying process allows for uniform evaporation of the free solvent, followed by the evaporation of solvent trapped inside the microstructure during the oven drying stage. 
+ When constructing the coin cell, care must be taken to ensure that the anode and cathode are carefully aligned within the cell. Here, a slightly larger diameter anode is utilized to allow for a margin of error in placement. The spacer and wave spring within the cell serve to increase the thickness of the internal components such that a complete circuit is formed. Also critical to this circuit is the electrolyte, through which the Lithium-ions travel. With the given form factor a large amount of empty space exists within the cell. Thus it is possible to have an uneven amount of electrolyte present within the cell. Fully soaking the cell ensure no or minimal pockets of argon exists that can upset the distribution of electrolyte in the sandwich. 
+ During electrochemical characterization, either galvanostatic (which is utilized here) or potentiostatic cycling can be utilized. During galvanostatic charge/discharge the current is maintained constant and the cell is deemed as charged or discharged after reaching an upper or lower potential limit. This potential limit is dependent on the active material utilized. Charging or discharging the active material beyond these limitations can result in degradation. During potentiostatic charge/discharge the voltage is maintained constant, while the current varies. One drawback of potentiostatic cycling is the additional time required for the current to drop off to the lower limit. This and the desired cycling rates will need to be configured based on the desired information and materials utilized. The protocol listed herein is a general purpose protocol, but may not suit all needs. 
+ This technique offers a method for the creation of electrode sheets and coin cells in a precisely controlled manner that is suitable for reproduction in academic or industrial research setting. The fundamentals of this technique can be utilized as the basis for creating electrode sheets for larger battery form factors, aqueous processing, and various cell chemistries and compositions, although specific stage might need to be optimized. This technique is limited to the creation of customized electrodes (positive or negative) where the final distribution of materials (although perhaps uniform within the domain) is stochastic. Additionally, the creation of cells with larger form factors would require modifications to the electrode size produced (larger casting sheet) and the cell components utilized. Disclosures 
+ The authors have nothing to disclose. Acknowledgments 
+ This work is financially supported by Texas A&M University faculty research initiation grant (Mukherjee) and Texas State University start-up funding (Rhodes). References 
+
+Wagner R, Preschitschek N, Passerini S, Leker J, Winter M. Current research trends and prospects among the various materials and designs used in lithium-based batteries. J Appl Electrochem. 2013;43:481鈥?96. [ Google Scholar ] 
+ 
+ Whittingham MS. Lithium batteries and cathode materials. Chem Rev. 2004;104:4271鈥?301. doi: 10.1021/cr020731c. [ DOI ] [ PubMed ] [ Google Scholar ] 
+ 
+ Ellis BL, Lee KT, Nazar LF. Positive Electrode Materials for Li-Ion and Li-Batteries. Chem Mater. 2010;22:691鈥?14. [ Google Scholar ] 
+ 
+ Tarascon JM, Armand M. Issues and challenges facing rechargeable lithium batteries. Nature. 2001;414:359鈥?67. doi: 10.1038/35104644. [ DOI ] [ PubMed ] [ Google Scholar ] 
+ 
+ Smith K, Wang CY. Power and thermal characterization of a lithium-ion battery pack for hybrid-electric vehicles. J Power Sources. 2006;160:662鈥?73. [ Google Scholar ] 
+ 
+ Lu LG, Han XB, Li JQ, Hua JF, Ouyang MG. A review on the key issues for lithium-ion battery management in electric vehicles. J Power Sources. 2013;226:272鈥?88. [ Google Scholar ] 
+ 
+ Dunn B, Kamath H, Tarascon JM. Electrical Energy Storage for the Grid: A Battery of Choices. Science. 2011;334:928鈥?35. doi: 10.1126/science.1212741. [ DOI ] [ PubMed ] [ Google Scholar ] 
+ Cich ER, inventor. Esb Inc, assignee. Button Cell battery. US3655452 A. US patent. 1972 Apr 11; 
+ 
+ Elul S, Cohen Y, Aurbach D. The influence of geometry in 2D simulation on the charge/discharge processes in Li-ion batteries. J Electroanal Chem. 2012;682:53鈥?5. [ Google Scholar ] 
+ 
+ Buqa H, Goers D, Holzapfel M, Spahr ME, Novak P. High rate capability of graphite negative electrodes for lithium-ion batteries. J Electrochem Soc. 2005;152:A474鈥揂481. [ Google Scholar ] 
+ 
+ Chen YH, Wang CW, Zhang X, Sastry AM. Porous cathode optimization for lithium cells: Ionic and electronic conductivity, capacity, and selection of materials. J Power Sources. 2010;195:2851鈥?862. [ Google Scholar ] 
+ 
+ Arora P, Doyle M, Gozdz AS, White RE, Newman J. Comparison between computer simulations and experimental data for high-rate discharges of plastic lithium-ion batteries. J Power Sources. 2000;88:219鈥?31. [ Google Scholar ] 
+ 
+ Dillon SJ, Sun K. Microstructural design considerations for Li-ion battery systems. Curr Opin Solid St M. 2012;16:153鈥?62. [ Google Scholar ] 
+ 
+ Harris SJ, Lu P. Effects of Inhomogeneities-Nanoscale to Mesoscale-on the Durability of Li-Ion Batteries. J Phys Chem C. 2013;117:6481鈥?492. [ Google Scholar ] 
+ 
+ Liu G, Zheng H, Song X, Battaglia VS. Particles and Polymer Binder Interaction: A Controlling Factor in Lithium-Ion Electrode Performance. J Electrochem Soc. 2012;159:A214鈥揂221. [ Google Scholar ] 
+ 
+ Zheng HH, Yang RZ, Liu G, Song XY, Battaglia VS. Cooperation between Active Material, Polymeric Binder and Conductive Carbon Additive in Lithium Ion Battery Cathode. J Phys Chem C. 2012;116:4875鈥?882. [ Google Scholar ] 
+ 
+ Liu ZX, Battaglia V, Mukherjee PP. Mesoscale Elucidation of the Influence of Mixing Sequence in Electrode Processing. Langmuir. 2014;30:15102鈥?5113. doi: 10.1021/la5038469. [ DOI ] [ PubMed ] [ Google Scholar ] 
+ 
+ Liu ZX, Mukherjee PP. Microstructure Evolution in Lithium-Ion Battery Electrode Processing. J Electrochem Soc. 2014;161:E3248鈥揈3258. [ Google Scholar ] 
+ 
+ Zheng HH, Tan L, Liu G, Song XY, Battaglia VS. Calendering effects on the physical and electrochemical properties of Li[Ni1/3Mn1/3Co1/3]O-2 cathode. J Power Sources. 2012;208:52鈥?7. [ Google Scholar ] 
+ 
+ Zheng HH, Li J, Song XY, Liu G, Battaglia VS. A comprehensive understanding of electrode thickness effects on the electrochemical performances of Li-ion battery cathodes. Electrochim Acta. 2012;71:258鈥?65. [ Google Scholar ] 
+ 
+ Marks T, Trussler S, Smith AJ, Xiong DJ, Dahn JR. A Guide to Li-Ion Coin-Cell Electrode Making for Academic Researchers. J Electrochem Soc. 2011;158:A51鈥揂58. [ Google Scholar ] 
+ 
+ Li CC, Wang YW. Binder Distributions in Water-Based and Organic-Based LiCoO2 Electrode Sheets and Their Effects on Cell Performance. J Electrochem Soc. 2011;158:A1361鈥揂1370. [ Google Scholar ] 
+ 
+ Articles from Journal of Visualized Experiments : JoVE are provided here courtesy of MyJoVE Corporation 
+
+ACTIONS 
+
+View on publisher site 
+
+PDF (1016.6聽KB) 
+
+Cite 
+
+Collections 
+
+Permalink 
+
+PERMALINK 
+
+Copy 
+
+RESOURCES 
+
+Similar articles
+
+Cited by other articles
+
+Links to NCBI Databases
+
+Cite 
+
+Copy 
+
+Download .nbib 
+ .nbib 
+
+Format: 
+
+AMA
+
+APA
+
+MLA
+
+NLM
+
+Add to Collections 
+
+Create a new collection 
+
+Add to an existing collection 
+
+Name your collection
+ * 
+
+Choose a collection
+
+Unable to load your collection due to an error 
+ Please try again 
+
+Add
+
+Cancel
+
+Follow NCBI
+
+NCBI on X (formerly known as Twitter) 
+
+NCBI on Facebook 
+
+NCBI on LinkedIn 
+
+NCBI on GitHub 
+
+NCBI RSS feed 
+
+Connect with NLM
+
+NLM on X (formerly known as Twitter) 
+
+NLM on Facebook 
+
+NLM on YouTube 
+
+National Library of Medicine
+ 8600 Rockville Pike Bethesda, MD 20894 
+
+Web Policies
+
+FOIA
+
+HHS Vulnerability Disclosure
+
+Help
+
+Accessibility
+
+Careers
+
+NLM
+
+NIH
+
+HHS
+
+USA.gov
+
+Back to Top 
+
+

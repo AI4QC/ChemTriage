@@ -1,0 +1,106 @@
+{
+  "active_metal": "silver",
+  "boiling_point_c": 444.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7761-88-8",
+  "cid": 24470,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:16Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 4.35,
+  "evidence_text": "Fisher direct search matched \"Silver nitrate, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/silver-nitrate-99-acs-reagent-thermo-scientific/AC419350500",
+  "fetched_at": "2026-03-26T06:48:14.343716+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H314",
+    "H400",
+    "H410",
+    "H290",
+    "H318",
+    "H360",
+    "H300",
+    "H302",
+    "H335"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Keep/Store away from clothing/ combustible materials. Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. IF ON SKIN (or hair): Take off im"
+  ],
+  "ld50_oral_rat_mg_kg": 50000.0,
+  "molecular_formula": "AgNO 3",
+  "molecular_weight": 169.87,
+  "name": "silver nitrate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC419350500"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC419351000"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC419352500"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC419355000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC419350025"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "100 g",
+    "250 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystalline Powder and/or Crystals",
+  "product_code": "AC419350500",
+  "product_title": "Silver nitrate, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/silver-nitrate-99-acs-reagent-thermo-scientific/AC419350500",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac419350500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac419350500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:silver nitrate",
+  "supplier_search_variant": "silver nitrate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470"
+}

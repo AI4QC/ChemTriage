@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 98.0,
+  "capture_confidence": 0.82,
+  "cas_number": "142-82-5",
+  "cid": 8900,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:35Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.683,
+  "evidence_text": "Fisher direct search matched \"n-Heptane, 99+%, pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-heptane-99-pure-thermo-scientific/AC120340010",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:01.541226+00:00",
+  "flash_point_c": 4.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H304",
+    "H315",
+    "H336",
+    "H400",
+    "H410",
+    "H319",
+    "H335",
+    "H372",
+    "H320"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement Avoid breathing dust/fume/gas/mist/vapors/spray. IF SWALLOWED: Immediately call a POISON CENTRE or doctor/physician. Do NOT induce vomiting. Avoid release to the environment. IF ON SKIN: Wash with plen"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 (CH 2 ) 5 CH 3",
+  "molecular_weight": 100.2,
+  "name": "heptane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "AC120340010"
+    },
+    {
+      "package_size": "2.5 L",
+      "product_code": "AC120340025"
+    },
+    {
+      "package_size": "5 L",
+      "product_code": "AC120340050"
+    },
+    {
+      "package_size": "25 L",
+      "product_code": "AC120340251"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "2.5 L",
+    "5 L",
+    "25 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC120340010",
+  "product_title": "n-Heptane, 99+%, pure",
+  "product_url": "https://www.fishersci.com/shop/products/n-heptane-99-pure-thermo-scientific/AC120340010",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac120340010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac120340010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:heptane",
+  "supplier_search_variant": "heptane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8900"
+}

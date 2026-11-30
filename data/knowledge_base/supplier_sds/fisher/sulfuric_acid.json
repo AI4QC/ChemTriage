@@ -1,0 +1,127 @@
+{
+  "boiling_point_c": 290.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7664-93-9",
+  "cid": 1118,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:05Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.84,
+  "evidence_text": "Fisher direct search matched \"Sulfuric Acid (ACS Grade), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sulfuric-acid-certified-acs-plus-fisher-chemical-11/A300C212",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  },
+  "fetched_at": "2026-03-26T06:40:07.977541+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H318",
+    "H330",
+    "H370",
+    "H372",
+    "H402",
+    "H410",
+    "H303"
+  ],
+  "grade": "ACS Grade",
+  "handling_notes": [
+    "Emergency Overview Causes severe burns by all exposure routes. Reacts violently with water. Contact with combustible material may cause fire. Exposure to strong inorganic mists containing sulfuric acid may cause cancer by inhalation. Hygroscopic. Use personal protective equipment. Do not allow contact with water. Keep away from clothing and other combustible materials. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. NFPA Health: 3 Flammability: 0 Instability: 2"
+  ],
+  "ld50_oral_rat_mg_kg": 2140000.0,
+  "molecular_weight": 98.08,
+  "name": "sulfuric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "packaging": "PPQ Resin Bottle",
+      "product_code": "A300C-212"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "A300-500"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Safe-Cote™ Glass Bottle",
+      "product_code": "A300S-500"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Poly Bottle",
+      "product_code": "A300-212"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Safe-Cote™ Glass Bottle",
+      "product_code": "A300SI-212"
+    },
+    {
+      "package_size": "6 x 2.5 L",
+      "packaging": "Safe-Cote™ Glass Bottle",
+      "product_code": "A300S-212"
+    },
+    {
+      "package_size": "6.5 gal.",
+      "packaging": "Glass Bottle",
+      "product_code": "A300-612GAL"
+    },
+    {
+      "package_size": "225 lb.",
+      "packaging": "Poly Drum",
+      "product_code": "A300-225LB"
+    },
+    {
+      "package_size": "700 lb.",
+      "packaging": "Poly Drum",
+      "product_code": "A300-700LB"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "500 mL",
+    "6 x 2.5 L",
+    "6.5 gal.",
+    "225 lb.",
+    "700 lb."
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A300C-212",
+  "product_title": "Sulfuric Acid (ACS Grade), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/sulfuric-acid-certified-acs-plus-fisher-chemical-11/A300C212",
+  "purity": "98.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a300c-212.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a300c-212.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sulfuric acid",
+  "supplier_search_variant": "sulfuric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118"
+}

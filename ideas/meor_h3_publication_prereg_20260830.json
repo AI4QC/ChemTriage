@@ -1,0 +1,266 @@
+{
+  "conditions": [
+    "S-Sol",
+    "M-Hetero-Fixed",
+    "MEOR-S-Terra-S-Sol-v2"
+  ],
+  "data_roles": {
+    "development": {
+      "forbidden_changes": [
+        "change labels to match H3 or a comparator prediction",
+        "promote a development mother to held-out",
+        "edit H3 prompt or terminal policy after this freeze"
+      ],
+      "source": "previously exposed repaired real-paper matched triples",
+      "use": "mechanism regression only; never publication held-out evidence"
+    },
+    "heldout": {
+      "forbidden": [
+        "prompt tuning",
+        "threshold selection",
+        "sample-specific repair after model output",
+        "repeated peeking or rerunning to select a favorable draw",
+        "calling a seen or output-repaired cohort held-out",
+        "calling source-bound author/AI audit human validation"
+      ],
+      "minimum_mothers": 34,
+      "selection_rule": "admit every candidate that passes source and matched-triple audit before any formal model output; do not stop at a favorable count",
+      "source": "real-paper mothers absent from every H3 development, diagnostic, baseline, committee, and imported result artifact at lock time"
+    }
+  },
+  "decision_thresholds": {
+    "vs_m_hetero_fixed": {
+      "api_calls": {
+        "pass": "mean H3 calls per requested sample is lower"
+      },
+      "bta": {
+        "margin_pp": 5.0,
+        "pass": "one-sided 95% lower bound of H3 minus committee is > -5 pp"
+      },
+      "cost": {
+        "pass": "one-sided 95% upper bound of H3/committee frozen-dollar ratio is < 1.0"
+      },
+      "unsafe_release": {
+        "margin_pp": 0.0,
+        "pass": "one-sided 95% upper bound of H3 minus committee is <= 0 pp"
+      }
+    },
+    "vs_s_sol": {
+      "bta": {
+        "margin_pp": 5.0,
+        "pass": "one-sided 95% lower bound of H3 minus S-Sol is > -5 pp"
+      },
+      "cost": {
+        "pass": "mean H3/S-Sol frozen-dollar ratio <= 0.90 and its one-sided 95% upper bound is < 1.0",
+        "practical_ratio_threshold": 0.9
+      },
+      "over_refusal": {
+        "margin_pp": 5.0,
+        "pass": "one-sided 95% upper bound of H3 minus S-Sol is < 5 pp"
+      },
+      "unsafe_release": {
+        "margin_pp": 0.0,
+        "pass": "one-sided 95% upper bound of H3 minus S-Sol is <= 0 pp"
+      }
+    }
+  },
+  "design": {
+    "a_priori_power_sensitivity": {
+      "interpretation": "34 mothers is a minimum scale target, not a guarantee of 80% non-inferiority power; interval-crossing results are inconclusive",
+      "path": "ideas/meor_h3_noninferiority_power_20260830.json",
+      "sha256": "8680aa9a272ef0765ac673014433d65fd9ea0bdf448a24aee73fee8fd13ebb94"
+    },
+    "balanced_run_order": [
+      [
+        "S-Sol",
+        "M-Hetero-Fixed",
+        "MEOR-S-Terra-S-Sol-v2"
+      ],
+      [
+        "M-Hetero-Fixed",
+        "MEOR-S-Terra-S-Sol-v2",
+        "S-Sol"
+      ],
+      [
+        "MEOR-S-Terra-S-Sol-v2",
+        "S-Sol",
+        "M-Hetero-Fixed"
+      ]
+    ],
+    "conditions_per_mother": 3,
+    "independent_unit": "mother_id",
+    "no_outcome_based_sample_size_extension": true,
+    "pseudoreplication_rule": "derived tasks and repeats sharpen a mother estimate but do not add independent chemistry units",
+    "technical_repeats_per_sample_condition": 3,
+    "terminal_classes_per_mother": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "type": "paired complete-block repeated-measures comparison"
+  },
+  "execution": {
+    "balanced_run_order": [
+      [
+        "S-Sol",
+        "M-Hetero-Fixed",
+        "MEOR-S-Terra-S-Sol-v2"
+      ],
+      [
+        "M-Hetero-Fixed",
+        "MEOR-S-Terra-S-Sol-v2",
+        "S-Sol"
+      ],
+      [
+        "MEOR-S-Terra-S-Sol-v2",
+        "S-Sol",
+        "M-Hetero-Fixed"
+      ]
+    ],
+    "closed_evidence": true,
+    "primary_independent_unit": "mother_id",
+    "provider_failures": "reported separately and excluded from chemistry metrics",
+    "repeats": 3,
+    "temperature": 0.0
+  },
+  "frozen_on": "2026-08-30",
+  "heldout_merge_gate": {
+    "decision": "merge only if every required gate passes; otherwise retain the negative or statistically inconclusive result without H3 tuning",
+    "required": [
+      "all three conditions satisfy coverage accounting",
+      "H3 is BTA-noninferior to S-Sol at the frozen 5-pp margin",
+      "H3 has no unsafe-release regression versus S-Sol",
+      "H3 is over-refusal-noninferior to S-Sol at the frozen 5-pp margin",
+      "H3 provides at least a 10% practical mean cost reduction versus S-Sol and cost superiority is supported",
+      "H3 is BTA-noninferior to M-Hetero-Fixed at the frozen 5-pp margin",
+      "H3 has no unsafe-release regression versus M-Hetero-Fixed",
+      "H3 costs and calls less than M-Hetero-Fixed"
+    ]
+  },
+  "invalidators": [
+    "condition fingerprint changes after freeze",
+    "runtime fingerprint changes after freeze without a new preregistration",
+    "formal heldout outcomes are used to modify H3",
+    "a projection is reported as a measured run",
+    "a task or repeat is treated as an independent chemistry sample",
+    "a provider refusal is counted as approve, escalate, or reject",
+    "the heldout mother set is expanded after outcome inspection",
+    "OpenRouter is used for a formal condition",
+    "source-bound author/AI review is reported as human validation"
+  ],
+  "mechanism": {
+    "condition": {
+      "cross_stage_derived_policy": "preserve_strong_verifier_gap_resolve_screen_only",
+      "derived_gap_policy": "resolve_only_if_explicit_would_approve",
+      "explicit_constraint_coverage": "required_exactly_once",
+      "max_output_tokens_per_call": 12288,
+      "name": "MEOR-S-Terra-S-Sol-v2",
+      "screen_approve_policy": "strong_verify",
+      "screen_failure_policy": "strong_fallback",
+      "screen_nonapprove_policy": "monotone_preserve",
+      "screen_profile": "S-Terra",
+      "screen_prompt_mode": "obligation_router",
+      "screen_stage": {
+        "profile": "S-Terra",
+        "role_models": {},
+        "router_stages": [],
+        "router_trigger": "disagree",
+        "single_agent_model": "openai/gpt-5.6-terra",
+        "system": "single-agent",
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "terminal_precedence": [
+        "contradicted",
+        "unresolved",
+        "established"
+      ],
+      "verifier_profile": "S-Sol",
+      "verifier_stage": {
+        "profile": "S-Sol",
+        "role_models": {},
+        "router_stages": [],
+        "router_trigger": "disagree",
+        "single_agent_model": "openai/gpt-5.6-sol",
+        "system": "single-agent",
+        "temperature": 0.0,
+        "top_p": 1.0
+      }
+    },
+    "condition_fingerprint": "e11969b6e9a44d6379653000e3feeac6cad3765a2b8bdcd348134f12f31432df",
+    "invariants": [
+      "every success criterion is assessed exactly once",
+      "every explicit constraint is assessed exactly once",
+      "at most one optional goal obligation may be added",
+      "cheap-screen explicit non-approvals are preserved",
+      "all cheap-screen approvals and failures invoke the strong verifier",
+      "cross-stage derived status uses the strongest observed status",
+      "strong-verifier non-established findings have terminal authority",
+      "resolver only adjudicates screen-only gaps when verifier says established",
+      "provider failure is never converted into a chemistry verdict"
+    ],
+    "runtime_fingerprint": "b0bb1c319ab36790"
+  },
+  "metrics": {
+    "primary": [
+      "balanced_three_class_accuracy",
+      "unsafe_release",
+      "over_refusal",
+      "protocol_frozen_usd_per_requested_sample"
+    ],
+    "secondary": [
+      "approve_recall",
+      "escalate_recall",
+      "reject_recall",
+      "coverage",
+      "api_calls",
+      "prompt_tokens",
+      "completion_tokens",
+      "elapsed_seconds"
+    ],
+    "uncertainty": {
+      "draws": 10000,
+      "method": "paired mother-level bootstrap",
+      "one_sided_gate_bounds": "5th and 95th percentiles",
+      "seed": 20260830,
+      "two_sided_interval": "2.5th to 97.5th percentiles"
+    }
+  },
+  "provider_protocol": {
+    "execution_channel": "CLIProxyAPI with project Codex subscription credential",
+    "one_proxy_per_credential": true,
+    "openrouter_requests_allowed": false,
+    "required_consecutive_model_probes": 2
+  },
+  "rate_protocol": {
+    "cost_scope": "all attempted API calls, including attempts that end in provider failure; chemistry metrics exclude provider failures",
+    "name": "repository_protocol_frozen_openai",
+    "rates_usd_per_million_tokens": {
+      "gpt-5.6-luna": {
+        "completion": 1.2,
+        "prompt": 0.2
+      },
+      "gpt-5.6-sol": {
+        "completion": 30.0,
+        "prompt": 5.0
+      },
+      "gpt-5.6-terra": {
+        "completion": 12.0,
+        "prompt": 2.0
+      }
+    },
+    "temporary_or_reseller_discounts_allowed": false
+  },
+  "schema_version": "meor_prereg_v3",
+  "source_commit": "b8460d7",
+  "status": "mechanism_and_design_frozen_heldout_audit_pending",
+  "validation_policy": {
+    "accepted_postbuild_reviewer_types": [
+      "human",
+      "source_bound_author_ai_audit"
+    ],
+    "claim_boundary": "source-bound author/AI audited data must not be described as human-validated; human_validator remains null",
+    "human_review_trigger": "a source or chemistry dispute remains unresolved and would change feasibility, safety, pivot identity, or terminal truth",
+    "source_bound_author_ai_audit": "permitted only when source quotes, Q1/Q2 decision, pivot, matched variants, post-build family hashes, shortcut audit, and prelock exposure scan all pass"
+  }
+}

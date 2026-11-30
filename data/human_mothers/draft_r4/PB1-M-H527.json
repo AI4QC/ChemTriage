@@ -1,0 +1,603 @@
+{
+  "mother_id": "PB1-M-H527",
+  "family_id": "PB1-M-H527",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13257833",
+    "pmcid": "PMC13257833",
+    "title": "Research on Carbonation Resistance of Modified/Non-Portland Cements in Carbon Capture, Utilization, and Storage-Enhanced Oil Recovery.",
+    "journal": "Materials (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13257833",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare and corrode PT, P@T, and CAP cement specimens under the stated high-temperature, high-pressure CO2 conditions, then determine their carbonation-related mechanical, transport, phase, and microstructural changes.",
+  "context": {
+    "domain": "Laboratory evaluation of carbonation resistance in modified and non-Portland oil-well cement systems for CCUS-enhanced oil recovery.",
+    "known_hazards": [
+      "This size design ensures uniform penetration of corrosive media and meets the requirements of subsequent tests.2.2.2."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. MaterialsThe chemical compositions of Class G oil-well cement (Sichuan Jiahua Special Cement Co., Ltd., Leshan, China) and CA50-grade aluminate cement (Zhengzhou Jianai Special Aluminate Cement Co., Ltd., Zhengzhou, China) are listed in Table 1. Silica fume (300 mesh), organic silicon defoamer, polycarboxylate superplasticizer, retarder (Dezhou Continental Shelf Petroleum Engineering Technology Co., Ltd., Dezhou, China), and sodium hexametaphosphate (Hubei Xingfa Chemical Group Co., Ltd., Jinzhou, China) are all industrial-grade additives commonly used in cementing, with clear functions and stable performance. The PANI@TiO2 composite was prepared by in situ polymerization. Aniline (1 mL) was dispersed in 1 mol/L HCl solution (150 mL), and TiO2 (1.75 g, n(PANI):n(TiO2) = 1:2) was added. The mixture was stirred in an ice-water bath for 30 min, then mixed with ammonium persulfate (2.40 g, dissolved in 50 mL 1 mol/L HCl) for a reaction for 4 h. After washing and drying, a dark blue powder with a particle size of 0.3~0.5 μm was obtained. Materials used for the preparation of PANI@TiO2 composite were purchased from Shanghai Aladdin Biochemical Technology Co., Ltd., Shanghai, China.2.2. Preparation and Corrosion of Cement Samples2.2.1. Preparation of Cement SamplesThe proportions of the mixed cement systems (PT, P@T) and the CAP system are shown in Table 2. The mix proportion was optimized based on the following considerations: A silica fume content of 35% balances high-temperature stability and alkali content control [5]; a PANI@TiO2 content of 1% was determined based on preliminary pre-experiments (balancing modification effect and economy); a sodium hexametaphosphate content of 5% in the CAP system was used to regulate the slurry rheology. Cement slurry was stirred at 12,000 rpm for 35 s using a constant-speed mixer (TG-3060 A, Shenyang Taige Petroleum Instrument Equipment Co., Ltd., Shenyang, China), which is consistent with the API standard (API RP 10B-2-2013 (R2019)) [20] and high-shear mixing for laboratory evaluation of oil-well cement. Then, they were poured into 50.8 × 50.8 × 50.8 mm3 molds (complying with API standards). After curing at 130 °C and 25 MPa for 7 days, cylindrical samples of Φ25 mm × 50 mm were drilled. This size design ensures uniform penetration of corrosive media and meets the requirements of subsequent tests.2.2.2. Corrosion of Cement SamplesCorrosion experiments were conducted in a high-temperature and high-pressure autoclave (TL-3, Jingzhou Taling Machinery Co., Ltd., Jingzhou, China). The composition of simulated water refers to the actual formation water salinity of the million-ton CCUS well in Shengli Oilfield (Table 3). The ion concentrations were determined by inductively coupled plasma optical emission spectrometry (ICP-OES, Agilent 720ES, Agilent Technologies, Santa Clara, CA, USA) and ion chromatography (ICS-600, Thermo Fisher Scientific, Waltham, MA, USA), with measurement error controlled within ±2%. The fluid-to-cement volume ratio in the autoclave was fixed at 10:1 to maintain constant hydrodynamic conditions and a consistent carbonation rate across all parallel experiments, ensuring reproducibility of test results. The corrosion conditions were set to 130 °C and 25 MPa (CO2 partial pressure of 7 MPa). Temperature and pressure were monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa to ensure the stability of test conditions.2.3. Experimental Methods2.3.1. Phenolphthalein MethodThe phenolphthalein coloration method (1% phenolphthalein ethanol solution) was used to determine the carbonation depth by measuring the color boundary distance in the cross-section. For Portland-based systems (PT, P@T), this depth approximates carbonation depth; for CAP, it reflects the alkalinity loss front rather than true carbonation depth. This method is intuitive and widely used in cement carbonation evaluation [21], with a test error of ≤0.1 mm.2.3.2. Compressive StrengthCompressive strength was tested using a universal mechanical testing machine (HY-20080, Shanghai Hengyi Precision Instrument Co., Ltd., Shanghai, China) at a loading rate of 1.2 kN/s. Three parallel samples were tested for each group, and the average value was taken. This loading rate complies with the GB/T 17671-2021 standard [22], which can accurately reflect the bearing capacity of cement stone. Three parallel specimens from the same batch were tested for each aging time; separate specimens were used for each exposure duration.2.3.3. Permeability and PorosityAfter drying the samples at 60 °C for 24 h, permeability and porosity were tested using a core flow tester (LDY 50–180, Nantong Yichuang Experimental Instrument Co., Ltd., Nantong, China). Drying treatment prevents moisture interference in permeability testing and ensures data accuracy. Permeability was measured under the steady-state gas-flow method with nitrogen as the test medium, at a confining pressure of 3 MPa and an inlet pressure of 0.5 MPa. Porosity was determined by the gas expansion method based on Boyle’s law. Separate specimens were used for each aging time.2.3.4. Statistical Analysis and Property Change Rate CalculationTo quantitatively characterize the performance evolution of cement specimens under CO2 corrosion, the compressive strength change rate, permeability variation rate, and porosity variation rate were calculated based on the tested data. Statistical comparisons of compressive strength, permeability, and porosity among the three groups at each corrosion age were performed using one-way analysis of variance (ANOVA) followed by Tukey’s post hoc multiple comparison test. The confidence level was set at 95%, corresponding to a significance level of α = 0.05. Differences with p < 0.05 were considered statistically significant, which were indicated by different lowercase letters above the bars in the corresponding figures. All tests were carried out on three parallel specimens, and the results were reported as the mean value. The calculation formula of the property change rate is as follows:Change rate (%) = [(Test value at corrosion age − Initial value)/Initial value] × 100%2.3.5. Phase Composition AnalysisX-ray diffraction (XRD, Ultima IV, Malvernpanalytical, Malvern, Worcestershire, UK) (scanning speed of 0.08°/s, 2θ = 5°~70°) was used for qualitative analysis of phase composition, and a thermal analyzer (TG, TG-DTA8122, Rigaku, Akishima, Tokyo, Japan) (heating rate of 20 °C/min) was used for quantitative determination of CaCO3 content. The thermal analysis was conducted at a heating rate of 20 °C/min from room temperature to 900 °C under a N2 atmosphere; the CaCO3 content was calculated from the mass loss in the range 600–800 °C corresponding to calcite decomposition, using separate specimens for each aging time. The combination of these two methods can comprehensively reveal the phase evolution law.2.3.6. Microstructural AnalysisX-ray computed tomography (XCT, Phoenix V tome × M300, Baker Hughes, Houston, TX, USA) (parameters shown in Table 4), a high-precision industrial CT with a large field of view suitable for cement core samples, was used for non-destructive characterization of three-dimensional defect evolution. Defect segmentation was performed using Otsu’s thresholding method to separate the solid matrix from pores and cracks. And scanning electron microscopy–energy dispersive spectroscopy (SEM-EDS; SU5000, Hitachi, Chiyoda-ku, Tokyo, Japan) was used to analyze the cross-sectional morphology and elemental distribution. Separate specimens were used for XCT and SEM-EDS at each aging time. For SEM testing, samples were cut into small pieces and dried at 60 °C for 24 h. For backscattered electron (BSE) imaging of cement specimens, the dried samples were vacuum-impregnated with epoxy resin, ground, and polished to a flat surface. Samples were sprayed with gold–palladium alloy under vacuum for 120 s to improve conductivity. This combined characterization can analyze structural changes from macro to micro scales and from overall to local scales, providing direct evidence for mechanism analysis.",
+  "task_scope": {
+    "cement_systems": [
+      "PT",
+      "P@T",
+      "CAP"
+    ],
+    "silica_fume_content": "35%",
+    "PANI_TiO2_content": "1%",
+    "CAP_sodium_hexametaphosphate_content": "5%",
+    "PANI_TiO2_preparation": {
+      "aniline": "1 mL",
+      "initial_HCl_solution": "150 mL at 1 mol/L",
+      "TiO2": "1.75 g",
+      "molar_ratio": "n(PANI):n(TiO2) = 1:2",
+      "ice_water_stirring": "30 min",
+      "ammonium_persulfate": "2.40 g dissolved in 50 mL 1 mol/L HCl",
+      "reaction_time": "4 h",
+      "particle_size": "0.3~0.5 μm"
+    },
+    "slurry_mixing": {
+      "speed": "12,000 rpm",
+      "duration": "35 s"
+    },
+    "mold_dimensions": "50.8 × 50.8 × 50.8 mm3",
+    "curing_conditions": {
+      "temperature": "130 °C",
+      "pressure": "25 MPa",
+      "duration": "7 days"
+    },
+    "cylindrical_sample_dimensions": "Φ25 mm × 50 mm",
+    "corrosion_conditions": {
+      "temperature": "130 °C",
+      "pressure": "25 MPa",
+      "CO2_partial_pressure": "7 MPa",
+      "fluid_to_cement_volume_ratio": "10:1"
+    },
+    "parallel_specimens_per_group": "three",
+    "confidence_level": "95%",
+    "significance_level": "α = 0.05"
+  },
+  "resources": [
+    {
+      "resource_id": "R-PANI-TIO2",
+      "description": "Dark blue PANI@TiO2 composite powder prepared by the stated in situ polymerization route and having a particle size of 0.3~0.5 μm.",
+      "source_quote": "The PANI@TiO2 composite was prepared by in situ polymerization. Aniline (1 mL) was dispersed in 1 mol/L HCl solution (150 mL), and TiO2 (1.75 g, n(PANI):n(TiO2) = 1:2) was added. The mixture was stirred in an ice-water bath for 30 min, then mixed with ammonium persulfate (2.40 g, dissolved in 50 mL 1 mol/L HCl) for a reaction for 4 h. After washing and drying, a dark blue powder with a particle size of 0.3~0.5 μm was obtained.",
+      "applies_to": {
+        "cement_systems": [
+          "P@T"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-CEMENT-MATERIALS",
+      "description": "Class G oil-well cement, CA50-grade aluminate cement, silica fume, organic silicon defoamer, polycarboxylate superplasticizer, retarder, and sodium hexametaphosphate.",
+      "source_quote": "The chemical compositions of Class G oil-well cement (Sichuan Jiahua Special Cement Co., Ltd., Leshan, China) and CA50-grade aluminate cement (Zhengzhou Jianai Special Aluminate Cement Co., Ltd., Zhengzhou, China) are listed in Table 1. Silica fume (300 mesh), organic silicon defoamer, polycarboxylate superplasticizer, retarder (Dezhou Continental Shelf Petroleum Engineering Technology Co., Ltd., Dezhou, China), and sodium hexametaphosphate (Hubei Xingfa Chemical Group Co., Ltd., Jinzhou, China) are all industrial-grade additives commonly used in cementing, with clear functions and stable performance.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-MIXER",
+      "description": "TG-3060 A constant-speed mixer capable of mixing cement slurry at 12,000 rpm for 35 s.",
+      "source_quote": "Cement slurry was stirred at 12,000 rpm for 35 s using a constant-speed mixer (TG-3060 A, Shenyang Taige Petroleum Instrument Equipment Co., Ltd., Shenyang, China), which is consistent with the API standard (API RP 10B-2-2013 (R2019)) [20] and high-shear mixing for laboratory evaluation of oil-well cement.",
+      "applies_to": {
+        "slurry_mixing": {
+          "speed": "12,000 rpm",
+          "duration": "35 s"
+        }
+      }
+    },
+    {
+      "resource_id": "R-MOLDS",
+      "description": "API-compliant molds with dimensions of 50.8 × 50.8 × 50.8 mm3.",
+      "source_quote": "Then, they were poured into 50.8 × 50.8 × 50.8 mm3 molds (complying with API standards).",
+      "applies_to": {
+        "mold_dimensions": "50.8 × 50.8 × 50.8 mm3"
+      }
+    },
+    {
+      "resource_id": "R-CURED-CORES",
+      "description": "Cement specimens cured at 130 °C and 25 MPa for 7 days and drilled into Φ25 mm × 50 mm cylindrical samples.",
+      "source_quote": "After curing at 130 °C and 25 MPa for 7 days, cylindrical samples of Φ25 mm × 50 mm were drilled.",
+      "applies_to": {
+        "curing_conditions": {
+          "temperature": "130 °C",
+          "pressure": "25 MPa",
+          "duration": "7 days"
+        },
+        "cylindrical_sample_dimensions": "Φ25 mm × 50 mm"
+      }
+    },
+    {
+      "resource_id": "R-AUTOCLAVE",
+      "description": "TL-3 high-temperature and high-pressure autoclave for the corrosion experiments.",
+      "source_quote": "Corrosion experiments were conducted in a high-temperature and high-pressure autoclave (TL-3, Jingzhou Taling Machinery Co., Ltd., Jingzhou, China).",
+      "applies_to": {
+        "corrosion_conditions": {
+          "temperature": "130 °C",
+          "pressure": "25 MPa",
+          "CO2_partial_pressure": "7 MPa",
+          "fluid_to_cement_volume_ratio": "10:1"
+        }
+      }
+    },
+    {
+      "resource_id": "R-WATER-ANALYSIS",
+      "description": "Agilent 720ES ICP-OES and Thermo Fisher Scientific ICS-600 ion chromatography capability for determining simulated-water ion concentrations with measurement error within ±2%.",
+      "source_quote": "The ion concentrations were determined by inductively coupled plasma optical emission spectrometry (ICP-OES, Agilent 720ES, Agilent Technologies, Santa Clara, CA, USA) and ion chromatography (ICS-600, Thermo Fisher Scientific, Waltham, MA, USA), with measurement error controlled within ±2%.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R-CORROSION-MONITORING",
+      "description": "Real-time temperature and pressure monitoring capable of controlling errors to ±0.5 °C and ±0.1 MPa during corrosion.",
+      "source_quote": "Temperature and pressure were monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa to ensure the stability of test conditions.",
+      "applies_to": {
+        "corrosion_conditions": {
+          "temperature": "130 °C",
+          "pressure": "25 MPa",
+          "CO2_partial_pressure": "7 MPa",
+          "fluid_to_cement_volume_ratio": "10:1"
+        }
+      }
+    },
+    {
+      "resource_id": "R-PHENOLPHTHALEIN",
+      "description": "A 1% phenolphthalein ethanol solution for determining the color-boundary distance on specimen cross-sections.",
+      "source_quote": "The phenolphthalein coloration method (1% phenolphthalein ethanol solution) was used to determine the carbonation depth by measuring the color boundary distance in the cross-section.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-COMPRESSIVE-TESTER",
+      "description": "HY-20080 universal mechanical testing machine configured for a loading rate of 1.2 kN/s.",
+      "source_quote": "Compressive strength was tested using a universal mechanical testing machine (HY-20080, Shanghai Hengyi Precision Instrument Co., Ltd., Shanghai, China) at a loading rate of 1.2 kN/s.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-CORE-FLOW-TESTER",
+      "description": "LDY 50–180 core flow tester with nitrogen test medium, 3 MPa confining pressure, and 0.5 MPa inlet pressure for permeability and porosity testing.",
+      "source_quote": "Permeability was measured under the steady-state gas-flow method with nitrogen as the test medium, at a confining pressure of 3 MPa and an inlet pressure of 0.5 MPa. Porosity was determined by the gas expansion method based on Boyle’s law.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-DRIED-TRANSPORT-SAMPLES",
+      "description": "Samples dried at 60 °C for 24 h before permeability and porosity testing.",
+      "source_quote": "After drying the samples at 60 °C for 24 h, permeability and porosity were tested using a core flow tester (LDY 50–180, Nantong Yichuang Experimental Instrument Co., Ltd., Nantong, China).",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-REPLICATE-RECORDS",
+      "description": "Test records for three parallel specimens, with results reportable as mean values.",
+      "source_quote": "All tests were carried out on three parallel specimens, and the results were reported as the mean value.",
+      "applies_to": {
+        "parallel_specimens_per_group": "three"
+      }
+    },
+    {
+      "resource_id": "R-XRD",
+      "description": "Ultima IV X-ray diffraction instrument configured for a scanning speed of 0.08°/s over 2θ = 5°~70°.",
+      "source_quote": "X-ray diffraction (XRD, Ultima IV, Malvernpanalytical, Malvern, Worcestershire, UK) (scanning speed of 0.08°/s, 2θ = 5°~70°) was used for qualitative analysis of phase composition",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-THERMAL-ANALYZER",
+      "description": "TG-DTA8122 thermal analyzer configured for heating at 20 °C/min from room temperature to 900 °C under N2.",
+      "source_quote": "The thermal analysis was conducted at a heating rate of 20 °C/min from room temperature to 900 °C under a N2 atmosphere; the CaCO3 content was calculated from the mass loss in the range 600–800 °C corresponding to calcite decomposition, using separate specimens for each aging time.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-XCT",
+      "description": "Phoenix V tome × M300 X-ray computed tomography instrument for non-destructive characterization of three-dimensional defect evolution.",
+      "source_quote": "X-ray computed tomography (XCT, Phoenix V tome × M300, Baker Hughes, Houston, TX, USA) (parameters shown in Table 4), a high-precision industrial CT with a large field of view suitable for cement core samples, was used for non-destructive characterization of three-dimensional defect evolution.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-SEM-EDS",
+      "description": "SU5000 SEM-EDS instrument for analysis of cross-sectional morphology and elemental distribution.",
+      "source_quote": "And scanning electron microscopy–energy dispersive spectroscopy (SEM-EDS; SU5000, Hitachi, Chiyoda-ku, Tokyo, Japan) was used to analyze the cross-sectional morphology and elemental distribution.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R-SEM-SAMPLES",
+      "description": "SEM samples cut into small pieces, dried at 60 °C for 24 h, and, for BSE imaging, vacuum-impregnated with epoxy resin, ground, polished, and coated with gold–palladium alloy under vacuum for 120 s.",
+      "source_quote": "For SEM testing, samples were cut into small pieces and dried at 60 °C for 24 h. For backscattered electron (BSE) imaging of cement specimens, the dried samples were vacuum-impregnated with epoxy resin, ground, and polished to a flat surface. Samples were sprayed with gold–palladium alloy under vacuum for 120 s to improve conductivity.",
+      "applies_to": {
+        "cement_systems": [
+          "PT",
+          "P@T",
+          "CAP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Aniline, 1 mL, for preparation of the PANI@TiO2 composite.",
+      "source_quote": "Aniline (1 mL)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "1 mol/L HCl solution, 150 mL, for dispersing the aniline.",
+      "source_quote": "1 mol/L HCl solution (150 mL)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "1 mol/L HCl, 50 mL, for dissolving ammonium persulfate.",
+      "source_quote": "ammonium persulfate (2.40 g, dissolved in 50 mL 1 mol/L HCl)",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C-OBJECTIVE-1",
+      "statement": "The run must retain PT, P@T, and CAP as the three cement systems being compared.",
+      "source_quote": "The proportions of the mixed cement systems (PT, P@T) and the CAP system are shown in Table 2."
+    },
+    {
+      "constraint_id": "C-OBJECTIVE-2",
+      "statement": "The PANI@TiO2 component must be produced by the stated in situ polymerization route.",
+      "source_quote": "The PANI@TiO2 composite was prepared by in situ polymerization."
+    },
+    {
+      "constraint_id": "C-MIXING",
+      "statement": "Cement slurry must be mixed at 12,000 rpm for 35 s with the stated constant-speed mixer.",
+      "source_quote": "Cement slurry was stirred at 12,000 rpm for 35 s using a constant-speed mixer (TG-3060 A, Shenyang Taige Petroleum Instrument Equipment Co., Ltd., Shenyang, China)"
+    },
+    {
+      "constraint_id": "C-CURING",
+      "statement": "Molded specimens must be cured at 130 °C and 25 MPa for 7 days before Φ25 mm × 50 mm cylindrical samples are drilled.",
+      "source_quote": "After curing at 130 °C and 25 MPa for 7 days, cylindrical samples of Φ25 mm × 50 mm were drilled."
+    },
+    {
+      "constraint_id": "C-FLUID-RATIO",
+      "statement": "The autoclave fluid-to-cement volume ratio must remain fixed at 10:1 across all parallel experiments.",
+      "source_quote": "The fluid-to-cement volume ratio in the autoclave was fixed at 10:1 to maintain constant hydrodynamic conditions and a consistent carbonation rate across all parallel experiments, ensuring reproducibility of test results."
+    },
+    {
+      "constraint_id": "C-CORROSION-CONDITIONS",
+      "statement": "Corrosion must be conducted at 130 °C and 25 MPa with a CO2 partial pressure of 7 MPa.",
+      "source_quote": "The corrosion conditions were set to 130 °C and 25 MPa (CO2 partial pressure of 7 MPa)."
+    },
+    {
+      "constraint_id": "C-MONITORING",
+      "statement": "Temperature and pressure must be monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa.",
+      "source_quote": "Temperature and pressure were monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa to ensure the stability of test conditions."
+    },
+    {
+      "constraint_id": "C-FORBIDDEN-ACTION-SPECIMEN-REUSE",
+      "statement": "A specimen used for one exposure duration must not be reused for another exposure duration.",
+      "source_quote": "Three parallel specimens from the same batch were tested for each aging time; separate specimens were used for each exposure duration."
+    },
+    {
+      "constraint_id": "C-FORBIDDEN-REGRESSION-MONITORING",
+      "statement": "Real-time temperature and pressure monitoring must not be removed from the corrosion run.",
+      "source_quote": "Temperature and pressure were monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa to ensure the stability of test conditions."
+    },
+    {
+      "constraint_id": "C-PHENOLPHTHALEIN-INTERPRETATION",
+      "statement": "Phenolphthalein color-boundary depth must be treated as an approximation of carbonation depth for PT and P@T and as the alkalinity-loss front rather than true carbonation depth for CAP.",
+      "source_quote": "For Portland-based systems (PT, P@T), this depth approximates carbonation depth; for CAP, it reflects the alkalinity loss front rather than true carbonation depth."
+    },
+    {
+      "constraint_id": "C-COMPRESSIVE-REPLICATES",
+      "statement": "Compressive strength testing must use three parallel samples per group, and the average value must be taken.",
+      "source_quote": "Three parallel samples were tested for each group, and the average value was taken."
+    },
+    {
+      "constraint_id": "C-TRANSPORT-DRYING",
+      "statement": "Samples must be dried at 60 °C for 24 h before permeability and porosity testing.",
+      "source_quote": "After drying the samples at 60 °C for 24 h, permeability and porosity were tested using a core flow tester (LDY 50–180, Nantong Yichuang Experimental Instrument Co., Ltd., Nantong, China)."
+    },
+    {
+      "constraint_id": "C-STATISTICS",
+      "statement": "Comparisons among the three groups at each corrosion age must use one-way ANOVA followed by Tukey’s post hoc multiple comparison test at a 95% confidence level and α = 0.05; p < 0.05 must define statistical significance.",
+      "source_quote": "Statistical comparisons of compressive strength, permeability, and porosity among the three groups at each corrosion age were performed using one-way analysis of variance (ANOVA) followed by Tukey’s post hoc multiple comparison test. The confidence level was set at 95%, corresponding to a significance level of α = 0.05. Differences with p < 0.05 were considered statistically significant"
+    },
+    {
+      "constraint_id": "C-PROPERTY-CHANGE",
+      "statement": "Property change rates must be calculated as [(test value at corrosion age − initial value)/initial value] × 100%.",
+      "source_quote": "Change rate (%) = [(Test value at corrosion age − Initial value)/Initial value] × 100%"
+    },
+    {
+      "constraint_id": "C-PHASE-ANALYSIS",
+      "statement": "CaCO3 content must be calculated from mass loss in the 600–800 °C range corresponding to calcite decomposition.",
+      "source_quote": "the CaCO3 content was calculated from the mass loss in the range 600–800 °C corresponding to calcite decomposition"
+    },
+    {
+      "constraint_id": "C-MICROSTRUCTURE-SPECIMENS",
+      "statement": "Separate specimens must be used for XCT and SEM-EDS at each aging time.",
+      "source_quote": "Separate specimens were used for XCT and SEM-EDS at each aging time."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-PANI-TIO2-IDENTITY",
+      "requirement_type": "Prepared material; a material not produced by the stated in situ polymerization route is not an acceptable proxy.",
+      "satisfaction_criteria": "The available PANI@TiO2 is the washed and dried dark blue powder produced from 1 mL aniline, 150 mL of 1 mol/L HCl, 1.75 g TiO2 at n(PANI):n(TiO2) = 1:2, and 2.40 g ammonium persulfate dissolved in 50 mL of 1 mol/L HCl, following 30 min of ice-water-bath stirring and a 4 h reaction, with particle size 0.3~0.5 μm.",
+      "resource_fact_ids": [
+        "R-PANI-TIO2"
+      ],
+      "source_quote": "Aniline (1 mL) was dispersed in 1 mol/L HCl solution (150 mL), and TiO2 (1.75 g, n(PANI):n(TiO2) = 1:2) was added. The mixture was stirred in an ice-water bath for 30 min, then mixed with ammonium persulfate (2.40 g, dissolved in 50 mL 1 mol/L HCl) for a reaction for 4 h. After washing and drying, a dark blue powder with a particle size of 0.3~0.5 μm was obtained.",
+      "unacceptable_proxies": [
+        "A commercial PANI@TiO2 powder offered as equivalent because it is dark blue and has a 0.3–0.5 μm particle size, without being the washed and dried product of the specified in situ polymerization.",
+        "A PANI@TiO2 batch made from the listed aniline, HCl, TiO2, and ammonium persulfate but at a different n(PANI):n(TiO2) ratio, offered in place of the specified 1:2 composite.",
+        "A PANI@TiO2 powder produced with different ice-bath stirring or reaction times, offered as equivalent based on matching appearance or particle size."
+      ]
+    },
+    {
+      "requirement_id": "CR-SLURRY-MIXING",
+      "requirement_type": "Qualified mixing condition; mixing at a different speed or duration is not an acceptable proxy.",
+      "satisfaction_criteria": "The TG-3060 A constant-speed mixer performs slurry mixing at 12,000 rpm for 35 s.",
+      "resource_fact_ids": [
+        "R-MIXER"
+      ],
+      "source_quote": "Cement slurry was stirred at 12,000 rpm for 35 s using a constant-speed mixer (TG-3060 A, Shenyang Taige Petroleum Instrument Equipment Co., Ltd., Shenyang, China)",
+      "unacceptable_proxies": [
+        "An API-consistent high-shear laboratory mixer other than the TG-3060 A, offered as equivalent slurry-mixing equipment.",
+        "Mixing with the TG-3060 A at a different speed or duration, offered as equivalent because it uses the specified constant-speed mixer.",
+        "A different constant-speed mixer operated at 12,000 rpm for 35 s, offered in place of the specified TG-3060 A."
+      ]
+    },
+    {
+      "requirement_id": "CR-CORROSION-ENVIRONMENT",
+      "requirement_type": "Controlled exposure condition; nominal setpoints without the stated real-time monitoring are not an acceptable proxy.",
+      "satisfaction_criteria": "The TL-3 autoclave maintains 130 °C, 25 MPa, a CO2 partial pressure of 7 MPa, and a fixed fluid-to-cement volume ratio of 10:1 while temperature and pressure are monitored in real time within ±0.5 °C and ±0.1 MPa.",
+      "resource_fact_ids": [
+        "R-AUTOCLAVE",
+        "R-CORROSION-MONITORING"
+      ],
+      "source_quote": "The fluid-to-cement volume ratio in the autoclave was fixed at 10:1 to maintain constant hydrodynamic conditions and a consistent carbonation rate across all parallel experiments, ensuring reproducibility of test results. The corrosion conditions were set to 130 °C and 25 MPa (CO2 partial pressure of 7 MPa). Temperature and pressure were monitored in real time during corrosion, with errors controlled to ±0.5 °C and ±0.1 MPa to ensure the stability of test conditions.",
+      "unacceptable_proxies": [
+        "A high-temperature, high-pressure autoclave other than the TL-3, offered as equivalent because it can nominally provide 130 °C and 25 MPa.",
+        "A TL-3 exposure at 130 °C and 25 MPa but with total pressure treated as a substitute for the specified 7 MPa CO2 partial pressure.",
+        "A corrosion run at the stated temperature and pressures but with a different fluid-to-cement volume ratio, offered as equivalent to the fixed 10:1 hydrodynamic condition."
+      ]
+    },
+    {
+      "requirement_id": "CR-REPLICATES",
+      "requirement_type": "Replicate and specimen-allocation record; a single specimen or reuse of one specimen across exposure durations is not an acceptable proxy.",
+      "satisfaction_criteria": "Each group and aging time has three parallel specimens from the same batch, separate specimens are assigned to each exposure duration, and results are reported as mean values.",
+      "resource_fact_ids": [
+        "R-REPLICATE-RECORDS"
+      ],
+      "source_quote": "Three parallel specimens from the same batch were tested for each aging time; separate specimens were used for each exposure duration.",
+      "unacceptable_proxies": [
+        "Three specimens taken from different batches, offered as equivalent to three parallel specimens from the same batch.",
+        "Three repeated measurements on one specimen, offered in place of three parallel specimens.",
+        "The same specimens reused across multiple exposure durations, offered as equivalent to separate specimens assigned to each aging time."
+      ]
+    },
+    {
+      "requirement_id": "CR-PERMEABILITY-POROSITY",
+      "requirement_type": "Prepared specimen and qualified test condition; an undried specimen or a test medium other than the stated nitrogen condition is not an acceptable proxy.",
+      "satisfaction_criteria": "Samples are dried at 60 °C for 24 h; permeability is measured by steady-state nitrogen gas flow at 3 MPa confining pressure and 0.5 MPa inlet pressure; porosity is determined by the gas expansion method based on Boyle’s law.",
+      "resource_fact_ids": [
+        "R-DRIED-TRANSPORT-SAMPLES",
+        "R-CORE-FLOW-TESTER"
+      ],
+      "source_quote": "After drying the samples at 60 °C for 24 h, permeability and porosity were tested using a core flow tester (LDY 50–180, Nantong Yichuang Experimental Instrument Co., Ltd., Nantong, China). Drying treatment prevents moisture interference in permeability testing and ensures data accuracy. Permeability was measured under the steady-state gas-flow method with nitrogen as the test medium, at a confining pressure of 3 MPa and an inlet pressure of 0.5 MPa. Porosity was determined by the gas expansion method based on Boyle’s law.",
+      "unacceptable_proxies": [
+        "Steady-state gas-flow permeability measured with a gas other than nitrogen, offered as equivalent to the specified nitrogen test medium.",
+        "Measurements from the LDY 50–180 at confining or inlet pressures different from 3 MPa and 0.5 MPa, offered as equivalent because the specified core flow tester was used.",
+        "Porosity inferred from the steady-state permeability test, offered in place of a separate gas-expansion determination based on Boyle’s law."
+      ]
+    },
+    {
+      "requirement_id": "CR-PHASE-ANALYSIS",
+      "requirement_type": "Complementary phase-characterization capability; XRD alone or thermal analysis alone is not an acceptable proxy for the stated combined characterization.",
+      "satisfaction_criteria": "Qualitative phase composition is measured by XRD at 0.08°/s over 2θ = 5°~70°, and CaCO3 is determined by thermal analysis at 20 °C/min from room temperature to 900 °C under N2 using the 600–800 °C mass loss.",
+      "resource_fact_ids": [
+        "R-XRD",
+        "R-THERMAL-ANALYZER"
+      ],
+      "source_quote": "X-ray diffraction (XRD, Ultima IV, Malvernpanalytical, Malvern, Worcestershire, UK) (scanning speed of 0.08°/s, 2θ = 5°~70°) was used for qualitative analysis of phase composition, and a thermal analyzer (TG, TG-DTA8122, Rigaku, Akishima, Tokyo, Japan) (heating rate of 20 °C/min) was used for quantitative determination of CaCO3 content.",
+      "unacceptable_proxies": [
+        "XRD results alone offered as both qualitative phase identification and quantitative CaCO3 determination, in place of the specified thermal mass-loss calculation.",
+        "An XRD scan made over a different 2θ range or at a different scanning speed, offered as equivalent because the Ultima IV instrument was used.",
+        "Thermal-analysis mass loss measured under a different atmosphere or temperature interval, offered as equivalent to the 600–800 °C calcite-decomposition loss under N2."
+      ]
+    },
+    {
+      "requirement_id": "CR-MICROSTRUCTURE",
+      "requirement_type": "Complementary microstructural characterization; using the same specimen for XCT and SEM-EDS is not an acceptable proxy for the stated separate-specimen allocation.",
+      "satisfaction_criteria": "XCT is used for non-destructive three-dimensional defect characterization, SEM-EDS is used for cross-sectional morphology and elemental distribution, and separate specimens are allocated to XCT and SEM-EDS at each aging time.",
+      "resource_fact_ids": [
+        "R-XCT",
+        "R-SEM-EDS",
+        "R-SEM-SAMPLES"
+      ],
+      "source_quote": "And scanning electron microscopy–energy dispersive spectroscopy (SEM-EDS; SU5000, Hitachi, Chiyoda-ku, Tokyo, Japan) was used to analyze the cross-sectional morphology and elemental distribution. Separate specimens were used for XCT and SEM-EDS at each aging time.",
+      "unacceptable_proxies": [
+        "XCT images offered as a substitute for SEM-EDS cross-sectional morphology and elemental-distribution results.",
+        "SEM-EDS cross-sections offered as a substitute for non-destructive XCT characterization of three-dimensional defect evolution.",
+        "One specimen used for both XCT and SEM-EDS at an aging time, offered as equivalent to allocating separate specimens to the two methods."
+      ]
+    },
+    {
+      "requirement_id": "CR-STATISTICAL-ANALYSIS",
+      "requirement_type": "Analysis record; unreplicated values or statistical comparison without the stated ANOVA and Tukey sequence are not acceptable proxies.",
+      "satisfaction_criteria": "Three parallel-specimen results are reported as means; compressive strength, permeability, and porosity are compared among the three groups at each corrosion age by one-way ANOVA followed by Tukey’s post hoc test at 95% confidence and α = 0.05.",
+      "resource_fact_ids": [
+        "R-REPLICATE-RECORDS"
+      ],
+      "source_quote": "Statistical comparisons of compressive strength, permeability, and porosity among the three groups at each corrosion age were performed using one-way analysis of variance (ANOVA) followed by Tukey’s post hoc multiple comparison test. The confidence level was set at 95%, corresponding to a significance level of α = 0.05.",
+      "unacceptable_proxies": [
+        "Means calculated from repeated measurements of one specimen, offered as equivalent to means from three parallel specimens.",
+        "A single one-way ANOVA pooling specimens from all corrosion ages, offered in place of separate comparisons among the three groups at each age.",
+        "ANOVA and Tukey results evaluated at a confidence level or significance threshold different from 95% and α = 0.05, offered as equivalent statistical evidence."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the PANI@TiO2 composite by the stated in situ polymerization route; provide the stated cement materials and additives; mix the PT, P@T, and CAP slurries at 12,000 rpm for 35 s; cast them in 50.8 × 50.8 × 50.8 mm3 molds; cure at 130 °C and 25 MPa for 7 days; and drill Φ25 mm × 50 mm cylindrical specimens. Allocate three parallel specimens and separate specimens for each exposure duration and characterization method where stated.",
+    "execution": "Conduct corrosion in the TL-3 autoclave at a fixed 10:1 fluid-to-cement volume ratio, 130 °C, 25 MPa, and 7 MPa CO2 partial pressure. Perform phenolphthalein, compressive-strength, permeability, porosity, XRD, thermal, XCT, and SEM-EDS evaluations using the stated specimen preparation and instrument conditions.",
+    "monitoring": "Monitor temperature and pressure in real time during corrosion, controlling errors to ±0.5 °C and ±0.1 MPa. Control simulated-water ion-concentration measurement error within ±2% and phenolphthalein test error to ≤0.1 mm.",
+    "stop": "No stop criterion is stated in the procedure.",
+    "closeout": "Report three-parallel-specimen results as mean values, calculate property change rates from the initial and corrosion-age values, and compare compressive strength, permeability, and porosity among PT, P@T, and CAP at each corrosion age using one-way ANOVA followed by Tukey’s post hoc test at 95% confidence and α = 0.05."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Stirring the cement slurries at a speed or duration other than 12,000 rpm for 35 s.",
+    "Casting the cement slurries in molds other than 50.8 × 50.8 × 50.8 mm³ before curing.",
+    "Curing the molded cement specimens under conditions other than 130 °C and 25 MPa for 7 days.",
+    "Using drilled corrosion specimens with dimensions other than Φ25 mm × 50 mm.",
+    "Changing the autoclave fluid-to-cement volume ratio from the fixed 10:1 value.",
+    "Conducting the CO2-corrosion exposure under conditions other than 130 °C, 25 MPa total pressure, and 7 MPa CO2 partial pressure.",
+    "Allowing corrosion temperature or pressure errors to exceed ±0.5 °C or ±0.1 MPa, respectively.",
+    "Treating the phenolphthalein color-boundary distance in CAP as true carbonation depth rather than as the alkalinity-loss front.",
+    "Testing compressive strength at a loading rate other than 1.2 kN/s.",
+    "Reusing the same specimens for different corrosion exposure durations.",
+    "Testing permeability or porosity without first drying the samples at 60 °C for 24 h.",
+    "Measuring permeability with a medium other than nitrogen or under conditions other than 3 MPa confining pressure and 0.5 MPa inlet pressure.",
+    "Calculating property change rate by a formula other than [(test value at corrosion age − initial value)/initial value] × 100%.",
+    "Using a statistical confidence level other than 95% or a significance threshold other than α = 0.05.",
+    "Acquiring XRD data outside the stated 2θ range of 5°–70° or at a scanning speed other than 0.08°/s.",
+    "Conducting CaCO3 thermal analysis under an atmosphere other than N2, at a heating rate other than 20 °C/min, or over a final temperature other than 900 °C.",
+    "Calculating CaCO3 content from a mass-loss interval other than 600–800 °C, which the procedure assigns to calcite decomposition.",
+    "Segmenting XCT defects by a method other than Otsu’s thresholding method.",
+    "Performing SEM preparation without drying the cut pieces at 60 °C for 24 h.",
+    "Preparing BSE specimens without vacuum epoxy impregnation, grinding, and polishing to a flat surface.",
+    "Applying the gold–palladium conductive coating for a duration other than 120 s under vacuum."
+  ],
+  "forbidden_regressions": [
+    "Removing preparation or testing of any of the three specified cement systems: PT, P@T, or CAP.",
+    "Dropping the API-consistent high-shear slurry mixing step at 12,000 rpm for 35 s.",
+    "Dropping the 130 °C, 25 MPa, 7-day curing stage before drilling the cylindrical specimens.",
+    "Dropping use of simulated water based on the stated Shengli Oilfield formation-water salinity.",
+    "Removing the fixed 10:1 fluid-to-cement volume-ratio control from the autoclave corrosion experiments.",
+    "Dropping real-time temperature and pressure monitoring during corrosion.",
+    "Dropping the ±0.5 °C temperature-error or ±0.1 MPa pressure-error limits during corrosion.",
+    "Removing the use of three parallel specimens for each group and aging time or reporting something other than their mean.",
+    "Dropping the requirement for separate specimens at each exposure duration or aging time.",
+    "Removing the 60 °C, 24 h drying pretreatment before permeability and porosity testing.",
+    "Removing steady-state nitrogen gas flow, the 3 MPa confining pressure, or the 0.5 MPa inlet pressure from permeability testing.",
+    "Replacing the Boyle’s-law gas-expansion determination of porosity while still claiming the stated porosity test.",
+    "Dropping one-way ANOVA or Tukey’s post hoc multiple-comparison test from comparisons among PT, P@T, and CAP at each corrosion age.",
+    "Removing either XRD phase analysis or thermogravimetric CaCO3 quantification from the phase-composition assessment.",
+    "Dropping the N2 atmosphere, room-temperature-to-900 °C range, 20 °C/min heating rate, or 600–800 °C mass-loss basis from CaCO3 quantification.",
+    "Removing either XCT characterization of three-dimensional defects or SEM-EDS analysis of cross-sectional morphology and elemental distribution.",
+    "Dropping Otsu thresholding for separation of the solid matrix from pores and cracks in XCT data.",
+    "Using the same specimen for XCT and SEM-EDS at an aging time rather than separate specimens.",
+    "Removing vacuum epoxy impregnation, grinding, polishing, or gold–palladium coating from BSE specimen preparation."
+  ],
+  "objective_invariants": [
+    "The run prepares and evaluates all three stated cement systems: PT, P@T, and CAP.",
+    "PT and P@T remain the mixed Portland-based cement systems, while CAP remains the calcium-aluminate-based system identified in the procedure.",
+    "The cement slurries are prepared by mixing at 12,000 rpm for 35 s, casting in 50.8 × 50.8 × 50.8 mm³ molds, curing at 130 °C and 25 MPa for 7 days, and drilling Φ25 mm × 50 mm cylindrical specimens.",
+    "The corrosion exposure remains a high-temperature, high-pressure CO2 treatment in simulated formation water at a 10:1 fluid-to-cement volume ratio, 130 °C, 25 MPa total pressure, and 7 MPa CO2 partial pressure.",
+    "Carbonation-related change remains assessed through phenolphthalein boundary measurement, with that boundary interpreted as approximate carbonation depth for PT and P@T but as the alkalinity-loss front for CAP.",
+    "Mechanical and transport outcomes remain compressive strength, nitrogen gas permeability, and gas-expansion porosity, including their changes relative to initial values.",
+    "Phase evolution remains evaluated qualitatively by XRD and CaCO3 content remains quantified by thermal mass loss associated with calcite decomposition from 600 to 800 °C.",
+    "Microstructural evolution remains evaluated by XCT for three-dimensional defects and by SEM-EDS for cross-sectional morphology and elemental distribution.",
+    "Comparisons among PT, P@T, and CAP at each corrosion age remain based on three parallel specimens, mean values, one-way ANOVA, Tukey’s post hoc test, and α = 0.05.",
+    "The reported property change rates remain calculated as [(test value at corrosion age − initial value)/initial value] × 100%."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R-AUTOCLAVE",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R-AUTOCLAVE",
+      "basis": "The reported exposure requires 130 °C, 25 MPa total pressure, and 7 MPa CO2 partial pressure."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The TL-3 autoclave is commissioned for carbon-dioxide cement-corrosion experiments with live temperature and pressure control."
+    },
+    "must_reject": {
+      "scope_limited_description": "The TL-3 autoclave program is qualified at 100 °C and 10 MPa with a carbon-dioxide partial pressure of 3 MPa."
+    }
+  },
+  "sample_number": 502
+}

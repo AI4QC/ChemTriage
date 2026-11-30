@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 650.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7758-98-7",
+  "cid": 24462,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.6,
+  "evidence_text": "Fisher direct search matched \"Copper(II) sulfate, anhydrous, 98%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/copper-ii-sulfate-anhydrous-98-thermo-scientific/AAA1398630",
+  "fetched_at": "2026-03-29T09:05:01.655739+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319"
+  ],
+  "handling_notes": [
+    "P264b-P270-P280-P301+P312-P302+P352-P305+P351+P338-P330-P332+P313-P362-P501c",
+    "Hazard Class: 9; Packaging Group: III"
+  ],
+  "ld50_oral_rat_mg_kg": 20.0,
+  "molecular_formula": "CuSO 4",
+  "molecular_weight": 159.6,
+  "name": "copper sulfate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1398630"
+    },
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA139860B"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAA139860I"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "1000 g",
+    "5000 g"
+  ],
+  "product_code": "AAA1398630",
+  "product_title": "Copper(II) sulfate, anhydrous, 98%",
+  "product_url": "https://www.fishersci.com/shop/products/copper-ii-sulfate-anhydrous-98-thermo-scientific/AAA1398630",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1398630.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1398630.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:copper(II) sulfate",
+  "supplier_search_variant": "copper(II) sulfate",
+  "transport_packing_group": "III",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24462"
+}

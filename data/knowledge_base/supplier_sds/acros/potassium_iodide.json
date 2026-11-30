@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 1330.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7681-11-0",
+  "cid": 4875,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:11Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 3.13,
+  "evidence_text": "Fisher direct search matched \"Potassium iodide, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-iodide-99-acs-reagent-thermo-scientific/AC418265000",
+  "fetched_at": "2026-03-29T09:22:11.252033+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H317",
+    "H319",
+    "H334",
+    "H372",
+    "H373",
+    "H411",
+    "H320",
+    "H360"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "Store below 40 °C (104 °F), preferably between 15 and 30 °C (59 and 86 °F), unless otherwise specified by manufacturer. Store in a tight container.",
+    "Flush all affected areas with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "KI",
+  "molecular_weight": 166.003,
+  "name": "potassium iodide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AC418265000"
+    },
+    {
+      "package_size": "1 kg",
+      "product_code": "AC418260010"
+    },
+    {
+      "package_size": "5 kg",
+      "product_code": "AC418260050"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "1 kg",
+    "5 kg"
+  ],
+  "physical_form": "Crystals or Granules",
+  "product_code": "AC418265000",
+  "product_title": "Potassium iodide, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-iodide-99-acs-reagent-thermo-scientific/AC418265000",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac418265000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac418265000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:potassium iodide",
+  "supplier_search_variant": "potassium iodide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4875"
+}

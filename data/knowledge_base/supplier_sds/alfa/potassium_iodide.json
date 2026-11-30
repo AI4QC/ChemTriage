@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 1330.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7681-11-0",
+  "cid": 4875,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.12,
+  "evidence_text": "Fisher direct search matched \"Potassium iodide, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-iodide-99-thermo-scientific/AAA1270418",
+  "fetched_at": "2026-03-29T09:22:11.252033+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H372"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P314-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 166.01,
+  "name": "potassium iodide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1270418"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1270430"
+    },
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA127040B"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAA127040I"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "250 g",
+    "1000 g",
+    "5000 g"
+  ],
+  "product_code": "AAA1270418",
+  "product_title": "Potassium iodide, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-iodide-99-thermo-scientific/AAA1270418",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1270418.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1270418.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:potassium iodide",
+  "supplier_search_variant": "potassium iodide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4875"
+}

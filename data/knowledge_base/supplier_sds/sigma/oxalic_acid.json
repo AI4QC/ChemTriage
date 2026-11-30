@@ -1,0 +1,88 @@
+{
+  "capture_confidence": 0.438,
+  "cas_number": "144-62-7",
+  "cid": 971,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:01Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.65,
+  "evidence_text": "Sigma search matched \"Oxalicacid 98144-62-7\"",
+  "evidence_url": "https://www.sigmaaldrich.com/SB/en/product/aldrich/194131",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:20.132577+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS05",
+    "GHS07"
+  ],
+  "handling_notes": [
+    "Separated from strong oxidants and food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower for at least 15 minutes. Refer for medical attention .",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Water flush promptly  - If this chemical contacts the skin, flush the contaminated skin with water promptly. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water promptly. If irritation persists after washing, get medical attention.",
+    "Breathing: Respiratory support",
+    "Swallow: Medical attention immediately  - If this chemical has been swallowed, get medical attention immediately."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C2H2O4",
+  "molecular_weight": 90.03,
+  "name": "oxalic acid",
+  "needs_review": true,
+  "package_sizes": [
+    "1 kg",
+    "5 g",
+    "250 g"
+  ],
+  "physical_form": "powder or crystals",
+  "product_code": "194131",
+  "product_title": "Oxalicacid 98144-62-7",
+  "product_url": "https://www.sigmaaldrich.com/SB/en/product/aldrich/194131",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/194131.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/194131.html",
+  "sds_url": "https://www.sigmaaldrich.com/SB/en/sds/aldrich/194131",
+  "sigma_search_query": "oxalic acid Sigma-Aldrich 144-62-7 site:sigmaaldrich.com",
+  "sigma_search_variant": "oxalic acid",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "194131-1KG",
+    "194131-5G",
+    "194131-250G"
+  ],
+  "synonyms": [
+    "Ethanedioic acid"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/971"
+}

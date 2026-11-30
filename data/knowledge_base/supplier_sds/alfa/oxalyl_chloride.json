@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 63.0,
+  "capture_confidence": 0.82,
+  "cas_number": "79-37-8",
+  "cid": 65578,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.455,
+  "evidence_text": "Fisher direct search matched \"Oxalyl chloride, 98%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/oxalyl-chloride-98-thermo-scientific-1/AAA1801222",
+  "fetched_at": "2026-03-26T06:51:30.050621+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H260",
+    "H301+H331",
+    "H314",
+    "H331",
+    "H318",
+    "H302"
+  ],
+  "handling_notes": [
+    "P223-P231+P232-P260-P264b-P270-P271-P280-P284-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P335+P334-P363-P370+P378q-P501c",
+    "Hazard Class: 4.3; Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 126.93,
+  "name": "oxalyl chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1801222"
+    },
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1801218"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1801230"
+    },
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA180120B"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "50 g",
+    "250 g",
+    "1000 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA1801222",
+  "product_title": "Oxalyl chloride, 98%",
+  "product_url": "https://www.fishersci.com/shop/products/oxalyl-chloride-98-thermo-scientific-1/AAA1801222",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1801222.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1801222.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:oxalyl chloride",
+  "supplier_search_variant": "oxalyl chloride",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/65578"
+}

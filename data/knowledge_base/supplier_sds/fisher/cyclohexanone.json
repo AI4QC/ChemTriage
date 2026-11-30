@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 155.0,
+  "capture_confidence": 0.82,
+  "cas_number": "108-94-1",
+  "cid": 7967,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:39Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.947,
+  "evidence_text": "Fisher direct search matched \"Cyclohexanone, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cyclohexanone-99-thermo-scientific-1/AC406090025",
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:33.990037+00:00",
+  "flash_point_c": 43.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H332",
+    "H302",
+    "H312",
+    "H315",
+    "H318",
+    "H311",
+    "H317",
+    "H319",
+    "H331"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF ON SKIN: Gently wash with plenty of soap and water. IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 6 H 10 (=O)",
+  "molecular_weight": 98.14,
+  "name": "cyclohexanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "product_code": "AC406090025"
+    },
+    {
+      "package_size": "250 mL",
+      "product_code": "AC406092500"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AC406090010"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "250 mL",
+    "1 L"
+  ],
+  "product_code": "AC406090025",
+  "product_title": "Cyclohexanone, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/cyclohexanone-99-thermo-scientific-1/AC406090025",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac406090025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac406090025.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:cyclohexanone",
+  "supplier_search_variant": "cyclohexanone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7967"
+}

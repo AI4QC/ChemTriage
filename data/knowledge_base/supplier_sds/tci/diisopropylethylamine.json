@@ -1,0 +1,143 @@
+{
+  "boiling_point_c": 127.0,
+  "capture_confidence": null,
+  "cas_number": "7087-68-5",
+  "cid": 81531,
+  "commercially_available": true,
+  "condition_to_avoid": "Air Sensitive",
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:23Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.76,
+  "evidence_text": null,
+  "evidence_url": null,
+  "fetched_at": "2026-03-26T06:41:59.799173+00:00",
+  "flash_point_c": 9.5,
+  "ghs_hazard_codes": [
+    "H331",
+    "H302",
+    "H318",
+    "H335",
+    "H402",
+    "H411",
+    "H225"
+  ],
+  "handling_notes": [],
+  "hs_number": "2921.19.6195",
+  "ld50_oral_rat_mg_kg": null,
+  "mdl_number": "MFCD00008868",
+  "molecular_formula": "C8H19N",
+  "molecular_weight": 129.25,
+  "name": "diisopropylethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "Contact Us",
+        "Philadelphia, PA": "19",
+        "Portland, OR": "Ships from Philadelphia the same day*"
+      },
+      "currency": "USD",
+      "package_size": "25mL",
+      "price": "17.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "Contact Us",
+        "Philadelphia, PA": "≥60",
+        "Portland, OR": "Ships from Philadelphia the same day*"
+      },
+      "currency": "USD",
+      "package_size": "100mL",
+      "price": "32.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "Contact Us",
+        "Philadelphia, PA": "≥100",
+        "Portland, OR": "Ships from Philadelphia the same day*"
+      },
+      "currency": "USD",
+      "package_size": "500mL",
+      "price": "96.00"
+    }
+  ],
+  "package_sizes": [
+    "25mL",
+    "100mL",
+    "500mL"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Chemistry",
+    "Chemical Biology",
+    "Peptide Chemistry",
+    "Solvents and Mixtures for Peptide Synthesis",
+    "Pharmaceutical Development and Drug Discovery Research Reagents",
+    "Catalysis and Inorganic Chemistry",
+    "Cross-coupling Reaction using Transition Metal Catalysts [C-C Bond Formation]",
+    "Bases and Additives [Cross-coupling Reaction using Transition Metal Catalysts]",
+    "Synthetic Reagents",
+    "Acids, Bases [Synthetic Reagents]",
+    "Bases [Synthetic Reagents]",
+    "Organic Bases [Synthetic Reagents]",
+    "Glycoscience",
+    "Reagents for Oligosaccharide Synthesis [Glycoscience]",
+    "C-C Bond Formation [Synthetic Reagents]",
+    "Life Science",
+    "Pharmaceutical Development and Drug Discovery Research"
+  ],
+  "product_code": "D1599",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/D1599#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/D1599#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/D1599#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/D1599#docomentsSectionPDP"
+  },
+  "product_title": "N,N-Diisopropylethylamine",
+  "product_url": "https://www.tcichemicals.com/US/en/p/D1599",
+  "pubchem_substance_id": "87568082",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/d1599.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/d1599.html",
+  "reaxys_registry_number": "605301",
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "N-Ethyldiisopropylamine",
+    "DIPEA",
+    "Hunig's Base",
+    "DIEA"
+  ],
+  "transport_hazard_class": "6.1/3",
+  "transport_packing_group": "I",
+  "transport_un_number": "UN3384",
+  "unit_price": "17.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/81531"
+}

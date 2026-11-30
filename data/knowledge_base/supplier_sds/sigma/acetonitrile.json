@@ -1,0 +1,122 @@
+{
+  "boiling_point_c": 81.6,
+  "capture_confidence": 0.98,
+  "captured_at": "2026-03-29T12:52:29Z",
+  "cas_number": "75-05-8",
+  "cid": 6342,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.781,
+  "evidence_text": "Verified against the live Sigma product page for 900667 including sizes, prices, and safety data.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/900667",
+  "exposure_limits": {
+    "osha_pel": "40",
+    "osha_pel_ceiling": "70"
+  },
+  "fetched_at": "2026-03-26T06:38:38.341170+00:00",
+  "flash_point_c": 2.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "grade": "HPLC grade",
+  "handling_notes": [
+    "Fireproof. Keep in a well-ventilated room. Separated from acids, bases, strong oxidants and food and feedstuffs. Well closed.",
+    "Fresh air, rest. Artificial respiration may be needed. No mouth-to-mouth artificial respiration. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 175000.0,
+  "molecular_formula": "C2H3N",
+  "molecular_weight": 41.05,
+  "name": "acetonitrile",
+  "needs_review": false,
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "100 mL",
+      "price": "131.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "250 mL",
+      "price": "140.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "1 L",
+      "price": "422.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 x 4 L",
+      "price": "2970.00"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L",
+    "4 x 4 L",
+    "250 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "900667",
+  "product_title": "Acetonitrile, for UHPLC, suitable for mass spectrometry (MS)",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/900667",
+  "purity": ">=99.92%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/900667.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/900667.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/900667",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "900667-100ML",
+    "900667-1L",
+    "900667-VAR",
+    "900667-4X4L",
+    "900667-250ML"
+  ],
+  "synonyms": [
+    "Methyl cyanide",
+    "Anhydrous ACN",
+    "Dry MeCN"
+  ],
+  "unit_price": "131.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6342"
+}

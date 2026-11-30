@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 377.0,
+  "capture_confidence": 0.82,
+  "cas_number": "603-35-0",
+  "cid": 11776,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:36Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.1,
+  "evidence_text": "Fisher direct search matched \"Triphenylphosphine, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/triphenylphosphine-99-thermo-scientific/AC140420250",
+  "fetched_at": "2026-03-29T09:17:02.250523+00:00",
+  "flash_point_c": 181.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H317",
+    "H318",
+    "H372",
+    "H373",
+    "H413",
+    "H350",
+    "H412",
+    "H315",
+    "H319"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear eye protection/face protection. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(C 6 H 5 ) 3 P",
+  "molecular_weight": 262.28,
+  "name": "triphenylphosphine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC140420250"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC140422500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC140420010"
+    },
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic drum",
+      "product_code": "AC140420050"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "250 g",
+    "1 kg",
+    "5 kg"
+  ],
+  "physical_form": "Crystalline Powder, Crystals or Flakes",
+  "product_code": "AC140420250",
+  "product_title": "Triphenylphosphine, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/triphenylphosphine-99-thermo-scientific/AC140420250",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac140420250.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac140420250.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:triphenylphosphine",
+  "supplier_search_variant": "triphenylphosphine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11776"
+}

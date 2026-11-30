@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 1320.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1310-58-3",
+  "cid": 14797,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:10Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 2.04,
+  "evidence_text": "Fisher direct search matched \"Potassium hydroxide, 99.98%, (trace metal basis), pellets\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-hydroxide-99-98-trace-metal-basis-pellets-thermo-scientific/AC437135000",
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:40:41.534410+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H290",
+    "H318",
+    "H301",
+    "H304",
+    "H370",
+    "H372",
+    "H402"
+  ],
+  "grade": "Trace Metal Basis",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with wat"
+  ],
+  "ld50_oral_rat_mg_kg": 235.0,
+  "molecular_formula": "KOH",
+  "molecular_weight": 56.11,
+  "name": "potassium hydroxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC437135000"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC437131000"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g"
+  ],
+  "product_code": "AC437135000",
+  "product_title": "Potassium hydroxide, 99.98%, (trace metal basis), pellets",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-hydroxide-99-98-trace-metal-basis-pellets-thermo-scientific/AC437135000",
+  "purity": "99.98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac437135000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac437135000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:potassium hydroxide",
+  "supplier_search_variant": "potassium hydroxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797"
+}

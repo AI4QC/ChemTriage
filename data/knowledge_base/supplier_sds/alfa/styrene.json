@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 145.0,
+  "capture_confidence": 0.82,
+  "cas_number": "100-42-5",
+  "cid": 7501,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:50Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.906,
+  "evidence_text": "Fisher direct search matched \"Styrene, 99%, stab. with 10-15ppm 4-tert-butylcatechol\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/styrene-99-stab-10-15ppm-4-tert-butylcatechol-thermo-scientific/AAA184810F",
+  "fetched_at": "2026-03-26T06:40:51.637222+00:00",
+  "flash_point_c": 31.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H304",
+    "H315",
+    "H319",
+    "H332",
+    "H335",
+    "H336",
+    "H351",
+    "H372",
+    "H361"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280i-P281-P301+P310-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P331-P332+P313-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: III; Proper Shipping Name: STYRENE MONOMER, STABILIZED"
+  ],
+  "ld50_oral_rat_mg_kg": 5000000.0,
+  "molecular_weight": 104.15,
+  "name": "styrene",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA184810F"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AAA18481AE"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA18481AP"
+    }
+  ],
+  "package_sizes": [
+    "2500 mL",
+    "100 mL",
+    "500 mL"
+  ],
+  "product_code": "AAA184810F",
+  "product_title": "Styrene, 99%, stab. with 10-15ppm 4-tert-butylcatechol",
+  "product_url": "https://www.fishersci.com/shop/products/styrene-99-stab-10-15ppm-4-tert-butylcatechol-thermo-scientific/AAA184810F",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa184810f.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa184810f.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:styrene",
+  "supplier_search_variant": "styrene",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "STYRENE MONOMER, STABILIZED",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7501"
+}

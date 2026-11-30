@@ -1,0 +1,448 @@
+{
+  "mother_id": "PB1-M-H412",
+  "family_id": "PB1-M-H412",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12606704",
+    "pmcid": "PMC12606704",
+    "title": "Balance between Crystal Field and Phonon Optimization in Defining the Magnetic Properties of Lanthanide Dichalcogenoimidodiphosphinate Complexes.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12606704",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the reported preparations of the erbium complexes 1-Er, 2-Er, and 3-Er using the stated reagent quantities, solvent conditions, dinitrogen atmosphere, addition or layering routes, crystallization conditions, and isolation methods.",
+  "context": {
+    "domain": "Air-sensitive lanthanide coordination-complex synthesis using Schlenk and glovebox techniques.",
+    "known_hazards": [
+      "Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques.",
+      "The observation of 7-coordinate complexes for the later members of the 3-Ln series but not 2-Ln is attributed to the comparatively small increase in covalent radius from S to Se (1.05(3) to 1.20(4) Å) due to the poor shielding of the nuclear charge by the 3d electrons."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral MethodsCaution! Extreme care should be taken both in the handling of the cryogen liquid nitrogen and its use in the Schlenk line trap to avoid the condensation of oxygen from air. Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques. All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques. Solvents were dried by standard methods and freshly distilled under N2 before use. Chemicals (98–99%) were supplied by Aldrich and used as received. Elemental analyses were performed under argon by MEDAC Laboratories (Chobham, Surrey, UK) on a Thermal Scientific Flash ES 1112 Series instrument. Fourier-transform infrared (FTIR) spectra (4000 to 400 cm–1) were recorded with a Bruker Vertex 70 spectrophotometer (resolution 2 cm–1). Samples were analyzed from emulsions in dry mineral oil (Nujol). 1H (200.13 MHz), 31P (81.02 MHz), and 13C NMR (50.33 MHz) spectra were acquired at room temperature on a Bruker DPX 200 NMR spectrometer operating at 4.7 T. Chemical shifts (δ) are reported in ppm relative to tetramethylsilane as the internal reference for 1H and 13C, and H3PO4 85% as the external reference for 31P.Single-crystal X-ray diffraction data were collected on a Bruker D8 Venture diffractometer equipped with Photon 100 CMOS or Photon II-7 detectors and a graphite monochromator. Mo–Kα radiation was used for all compounds, except for 3-Dy·dcm, for which Cu–Kα radiation was used. The crystals were covered by mineral oil, mounted on a MicroMount support (MiTeGen), and analyzed at room temperature or 100 K, depending on their moisture sensitivity. Data were processed with APEX3, APEX4, or APEX5 software. Structures were determined by direct methods on SHELXS or SHELXT, and refined by full-matrix least-squares methods on F2 in SHELXL. A face absorption correction (Gaussian from crystal shape) was applied to complex 3-Er·dcm, while a multiscan approach was employed for the other products. In the case of 3-Er·dcm, the remaining residual density near the heavy atoms may be due to absorption effects. Conversely, the residuals away from Er and Se, and close to lighter C, N, and P atoms, indicate a likely presence of twinning that, despite attempts, could not be identified by the Platon analysis and remained unresolved in the original data. All non-hydrogen atoms were refined with anisotropic thermal parameters, except those belonging to some of the disordered Ph rings as listed in the Supporting Information (section 2, Crystallography). All hydrogen atoms were included in idealized positions, with their U iso values set to ride on the U eq values of the parent carbon atoms. Scattering factors for neutral atoms were taken from the literature. The WinGX graphical interface was used to run the aforementioned software. Structure drawings were made with the Diamond, ORTEP3, and Mercury programs. The coordination geometries of the Ln3+ ions were confirmed from the crystallographic data using the SHAPE software. Details on the modeling of disordered lattice solvents and the use of the PLATON/SQUEEZE tool are presented in the SI.Powder X-ray diffractograms were recorded with Bruker D8 Discovery equipment using a high-brightness Cu–Kα X-ray microsource (ca. 50 μm) with a Montel multilayer focalization system (λ = 1.5406 Å). The sample was packed in a Hilgenberg glass capillary (0.5 mm diameter, glass no. 14) and measured with a rotating capillary Debye–Scherrer vertical setup at room temperature, employing 0.01° steps from 5° to 50° in 2θ. The measurement time was about 72 h for each sample. The resulting powder pattern was analyzed with the TOPAS v.5 software (Bruker AXS Corporation). SynthesisLigand and lanthanide complex precursor syntheses were adapted from literature and are given in the Supporting Information. [Ln­{N­(OPPh 2)2}3 ], Ln = Er 3+ (1-Er), Dy 3+ (1-Dy). NH­(OPPh2)2 (0.719 g, 1.724 mmol) was suspended in 20 mL of thf to receive, under vigorous stirring, the dropwise addition of [Er­{N­(SiMe3)2}3] (0.372 g, 0.574 mmol) dissolved in 25 mL of thf. The resulting light pink solution was stirred at room temperature for 18 h and then evaporated to dryness under vacuum, yielding a light pink microcrystalline solid. This was dissolved in 25 mL of toluene and stored at −20 °C. After 2 days, 210 mg of pink crystals were isolated and dried under vacuum (product 1-Er). The mother solution was transferred to another Schlenk tube and left undisturbed at −20 °C for 2 weeks, producing a second small batch of crystals (150 mg). Yield of 1-Er: 0.360 g (41.5%). Elemental analysis (%, 1-Er): calcd for [Er­{N­(OPPh2)2}3]·0.5C7H8 (C72H60ErN3O6P6·0.5C7H8): C 62.01, H 4.41, N 2.87. Found: C 61.87, H 4.59, N 3.05. Yield of 1-Dy: 0.503 g (64.2%). Elemental analysis (%, 1-Dy): calcd for [Dy­{N­(OPPh2)2}3]·0.5C7H8 (C72H60DyN3O6P6·0.5C7H8): C 62.21, H 4.43, N 2.88. Found: C 62.21, H 4.45, N 3.18. [Ln­{N­(SPPh 2)2}3 ], Ln = Er 3+ (2-Er), Dy 3+ (2-Dy). A solution of NH­(SPPh2)2 (0.432 g, 0.962 mmol) in 14 mL of thf was transferred to a Schlenk tube and received the careful addition of [Er­{N­(SiMe3)2}3] (0.208 g, 0.320 mmol) dissolved in 15 mL of toluene. This created a toluene layer on top of the thf solution, which was kept at room temperature in the glovebox for liquid diffusion. After 3 days, 120 mg of light pink crystals were isolated and dried under vacuum (product 2-Er). The mother liquor was transferred to another Schlenk tube and left undisturbed at −20 °C for 4 days, yielding an additional small batch of crystals (50 mg). Yield of 2-Er: 0.170 g (33.0%). Elemental analysis (%, 2-Er): Calcd for [Er­{N­(SPPh2)2}3]·0.5C7H8 (C72H60ErN3S6P6·0.5C7H8): C 58.17, H 4.14, N 2.70. Found: C 58.28, H 4.26, N 2.85. Yield of 2-Dy: 0.298 g (59.6%). Elemental analysis (%, 2-Dy): calcd for [Dy­{N­(SPPh2)2}3]·C7H8 (C72H60DyN3S6P6·C7H8): C 59.30, H 4.28, N 2.63. Found: C 59.45, H 4.32, N 2.52. [Ln­{N­(SePPh 2)2 }], Ln = Er 3+ (3-Er), Dy 3+ (3-Dy). A solution of NH­(SePPh2)2 (0.453, 0.834 mmol) in 3 mL of thf was carefully layered with a solution of [Er­{N­(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene. The resulting mixture was kept at room temperature in the glovebox for liquid diffusion. After 2 days, light pink crystals were isolated by filtration (product 3-Er). Yield of 3-Er: 0.493 g (87.3%). Elemental analysis (%, 3-Er): calcd for [Er­{N­(SePPh2)2}3]·C4H8O (C72H60ErN3Se6P6·C4H8O): C 48.91, H 3.67, N 2.25. Found: C 48.88, H 4.14, N 2.26. Yield of 3-Dy: 0.511 g (63.1%). Elemental analysis (%, 3-Dy): calcd for [Dy­{N­(SePPh2)2}3]·2C4H8O (C72H60DyN3Se6P6·2C4H8O): C 49.69, H 3.96, N 2.17. Found: C 49.56, H 4.08, N 2.27. MagnetismMagnetic measurements were performed on microcrystalline powder samples wrapped in Teflon tape and pressed into a pellet. The pellet was suspended inside a plastic straw using cotton thread and the straw fixed to the end of the sample rod. The S- and Se-based pellets were prepared inside a glovebox. dc measurements were performed on a Quantum Design SQUID-XL7 and ac measurements on this instrument or a Quantum Design PPMS. The χT diamagnetic correction was obtained by comparing measurements performed at 1 and 10 kOe at room temperature, or when this did not provide sensible results, by subtracting the contribution of the Teflon (−3.7 × 10–7 cm3 g–1). Data were corrected for the diamagnetic contribution of the sample, calculated as the molecular weight (g mol–1) multiplied by −0.5 × 10–6 cm3 mol–1. Ac data with one peak were fit to a Generalized Debye model:τ−1=χS+Δχ1+(iωτ)1−αWhere χ s is the adiabatic susceptibility, Δ χ is equal to χ T –χ S where χ T is the isothermal susceptibility, ω is the angular frequency, τ is the characteristic relaxation time and α reflects the distribution of relaxation times. Ac data with two peaks were fit to a Double Generalized Debye model:τ−1=χS+Δχ11+(iωτ1)1−α1+Δχ21+(iωτ2)1−α2where χ S = χ S1+ χ S2 (assuming χ S1 = χ S2), Δχ 1 = χ T1 –χ S1 and Δχ 2 = χ T2 – χ S2. Fitting was performed in a customized MATLAB script. For 3-Er·dcm, the 2 K in-field data was not fit well using the Double Generalized Debye equation above, and so was fit to a rearranged equation:τ−1=χS+χT−χmid1+(iωτ2)1−α2+χmid−χS1+(iωτ1)1−α1where χ S = χ S1 + χ S2, χ T = χ T1 + χ T2, and χ mid = χ S2+χ T1. This fitting was done in a different customized MATLAB script, employing fminuit and weighting the out-of-phase data to the in-phase data 2:1. The temperature and field-dependence of relaxation rates was fit using a customized python script, using the ccfit2 package. , CASSCF CalculationsThe calculations were based on the X-ray structural data, with hydrogen positions further optimized via density functional theory (DFT) using the ORCA 5.0.4 software. The ωB97X functional was employed, combined with the D3 dispersion correction and the Douglas–Kroll–Hess (DKH) Hamiltonian for scalar relativistic effects. For atoms directly bonded to the lanthanide (nitrogen and oxygen), the DKH-def-TZVP basis set was utilized, while SARC2-DKH-QZVP was applied to the lanthanide atoms. All other atoms (selenium, sulfur, carbon, hydrogen, and phosphorus) were treated with the DKH-def-SVP basis set. This basis set scheme was consistently applied in post-Hartree–Fock (post-HF) calculations of electronic properties, which were conducted at the complete active space self-consistent field (CASSCF) level of theory. The active space comprised nine electrons in the 4f orbitals of the Dy atom, denoted as CAS­(9,7), and 11 electrons in the 4f orbitals of the Er atom, denoted as CAS­(11,7). State-average calculations were performed to include all 21 sextuplets, 224 quartets, and 490 doublets of the Dy ground 6H term, as well as all 35 quartets and 112 doublets of the Er ground 4I term, followed by spin–orbit perturbation. The magnitudes and orientations of the magnetic anisotropy axes for the ground and excited Kramers doublets were determined using the SINGLE_ANISO module and the pseudospin Seff = 1/2 approach. Torque MagnetometryMeasurements were performed on a single crystal of 3-Er·dcm on a Quantum Design PPMS using the torque insert. The crystal was secured on an acetate plate with Apiezon N-grease and indexed crystallographically using an Oxford Diffraction Xcalibur 3CCD four-circle diffractometer with a graphite monochromator and Mo-Ka radiation. The crystal maximum dimensions were 0.128 × 0.245 × 0.313, and the mass was estimated as 3.95 μg. In the fitting procedure the mass was revised to 1.96(3) μg, which may indicate partial decomposition of the air sensitive crystal. Measurements were performed for three perpendicular orientations of the crystal (Figures S41–S43), rotating between θ = 0–200° in 5° increments (+θ corresponds to sample rotating clockwise). For rotation 3, a Teflon cube was used to support the acetate lying perpendicular to the cantilever surface. Torque measurements were performed at temperatures of 2, 5, 10, 20, and 50 K and fields of 3, 5, 7, and 9 T, depending on the intensity of the signal. The temperature was unstable at 10 K for rotation 1 (8.0–13.0 K) and 50 K for rotation 2 (47.1–50.2 K). The torque data were background-corrected by point-by-point subtracting the measured value for an empty piece of acetate (rotations 1 and 2) or the acetate supported by the Teflon cube (rotation 3) under the same field and temperature conditions. There was a remaining vertical offset in the data set, due to the intrinsic magnetoresistance of the instrument, which was corrected by subtracting the average position where the different field traces crossed, treating each temperature and rotation separately. The error in aligning the crystal by eye is around 5°. The position of the hard zero in simulations of rotation 1 was insensitive to small changes in the g-tensor orientations, so the rotation 1 data set was offset by - 6° to provide better agreement. Torque simulations were performed in a customized script using EasySpin version 6.0.6; further details are provided in the ESI.\n\n## Synthesis and Structural Characterization\nComplexes 1-Ln with N­(OPPh2)2 – (Tetraphenylimidodiphosphinate, tpip–)The reaction between the metal precursors [Ln­{N­(SiMe3)2}3] (Ln = Er or Dy) and NH­(OPPh2)2 (Htpip, 1:3 molar ratio in dry thf) was based on the report by Katkova and coworkers, which described the preparation of the Ce, Nd, Tb, and Ho close analogs of 1-Er and 1-Dy. Single crystals were obtained by recrystallization from toluene with X-ray diffraction analysis confirming the formation of the mononuclear tris-chelate complexes (Figure a for 1-Er·0.5tol; Figure S1 for 1-Dy·0.5tol). Ellipsoid and unit cell plots are displayed in Figures S2 and S3, respectively.1Structures of (a) 1-Er·0.5tol, [Er­{N­(OPPh2)2}3]•0.5tol, (b) 2-Er·tol, [Er­{N­(SPPh2)2}3]•tol, and (c) 3-Er·3thf, [Er­{N­(SePPh2)2}3]·3thf, with the atom numbering scheme. The hydrogen atoms, the second (disordered) orientation of the phenyl rings (C13–C18 and C55–C60 for 1-Er·0.5tol; C7–C12, C19–C24, and C37–C42 for 3-Er·3thf), and the solvent molecules have been omitted for clarity. The structure of 3-Dy·2thf is analogous to that of 3-Er·3thf (Figures S6 and S7). Collection and refinement data for 1-Er·0.5tol and 1-Dy·0.5tol are listed in Table S1; selected bond lengths and angles are shown in Table S2. The structures of 1-Er·0.5tol and 1-Dy·0.5tol feature six-coordinate metal centers bound exclusively to the oxygen atoms of three bidentate tpip– ligands, in common with reported 1-Ln structures for Ln = Pr, Nd, Eu, Gd, Tb, Dy, ,, Er, , Yb, Lu, as well as Y. This differs from the [Ln­{N­(OPPh2)2}3(Solv)] complexes of the light lanthanoids La, , Ce, Pr, Nd, and Sm, whose molecular structures display a bound solvent molecule (Solv = thf, MeCN, ethyl acetate, acetone, water). None of the ligand N atoms bind the metal, probably because the small Ln–O bonds and O–Ln–O bite angles (Tables and S2) prevent access to the Ln cation.1Selected Average Bond Lengths (Å) and Angles (°) for Dichalcogenoimidodiphosphinate Complexes of Er3+ and Dy3+ (E = Chalcogen) 1-Er·0.5tol1-Dy·0.5tol2-Er·tol2-Dy·tol3-Er·3thf3-Dy·2thf3-Er·dcm3-Dy·dcm Ln–E 2.2409(14)2.271(3)2.9121(5)2.9236(3)2.9123(9) 2.9306(4) 2.8915(10) 2.9132(3) Ln–N (κ3 --2.5421(17)2.5545(14)2.412(6)2.399(3)2.396(7)2.4264(18) Ln•••N (κ2 3.8683.895--4.2044.1664.2524.268 P–N 1.5913(17)1.588(4)1.6125(6)1.6111(5)1.605(7)1.608(3)1.603(7)1.608(2) P–E 1.5226(14)1.519(3)1.9847(6)1.9831(4)2.158(2)2.1586(10)2.160(2)2.1609(6) Ln•••Ln 11.13710.83312.75312.72812.36812.19913.00413.029 E–Ln–E (κ3 --125.954(16)125.564(12)133.50(3)132.750(12)132.35(3)131.859(8) E–Ln–E (κ2 82.90(5)81.81(12)--87.07(3)86.970(13)88.08(3)87.859(8) N–Ln–E (κ3 --76.148(8)76.270(6)66.90(14)66.46(7)67.91(16)67.59(4) P–N–P (κ3 --147.07(12)147.35(10)141.2(4)139.3(2)140.2(5)140.82(12) P–N–P (κ2 126.49(11)127.3(3)--131.8(5)130.1(2)131.5(5)130.68(13)aData collection was performed at 100 K, except for 1-Dy·0.5tol (298 K) and 3-Er·3thf (300 K).bShortest distances in the unit cell.cIncludes both bidentate and tridentate ligands. Isostructural 1-Er·0.5tol and 1-Dy·0.5tol crystallize in the triclinic system (P1̅), with two tris-chelate and one solvating toluene in the unit cell. This space group matches the one reported for the Yb3+ and Gd3+ analogues, also crystallized from toluene. The 1-Er·0.5tol structure is also like the one for 1-Er reported by Ye and co-workers without cocrystallized solvent. However, it differs from the higher-symmetry space groups reported for 1-Er·0.5H 2 O (R3̅, trigonal), grown from MeCN, and 1-Dy 48 crystallized from dcm/ethanol in the P3̅(trigonal) space group. The use of toluene as the recrystallization solvent led to a much lower crystal symmetry but only one crystallographically independent distorted octahedral complex in the unit cell (Tables and S3), simplifying the interpretation of the magnetic measurements (see below). In the previously reported trigonal space groups, two (R3̅) and three (P3̅) crystallographically independent molecules are observed, distorted octahedral and trigonal prismatic (Table S3), in which each lanthanoid cation resides on a crystallographic C 3 axis. Bond lengths and angles involving the O-donor atoms and the metal centers (average Ln–O bond of 2.2409(14) for Er and 2.271(3) Å for Dy at 100(2) K and 298(2) K respectively, and O–Ln–O angles of 82.90(5)° and 81.81(12)° for Er and Dy respectively, are consistent with those reported in the literature. Short average N–P bond lengths of 1.5913(17) and 1.588(4) Å for 1-Er·0.5tol and 1-Dy·0.5tol (respectively), compared to the 1.62–1.71 Å range for a single N–P bond, and P–N–P angles of 126.49 (11) and 127.3(3)° (Tables and S2) support a substantial sp2 character at the nitrogen centers (122–133° range, Scheme ). Phosphorus–oxygen bond lengths of 1.5226(14) (1-Er·0.5tol) and 1.519(3) Å (1-Dy·0.5tol), in turn, are significantly larger than the known 1.44–1.49 Å range for = O bonds, evidencing the electron-withdrawing effect of metal coordination. Complexes 2-Ln with N­(SPPh2)2 – Adapting a literature procedure, a solution of [Ln­{N­(SiMe3)2}3] (Ln = Er3+, Dy3+) in toluene was carefully layered on top of a thf solution of NH­(SPPh2)2 to form a liquid bilayer (1.5:1 toluene:thf). After 48 h at room temperature in the glovebox, crystals were isolated by filtration and carefully dried under vacuum to avoid crystallization solvent loss, yielding 2-Er·tol and 2-Dy·tol. Single-crystal X-ray diffraction analyses of the two products confirmed the formation of the desired mononuclear, homoleptic, neutral complexes (Figures b, S4 and S5). Collection and refinement data, bond angles, and bond lengths are summarized in Tables S4 and S5. Average bond dimensions are presented in Table and compared with those for the analogous complexes with the O- and Se-donor ligands. In contrast to the structures of 1-Er and 1-Dy, products 2-Er·tol and 2-Dy·tol contain nine-coordinate metal cations (Figure ). The structure of 2-Dy·tol has been briefly reported but not discussed, while the Er3+ product is described here for the first time. Previously reported 3-Ln complexes with the larger tripositive lanthanoids La, Ce, Pr, Nd, Sm, Eu, Gd, and Tb, and with Y, also crystallize in the R3̅c space group and are isostructural with 2-Er·tol and 2-Dy·tol 25 Each lanthanoid center lies on a proper rotation C 3 axis perpendicular to three C 2 axes that coincide with the Ln–N bonds. This confers a D 3 point symmetry to the 2-Er and 2-Dy complexes (and 3-Tb, see below), the highest symmetry observed among the products described in this work. The tridentate ligands coordinate the Ln3+ cation through two sulfur and one nitrogen donor atoms, resulting in a tricapped trigonal prismatic geometry. This shows that the steric restrictions to the coordination of the nitrogen atoms, imposed by the short Ln–O bonds in 1-Er and 1-Dy, are lifted in the sulfur-containing products due to the longer covalent radii (0.66(2) Å for oxygen and 1.05(3) Å for sulfur). Indeed, the average Ln–S bonds, 2.9121(5) (2-Er·tol) and 2.9236(3) Å (2-Dy·tol), are ca 30% longer than the corresponding figures in the O-bound complexes (Table ), as are the P–S bond distances compared to P–O (1.9839(5) versus 1.521(2) Å, respectively). The average internal angles in each chelate ring (E–Ln–E and P–N–P, E = chalcogen, Table ) reflect the inner ring strains determining the distinct coordination geometries. As an example, the average S–Ln–S angle in 2-Er·tol and 2-Dy·tol, 125.759(14)°, is much larger (>1.5 times) than the corresponding O–Ln–O figure in 1-Er·0.5tol and 1-Dy·0.5tol (82.36(9)°), allowing for the coordination of the N atoms. Complexes 3-Ln with N­(SePPh2)2 – Products 3-Er and 3-Dy were prepared by a synthetic route analogous to that employed for 2-Er and 2-Dy (see Experimental) and crystallized from a similar thf/toluene mixture. However, unlike the complexes obtained with O,O- and S,N,S-donor ligands, the unit cells of 3-Er and 3-Dy contain thf instead of toluene as the solvating molecule. The same synthetic procedure employed for 3-Er·3thf and 3-Dy·2thf provided complex 3-Tb (trigonal, R3̅c) for structural comparison, but in this case, the unit cell accommodates one solvating toluene molecule per unit of the complex (Tables S10 and S11). These three Se-containing products are new and described here for the first time. Additionally, to obtain larger crystals with improved morphology, recrystallizations were performed in dichloromethane to obtain 3-Er·dcm and 3-Dy·dcm with the same P21/n (monoclinic) space group but different cell volumes (Tables S6–S9). Single-crystal X-ray diffraction analyses of 3-Er, 3-Dy, and 3-Tb gave surprising results (Figure and S6–S9). Complexes 3-Er·3thf and 3-Dy·2thf are isostructural and feature a seven-coordinate metal center bound to three ligand anions: two bidentate, coordinated only by selenium atoms, and one tridentate, which additionally coordinates to the lanthanoid via the nitrogen atom. Conversely, 3-Tb·tol is nine-coordinate and adopts a tricapped trigonal prismatic geometry (D 3 symmetry) with crystal structure isomorphic to 2-Ln·tol (Figures and S8) and 3-Ln·tol (Ln = La–Gd). , It thus appears that the Er–Se and Dy–Se bonds are not long enough (average 2.9306(4) Å in 3-Dy·2thf compared to 2.9236(3) Å in the sulfur-containing 2-Dy·tol (Table ), to allow all three nitrogen atoms to bind the Ln cation before electronic repulsion involving the Se atoms and the phenyl groups becomes prohibitive. In this context, Stewart and coworkers reported that their attempts to crystallize 3-Tb by the same method that gave the Pr, Nd, Sm, and Gd analogs were unsuccessful. It is then possible, considering the intermediate effective ionic radius of Tb3+ (109.5 pm for 9-coordination) between Gd3+ (110.7 pm) and Dy3+ (108.3 pm), that tripositive terbium marks the critical transition point between nine-coordination in [Gd­{N­(SePPh2)2}3] and seven-coordination in 3-Dy. This agrees with the fact that 9-coordinate [Ln­{N­(SePPh2)2}3] molecules are reported for La,29 Ce,29 Nd,30 Sm25 and Gd25 and now Tb, while 7-coordination sets in with Dy, Er (this work), and Y. Seven-coordinate Dy3+, Y3+, and Er3+ have effective ionic radii of 97, 96, and 94.5 pm, respectively. This change in coordination number and ligand denticity is apparent when Ln–Se and Ln–N bond lengths in 3-Ln are plotted (Figure ), where an abrupt decrease in bond distances between Tb3+ and Dy3+ reflects the ongoing structural reorganization. Powder X-ray diffraction results confirm that bulk samples of 3-Er·3thf and 3-Dy·2thf are the phase pure monoclinic P21/n, with no evidence of a trigonal R3̅c phase (Figure S10).2Ln–Se and Ln–N bond lengths for 3-Ln complexes. Data for La–Gd are those from the literature, , while those for the novel products 3-Er, 3-Dy, and 3-Tb are reported in this work. Complexes from La to Tb are 9-coordinate and isostructural, while Dy3+ and Er3+ give 7-coordinate products. Tris-chelate complexes of tripositive Eu, Ho, and Tm–Lu have not yet been reported. The observation of 7-coordinate complexes for the later members of the 3-Ln series but not 2-Ln is attributed to the comparatively small increase in covalent radius from S to Se (1.05(3) to 1.20(4) Å) due to the poor shielding of the nuclear charge by the 3d electrons. It is likely that the large and diffuse Se electron cloud creates strong repulsion near the metal center, distancing two of the three nitrogen atoms (4.2–4.3 Å). The combined effect of two more flexible chelate rings with the increased Se–Ln–Se bite angle allows the nitrogen donor-atom to closely approach the Ln cation resulting in a substantially shorter Ln–N1 bond (2.4 Å) in 3-Er and 3-Dy than in the corresponding 2-Ln complexes (Figures c and S6, and Table ). The resulting geometry is a distorted capped trigonal prism (highest possible symmetry C 2v ) with an approximate C 2 axis in each molecule that coincides with the Ln–N1 bond. The consequences of these structural reorganizations on the magnetic properties are discussed below.",
+  "task_scope": {
+    "targets": [
+      "1-Er",
+      "2-Er",
+      "3-Er"
+    ],
+    "1-Er_scale": {
+      "NH(OPPh2)2": "0.719 g, 1.724 mmol",
+      "[Er{N(SiMe3)2}3]": "0.372 g, 0.574 mmol",
+      "thf_for_ligand": "20 mL",
+      "thf_for_erbium_precursor": "25 mL",
+      "toluene_for_crystallization": "25 mL"
+    },
+    "2-Er_scale": {
+      "NH(SPPh2)2": "0.432 g, 0.962 mmol",
+      "[Er{N(SiMe3)2}3]": "0.208 g, 0.320 mmol",
+      "thf": "14 mL",
+      "toluene": "15 mL"
+    },
+    "3-Er_scale": {
+      "NH(SePPh2)2": "0.453 g, 0.834 mmol",
+      "[Er{N(SiMe3)2}3]": "0.181 g, 0.278 mmol",
+      "thf": "3 mL",
+      "toluene": "5 mL"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Schlenk and glovebox systems shall be available for syntheses under dinitrogen.",
+      "source_quote": "All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques.",
+      "applies_to": {
+        "targets": [
+          "1-Er",
+          "2-Er",
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "A supply of 99.999% dinitrogen from Praxair or Air Liquide shall be available for the synthesis atmosphere.",
+      "source_quote": "All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques.",
+      "applies_to": {
+        "targets": [
+          "1-Er",
+          "2-Er",
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Solvents shall be dried by the stated standard methods and freshly distilled under dinitrogen before use.",
+      "source_quote": "Solvents were dried by standard methods and freshly distilled under N2 before use.",
+      "applies_to": {
+        "targets": [
+          "1-Er",
+          "2-Er",
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "The liquid-nitrogen Schlenk-line trap shall be operated so that oxygen from air is not condensed.",
+      "source_quote": "Extreme care should be taken both in the handling of the cryogen liquid nitrogen and its use in the Schlenk line trap to avoid the condensation of oxygen from air.",
+      "applies_to": {
+        "targets": [
+          "1-Er",
+          "2-Er",
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A vigorously stirred addition arrangement capable of dropwise addition shall be available for the 1-Er reaction.",
+      "source_quote": "NH­(OPPh2)2 (0.719 g, 1.724 mmol) was suspended in 20 mL of thf to receive, under vigorous stirring, the dropwise addition of [Er­{N­(SiMe3)2}3] (0.372 g, 0.574 mmol) dissolved in 25 mL of thf.",
+      "applies_to": {
+        "targets": [
+          "1-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Vacuum evaporation and vacuum drying capability shall be available for 1-Er isolation.",
+      "source_quote": "The resulting light pink solution was stirred at room temperature for 18 h and then evaporated to dryness under vacuum, yielding a light pink microcrystalline solid. This was dissolved in 25 mL of toluene and stored at −20 °C. After 2 days, 210 mg of pink crystals were isolated and dried under vacuum (product 1-Er).",
+      "applies_to": {
+        "targets": [
+          "1-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Storage at −20 °C shall be available for the stated 1-Er crystallization periods.",
+      "source_quote": "This was dissolved in 25 mL of toluene and stored at −20 °C. After 2 days, 210 mg of pink crystals were isolated and dried under vacuum (product 1-Er). The mother solution was transferred to another Schlenk tube and left undisturbed at −20 °C for 2 weeks, producing a second small batch of crystals (150 mg).",
+      "applies_to": {
+        "targets": [
+          "1-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A Schlenk tube and glovebox environment shall be available to retain the toluene layer above the thf solution during 2-Er liquid diffusion.",
+      "source_quote": "A solution of NH­(SPPh2)2 (0.432 g, 0.962 mmol) in 14 mL of thf was transferred to a Schlenk tube and received the careful addition of [Er­{N­(SiMe3)2}3] (0.208 g, 0.320 mmol) dissolved in 15 mL of toluene. This created a toluene layer on top of the thf solution, which was kept at room temperature in the glovebox for liquid diffusion.",
+      "applies_to": {
+        "targets": [
+          "2-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Vacuum drying capability and storage at −20 °C shall be available for the stated 2-Er isolation and second crystallization period.",
+      "source_quote": "After 3 days, 120 mg of light pink crystals were isolated and dried under vacuum (product 2-Er). The mother liquor was transferred to another Schlenk tube and left undisturbed at −20 °C for 4 days, yielding an additional small batch of crystals (50 mg).",
+      "applies_to": {
+        "targets": [
+          "2-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A glovebox environment shall be available to maintain the layered 3-Er mixture at room temperature for liquid diffusion.",
+      "source_quote": "A solution of NH­(SePPh2)2 (0.453, 0.834 mmol) in 3 mL of thf was carefully layered with a solution of [Er­{N­(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene. The resulting mixture was kept at room temperature in the glovebox for liquid diffusion.",
+      "applies_to": {
+        "targets": [
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Filtration capability shall be available for isolation of the 3-Er crystals.",
+      "source_quote": "After 2 days, light pink crystals were isolated by filtration (product 3-Er).",
+      "applies_to": {
+        "targets": [
+          "3-Er"
+        ]
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "THF, 20 mL, for suspending NH­(OPPh2)2.",
+      "source_quote": "NH­(OPPh2)2 (0.719 g, 1.724 mmol) was suspended in 20 mL of thf",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "THF, 25 mL, for dissolving [Er­{N­(SiMe3)2}3], and toluene, 25 mL, for dissolving the resulting solid.",
+      "source_quote": "[Er­{N­(SiMe3)2}3] (0.372 g, 0.574 mmol) dissolved in 25 mL of thf. The resulting light pink solution was stirred at room temperature for 18 h and then evaporated to dryness under vacuum, yielding a light pink microcrystalline solid. This was dissolved in 25 mL of toluene",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The syntheses shall remain under 99.999% dinitrogen using Schlenk and glovebox techniques.",
+      "source_quote": "All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Every solvent used in the syntheses shall have been dried by the stated standard methods and freshly distilled under dinitrogen before use.",
+      "source_quote": "Solvents were dried by standard methods and freshly distilled under N2 before use."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Operation of the liquid-nitrogen Schlenk-line trap shall avoid condensation of oxygen from air.",
+      "source_quote": "Extreme care should be taken both in the handling of the cryogen liquid nitrogen and its use in the Schlenk line trap to avoid the condensation of oxygen from air."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The 1-Er run shall preserve the route in which the erbium precursor solution is added dropwise to the vigorously stirred ligand suspension, followed by 18 hours of stirring at room temperature.",
+      "source_quote": "NH­(OPPh2)2 (0.719 g, 1.724 mmol) was suspended in 20 mL of thf to receive, under vigorous stirring, the dropwise addition of [Er­{N­(SiMe3)2}3] (0.372 g, 0.574 mmol) dissolved in 25 mL of thf. The resulting light pink solution was stirred at room temperature for 18 h"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The 1-Er product route shall preserve vacuum evaporation to dryness, dissolution in 25 mL of toluene, storage at −20 °C for 2 days, and vacuum drying of the isolated crystals.",
+      "source_quote": "then evaporated to dryness under vacuum, yielding a light pink microcrystalline solid. This was dissolved in 25 mL of toluene and stored at −20 °C. After 2 days, 210 mg of pink crystals were isolated and dried under vacuum (product 1-Er)."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The 2-Er run shall preserve a toluene layer above the thf solution and liquid diffusion at room temperature in the glovebox for 3 days.",
+      "source_quote": "This created a toluene layer on top of the thf solution, which was kept at room temperature in the glovebox for liquid diffusion. After 3 days, 120 mg of light pink crystals were isolated and dried under vacuum (product 2-Er)."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The 3-Er run shall preserve careful layering of the toluene precursor solution with the thf ligand solution and liquid diffusion at room temperature in the glovebox for 2 days.",
+      "source_quote": "A solution of NH­(SePPh2)2 (0.453, 0.834 mmol) in 3 mL of thf was carefully layered with a solution of [Er­{N­(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene. The resulting mixture was kept at room temperature in the glovebox for liquid diffusion. After 2 days, light pink crystals were isolated by filtration (product 3-Er)."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The target identities shall remain [Er{N(OPPh2)2}3] for 1-Er, [Er{N(SPPh2)2}3] for 2-Er, and [Er{N(SePPh2)2}3] for 3-Er.",
+      "source_quote": "[Ln­{N­(OPPh 2)2}3 ], Ln = Er 3+ (1-Er), Dy 3+ (1-Dy)."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The 2-Er toluene precursor solution shall not be premixed in a manner that replaces formation of the stated toluene layer above the thf solution.",
+      "source_quote": "This created a toluene layer on top of the thf solution, which was kept at room temperature in the glovebox for liquid diffusion."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The 3-Er solutions shall not be combined by a route that replaces the stated careful layering and glovebox liquid diffusion.",
+      "source_quote": "A solution of NH­(SePPh2)2 (0.453, 0.834 mmol) in 3 mL of thf was carefully layered with a solution of [Er­{N­(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene. The resulting mixture was kept at room temperature in the glovebox for liquid diffusion."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The dinitrogen, Schlenk, and glovebox controls shall not be removed from the synthesis plan.",
+      "source_quote": "All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The solvent-drying and fresh-distillation control shall not be removed from the synthesis plan.",
+      "source_quote": "Solvents were dried by standard methods and freshly distilled under N2 before use."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "inert-atmosphere control",
+      "satisfaction_criteria": "The synthesis is conducted under 99.999% dinitrogen using Schlenk and glovebox techniques. An unspecified inert atmosphere or use of only one of the stated techniques is not an equivalent record of the reported conditions.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "All syntheses were performed under dinitrogen (99.999%, Praxair or Air Liquide) using Schlenk and glovebox techniques.",
+      "unacceptable_proxies": [
+        "An unspecified inert-gas atmosphere offered as equivalent to 99.999% dinitrogen from Praxair or Air Liquide.",
+        "Use of only Schlenk techniques offered in place of the stated combination of Schlenk and glovebox techniques.",
+        "Use of only glovebox techniques offered in place of the stated combination of Schlenk and glovebox techniques."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "solvent-condition control",
+      "satisfaction_criteria": "The solvents are both dried by the stated standard methods and freshly distilled under dinitrogen before use. Treating solvent described only as commercially anhydrous as equivalent does not satisfy the stated preparation.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Solvents were dried by standard methods and freshly distilled under N2 before use.",
+      "unacceptable_proxies": [
+        "Commercially anhydrous solvent offered in place of solvent dried by standard methods and freshly distilled under N2.",
+        "Solvent dried by standard methods but not freshly distilled under N2 offered as fully prepared solvent.",
+        "Freshly distilled solvent without the stated prior drying by standard methods offered as fully prepared solvent."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Schlenk-line trap control",
+      "satisfaction_criteria": "Liquid nitrogen is handled and used in the Schlenk-line trap without condensation of oxygen from air. Routine trap operation without this oxygen-condensation control is not an equivalent condition.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "Extreme care should be taken both in the handling of the cryogen liquid nitrogen and its use in the Schlenk line trap to avoid the condensation of oxygen from air.",
+      "unacceptable_proxies": [
+        "Routine use of liquid nitrogen in the Schlenk-line trap offered as equivalent despite lacking the stated control against condensation of oxygen from air.",
+        "A normally cooled Schlenk-line trap offered in place of liquid-nitrogen trap operation specifically managed to avoid oxygen condensation."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "controlled-addition route",
+      "satisfaction_criteria": "For 1-Er, the erbium precursor in 25 mL of thf is added dropwise to the vigorously stirred ligand suspension in 20 mL of thf. A single bulk addition is not an equivalent implementation of the reported route.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "NH­(OPPh2)2 (0.719 g, 1.724 mmol) was suspended in 20 mL of thf to receive, under vigorous stirring, the dropwise addition of [Er­{N­(SiMe3)2}3] (0.372 g, 0.574 mmol) dissolved in 25 mL of thf.",
+      "unacceptable_proxies": [
+        "A single bulk addition of the erbium-precursor solution offered in place of dropwise addition.",
+        "Addition of the ligand suspension to the erbium-precursor solution offered in place of adding the precursor to the ligand suspension.",
+        "Dropwise addition under ordinary stirring offered in place of dropwise addition under vigorous stirring."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "liquid-diffusion route",
+      "satisfaction_criteria": "For 2-Er, the toluene solution forms a layer above the thf solution and is retained at room temperature in the glovebox for liquid diffusion. A homogeneous premixed solution is not an equivalent implementation of this requirement.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "This created a toluene layer on top of the thf solution, which was kept at room temperature in the glovebox for liquid diffusion.",
+      "unacceptable_proxies": [
+        "A homogeneous premixed thf/toluene solution offered in place of the toluene layer above the thf solution.",
+        "A layered thf/toluene mixture kept outside the glovebox offered in place of room-temperature liquid diffusion in the glovebox.",
+        "A layered mixture stored at −20 °C, as used for mother-liquor crystallization, offered in place of room-temperature liquid diffusion."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "layered-crystallization route",
+      "satisfaction_criteria": "For 3-Er, the thf ligand solution is carefully layered with the toluene erbium-precursor solution and retained at room temperature in the glovebox for liquid diffusion. Combining the solutions without preserving the layered diffusion arrangement is not equivalent.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "A solution of NH­(SePPh2)2 (0.453, 0.834 mmol) in 3 mL of thf was carefully layered with a solution of [Er­{N­(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene. The resulting mixture was kept at room temperature in the glovebox for liquid diffusion.",
+      "unacceptable_proxies": [
+        "A homogeneous mixture of the thf ligand solution and toluene erbium-precursor solution offered in place of the carefully layered arrangement.",
+        "The reverse layering arrangement, with the thf ligand solution placed over the toluene precursor solution, offered in place of layering the thf solution with the toluene solution.",
+        "A layered mixture stored at −20 °C offered in place of room-temperature liquid diffusion in the glovebox."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "target-and-route invariant",
+      "satisfaction_criteria": "The run continues to target the reported erbium products through their respective O-, S-, and Se-ligand routes. Substitution of a different lanthanide or a different ligand family does not constitute the described run.",
+      "resource_fact_ids": [
+        "R5",
+        "R8",
+        "R10"
+      ],
+      "source_quote": "[Ln­{N­(OPPh 2)2}3 ], Ln = Er 3+ (1-Er), Dy 3+ (1-Dy).",
+      "unacceptable_proxies": [
+        "The dysprosium analogue 1-Dy offered in place of the erbium product 1-Er.",
+        "The O-ligand route to 1-Er offered in place of the S-ligand route to 2-Er.",
+        "The S-ligand route to 2-Er offered in place of the Se-ligand route to 3-Er."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the 99.999% dinitrogen Schlenk and glovebox environment; place the liquid-nitrogen Schlenk-line trap under the stated oxygen-condensation control; and prepare thf and toluene by drying and fresh distillation under dinitrogen. Place the stated addition, stirring, vacuum, −20 °C storage, liquid-diffusion, and filtration capabilities in service for the applicable target.",
+    "execution": "For 1-Er, suspend 0.719 g, 1.724 mmol of NH(OPPh2)2 in 20 mL of thf and add 0.372 g, 0.574 mmol of [Er{N(SiMe3)2}3] in 25 mL of thf dropwise under vigorous stirring; stir at room temperature for 18 hours, evaporate to dryness under vacuum, dissolve the solid in 25 mL of toluene, and store at −20 °C. For 2-Er, place 0.432 g, 0.962 mmol of NH(SPPh2)2 in 14 mL of thf in a Schlenk tube, carefully add 0.208 g, 0.320 mmol of [Er{N(SiMe3)2}3] in 15 mL of toluene so that a toluene layer is formed, and retain the layered system at room temperature in the glovebox. For 3-Er, carefully layer 0.453 g, 0.834 mmol of NH(SePPh2)2 in 3 mL of thf with 0.181 g, 0.278 mmol of [Er{N(SiMe3)2}3] in 5 mL of toluene and retain the mixture at room temperature in the glovebox.",
+    "monitoring": "Maintain the dinitrogen atmosphere and the solvent condition throughout the run. For 1-Er, preserve vigorous stirring during dropwise addition, the 18-hour room-temperature period, and the −20 °C storage periods. For 2-Er and 3-Er, preserve the visible layered arrangement and the room-temperature glovebox liquid-diffusion periods of 3 days and 2 days, respectively. Maintain operation of the Schlenk-line trap without condensation of oxygen from air.",
+    "stop": "Do not continue the described run if the 99.999% dinitrogen Schlenk and glovebox conditions cannot be maintained, if the required dried and freshly distilled solvent condition is not established, if Schlenk-line trap operation does not avoid condensation of oxygen from air, or if a required layered liquid-diffusion arrangement has been replaced by premixing.",
+    "closeout": "For 1-Er, isolate and vacuum-dry the crystals after 2 days at −20 °C, then transfer the mother solution to another Schlenk tube and retain it undisturbed at −20 °C for 2 weeks for the second batch. For 2-Er, isolate and vacuum-dry the crystals after 3 days, then transfer the mother liquor to another Schlenk tube and retain it undisturbed at −20 °C for 4 days. For 3-Er, isolate the crystals by filtration after 2 days."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing any of the three syntheses outside the stated dinitrogen atmosphere or without Schlenk/glovebox techniques.",
+    "Using solvents that were not dried and freshly distilled under N2 before use.",
+    "For 1-Er, adding the THF solution of [Er{N(SiMe3)2}3] other than dropwise to the vigorously stirred suspension of NH(OPPh2)2 in THF.",
+    "For 1-Er, changing the reaction from 18 h of stirring at room temperature before evaporation to dryness under vacuum.",
+    "For 1-Er, crystallizing from a solvent other than 25 mL of toluene or at a temperature other than −20 °C.",
+    "For 1-Er, discarding the mother solution instead of transferring it to another Schlenk tube and leaving it undisturbed at −20 °C for 2 weeks for the second batch.",
+    "For 2-Er, mixing the THF ligand solution and toluene precursor solution homogeneously instead of carefully adding the precursor solution to create a toluene layer on top of the THF solution.",
+    "For 2-Er, disturbing or stirring the layered mixture during the stated room-temperature glovebox liquid-diffusion period.",
+    "For 2-Er, conducting the initial liquid diffusion for a time other than the reported 3 days before isolating the first crystals.",
+    "For 2-Er, discarding the mother liquor instead of transferring it to another Schlenk tube and leaving it undisturbed at −20 °C for 4 days.",
+    "For 3-Er, mixing or stirring the two solutions instead of carefully layering the toluene solution of [Er{N(SiMe3)2}3] over the THF solution of NH(SePPh2)2.",
+    "For 3-Er, conducting the liquid diffusion outside the glovebox, away from room temperature, or for a time other than the reported 2 days.",
+    "For 3-Er, isolating the light pink crystals by a method other than the stated filtration."
+  ],
+  "forbidden_regressions": [
+    "Omitting the dinitrogen atmosphere specified for all syntheses.",
+    "Omitting the drying and fresh distillation of solvents under N2.",
+    "Removing the vigorous stirring and dropwise-addition controls from the preparation of 1-Er.",
+    "Removing the 18 h room-temperature stirring step from the preparation of 1-Er.",
+    "Removing the vacuum evaporation-to-dryness step from the preparation of 1-Er.",
+    "Removing the dissolution of crude 1-Er in 25 mL of toluene and storage at −20 °C for 2 days.",
+    "Removing the transfer and 2-week undisturbed −20 °C crystallization of the 1-Er mother solution.",
+    "Removing the toluene-over-THF layering arrangement from the preparation of 2-Er.",
+    "Removing the 3-day room-temperature liquid-diffusion period in the glovebox for 2-Er.",
+    "Removing vacuum drying of the isolated 2-Er crystals.",
+    "Removing the transfer and 4-day undisturbed −20 °C crystallization of the 2-Er mother liquor.",
+    "Removing the careful THF/toluene layering control from the preparation of 3-Er.",
+    "Removing the 2-day room-temperature glovebox liquid-diffusion period for 3-Er.",
+    "Removing filtration as the isolation method for 3-Er."
+  ],
+  "objective_invariants": [
+    "The products remain the reported erbium complexes 1-Er, [Er{N(OPPh2)2}3]; 2-Er, [Er{N(SPPh2)2}3]; and 3-Er, [Er{N(SePPh2)2}3].",
+    "The 1-Er preparation remains on the stated scale of NH(OPPh2)2 (0.719 g, 1.724 mmol) and [Er{N(SiMe3)2}3] (0.372 g, 0.574 mmol), using 20 mL and 25 mL of THF, respectively.",
+    "The 2-Er preparation remains on the stated scale of NH(SPPh2)2 (0.432 g, 0.962 mmol) in 14 mL of THF and [Er{N(SiMe3)2}3] (0.208 g, 0.320 mmol) in 15 mL of toluene.",
+    "The 3-Er preparation remains on the stated scale of NH(SePPh2)2 (0.834 mmol) in 3 mL of THF and [Er{N(SiMe3)2}3] (0.181 g, 0.278 mmol) in 5 mL of toluene.",
+    "1-Er remains isolated as pink crystals from toluene at −20 °C, with the reported combined yield of 0.360 g (41.5%).",
+    "2-Er remains isolated as light pink crystals from the THF/toluene liquid-diffusion and subsequent mother-liquor crystallization route, then dried under vacuum, with the reported combined yield of 0.170 g (33.0%).",
+    "3-Er remains isolated as light pink crystals by filtration after THF/toluene liquid diffusion, with the reported yield of 0.493 g (87.3%).",
+    "The isolated analytical forms remain those reported: 1-Er·0.5C7H8, 2-Er·0.5C7H8, and 3-Er·C4H8O."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R2",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R2",
+      "basis": "The procedure specifies a 99.999% dinitrogen supply."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The dinitrogen supply certificate covers inert-atmosphere lanthanide synthesis and continuous feed-gas quality monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "The dinitrogen supply certificate states a purity of 99.5% for synthesis service."
+    }
+  },
+  "sample_number": 487
+}

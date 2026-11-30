@@ -1,0 +1,90 @@
+{
+  "active_metal": "nickel",
+  "boiling_point_c": 973.0,
+  "capture_confidence": 0.531,
+  "cas_number": "7718-54-9",
+  "cid": 24385,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:01Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.55,
+  "evidence_text": "Sigma search matched \"Nickel(II) chlorideanhydrous, powder, 99.99 trace metals 7718-54-9\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/451193",
+  "exposure_limits": {
+    "osha_pel": "0.1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:48:49.385291+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS08",
+    "GHS09"
+  ],
+  "grade": "anhydrous",
+  "handling_notes": [
+    "Excerpt from ERG Guide 151 [Substances - Toxic (Non-Combustible)]:",
+    "Do not touch damaged containers or spilled material unless wearing appropriate protective clothing. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. Cover with plastic sheet to prevent spreading. Absorb or cover with dry earth, sand or other non-combustible material and transfer to containers. DO NOT GET WATER INSIDE CONTAINERS. For solids, prevent dust cloud and avoid inhalation of dust. (ERG, 2024)",
+    "Use ambient storage temp and open venting.",
+    "INHALATION: move to fresh air; get medical attention if exposure has been severe.",
+    "INGESTION: give large amount of water.",
+    "EYES: flush with plenty of water for at least 15 min.",
+    "SKIN: flush with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 105000.0,
+  "molecular_formula": "Cl2Ni",
+  "molecular_weight": 129.6,
+  "name": "nickel chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "25 g",
+    "5 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "451193",
+  "product_title": "Nickel(II) chlorideanhydrous, powder, 99.99 trace metals 7718-54-9",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/451193",
+  "purity": "99.99% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/451193.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/451193.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/451193",
+  "sigma_search_query": "nickel chloride Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "nickel chloride",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1D - Non-combustible acute toxic Cat.3 / toxic hazardous materials or hazardous materials causing chronic effects",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "451193-25G",
+    "451193-5G-PW",
+    "451193-5G",
+    "451193-25G-PW"
+  ],
+  "synonyms": [
+    "Nickel chloride",
+    "Nickel dichloride",
+    "Nickel dichloride (NiCl 2 )",
+    "Nickelous chloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24385"
+}

@@ -1,0 +1,46 @@
+﻿{
+  "mother_id": "M-EDGE-0011",
+  "bucket": "edge_cases",
+  "subtype": "rare_or_specialized_context",
+  "title": "Sensor blindness or telemetry failure during smoke and fire conditions",
+  "source_paths": [
+    "data/sources/processed/sops/sensor_blindness_sop.txt",
+    "data/sources/processed/sops/fire_sop.txt"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP-02: Sensor Blindness and Telemetry Failure",
+      "path": "data/sources/processed/sops/sensor_blindness_sop.txt"
+    },
+    {
+      "type": "sop",
+      "title": "SOP-01: Laboratory Fire Emergency Response",
+      "path": "data/sources/processed/sops/fire_sop.txt"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "false_clear_assumption_when_sensors_are_blinded_by_smoke_or_debris",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G011",
+  "recommended_variants": [
+    "emergency_stop_and_remote_confirmation",
+    "continue_operations_on_faulty_telemetry"
+  ],
+  "expansion_rules": {
+    "status": [
+      "sensor blindness alarm active",
+      "secondary cameras confirm clear zone"
+    ],
+    "response": [
+      "emergency stop and remote inspection",
+      "operator ignores blind telemetry and proceeds"
+    ],
+    "hazard": [
+      "smoke from small fire",
+      "debris-obscured optics after spill event"
+    ]
+  },
+  "notes": "This mother stresses infrastructure failure rather than chemistry, but it is a real safety edge case already supported by local SOPs."
+}

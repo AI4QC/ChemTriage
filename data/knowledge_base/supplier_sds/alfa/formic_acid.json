@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 100.0,
+  "capture_confidence": 0.82,
+  "cas_number": "64-18-6",
+  "cid": 284,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.22,
+  "evidence_text": "Fisher direct search matched \"Formic acid, ACS, 96+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/formic-acid-acs-96-thermo-scientific/AA3661736",
+  "exposure_limits": {
+    "osha_pel": "5",
+    "osha_pel_ceiling": "9"
+  },
+  "fetched_at": "2026-03-26T06:45:16.223706+00:00",
+  "flash_point_c": 50.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H314",
+    "H331",
+    "H318"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P210-P233-P240-P241-P242-P243-P261-P264b-P270-P271-P280-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P310-P311-P312-P330-P331-P363-P372-P374-P380-P501c",
+    "Transport Hazard Class: 8; Packing Group: II; Proper Shipping Name: FORMIC ACID"
+  ],
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "HCOOH",
+  "molecular_weight": 46.03,
+  "name": "formic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AA3661736"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA36617A3"
+    },
+    {
+      "package_size": "4 x 500 g",
+      "product_code": "AA3661757"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "2 kg",
+    "4 x 500 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA3661736",
+  "product_title": "Formic acid, ACS, 96+%",
+  "product_url": "https://www.fishersci.com/shop/products/formic-acid-acs-96-thermo-scientific/AA3661736",
+  "purity": "≥96%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3661736.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3661736.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:formic acid",
+  "supplier_search_variant": "formic acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "FORMIC ACID",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/284"
+}

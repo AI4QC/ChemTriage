@@ -1,0 +1,75 @@
+{
+  "boiling_point_c": 60.0,
+  "capture_confidence": 0.667,
+  "cas_number": "109-72-8, 110-54-3",
+  "cid": 53627823,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:22Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.69,
+  "evidence_text": "Fisher direct search matched \"n-Butyllithium, Thermo Scientific™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-butyllithium-thermo-scientific-2/AC213351300",
+  "fetched_at": "2026-03-26T06:45:37.448983+00:00",
+  "flash_point_c": 21.0,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H302",
+    "H314",
+    "H317",
+    "H318",
+    "H225",
+    "H360"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician. Use personal protective equipment as required. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Do not allow contact with air. Avoid breathing dust/fume/gas/mist/vapors/spray. Do not breathe dust/fume/gas/mist/vapors/spray. IF SWALLOWED: Immediately call a POISON CENTRE or doctor/physician. Do NOT induce vomiting. Avoid release to the environment. Store in a dry place. Store in a closed container. Ground/Bond container and receiving equipment. Take precautionary measures against static discharge."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 (CH 2 ) 3 Li",
+  "molecular_weight": 64.06,
+  "name": "n-butyllithium",
+  "needs_review": true,
+  "offers": [
+    {
+      "product_code": "AC213351300"
+    }
+  ],
+  "product_code": "AC213351300",
+  "product_title": "n-Butyllithium, Thermo Scientific™",
+  "product_url": "https://www.fishersci.com/shop/products/n-butyllithium-thermo-scientific-2/AC213351300",
+  "purity": "24.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac213351300.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac213351300.html",
+  "review_reasons": [
+    "listed concentration is a concentration-specific formulation (24%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:n-butyllithium",
+  "supplier_search_variant": "n-butyllithium",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53627823"
+}

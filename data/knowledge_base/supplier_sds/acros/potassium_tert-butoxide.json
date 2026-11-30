@@ -1,0 +1,82 @@
+{
+  "capture_confidence": 0.875,
+  "cas_number": "865-47-4",
+  "cid": 86639980,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:13Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.82,
+  "evidence_text": "Fisher direct search matched \"Potassium tert-butoxide, 1M solution in tert-butanol, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-1m-solution-tert-butanol-acroseal-thermo-scientific/AC426121000",
+  "fetched_at": "2026-03-26T06:53:09.688965+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H228",
+    "H252",
+    "H302",
+    "H314",
+    "H318"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: Immediately call a POISON CENTER or doctor/physician. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 COK",
+  "molecular_weight": 112.21,
+  "name": "potassium tert-butoxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC426121000"
+    },
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC426128000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "800 mL"
+  ],
+  "product_code": "AC426121000",
+  "product_title": "Potassium tert-butoxide, 1M solution in tert-butanol, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-1m-solution-tert-butanol-acroseal-thermo-scientific/AC426121000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac426121000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac426121000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:potassium tert-butoxide",
+  "supplier_search_variant": "potassium tert-butoxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980"
+}

@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 255.0,
+  "capture_confidence": 0.82,
+  "cas_number": "288-32-4",
+  "cid": 795,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:05Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.03,
+  "evidence_text": "Fisher direct search matched \"Imidazole (Certified), Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/imidazole-certified-fisher-chemical/O3196500",
+  "fetched_at": "2026-03-29T09:21:54.881521+00:00",
+  "flash_point_c": 145.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H318",
+    "H360",
+    "H361",
+    "H319",
+    "H371"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Causes burns by all exposure routes. Harmful if swallowed. Possible risk of harm to the unborn child. NFPA Health: 3 Flammability: 1 Instability: 0",
+    "Class 8: Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 970.0,
+  "molecular_formula": "NHCH:NCH:CH",
+  "molecular_weight": 68.08,
+  "name": "imidazole",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "O3196-500"
+    }
+  ],
+  "package_sizes": [
+    "500 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "O3196-500",
+  "product_title": "Imidazole (Certified), Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/imidazole-certified-fisher-chemical/O3196500",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/o3196-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/o3196-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:imidazole",
+  "supplier_search_variant": "imidazole",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/795"
+}

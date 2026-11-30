@@ -1,0 +1,156 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chemtriage"
+version = "0.1.0"
+description = "A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Zongmin Zhang" },
+]
+dependencies = [
+    # === Core: Scientific Computing (required for physics-first architecture) ===
+    "scipy>=1.10.0",
+    "numpy<2",
+    # === Core: Data & Config ===
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+    "python-dotenv>=1.0.0",
+    "json-repair>=0.30.0",
+    "httpx>=0.25.0",
+    "PyYAML>=6.0.0",
+    "jinja2>=3.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "rank_bm25>=0.2.2",
+    # === Core: Task Queue & Workflow ===
+    "celery>=5.3.0",
+    "redis>=5.0.0",
+    "langgraph>=0.0.26",
+    # === Infra: Phase 2 ===
+    "opentelemetry-api>=1.20.0",
+    "opentelemetry-sdk>=1.20.0",
+    "opentelemetry-exporter-otlp>=1.20.0",
+    # 1.100.0 imports typing.NotRequired, which is unavailable on supported
+    # Python 3.10. Keep the version already resolved and tested in uv.lock.
+    "litellm==1.82.6",
+    "tenacity>=8.0.0",
+    "psycopg2-binary>=2.9.0",
+    "pgvector>=0.2.0",
+]
+
+[project.optional-dependencies]
+# LLM providers — optional enhancement layer for AI-assisted features
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.40.0",
+    "google-genai>=0.3.0",
+]
+# Web UI dashboard
+ui = [
+    "streamlit>=1.30.0",
+    "stmol>=0.0.9",
+    "py3Dmol>=2.0.0",
+    "mcp>=1.0.0",
+]
+# RAG & NLP features
+rag = [
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "pymupdf>=1.23.0",
+    "selfies>=2.1.0",
+    "ddgs>=8.0.0",
+]
+# Deep learning / ChemBERTa routing
+ml = [
+    "transformers>=4.30.0",
+    "torch>=2.0.0",
+]
+# Semi-empirical quantum chemistry
+physics = [
+    "xtb>=22.1",
+    "ase>=3.22.1",
+]
+# Chemistry toolkit (molecular structure, SMILES, reactions)
+chemistry = [
+    "rdkit>=2025.9.6",
+]
+# Lab deployment: minimal install for offline university labs (core + LLM)
+lab = [
+    "chemtriage[llm]",
+]
+# Offline: core only, no LLM SDK needed (use Ollama via OpenAI-compatible API)
+offline = [
+    # Only core scientific deps — Ollama serves via HTTP, no SDK needed
+]
+# Development
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+    "hypothesis>=6.151.9",
+]
+# Reproducible manuscript tables and vector/raster figures.
+paper = [
+    "matplotlib>=3.8,<4",
+]
+# Full install: everything
+full = [
+    "chemtriage[llm,ui,rag,ml,physics,chemistry]",
+]
+
+[project.scripts]
+chemtriage = "chemtriage.main:main"
+chemtriage-eval = "chemtriage.evaluate:main"
+chemtriage-rag = "chemtriage.rag_cli:main"
+chemtriage-gov = "chemtriage.governance_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chemtriage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/archive"]
+pythonpath = ["src"]
+markers = [
+    "unit: fully-mocked unit tests (default for all tests not otherwise marked)",
+    "integration: tests that interact with real subsystems (DB, filesystem, etc.)",
+    "rag_live: tests that require a live ChromaDB collection",
+    "llm_live: tests that require a real LLM API key",
+    "slow: tests that take more than 10 seconds",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # function call in default argument
+    "SIM108", # ternary operator
+    "RUF012", # mutable class variable annotation
+    "UP007",  # X | Y union syntax (need 3.10 compat)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B", "SIM", "RUF"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.151.9",
+]

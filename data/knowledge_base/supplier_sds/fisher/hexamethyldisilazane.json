@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 126.0,
+  "capture_confidence": 0.82,
+  "cas_number": "999-97-3",
+  "cid": 13838,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.774,
+  "evidence_text": "Fisher direct search matched \"Hexamethyldisilazane, Electronic grade, 99+%, Thermo Scientific™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hexamethyldisilazane-electronic-grade-99-thermo-scientific-1/AA4203936",
+  "fetched_at": "2026-03-29T09:19:38.020482+00:00",
+  "flash_point_c": 8.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302+H332",
+    "H311",
+    "H314",
+    "H335",
+    "H331",
+    "H318",
+    "H302"
+  ],
+  "grade": "Electronic",
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: FLAMMABLE LIQUID, TOXIC, CORROSIVE, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": 847.0,
+  "molecular_formula": "(CH 3 ) 3 SiNHSi(CH 3 ) 3",
+  "molecular_weight": 161.4,
+  "name": "hexamethyldisilazane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AA4203936"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA4203922"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA4203936",
+  "product_title": "Hexamethyldisilazane, Electronic grade, 99+%, Thermo Scientific™",
+  "product_url": "https://www.fishersci.com/shop/products/hexamethyldisilazane-electronic-grade-99-thermo-scientific-1/AA4203936",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa4203936.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa4203936.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:hexamethyldisilazane",
+  "supplier_search_variant": "hexamethyldisilazane",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "FLAMMABLE LIQUID, TOXIC, CORROSIVE, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13838"
+}

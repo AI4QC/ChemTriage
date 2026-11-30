@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 54.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1634-04-4",
+  "cid": 15413,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:49Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.7404,
+  "evidence_text": "Fisher direct search matched \"tert-Butyl methyl ether, 99+%, Extra Dry, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tert-butyl-methyl-ether-99-extra-dry-acroseal-thermo-scientific/AC375211000",
+  "fetched_at": "2026-03-29T09:07:15.403959+00:00",
+  "flash_point_c": 28.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H315",
+    "H320",
+    "H335",
+    "H336",
+    "H303",
+    "H304",
+    "H351"
+  ],
+  "grade": "Extra Dry",
+  "handling_notes": [
+    "GHS P Statement IF ON SKIN: Wash with plenty of soap and water. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Ground/Bond container and receiving equipment."
+  ],
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "molecular_formula": "(CH 3 ) 3 COCH 3",
+  "molecular_weight": 88.15,
+  "name": "methyl tert-butyl ether",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AC375211000"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AC375210010"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC375211000",
+  "product_title": "tert-Butyl methyl ether, 99+%, Extra Dry, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/tert-butyl-methyl-ether-99-extra-dry-acroseal-thermo-scientific/AC375211000",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac375211000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac375211000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:methyl tert-butyl ether",
+  "supplier_search_variant": "methyl tert-butyl ether",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15413"
+}

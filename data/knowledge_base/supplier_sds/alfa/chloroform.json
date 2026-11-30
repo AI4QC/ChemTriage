@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 60.5,
+  "capture_confidence": 0.82,
+  "cas_number": "67-66-3",
+  "cid": 6212,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.492,
+  "evidence_text": "Fisher direct search matched \"Chloroform, ACS, 99.8+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chloroform-acs-99-8-thermo-scientific/AA32614K7",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H331",
+    "H335",
+    "H336",
+    "H351",
+    "H373"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P260-P264b-P270-P271-P280i-P281-P301+P312-P302+P352-P304+P340-P305+P351+P338-P308+P313-P330-P332+P313-P362-P501c",
+    "Hazard Class: 6.1; Packaging Group: III"
+  ],
+  "ld50_oral_rat_mg_kg": 2180000.0,
+  "molecular_weight": 119.38,
+  "name": "chloroform",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "product_code": "AA32614K7"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA32614K2"
+    },
+    {
+      "package_size": "4 x 4 L",
+      "product_code": "AA32614M6"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "4 x 4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA32614K7",
+  "product_title": "Chloroform, ACS, 99.8+%",
+  "product_url": "https://www.fishersci.com/shop/products/chloroform-acs-99-8-thermo-scientific/AA32614K7",
+  "purity": ">99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa32614k7.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa32614k7.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:chloroform",
+  "supplier_search_variant": "chloroform",
+  "transport_packing_group": "III",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212"
+}

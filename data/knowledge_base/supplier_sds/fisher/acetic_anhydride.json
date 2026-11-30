@@ -1,0 +1,104 @@
+{
+  "boiling_point_c": 140.0,
+  "capture_confidence": 0.82,
+  "cas_number": "108-24-7",
+  "cid": 7918,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.087,
+  "evidence_text": "Fisher direct search matched \"Acetic Anhydride (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetic-anhydride-certified-acs-fisher-chemical-4/A10500",
+  "exposure_limits": {
+    "osha_pel": "5",
+    "osha_pel_ceiling": "20"
+  },
+  "fetched_at": "2026-03-26T06:52:35.743080+00:00",
+  "flash_point_c": 53.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H314",
+    "H332",
+    "H318",
+    "H330",
+    "H331",
+    "H335",
+    "H290",
+    "H370"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 1780000.0,
+  "molecular_formula": "(CH 3 CO) 2 O",
+  "molecular_weight": 102.09,
+  "name": "acetic anhydride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "A10-500"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A10-1"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "A10-100"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A10-4"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "100 mL",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A10-500",
+  "product_title": "Acetic Anhydride (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/acetic-anhydride-certified-acs-fisher-chemical-4/A10500",
+  "purity": "≥97.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a10-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a10-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:acetic anhydride",
+  "supplier_search_variant": "acetic anhydride",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7918"
+}

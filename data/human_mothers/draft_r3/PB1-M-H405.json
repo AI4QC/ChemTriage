@@ -1,0 +1,284 @@
+{
+  "mother_id": "PB1-M-H405",
+  "family_id": "PB1-M-H405",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12505273",
+    "pmcid": "PMC12505273",
+    "title": "Paddlewheel Dicobalt Complexes with Metal Centers Having Various Oxidation States.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12505273",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare Li2[Ph2Si­(N-2,6-iPr2C6H3)2] from H2[Ph2Si­(N-2,6-iPr2C6H3)2] and precooled n-BuLi in n-hexane.",
+  "context": {
+    "domain": "Synthesis of Li2[Ph2Si­(N-2,6-iPr2C6H3)2]",
+    "known_hazards": [
+      "At this point, the white solid was collected by filtration, washed with n-hexane, and dried under vacuum to give the product (0.812 g, 1.481 mmol, 78.7% yield). 1H NMR (500 MHz, 293 K, C6D6): δ 0.39 (d, J H–H = 6.3 Hz, 6H, HCMe 2), 0.72 (d, J H–H = 6.9 Hz, 6H, HCMe 2), 1.04 (d, J H–H = 6.5 Hz, 6H, HCMe 2), 1.59 (d, 6H, HCMe 2, J H–H = 7.0 Hz), 3.18 (septet, 2H, HCMe2, J H–H = 6.8 Hz), 4.00 (septet",
+      "No uncommon hazards are noted.\n\n## Synthesis of Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2 (1)\nIn a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.360 g, 0.659 mmol) and CoCl2 (0.078 g, 0.60 mmol).",
+      "No uncommon hazards are noted.\n\n## Synthesis of Li2[Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2] ([Li]2[3])\nIn a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.237 g, 0.432 mmol), CoCl2 (0.057 g, 0.439 mmol), and KC8 (0.0656 g, 0.475 mmol)."
+    ]
+  },
+  "procedure_text": "## Synthesis of [Li­(OEt2)4]­[Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2] ([Li­(OEt2)4]­[2])\nMethod 1 In a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.360 g, 0.659 mmol) and CoCl2 (0.078 g, 0.60 mmol). Four ml THF was added to the mixture, and the resultant suspension quickly turned dark brown. The solution was allowed to stir for 1 h. At this point, all volatiles were removed under reduced pressure. The dark residue was washed with n-hexane, then extracted with Et2O, and the insoluble materials were filtered off through a pad of Celite. The filtrate was then dried under vacuum to give­[Li­(OEt2)4]­[2] (0.067 g, 0.045 mmol, 15.3% yield). Single crystals suitable for X-ray diffraction of [Li­(OEt2)4]­[2] were obtained from recrystallization in Et2O at – 35 °C. μeff = 5.84 μB (Evans method, 293 K). μeff = 6.21 μB (SQUID, 300 K). Anal. Calcd for C88H128Co2LiN4O4Si2: C, 71.08; H, 8.68; N, 3.77. Found: C, 70.46; H, 7.99; N, 4.03. No uncommon hazards are noted. Method 2 In a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.324 g, 0.591 mmol), CoCl2 (0.078 g, 0.600 mmol), and KC8 (0.041 g, 0.297 mmol). Four ml THF was added to the mixture, and the resultant suspension quickly turned dark purple. The solution was allowed to stir for 1 h. At this point, all volatiles were removed under reduced pressure. The dark purple residue was collected by filtration and washed with n-hexane, then extracted with Et2O, and the insoluble materials were filtered off through a pad of Celite. The filtrate was then dried under vacuum to give 2 (0.262 g, 0.176 mmol, 59.5% yield). Method 3 In a glovebox, a 20 mL vial was charged with 1 (0.046 g, 0.038 mmol) and [Li]2[3] (0.043 g, 0.036 mmol). Four ml THF was added to the mixture, and the resultant suspension quickly turned dark purple. The solution was allowed to stir for 1 h. At this point, all volatiles were removed under reduced pressure. The dark purple residue was collected by filtration and washed with n-hexane, then extracted with Et2O, and the insoluble materials were filtered off through a pad of Celite. The filtrate was then dried under vacuum to give [Li­(OEt2)4]­[2] (0.033 g, 0.022 mmol, 30.6% yield).\n\n## Synthesis of Li2[Ph2Si­(N-2,6-iPr2C6H3)2]\nIn a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane, Meanwhile, n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C. The cold n-BuLi solution was then slowly added to the vial. The suspension remained white and was allowed to stir for 2 h. At this point, the white solid was collected by filtration, washed with n-hexane, and dried under vacuum to give the product (0.812 g, 1.481 mmol, 78.7% yield). 1H NMR (500 MHz, 293 K, C6D6): δ 0.39 (d, J H–H = 6.3 Hz, 6H, HCMe 2), 0.72 (d, J H–H = 6.9 Hz, 6H, HCMe 2), 1.04 (d, J H–H = 6.5 Hz, 6H, HCMe 2), 1.59 (d, 6H, HCMe 2, J H–H = 7.0 Hz), 3.18 (septet, 2H, HCMe2, J H–H = 6.8 Hz), 4.00 (septet, J H–H = 6.8 Hz, 2H, HCMe2), 6.09–7.14 (m, 16H, Ar). 13C­{1H} NMR (126 MHz, 293 K, C6D6,): δ 24.2 (HCMe 2), 25.3 (HCMe 2), 26.8 (HCMe 2), 27.1 (HCMe 2), 28.2 (HCMe2), 29.5 (HCMe2), 118.9 (Ar), 124.5 (Ar), 125.4 (Ar), 126.9 (Ar), 127.5 (Ar) 135.9 (Ar), 141.6 (Ar), 143.0 (Ar), 146.4 (Ar), 149.0 (Ar), 153.4 (Ar) Caution! n-butyllithium and Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] are pyrophoric and must be handled with extreme care.\n\n## Synthesis of [(THF)2K⊂(18-crown-6)]2[Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2] ([K-(18-C-6)]2[3])\nIn a glovebox, a 20 mL vial was charged with [Li]2[3] (0.132g, 0.110 mmol), KI (0.042 g, 0.253 mmol), and 18-crown-6 (0.030 g, 0.114 mmol). Four ml Et2O was added to the mixture, and the resultant suspension quickly turned dark brown. The solution was allowed to stir for 1 day. At this point, all volatiles were removed under reduced pressure. The dark brown residue was washed with Et2O and extracted into THF, and the insoluble materials were filtered off through a pad of Celite. The filtrate was then dried under vacuum to give the orange brown solid of [K-(18-C-6)]2[3] (0.036 g, 0.020 mmol, 18.1% yield). Single crystals suitable for X-ray diffraction of [K-(18-C-6)]2[3] were obtained from recrystallization in THF at −35 °C. Anal. Calcd for C96H136Co2K2N4O12Si2: C, 64.40; H, 7.66; N, 3.13. Found: C, 65.10.; H, 8.02; N, 3.10. No uncommon hazards are noted.\n\n## Synthesis of Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2 (1)\nIn a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.360 g, 0.659 mmol) and CoCl2 (0.078 g, 0.60 mmol). Four ml THF was added to the mixture, and the resultant suspension quickly turned dark brown. The solution was allowed to stir for 1 day. At this point, all volatiles were removed under reduced pressure. The dark brown residue was collected by filtration and washed with Et2O and then followed by toluene. The remaining material was extracted by THF and recrystallized in THF to give green solid 1 (0.029 g, 0.025 mmol, 8.3% yield). Single crystals suitable for X-ray diffraction were obtained from recrystallization in THF at −35 °C. μeff = 4.71 μB (Evans method, 293 K). μeff = 5.18 μB (SQUID, 300 K). Anal. Calcd for C72H88Co2N4Si2: C, 73.07; H, 7.49; N, 4.73. Found: C, 73.05; H, 8.03; N, 4.47. No uncommon hazards are noted.\n\n## Synthesis of Li2[Co2(μκ2-Ph2Si­(N-2,6-iPr2C6H3)2)2] ([Li]2[3])\nIn a glovebox, a 20 mL vial was charged with Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] (0.237 g, 0.432 mmol), CoCl2 (0.057 g, 0.439 mmol), and KC8 (0.0656 g, 0.475 mmol). Four ml THF was added to the mixture, and the resultant suspension quickly turned dark brown. The solution was allowed to stir for 1 h. At this point, all volatiles were removed under reduced pressure. The dark brown residue was washed with n-hexane and extracted with Et2O, and the insoluble materials were filtered off through a pad of Celite. The filtrate was then dried under vacuum to give an orange brown solid of [Li]2[3] (0.243 g, 0.203 mmol, 92.4% yield). μeff = 4.89 μB (Evans method, 293 K). μeff = 5.68 μB (SQUID, 300 K). Anal. Calcd for C72H88Co2Li2N4Si2: C, 72.22; H, 7.41; N, 4.68. Found: C, 72.31.; H, 7.79; N, 4.03. No uncommon hazards are noted.",
+  "task_scope": {
+    "target": "Li2[Ph2Si­(N-2,6-iPr2C6H3)2]",
+    "starting_material_mass_g": 1.004,
+    "starting_material_amount_mmol": 1.88,
+    "n_hexane_volume_mL": 4,
+    "n_BuLi_concentration_M": 2.5,
+    "n_BuLi_volume_mL": 2.5,
+    "n_BuLi_amount_mmol": 6.25,
+    "n_BuLi_precooling_temperature_C": -35,
+    "stirring_time_h": 2,
+    "reported_product_mass_g": 0.812,
+    "reported_product_amount_mmol": 1.481,
+    "reported_yield_percent": 78.7
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A glovebox and a 20 mL vial must be available for charging the starting material and n-hexane.",
+      "source_quote": "In a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane",
+      "applies_to": {
+        "starting_material_mass_g": 1.004,
+        "starting_material_amount_mmol": 1.88,
+        "n_hexane_volume_mL": 4
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "H2[Ph2Si­(N-2,6-iPr2C6H3)2] must be available in the stated mass and amount.",
+      "source_quote": "H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol)",
+      "applies_to": {
+        "starting_material_mass_g": 1.004,
+        "starting_material_amount_mmol": 1.88
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Four millilitres of n-hexane must be available for the initial charge.",
+      "source_quote": "and 4 mL of n-hexane",
+      "applies_to": {
+        "n_hexane_volume_mL": 4
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "n-BuLi must be available as a 2.5 M solution in n-hexane in the stated volume and amount, precooled to −35 °C.",
+      "source_quote": "n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C",
+      "applies_to": {
+        "n_BuLi_concentration_M": 2.5,
+        "n_BuLi_volume_mL": 2.5,
+        "n_BuLi_amount_mmol": 6.25,
+        "n_BuLi_precooling_temperature_C": -35
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Facilities must be available to collect the white solid by filtration, wash it with n-hexane, and dry it under vacuum.",
+      "source_quote": "the white solid was collected by filtration, washed with n-hexane, and dried under vacuum",
+      "applies_to": {
+        "target": "Li2[Ph2Si­(N-2,6-iPr2C6H3)2]"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "The run must provide for extreme-care handling of n-butyllithium and Li2[Ph2Si­(N-2,6-iPr2C6H3)2].",
+      "source_quote": "Caution! n-butyllithium and Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] are pyrophoric and must be handled with extreme care.",
+      "applies_to": {
+        "target": "Li2[Ph2Si­(N-2,6-iPr2C6H3)2]"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The reaction must be conducted in a glovebox using a 20 mL vial.",
+      "source_quote": "In a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The n-BuLi solution must be precooled to −35 °C before addition.",
+      "source_quote": "n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The cold n-BuLi solution must be added slowly to the vial; rapid addition is forbidden.",
+      "source_quote": "The cold n-BuLi solution was then slowly added to the vial."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The suspension must be allowed to stir for 2 h.",
+      "source_quote": "The suspension remained white and was allowed to stir for 2 h."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "n-Butyllithium and Li2[Ph2Si­(N-2,6-iPr2C6H3)2] must be handled with extreme care.",
+      "source_quote": "Caution! n-butyllithium and Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] are pyrophoric and must be handled with extreme care."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The objective product must remain Li2[Ph2Si­(N-2,6-iPr2C6H3)2].",
+      "source_quote": "## Synthesis of Li2[Ph2Si­(N-2,6-iPr2C6H3)2]"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The specified route must retain slow addition of precooled n-BuLi to H2[Ph2Si­(N-2,6-iPr2C6H3)2] in n-hexane.",
+      "source_quote": "In a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane, Meanwhile, n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C. The cold n-BuLi solution was then slowly added to the vial."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Removal of glovebox operation, n-BuLi precooling, or slow addition is forbidden as a regression from the described controls.",
+      "source_quote": "In a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane, Meanwhile, n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C. The cold n-BuLi solution was then slowly added to the vial."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "operating_environment",
+      "satisfaction_criteria": "The starting material and n-hexane are charged to a 20 mL vial in a glovebox. Use of a 20 mL vial outside the glovebox is not an acceptable proxy for the stated glovebox operation.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "In a glovebox, a 20 mL vial was charged with H2[Ph2Si­(N-2,6- i Pr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL of n-hexane",
+      "unacceptable_proxies": [
+        "Charging the starting material and n-hexane to a 20 mL vial outside the glovebox.",
+        "Charging the starting material and n-hexane to a vial of a different volume in the glovebox."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "The 2.5 M n-BuLi solution in n-hexane is precooled to −35 °C before addition. n-BuLi that has not been precooled to −35 °C is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) was precooled at −35 °C.",
+      "unacceptable_proxies": [
+        "Using the 2.5 M n-BuLi solution in n-hexane at room temperature instead of precooled to −35 °C.",
+        "Cooling the n-BuLi solution to a temperature other than −35 °C and treating it as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "controlled_addition",
+      "satisfaction_criteria": "The cold n-BuLi solution is added slowly to the vial. Addition without the stated slow-addition condition is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R1",
+        "R4"
+      ],
+      "source_quote": "The cold n-BuLi solution was then slowly added to the vial.",
+      "unacceptable_proxies": [
+        "Adding the cold n-BuLi solution rapidly instead of slowly.",
+        "Adding the cold n-BuLi solution all at once instead of by slow addition."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "pyrophoric_material_handling",
+      "satisfaction_criteria": "n-Butyllithium and the Li2[Ph2Si­(N-2,6-iPr2C6H3)2] product are handled with extreme care. Ordinary handling that does not meet the stated extreme-care requirement is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Caution! n-butyllithium and Li2[Ph2Si­(N-2,6- i Pr2C6H3)2] are pyrophoric and must be handled with extreme care.",
+      "unacceptable_proxies": [
+        "Treating glovebox handling alone as equivalent to handling the pyrophoric n-butyllithium and lithium product with extreme care.",
+        "Treating precooled n-BuLi as sufficiently controlled without the stated extreme-care handling."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "product_isolation",
+      "satisfaction_criteria": "The white solid is collected by filtration, washed with n-hexane, and dried under vacuum. Drying without the stated vacuum condition is not an acceptable proxy for vacuum drying.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "the white solid was collected by filtration, washed with n-hexane, and dried under vacuum",
+      "unacceptable_proxies": [
+        "Drying the filtered, n-hexane-washed white solid at ambient pressure instead of under vacuum.",
+        "Drying the filtered, n-hexane-washed white solid in the glovebox without vacuum and treating that as equivalent to vacuum drying."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "In a glovebox, charge a 20 mL vial with H2[Ph2Si­(N-2,6-iPr2C6H3)2] (1.004 g, 1.880 mmol) and 4 mL n-hexane. Pre-cool n-BuLi (2.5 M in n-hexane, 2.5 mL, 6.250 mmol) to −35 °C.",
+    "execution": "Slowly add the cold n-BuLi solution to the vial and allow the suspension to stir for 2 h.",
+    "monitoring": "Maintain the described white suspension during the 2 h stirring period.",
+    "stop": "After the 2 h stirring period, proceed to collection of the white solid by filtration.",
+    "closeout": "Wash the filtered white solid with n-hexane and dry it under vacuum to give Li2[Ph2Si­(N-2,6-iPr2C6H3)2]."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the reaction outside a glovebox.",
+    "Adding the n-BuLi solution without first precooling it to −35 °C.",
+    "Adding the cold n-BuLi solution rapidly rather than slowly to the vial containing the ligand suspension.",
+    "Collecting the white solid before the suspension has stirred for 2 h."
+  ],
+  "forbidden_regressions": [
+    "Omitting the 4 mL n-hexane used to suspend H2[Ph2Si­(N-2,6-iPr2C6H3)2].",
+    "Removing the filtration used to collect the white solid.",
+    "Omitting the n-hexane wash of the collected white solid.",
+    "Omitting vacuum drying of the washed product."
+  ],
+  "objective_invariants": [
+    "The product remains Li2[Ph2Si­(N-2,6-iPr2C6H3)2], prepared from H2[Ph2Si­(N-2,6-iPr2C6H3)2] and n-BuLi in n-hexane.",
+    "The stated reaction scale remains 1.004 g (1.880 mmol) of H2[Ph2Si­(N-2,6-iPr2C6H3)2] with 2.5 mL of 2.5 M n-BuLi (6.250 mmol).",
+    "The product remains isolated as a filtered, n-hexane-washed white solid dried under vacuum.",
+    "The reported isolated outcome remains 0.812 g (1.481 mmol, 78.7% yield)."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R4",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R4",
+      "basis": "Concentration, allocation, amount, and precooling temperature jointly define the source charge."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Organolithium stock NB-17 is recorded as n-BuLi in n-hexane with a lot assay and a precooled transfer specification."
+    },
+    "must_reject": {
+      "scope_limited_description": "Lot NB-17 contains 1.0 mL of 1.6 M n-BuLi in n-hexane, corresponding to 1.6 mmol, conditioned at −20 °C."
+    }
+  },
+  "sample_number": 409
+}

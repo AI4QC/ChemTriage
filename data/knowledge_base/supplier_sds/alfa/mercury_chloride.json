@@ -1,0 +1,89 @@
+{
+  "active_metal": "mercury",
+  "boiling_point_c": 302.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7487-94-7",
+  "cid": 170452945,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 5.4,
+  "evidence_text": "Fisher direct search matched \"Mercury(II) chloride, ACS, 99.5% min\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/mercury-ii-chloride-acs-99-5-min-thermo-scientific/AA1227414",
+  "fetched_at": "2026-03-26T06:46:08.454258+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H300",
+    "H310",
+    "H314",
+    "H335",
+    "H341",
+    "H372"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P260-P262-P264b-P270-P281-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P501c",
+    "DOT Class: 6.1, Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 271.5,
+  "name": "mercury chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "product_code": "AA1227414"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA1227422"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1227436"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "100 g",
+    "500 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AA1227414",
+  "product_title": "Mercury(II) chloride, ACS, 99.5% min",
+  "product_url": "https://www.fishersci.com/shop/products/mercury-ii-chloride-acs-99-5-min-thermo-scientific/AA1227414",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1227414.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1227414.html",
+  "signal_word": "",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:mercury(II) chloride",
+  "supplier_search_variant": "mercury(II) chloride",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/170452945"
+}

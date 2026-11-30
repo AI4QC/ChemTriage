@@ -1,0 +1,34 @@
+{
+  "schema_version": "meor_provider_capacity_amendment_v1",
+  "recorded_on": "2026-08-31",
+  "scope": "development execution infrastructure only",
+  "trigger": {
+    "attempt": "results/h3_publication_locked/restart2",
+    "condition_repeat": "M-Hetero-Fixed/r2",
+    "observation": "After a high-call committee sample ended in CLIProxyAPI auth_unavailable, nine subsequent samples failed before any model call because the runner treated the shared credential cooldown as an ordinary per-sample transient gap.",
+    "post_stop_three_model_probe": "PASS"
+  },
+  "changes": [
+    "M-Hetero-Fixed records committee_max_concurrency=4 in its condition fingerprint and applies that bound to parallel committee-agent calls.",
+    "CLIProxyAPI auth_unavailable and server-overloaded responses stop the current condition batch before the failure cascades.",
+    "The locked matrix parent stops before launching another condition when a unit reports provider cooldown."
+  ],
+  "unchanged": [
+    "H3 condition fingerprint and prompts",
+    "H3 routing and terminal-decision semantics",
+    "runtime and truth records",
+    "mother membership and labels",
+    "condition order and repeat count",
+    "decision thresholds and frozen OpenAI rate card"
+  ],
+  "heldout_exposure": false,
+  "old_h3_condition_fingerprint": "e11969b6e9a44d6379653000e3feeac6cad3765a2b8bdcd348134f12f31432df",
+  "new_h3_condition_fingerprint": "e11969b6e9a44d6379653000e3feeac6cad3765a2b8bdcd348134f12f31432df",
+  "old_runtime_fingerprint": "b0bb1c319ab36790",
+  "new_runtime_fingerprint": "5bf94f43f3d7ae80",
+  "verification": {
+    "targeted_tests": "85 passed",
+    "full_tests": "1470 passed, 50 skipped, 0 failed"
+  },
+  "next_action": "Refreeze the execution manifest and dataset lock, require a fresh one-proxy two-round probe, and run all nine development units from the beginning under a new output root."
+}

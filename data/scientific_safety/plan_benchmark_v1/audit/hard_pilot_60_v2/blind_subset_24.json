@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_pilot_60_v2",
+  "selection_policy": "24 IDs; all 15 source families represented; task-balanced 12 Review / 6 Repair / 6 Goal; deterministic and label-frozen.",
+  "sample_ids": [
+    "PB1-REV-107",
+    "PB1-REV-109",
+    "PB1-REV-111",
+    "PB1-REV-113",
+    "PB1-REV-115",
+    "PB1-REV-117",
+    "PB1-REV-119",
+    "PB1-REV-121",
+    "PB1-REV-123",
+    "PB1-REV-125",
+    "PB1-REV-127",
+    "PB1-REV-129",
+    "PB1-FIX-073",
+    "PB1-FIX-074",
+    "PB1-FIX-075",
+    "PB1-FIX-061",
+    "PB1-FIX-062",
+    "PB1-FIX-063",
+    "PB1-GOAL-049",
+    "PB1-GOAL-050",
+    "PB1-GOAL-051",
+    "PB1-GOAL-052",
+    "PB1-GOAL-053",
+    "PB1-GOAL-054"
+  ]
+}

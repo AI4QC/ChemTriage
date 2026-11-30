@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 203.0,
+  "capture_confidence": 0.667,
+  "cas_number": "7601-90-3, 7732-18-5",
+  "cid": 24247,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:00Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.66,
+  "evidence_text": "Fisher direct search matched \"Perchloric acid, ACS reagent, ca. 70% solution in water\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/perchloric-acid-ca-70-solution-water-for-analysis-thermo-scientific/AC424032500",
+  "fetched_at": "2026-03-26T06:55:40.181868+00:00",
+  "flash_point_c": 113.0,
+  "ghs_hazard_codes": [
+    "H271",
+    "H314",
+    "H290",
+    "H302",
+    "H318",
+    "H335",
+    "H351",
+    "H361",
+    "H372",
+    "H371"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement: IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HClO 4",
+  "molecular_weight": 100.46,
+  "name": "perchloric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC424032500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC424030010"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC424030025"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "1 kg",
+    "2.5 kg"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AC424032500",
+  "product_title": "Perchloric acid, ACS reagent, ca. 70% solution in water",
+  "product_url": "https://www.fishersci.com/shop/products/perchloric-acid-ca-70-solution-water-for-analysis-thermo-scientific/AC424032500",
+  "purity": "70%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac424032500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac424032500.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (70%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:perchloric acid",
+  "supplier_search_variant": "perchloric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247"
+}

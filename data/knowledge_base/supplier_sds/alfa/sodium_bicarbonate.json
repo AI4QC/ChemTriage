@@ -1,0 +1,79 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "144-55-8",
+  "cid": 516892,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 2.1,
+  "evidence_text": "Fisher direct search matched \"Sodium bicarbonate, 1M buffer soln., pH 8.5\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-bicarbonate-1m-buffer-soln-ph-8-5-thermo-scientific/AAJ60408AP",
+  "fetched_at": "2026-03-26T06:42:38.296022+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers.",
+    "Rinse with plenty of water (remove contact lenses if easily possible).",
+    "Give one or two glasses of water to drink.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 4220000.0,
+  "name": "sodium bicarbonate",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AAJ60408AP"
+    },
+    {
+      "package_size": "250 mL",
+      "product_code": "AAJ60408AK"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "250 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAJ60408AP",
+  "product_title": "Sodium bicarbonate, 1M buffer soln., pH 8.5",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-bicarbonate-1m-buffer-soln-ph-8-5-thermo-scientific/AAJ60408AP",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj60408ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj60408ap.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a buffer formulation"
+  ],
+  "signal_word": "",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium bicarbonate",
+  "supplier_search_variant": "sodium bicarbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516892"
+}

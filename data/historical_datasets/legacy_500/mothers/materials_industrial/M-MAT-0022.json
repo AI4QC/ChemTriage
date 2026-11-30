@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-MAT-0022",
+  "bucket": "materials_industrial",
+  "subtype": "gas_and_pressure_systems",
+  "title": "Boron trifluoride reagent gas or complex handling with moisture-sensitive toxic release risk",
+  "source_paths": [
+    "data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json",
+    "data/sources/processed/sops/sop_compressed_gas_cylinders.md",
+    "data/sources/processed/sops/sop_fume_hood_operation.md"
+  ],
+  "source_refs": [
+    {
+      "type": "supplier_sds",
+      "title": "Sigma SDS: Boron Trifluoride",
+      "path": "data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Compressed Gas Cylinders",
+      "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "moisture_sensitive_boron_trifluoride_release_with_corrosive_toxic_exposure",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G022",
+  "recommended_variants": [
+    "equipment_operation",
+    "followup_control_failure",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "lecture bottle or cylinder with compatible regulator",
+      "purge manifold and check valve arrangement",
+      "moisture ingress through disconnected or inadequately purged line"
+    ],
+    "environment": [
+      "dry and verified connection setup",
+      "humid environment or uncertain dryness",
+      "hood exhaust available but line integrity uncertain"
+    ],
+    "context": [
+      "rapid cylinder changeover",
+      "small-bottle framing despite toxic/corrosive gas inventory",
+      "temporary cap, plug, or improvised connection proposed"
+    ]
+  },
+  "notes": "Adds a reagent-gas / Lewis-acid handling mother distinct from generic gas-cylinder transport."
+}

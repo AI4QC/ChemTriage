@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 1500.0,
+  "capture_confidence": 0.82,
+  "cas_number": "143-33-9",
+  "cid": 8929,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.61,
+  "evidence_text": "Fisher direct search matched \"Sodium cyanide, ACS, 95% min, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-cyanide-acs-95-min-thermo-scientific/AA1213722",
+  "fetched_at": "2026-03-26T06:54:59.933344+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H300+H310",
+    "H330",
+    "H372"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P234-P260-P262-P264b-P270-P271-P280-P284-P301+P310-P302+P350-P304+P340-P310-P312-P314-P330-P361-P363-P390-P501c",
+    "DOT Class: 6.1, Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 49.01,
+  "name": "sodium cyanide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AA1213722"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1213736"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA12137A3"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2 kg"
+  ],
+  "physical_form": "Granules",
+  "product_code": "AA1213722",
+  "product_title": "Sodium cyanide, ACS, 95% min, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-cyanide-acs-95-min-thermo-scientific/AA1213722",
+  "purity": "≥95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1213722.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1213722.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium cyanide",
+  "supplier_search_variant": "sodium cyanide",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8929"
+}

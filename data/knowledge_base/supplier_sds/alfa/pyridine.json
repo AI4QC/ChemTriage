@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 115.0,
+  "capture_confidence": 0.82,
+  "cas_number": "110-86-1",
+  "cid": 1049,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.978,
+  "evidence_text": "Fisher direct search matched \"Pyridine, anhydrous, 99.5+%, packaged under Argon in resealable ChemSeal™ bottles\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/pyridine-anhydrous-99-5-packaged-under-argon-resealable-chemseal-bottles-thermo-scientific/AA43799AE",
+  "fetched_at": "2026-03-26T06:37:14.517674+00:00",
+  "flash_point_c": 20.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302+H312",
+    "H332",
+    "H315",
+    "H319"
+  ],
+  "handling_notes": [
+    "P210-P233-P240-P241-P242-P243-P261-P264b-P270-P271-P280-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P312-P330-P332+P313-P363-P370+P378q-P501c",
+    "DOT Class: 3, Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 1580.0,
+  "molecular_weight": 79.1,
+  "name": "pyridine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AA43799AE"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA43799K2"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA43799AE",
+  "product_title": "Pyridine, anhydrous, 99.5+%, packaged under Argon in resealable ChemSeal™ bottles",
+  "product_url": "https://www.fishersci.com/shop/products/pyridine-anhydrous-99-5-packaged-under-argon-resealable-chemseal-bottles-thermo-scientific/AA43799AE",
+  "purity": ">99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa43799ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa43799ae.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:pyridine",
+  "supplier_search_variant": "pyridine",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1049"
+}

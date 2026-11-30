@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 1383.0,
+  "capture_confidence": 0.438,
+  "cas_number": "7447-41-8",
+  "cid": 433294,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.06,
+  "evidence_text": "Sigma search matched \"Lithiumchlorideanhydrous, beads, -10mesh, 99.9+ trace metals...\"",
+  "evidence_url": "https://www.sigmaaldrich.com/NF/en/product/aldrich/449881",
+  "fetched_at": "2026-03-29T09:22:20.649762+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS07"
+  ],
+  "grade": "synthesis grade",
+  "handling_notes": [
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Induce vomiting (ONLY IN CONSCIOUS PERSONS!). Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. If symptoms (such as redness or irritation) develop, immediately transport the victim to a hospital.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 840.0,
+  "molecular_formula": "ClLi",
+  "molecular_weight": 42.39,
+  "name": "lithium chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "50 g",
+    "6 x 10 g",
+    "6 x 50 g"
+  ],
+  "product_code": "449881",
+  "product_title": "Lithiumchlorideanhydrous, beads, -10mesh, 99.9+ trace metals...",
+  "product_url": "https://www.sigmaaldrich.com/NF/en/product/aldrich/449881",
+  "purity": "≥99.9% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/449881.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/449881.html",
+  "sds_url": "https://www.sigmaaldrich.com/NF/en/sds/aldrich/449881",
+  "sigma_search_query": "lithium chloride Sigma-Aldrich 7447-41-8",
+  "sigma_search_variant": "lithium chloride",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "13 - Non Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "449881-10G",
+    "449881-10G-PW",
+    "449881-50G",
+    "449881-50G-PW",
+    "449881-6X10G",
+    "449881-6X50G"
+  ],
+  "synonyms": [
+    "Lithium monochloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294"
+}

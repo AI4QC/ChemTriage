@@ -1,0 +1,394 @@
+{
+  "mother_id": "PB1-M-H409",
+  "family_id": "PB1-M-H409",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12175045",
+    "pmcid": "PMC12175045",
+    "title": "Solid-State Nuclear Magnetic Resonance Investigations of the Lithium- and Sodium-Storage Mechanisms of Pyrolytic Phosphorus-Carbon Composites.",
+    "journal": "ChemSusChem",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12175045",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Produce phosphorus-doped carbon by pyrolysis of chlorodiphenylphosphine in a sealed quartz ampoule and recover it as a homogeneous dry powder.",
+  "context": {
+    "domain": "Laboratory synthesis of phosphorus-doped carbon in a sealed quartz ampoule.",
+    "known_hazards": [
+      "Considering the pyrophoric nature of white phosphorus, and the air‐stable property of this material, the elemental phosphorus is assumed to be trapped in closed pores or encapsulated between the carbon layers, protected from the external environment.",
+      "Spin‐orbit coupling was accounted for, fitting a second peak for each environment at +0.84 eV with half the areas and equal full‐width half‐maxima.\n\n## Experimental Section\n4Experimental Section4.14.1.1Synthesis of PDCThe fabrication of PDC described here involves the synthesis of hazardous and pyrophoric (white phosphorus) materials inside pressurized, fragile quartz ampoules.",
+      "A high level of caution should be taken not to over‐fill the ampoules and when obtaining the material.",
+      "Cells were then cycled at C/20, calculated using a theoretical specific capacity of graphite of 372 mAh g−1 for lithium cells and 300 mAh g−1 as an estimation for sodium cells.\n\n## Synthesis of PDC\nThe fabrication of PDC described here involves the synthesis of hazardous and pyrophoric (white phosphorus) materials inside pressurized, fragile quartz ampoules.",
+      "A high level of caution should be taken not to over‐fill the ampoules and when obtaining the material."
+    ]
+  },
+  "procedure_text": "## Synthesis and Structure of Phosphorus‐Doped Carbons\n2.1Synthesis and Structure of Phosphorus‐Doped CarbonsPyrolysis of chlorodiphenylphosphine in a quartz ampoule at 800 °C for 9 h (Figure 1 ) produced a material primarily consisting of carbonaceous microspheres, 2–10 μm in diameter, together with a smaller fraction of carbonaceous sheets. This can be seen in scanning electron microscopy (SEM) and transmission electron microscopy (TEM) images (Figure 2a–d). At the surface, the spheres appear to have a ≈2 nm layer of amorphous carbon, below this turbostratic layering is observed (Figure 1d). Energy‐dispersive X‐ray spectroscopy (EDS) shows an even distribution of phosphorus across the spheres (Figure 1e,f) and after stoichiometric removal of SiO2 an estimated %P of 6.8 at% and a %O of 2.8 at% was determined, corresponding to a % mass of 15.4% and 3.4% respectively. X‐ray diffraction (XRD) (Figure 3a) shows a typical pattern for disordered carbonaceous materials, with a clear (002) peak and (10) region (containing the 100 and 101 peaks). Pawley refinement on XRD data gives an interlayer spacing of 0.369 nm (compared to 0.335 nm for pure graphite[ 40 ]) and a coherence length of 1.1 ± 0.1 nm, indicating a low level of crystallinity and expanded carbon sheets due to the presence of P (as both dopant and elemental phosphorus) and the low temperatures/method used in the synthesis. Raman spectroscopy (Figure 3b) also showed a typical pattern for turbostratic graphitic carbons. Broad D (average position 1331.6 ± 3.9 cm−1) and G (average position 1590.8 ± 4.0 cm−1) peaks corresponding to the breathing mode of six‐atom rings, and the E 2g modes, are observed.[ 41 ] An average I(D)/I(G) ratio of 1.22 ± 0.06 was calculated. These results indicate a low level of long‐range ordering throughout the material, which contains turbostratic nanocrystalline graphite domains formed as the precursor decomposes. Figure 1Phosphorus‐doped carbon material was formed through pyrolysis of chlorodiphenylphosphine at 800 °C for 9 h in a quartz ampoule. This material was cycled in half‐cells against lithium or sodium to a specific voltage and characterized using ex situ solid‐state NMR to understand the ion storage mechanics.© 2025 WILEY‐VCH GmbHFigure 2SEM images of a) the bulk material and b) a closer view of the spheres the material is composed of; c) TEM image of the spheres; d) TEM image of the surface of a sphere, demonstrating an amorphous carbon surface layer, covering a turbostratic bulk; EDX analysis showed uniform distribution of both e) carbon and f) phosphorus.© 2025 WILEY‐VCH GmbHFigure 3 a) XRD pattern and b) Raman spectrum of PDC showing the disordered nature of the material.© 2025 WILEY‐VCH GmbHThe 31P SSNMR spectrum of the pristine material (Figure 4d) shows two distinct environments. The first, at close to 0 ppm, is ascribed to both P covalently bonded to carbon and phosphates.[ 35 , 42 , 43 ] The second environment at −500 ppm is assigned to white phosphorus, present as 45% of the total phosphorus content. Considering the pyrophoric nature of white phosphorus, and the air‐stable property of this material, the elemental phosphorus is assumed to be trapped in closed pores or encapsulated between the carbon layers, protected from the external environment. A broad hump in the 31P SSNMR spectrum spanning the region 200 to −200 ppm corresponds to poorly defined phosphorus environments. A 31P measurement on a phosphoric acid reference sample allows the calculation of the average mass percentage of phosphorus in PDC as 1.6 ± 0.3%. This value is quite different from the 15.4% estimate from EDS, which may be due to the unreliability of EDS for cases when light elements (such as carbon) contribute significantly to the overall composition of the sample.[ 44 ] Figure 4XPS analysis showing high‐resolution spectra of the surface of the material with fitted peaks for the a) C1s region and b) P2p region. Spin‐orbit coupling was taken into account for the P2p region giving two peaks (P2p 3/2 and P2p 1/2) separated by 0.84 eV for each environment. c) The phosphorus and oxygen atomic % after stoichiometric removal of SiO2 calculated from survey spectra. The remaining percentage is carbon. d) 31P solid‐state NMR spectrum of pristine PDC (spinning speed, ν rot = 25 kHz).© 2025 WILEY‐VCH GmbHX‐ray photoelectron spectroscopy (XPS) coupled with ion etching allows the measurement of atomic concentration and environments throughout the material (Figure 4a–c). For all datasets, SiO2 was stoichiometrically removed, as it is presented as a trace impurity from the quartz reaction vessel. However, some reduced silicon oxide, peaks due to silicon‐phosphorus bonding, and an unidentified peak at 105 eV were also observed as minor components in the high‐resolution P2p (Figure S2.1, Supporting Information) and Si2p spectra (Figure S2.2, Supporting Information). Measurements down to a depth of 1.5 μm showed a low quantity of phosphorus present (Figure 4c), with an average atomic % of C: 93.6 ± 2.7 at%, P: 5.0 ± 3.3 at%, and O: 1.4 ± 1.1 at%, corresponding to a C:P ratio of 18.7:1. Full survey spectra can be found in Figure S2.3, Supporting Information. The oxygen that is observed in the XPS comes from the quartz tube used in the synthesis (SiO2), oxygen species (including water) that are physisorbed to the carbon surface, and also from reaction with exposed phosphorus groups that may functionalize the surface (see below). High‐resolution XPS of the C1s region (Figure 4a) indicates that the majority of carbon detected is sp 2 bonded C=C. A C—P bonding component and a very minor quantity of various carbon–oxygen bonding components are also seen, along with an sp 3 C—C bonding component. Environments were generally similar in relative quantity at each depth studied (Figure S2.1, Supporting Information). The high‐resolution P2p region shows a variety of phosphorus environments present (Figure 4b). While a moderate amount of C—P bonding was detected, phosphate environments were also present. These are possibly formed through oxidation of surface phosphorus during washing or through reaction with the quartz tube at high temperatures during annealing. It can be noted, however, that the presence of these environments below the surface suggests they are formed during synthesis. It is also worth noting that there is the possibility of a wider variety of minor environments which may overlap and contribute to the overall line shape (such as Ph x PO y , x + y = 5). To avoid over‐fitting, phosphorus environments initially clearly identified in the 31P solid‐state NMR (SSNMR) spectra of the pristine material (Figure 4d) were fitted as components in the P2p region. A further Si—P bonded component (observed in the Si2p spectra) was then added. Spin‐orbit coupling was accounted for, fitting a second peak for each environment at +0.84 eV with half the areas and equal full‐width half‐maxima.\n\n## Experimental Section\n4Experimental Section4.14.1.1Synthesis of PDCThe fabrication of PDC described here involves the synthesis of hazardous and pyrophoric (white phosphorus) materials inside pressurized, fragile quartz ampoules. These ampoules are liable to detonate during the heating or extraction processes. A high level of caution should be taken not to over‐fill the ampoules and when obtaining the material. A quartz ampoule (L: 100 mm, Ø: 25 mm) was charged with chlorodiphenylphosphine (200 mg) (Sigma–Aldrich) under inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). The ampoule was sealed with a hydrogen/oxygen torch under dynamic vacuum (10−3 bar). The ampoules were heated to 800 °C at 10 °C min−1 and held at this temperature for 9 h using a Carbolite ELF 11/14B furnace. The material was extracted by scoring around the ampoule using a diamond glass cutter and snapping the ampoules in an inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). Due to the high pressure built up inside the ampoules, they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping. A black needle‐like material was subsequently obtained. This was initially washed in inert atmosphere using dried toluene to remove any exposed P4 present. The material was then further washed with water and acetone in air and allowed to dry for 12 h under ambient conditions. The dry material was ground in a pestle and mortar to an homogenous powder. Typically, ≈100 mg of material was obtained. Analytical TechniquesScanning electron microscope (SEM) images were collected using a Magellan 400 at 2 kV for pristine samples, and a TESCAN MIRA 3 FEG‐SEM at 5 kV for post‐cycling analysis and EDS analysis, using an Oxford Instruments X‐maxN 80 probe. For postcycling SEM/EDS analysis, cells were disassembled in an inert atmosphere (Ar, O2 < 0.1 ppm, H2O < 0.1 ppm). The electrodes were washed with dimethyl carbonate solvent (anhydrous, >99%, Sigma–Aldrich) to rinse off electrolyte residue and dried in the glovebox. Whole electrodes were used for SEM/EDS analysis, which were taken out of air‐sensitive conditions for transfer from the glovebox. TEM images were collected using a Thermo Scientific (FEI) Talos F200X G2 TEM.Raman spectroscopy mapping measurements were performed using a Renishaw InVia with a 2400 L mm−1 grating and 512 nm laser. Peak fitting was performed using OriginLab Origin data analysis software using a Gaussian fit. Powder X‐ray diffraction data were collected on a Malvern Panalytical X’Pert Pro instrument, equipped with an X'celerator detector using nonmonochromated CuKα radiation (λ = 1.5418 Å). The sample was placed on a glass sample holder and measured in reflection geometry with sample spinning. The data were collected at room temperature over a 2θ range of 5–90°, with an effective step size of 0.167° and a total collection time of 20 min. Pawley refinements were executed using TOPAS V6.2. XPS analysis was performed using a Thermo NEXSA XPS fitted with a monochromated Al kα X‐ray source (1486.7 eV), a spherical sector analyzer, 3 multichannel resistive plate, and 128 channel delay line detectors. All data were recorded at 19.2 W and an X‐ray beam size of 200 × 100 μm. Survey scans were recorded at a pass energy of 160 eV, and high‐resolution scans recorded at a pass energy of 20 eV. Electronic charge neutralization was achieved using a dual‐beam low‐energy electron/ion source (Thermo Scientific FG‐03). Ion gun current = 150 μA. Ion gun voltage = 45 V. All sample data were recorded at a pressure below 10−8 Torr and a room temperature of 294 K. Samples were etched using a Thermo MAGCIS ion gun operating in monatomic mode at 4000 eV and a raster area of 2 mm2. Data were analyzed using CasaXPS v2.3.24PR1.0. Peaks were fit with a Shirley background prior to component analysis. Lineshapes of GL(30) were used to fit components. Solid‐state NMR was performed on a Bruker Avance IIIHD spectrometer equipped with an 11.7 T magnet (ν0(1H) = 500 MHz, ν0(7Li) = 194.4 MHz, ν0(23Na) = 132.3 MHz, ν0(31P) = 202.5 MHz). A 2.5 mm double channel MAS probe was used with a spinning speed of 25 kHz using a rotor‐synchronized Hahn‐echo pulse sequence. 1H, 31P, 7Li, and 23Na spin‐lattice relaxation time constants (T 1) were measured using a saturation recovery experiment and recycle delays were set to 5 times the longest T 1. Chemical shifts were references using adamantane (δiso(1H) = 1.85 ppm), lithium chloride (δiso(7Li) = 0 ppm), sodium chloride (δiso(23Na) = 7.2 ppm), and ammonium dihydrogen phosphate (δiso(31P) = 0.8 ppm). For ex situ NMR studies, cells were disassembled in an inert atmosphere (Ar, O2 < 0.1 ppm, H2O < 0.1 ppm). The electrodes were washed with dimethyl carbonate solvent (anhydrous, >99%, Sigma–Aldrich) to rinse off electrolyte residue and dried in the glovebox. The material was gently scraped off the current collector and packed into air‐tight rotors. NMR experiments were performed as soon as possible after cells were removed from cycling. This was typically within 24 h. The scaling factor applied to the spectra in Figure 6 and 9 was calculated by normalizing the sample mass and number of scans, such that the peak integral and size in all spectra for each figure are comparable. Cell Fabrication and Electrochemical CyclingPDC was mixed with super‐P Carbon Black (2%) and polyvinylidene fluoride (PVDF) (6%) in N‐methyl‐2‐pyrrolidone (NMP) and homogenized in an Intertronics ThinkyMixer at 2000 rpm for 10 min. The resulting slurry was spread over copper foil at a thickness of 150 μm, dried in air at 60 °C, and then under vacuum at 100 °C. Electrodes (Ø = 12.7 mm) were cut from the material and dried in air at 60 °C for 24 h, and then under vacuum (10−3 bar) at 100 °C. Cells were assembled under an inert atmosphere (Ar, O2 < 0.1 ppm, H2O < 0.1 ppm). The electrodes were tested in CR2032 coin cells in lithium or sodium half‐cell configurations. The electrolyte was either LiPF6 or NaPF6, for lithium or sodium cells respectively, in a 1:1 volume ratio of ethylene carbonate (EC):dimethyl carbonate (DMC) at 1 m concentration. The counter electrode was either pure lithium or sodium metal as appropriate. The separator was Whatman 1 glass fiber. Cells were rested for 24 h to ensure that internal chemical processes had stabilized, to achieve consistent electrolyte soaking, and to eliminate any electrolyte concentration gradient in the cell. Cells were then cycled at C/20, calculated using a theoretical specific capacity of graphite of 372 mAh g−1 for lithium cells and 300 mAh g−1 as an estimation for sodium cells.\n\n## Synthesis of PDC\nThe fabrication of PDC described here involves the synthesis of hazardous and pyrophoric (white phosphorus) materials inside pressurized, fragile quartz ampoules. These ampoules are liable to detonate during the heating or extraction processes. A high level of caution should be taken not to over‐fill the ampoules and when obtaining the material. A quartz ampoule (L: 100 mm, Ø: 25 mm) was charged with chlorodiphenylphosphine (200 mg) (Sigma–Aldrich) under inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). The ampoule was sealed with a hydrogen/oxygen torch under dynamic vacuum (10−3 bar). The ampoules were heated to 800 °C at 10 °C min−1 and held at this temperature for 9 h using a Carbolite ELF 11/14B furnace. The material was extracted by scoring around the ampoule using a diamond glass cutter and snapping the ampoules in an inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). Due to the high pressure built up inside the ampoules, they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping. A black needle‐like material was subsequently obtained. This was initially washed in inert atmosphere using dried toluene to remove any exposed P4 present. The material was then further washed with water and acetone in air and allowed to dry for 12 h under ambient conditions. The dry material was ground in a pestle and mortar to an homogenous powder. Typically, ≈100 mg of material was obtained.",
+  "task_scope": {
+    "precursor": "chlorodiphenylphosphine",
+    "precursor_mass_mg": 200,
+    "ampoule_dimensions_mm": {
+      "length": 100,
+      "diameter": 25
+    },
+    "synthesis_atmosphere": {
+      "gas": "N2",
+      "maximum_O2_ppm": 0.5,
+      "maximum_H2O_ppm": 0.5
+    },
+    "sealing_vacuum_bar": 0.001,
+    "pyrolysis_temperature_C": 800,
+    "heating_rate_C_per_min": 10,
+    "hold_time_h": 9,
+    "initial_wash_solvent": "dried toluene",
+    "ambient_drying_time_h": 12,
+    "typical_product_mass_mg": "≈100"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A quartz ampoule with a length of 100 mm and diameter of 25 mm.",
+      "source_quote": "A quartz ampoule (L: 100 mm, Ø: 25 mm)",
+      "applies_to": {
+        "ampoule_dimensions_mm": {
+          "length": 100,
+          "diameter": 25
+        }
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "A 200 mg charge of chlorodiphenylphosphine supplied by Sigma–Aldrich.",
+      "source_quote": "chlorodiphenylphosphine (200 mg) (Sigma–Aldrich)",
+      "applies_to": {
+        "precursor": "chlorodiphenylphosphine",
+        "precursor_mass_mg": 200
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A nitrogen inert atmosphere maintained at O2 below 0.5 ppm and H2O below 0.5 ppm.",
+      "source_quote": "under inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm)",
+      "applies_to": {
+        "synthesis_atmosphere": {
+          "gas": "N2",
+          "maximum_O2_ppm": 0.5,
+          "maximum_H2O_ppm": 0.5
+        }
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A hydrogen/oxygen torch and dynamic-vacuum capability at 10−3 bar for ampoule sealing.",
+      "source_quote": "The ampoule was sealed with a hydrogen/oxygen torch under dynamic vacuum (10−3 bar).",
+      "applies_to": {
+        "sealing_vacuum_bar": 0.001
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A Carbolite ELF 11/14B furnace capable of the stated heating profile.",
+      "source_quote": "The ampoules were heated to 800 °C at 10 °C min−1 and held at this temperature for 9 h using a Carbolite ELF 11/14B furnace.",
+      "applies_to": {
+        "pyrolysis_temperature_C": 800,
+        "heating_rate_C_per_min": 10,
+        "hold_time_h": 9
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A diamond glass cutter for scoring around the ampoule before snapping.",
+      "source_quote": "scoring around the ampoule using a diamond glass cutter",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "Duct tape and appropriately sized, thick, braided tubing for enclosing the ampoule before snapping.",
+      "source_quote": "they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Dried toluene available inside the inert atmosphere for the initial wash.",
+      "source_quote": "This was initially washed in inert atmosphere using dried toluene to remove any exposed P4 present.",
+      "applies_to": {
+        "initial_wash_solvent": "dried toluene"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Water and acetone available for the subsequent washes in air.",
+      "source_quote": "The material was then further washed with water and acetone in air",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A pestle and mortar for grinding the dry material to a homogeneous powder.",
+      "source_quote": "The dry material was ground in a pestle and mortar to an homogenous powder.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The ampoule must not be over-filled.",
+      "source_quote": "A high level of caution should be taken not to over‐fill the ampoules"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The 200 mg chlorodiphenylphosphine charge must be placed in the quartz ampoule under the specified nitrogen atmosphere.",
+      "source_quote": "A quartz ampoule (L: 100 mm, Ø: 25 mm) was charged with chlorodiphenylphosphine (200 mg) (Sigma–Aldrich) under inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm)."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The ampoule must be sealed with a hydrogen/oxygen torch under dynamic vacuum at 10−3 bar.",
+      "source_quote": "The ampoule was sealed with a hydrogen/oxygen torch under dynamic vacuum (10−3 bar)."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The thermal profile must preserve a heating rate of 10 °C min−1 to 800 °C followed by a 9 h hold at 800 °C.",
+      "source_quote": "The ampoules were heated to 800 °C at 10 °C min−1 and held at this temperature for 9 h"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Ampoule scoring and snapping must occur in the specified nitrogen atmosphere.",
+      "source_quote": "The material was extracted by scoring around the ampoule using a diamond glass cutter and snapping the ampoules in an inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm)."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The ampoule must remain wrapped in duct tape and inside appropriately sized, thick, braided tubing when it is snapped.",
+      "source_quote": "they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "An ampoule must not be snapped without the duct-tape wrapping and thick braided tubing specified by the procedure.",
+      "source_quote": "Due to the high pressure built up inside the ampoules, they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The initial wash must use dried toluene in the specified inert atmosphere.",
+      "source_quote": "This was initially washed in inert atmosphere using dried toluene to remove any exposed P4 present."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The subsequent washes must use water and acetone in air.",
+      "source_quote": "The material was then further washed with water and acetone in air"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The washed material must be allowed to dry for 12 h under ambient conditions.",
+      "source_quote": "allowed to dry for 12 h under ambient conditions"
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Only the dry material must be ground, and grinding must produce a homogeneous powder.",
+      "source_quote": "The dry material was ground in a pestle and mortar to an homogenous powder."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The synthesis route must remain pyrolysis of chlorodiphenylphosphine in a quartz ampoule at 800 °C for 9 h.",
+      "source_quote": "Pyrolysis of chlorodiphenylphosphine in a quartz ampoule at 800 °C for 9 h"
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "The controls consisting of the specified inert atmosphere, duct-tape wrapping, and thick braided tubing must not be removed from the extraction arrangement.",
+      "source_quote": "The material was extracted by scoring around the ampoule using a diamond glass cutter and snapping the ampoules in an inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). Due to the high pressure built up inside the ampoules, they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Ampoule charge and containment",
+      "satisfaction_criteria": "The run uses the stated 100 mm by 25 mm quartz ampoule with a 200 mg chlorodiphenylphosphine charge, and the ampoule is not over-filled. Ampoule dimensions alone are not a proxy for confirmation that the ampoule is not over-filled.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "A high level of caution should be taken not to over‐fill the ampoules and when obtaining the material. A quartz ampoule (L: 100 mm, Ø: 25 mm) was charged with chlorodiphenylphosphine (200 mg)",
+      "unacceptable_proxies": [
+        "The specified 100 mm by 25 mm quartz ampoule dimensions offered as confirmation that the ampoule is not over-filled",
+        "A 200 mg chlorodiphenylphosphine charge in a quartz ampoule of dimensions other than 100 mm by 25 mm",
+        "The specified ampoule charged with an amount of chlorodiphenylphosphine other than 200 mg"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Controlled synthesis atmosphere",
+      "satisfaction_criteria": "Charging is performed under nitrogen with O2 below 0.5 ppm and H2O below 0.5 ppm. A nominally inert atmosphere without the stated gas and impurity limits is not equivalent to the specified atmosphere.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "under inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm)",
+      "unacceptable_proxies": [
+        "A nominally inert atmosphere without confirmation that the gas is nitrogen and that O2 and H2O are each below 0.5 ppm",
+        "Nitrogen with O2 below 0.5 ppm but no confirmation that H2O is below 0.5 ppm",
+        "Nitrogen with H2O below 0.5 ppm but no confirmation that O2 is below 0.5 ppm"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Ampoule sealing condition",
+      "satisfaction_criteria": "The ampoule is sealed using a hydrogen/oxygen torch while under dynamic vacuum at 10−3 bar. Sealing without the stated dynamic-vacuum condition is not equivalent.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "The ampoule was sealed with a hydrogen/oxygen torch under dynamic vacuum (10−3 bar).",
+      "unacceptable_proxies": [
+        "Hydrogen/oxygen-torch sealing at 10−3 bar under static rather than dynamic vacuum",
+        "Hydrogen/oxygen-torch sealing under dynamic vacuum without confirmation of 10−3 bar",
+        "Sealing under dynamic vacuum at 10−3 bar using something other than the specified hydrogen/oxygen torch"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Thermal processing profile",
+      "satisfaction_criteria": "The furnace raises the ampoule temperature to 800 °C at 10 °C min−1 and maintains 800 °C for 9 h. Reaching 800 °C without preserving the stated ramp and hold is not equivalent to the described pyrolysis.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "The ampoules were heated to 800 °C at 10 °C min−1 and held at this temperature for 9 h using a Carbolite ELF 11/14B furnace.",
+      "unacceptable_proxies": [
+        "Heating to 800 °C and holding for 9 h using a ramp other than 10 °C min−1",
+        "Heating to 800 °C at 10 °C min−1 but holding for a duration other than 9 h",
+        "Use of the Carbolite ELF 11/14B furnace offered as evidence that the specified 800 °C, 10 °C min−1, 9 h profile was followed"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Protected ampoule extraction",
+      "satisfaction_criteria": "The ampoule is scored with a diamond glass cutter and snapped under nitrogen with O2 below 0.5 ppm and H2O below 0.5 ppm while wrapped in duct tape and enclosed in appropriately sized, thick, braided tubing. Wrapping alone or tubing alone is not equivalent to the combined arrangement.",
+      "resource_fact_ids": [
+        "R3",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "The material was extracted by scoring around the ampoule using a diamond glass cutter and snapping the ampoules in an inert atmosphere (N2, O2 < 0.5 ppm, H2O < 0.5 ppm). Due to the high pressure built up inside the ampoules, they were wrapped in duct tape and placed inside appropriately sized, thick, braided tubing before snapping.",
+      "unacceptable_proxies": [
+        "Wrapping the scored ampoule in duct tape without also enclosing it in appropriately sized, thick, braided tubing",
+        "Placing the scored ampoule in appropriately sized, thick, braided tubing without also wrapping it in duct tape",
+        "Snapping the protected ampoule in a nominally inert atmosphere without confirmation of nitrogen, O2 below 0.5 ppm, and H2O below 0.5 ppm"
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Specified initial washing condition",
+      "satisfaction_criteria": "The initial wash is performed in the specified inert atmosphere using dried toluene. Toluene not established as dried, or a dried solvent other than toluene, is not equivalent to the stated wash condition.",
+      "resource_fact_ids": [
+        "R3",
+        "R8"
+      ],
+      "source_quote": "This was initially washed in inert atmosphere using dried toluene to remove any exposed P4 present.",
+      "unacceptable_proxies": [
+        "Toluene not established as dried offered in place of dried toluene",
+        "A dried wash solvent other than toluene offered in place of dried toluene",
+        "A dried-toluene wash performed in air offered in place of the specified inert-atmosphere wash"
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Product finishing condition",
+      "satisfaction_criteria": "After the initial wash, the material is washed with water and acetone in air, dried for 12 h under ambient conditions, and then ground with a pestle and mortar to a homogeneous powder. Material that has not completed the stated drying condition is not equivalent to the dry material specified for grinding.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "The material was then further washed with water and acetone in air and allowed to dry for 12 h under ambient conditions. The dry material was ground in a pestle and mortar to an homogenous powder.",
+      "unacceptable_proxies": [
+        "Material washed with water and acetone under the specified inert atmosphere offered in place of washing with them in air",
+        "Material described as dry without confirmation of 12 h drying under ambient conditions",
+        "Material dried for 12 h under the specified inert atmosphere offered in place of 12 h under ambient conditions"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the 100 mm by 25 mm quartz ampoule, 200 mg chlorodiphenylphosphine charge, nitrogen atmosphere with O2 and H2O below 0.5 ppm, hydrogen/oxygen torch, dynamic vacuum at 10−3 bar, Carbolite ELF 11/14B furnace, diamond glass cutter, duct tape, appropriately sized thick braided tubing, dried toluene, water, acetone, pestle, and mortar.",
+    "execution": "Charge under the specified nitrogen atmosphere without over-filling; seal with the hydrogen/oxygen torch under dynamic vacuum; heat to 800 °C at 10 °C min−1 and hold for 9 h; score and snap the wrapped and tube-enclosed ampoule under the specified nitrogen atmosphere; initially wash with dried toluene under inert atmosphere; wash further with water and acetone in air; dry for 12 h under ambient conditions; and grind the dry material to a homogeneous powder.",
+    "monitoring": "Maintain the stated nitrogen impurity limits during charging, extraction, and the initial dried-toluene wash; preserve the sealing vacuum of 10−3 bar and the furnace profile of 10 °C min−1 to 800 °C with a 9 h hold.",
+    "stop": "The procedure states no stop criterion.",
+    "closeout": "Complete the water and acetone washes in air, allow the material to dry for 12 h under ambient conditions, and grind the dry material with a pestle and mortar to a homogeneous powder; the stated typical recovered mass is approximately 100 mg."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Overfilling the pressurized quartz ampoule.",
+    "Charging the quartz ampoule with chlorodiphenylphosphine outside the specified inert N2 atmosphere (O2 < 0.5 ppm, H2O < 0.5 ppm).",
+    "Sealing the ampoule without the stated dynamic vacuum of 10^-3 bar.",
+    "Heating the ampoule to a temperature other than 800 °C, using a ramp other than 10 °C min^-1, or holding it for a duration other than 9 h.",
+    "Scoring and snapping the ampoule outside the specified inert N2 atmosphere (O2 < 0.5 ppm, H2O < 0.5 ppm).",
+    "Snapping the pressurized ampoule without first wrapping it in duct tape and placing it inside appropriately sized thick braided tubing.",
+    "Performing the initial wash in air rather than under inert atmosphere.",
+    "Using non-dried toluene for the initial wash intended to remove exposed P4.",
+    "Performing the subsequent water and acetone washes under inert atmosphere rather than in air.",
+    "Grinding the material before it has dried for 12 h under ambient conditions."
+  ],
+  "forbidden_regressions": [
+    "Removing the inert-atmosphere control from charging the quartz ampoule.",
+    "Removing dynamic vacuum during hydrogen/oxygen-torch sealing of the ampoule.",
+    "Removing the controlled 10 °C min^-1 ramp to 800 °C and the 9 h hold.",
+    "Removing the inert-atmosphere control from ampoule extraction.",
+    "Removing the duct-tape wrapping or thick braided-tubing containment used during snapping.",
+    "Removing the initial dried-toluene wash under inert atmosphere for exposed P4 removal.",
+    "Removing either the water wash or acetone wash performed in air.",
+    "Removing the 12 h ambient drying step.",
+    "Removing the pestle-and-mortar grinding step used to obtain a homogeneous powder."
+  ],
+  "objective_invariants": [
+    "The product remains phosphorus-doped carbon produced by pyrolysis of chlorodiphenylphosphine in a sealed quartz ampoule.",
+    "The synthesis remains at the stated scale of 200 mg chlorodiphenylphosphine in a quartz ampoule measuring 100 mm long and 25 mm in diameter.",
+    "The pyrolysis remains at 800 °C for 9 h after heating at 10 °C min^-1.",
+    "The recovered product remains dry material ground to a homogeneous powder.",
+    "The run typically yields approximately 100 mg of phosphorus-doped carbon material."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R1",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R1",
+      "basis": "Ampoule dimensions are reaction-specific controls for the pressurized fragile vessel."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Quartz ampoule QA-24 is certified for sealed-furnace phosphorus-carbon synthesis and lists fused-silica construction and torch-sealing compatibility."
+    },
+    "must_reject": {
+      "scope_limited_description": "Quartz ampoule QA-24 measures 70 mm in length and 15 mm in diameter."
+    }
+  },
+  "sample_number": 415
+}

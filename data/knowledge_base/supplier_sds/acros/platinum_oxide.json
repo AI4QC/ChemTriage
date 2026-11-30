@@ -1,0 +1,76 @@
+{
+  "active_metal": "platinum",
+  "capture_confidence": 0.82,
+  "cas_number": "1314-15-4",
+  "cid": 73976,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:07Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Platinum(IV) oxide, 83% Pt\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/platinum-iv-oxide-83-pt-thermo-scientific/AC195320050",
+  "fetched_at": "2026-03-26T06:48:44.437161+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Take any precaution to avoid mixing with combustibles. In case of major"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "metal_content_percent": "83%",
+  "molecular_formula": "PtO 2",
+  "molecular_weight": 227.09,
+  "name": "platinum oxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195320050"
+    },
+    {
+      "package_size": "1 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195320010"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "1 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC195320050",
+  "product_title": "Platinum(IV) oxide, 83% Pt",
+  "product_url": "https://www.fishersci.com/shop/products/platinum-iv-oxide-83-pt-thermo-scientific/AC195320050",
+  "purity": "83%",
+  "purity_basis": "metal content",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac195320050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac195320050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:platinum oxide",
+  "supplier_search_variant": "platinum oxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73976"
+}

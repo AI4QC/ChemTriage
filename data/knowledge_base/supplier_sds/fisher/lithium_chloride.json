@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 1382.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7447-41-8",
+  "cid": 433294,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:10Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 2.06,
+  "evidence_text": "Fisher direct search matched \"Lithium Chloride (Certified), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-chloride-certified-fisher-chemical-2/L121500",
+  "fetched_at": "2026-03-29T09:22:20.649762+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H360",
+    "H361",
+    "H371",
+    "H373",
+    "H372"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Induce vomiting (ONLY IN CONSCIOUS PERSONS!). Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. If symptoms (such as redness or irritation) develop, immediately transport the victim to a hospital.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 840.0,
+  "molecular_weight": 42.39,
+  "name": "lithium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "L121-500"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Poly Bottle",
+      "product_code": "L121-100"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "L121-500",
+  "product_title": "Lithium Chloride (Certified), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-chloride-certified-fisher-chemical-2/L121500",
+  "purity": "≥98.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/l121-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/l121-500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:lithium chloride",
+  "supplier_search_variant": "lithium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294"
+}

@@ -1,0 +1,104 @@
+{
+  "boiling_point_c": 130.0,
+  "capture_confidence": 0.82,
+  "cas_number": "20816-12-0",
+  "cid": 30318,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:27Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Osmium tetroxide, 99.9+%, (trace metal basis)\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/osmium-tetroxide-99-9-trace-metal-basis-thermo-scientific/AC191185000",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "0.002"
+  },
+  "fetched_at": "2026-03-29T09:13:58.587142+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H300",
+    "H310",
+    "H314",
+    "H330",
+    "H334",
+    "H301",
+    "H318",
+    "H370",
+    "H372",
+    "H373"
+  ],
+  "grade": "Trace Metal Basis",
+  "handling_notes": [
+    "GHS P Statement Rinse mouth. Immediately call a POISON CENTER or doctor/physician. IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. Wear protective gloves/protective clothing/eye protection/f"
+  ],
+  "ld50_oral_rat_mg_kg": 162.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "OsO 4",
+  "molecular_weight": 254.2,
+  "name": "osmium tetroxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mg",
+      "product_code": "AC191185000"
+    },
+    {
+      "package_size": "100 mg",
+      "product_code": "AC191181000"
+    },
+    {
+      "package_size": "250 mg",
+      "product_code": "AC191182500"
+    },
+    {
+      "package_size": "1 g",
+      "product_code": "AC191180010"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AC191180050"
+    }
+  ],
+  "package_sizes": [
+    "500 mg",
+    "100 mg",
+    "250 mg",
+    "1 g",
+    "5 g"
+  ],
+  "physical_form": "Crystals",
+  "product_code": "AC191185000",
+  "product_title": "Osmium tetroxide, 99.9+%, (trace metal basis)",
+  "product_url": "https://www.fishersci.com/shop/products/osmium-tetroxide-99-9-trace-metal-basis-thermo-scientific/AC191185000",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac191185000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac191185000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:osmium tetroxide",
+  "supplier_search_variant": "osmium tetroxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/30318"
+}

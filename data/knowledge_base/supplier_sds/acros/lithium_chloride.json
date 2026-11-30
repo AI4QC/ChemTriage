@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 1382.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7447-41-8",
+  "cid": 433294,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:44Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 2.06,
+  "evidence_text": "Fisher direct search matched \"Lithium chloride, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-chloride-99-acs-reagent-thermo-scientific/AC413271000",
+  "fetched_at": "2026-03-29T09:22:20.649762+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H360",
+    "H361",
+    "H371",
+    "H373",
+    "H372"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF ON SKIN: Wash with plenty of soap and water. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell. IF IN EYES: Rinse"
+  ],
+  "ld50_oral_rat_mg_kg": 840.0,
+  "molecular_formula": "LiCl",
+  "molecular_weight": 42.38,
+  "name": "lithium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC413271000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC413270050"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC413275000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC413270025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "5 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystalline Powder and/or Crystals",
+  "product_code": "AC413271000",
+  "product_title": "Lithium chloride, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-chloride-99-acs-reagent-thermo-scientific/AC413271000",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac413271000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac413271000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:lithium chloride",
+  "supplier_search_variant": "lithium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294"
+}

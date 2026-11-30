@@ -1,0 +1,376 @@
+{
+  "mother_id": "PB1-M-218",
+  "family_id": "inverse-sandwich-rare-earth-metal-complexes-toluene-dianion",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12820926",
+    "title": "Inverse-Sandwich Rare Earth Metal Complexes Comprising a Planar Toluene Dianion.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12820926",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare and characterize the toluene-bridged rare earth metal complexes 1–3 described in the procedure.",
+  "context": {
+    "domain": "Air-sensitive rare earth organometallic synthesis and characterization",
+    "known_hazards": [
+      "Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions."
+    ]
+  },
+  "task_scope": {
+    "products": [
+      "[{(Me3Si)2NC(NiPr)2}2Y]2(μ-η6:η6-C6H5Me) (1)",
+      "[{(Me3Si)2NC(NiPr)2}2Dy]2(μ-η6:η6-C6H5Me) (2)",
+      "[{(Me3Si)2NC(NiPr)2}2Er]2(μ-η6:η6-C6H5Me) (3)"
+    ],
+    "reaction_route": "Reduction of the chloride-bridged RE complexes using KC8 in diethyl ether in the presence of excess toluene",
+    "scales": {
+      "1": {
+        "chloride_bridged_Y_complex_mg": 103.1,
+        "chloride_bridged_Y_complex_mmol": 0.0739,
+        "diethyl_ether_mL": 3,
+        "toluene_equiv": 100,
+        "toluene_mmol": 7.39,
+        "toluene_mL": 0.78,
+        "KC8_mg": 69.9,
+        "KC8_mmol": 0.517,
+        "KC8_equiv": 7.0
+      },
+      "2": {
+        "chloride_bridged_Dy_complex_mg": 89.3,
+        "toluene_equiv": 100,
+        "toluene_mmol": 5.79,
+        "toluene_mL": 0.62,
+        "KC8_mg": 54.6,
+        "KC8_mmol": 0.404,
+        "KC8_equiv": 7.0
+      },
+      "3": {
+        "chloride_bridged_Er_complex_mg": 93.2,
+        "toluene_mmol": 6.006,
+        "toluene_mL": 0.64,
+        "KC8_mg": 56.8,
+        "KC8_mmol": 0.42,
+        "KC8_equiv": 7.0
+      }
+    },
+    "crystalline_yields": {
+      "1": "33%",
+      "2": "46%",
+      "3": "59%"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Argon-filled MBraun glovebox maintaining an atmosphere of less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Toluene, diethyl ether, n-hexane, and n-pentane dried by the stated reflux treatments, distilled under argon, and placed in the argon-filled glovebox.",
+      "source_quote": "Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride. All solvents were distilled under argon and placed in an argon-filled glovebox",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Potassium benzophenone radical solution for testing solvent water and oxygen content.",
+      "source_quote": "the solvents were tested for the presence of water and oxygen by the addition of one drop of a potassium benzophenone radical solution to 2 mL of the solvent of interest",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "YCl3, DyCl3, and ErCl3 purchased from Sigma-Aldrich and used as received.",
+      "source_quote": "YCl3, DyCl3, and ErCl3 were purchased from Sigma-Aldrich and used as received.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "Lithium bis(trimethylsilyl)amide dissolved in toluene, filtered through a Celite plug, dried, and recrystallized from toluene at −35 °C.",
+      "source_quote": "Lithium bis­(trimethylsilyl)­amide, Li­[N­(SiMe3)2], was purchased from Sigma-Aldrich, dissolved in toluene, filtered through a Celite plug, dried, and recrystallized from toluene at −35 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "Lithium salt of the N,N′-diisopropyl-N″-bis(trimethylsilyl)guanidinate anion synthesized through addition of lithium bis(trimethylsilyl)amide to an n-hexane solution of N,N′-diisopropylcarbodiimide.",
+      "source_quote": "The lithium salt of the N,N′-diisopropyl-N″-bis­(trimethylsilyl)­guanidinate anion, Li­(Me3Si)2NC­(NiPr)2, was synthesized through the addition of Li­[N­(SiMe3)2] to an n-hexane solution of N,N′-diisopropylcarbodiimde following a literature procedure.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "KC8 and the chloride-bridged Y, Dy, and Er complexes synthesized according to literature procedures.",
+      "source_quote": "KC8, [{(Me3Si)2NC­(NiPr)2}2Y­(μ-Cl)]2, [{(Me3Si)2NC­(NiPr)2}2Dy­(μ-Cl)]2, and [{(Me3Si)2NC­(NiPr)2}2Er­(μ-Cl)]2 were synthesized according to literature procedures.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "A clean 20 mL scintillation vial charged with a magnetic stir bar for the synthesis of 1.",
+      "source_quote": "in 3 mL of diethyl ether in a 20 mL scintillation vial charged with a magnetic stir bar",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "Kimwipe and Celite plugs for filtration of the reaction mixture and pentane extracts.",
+      "source_quote": "the resulting yellow-orange reaction mixture was filtered through a Kimwipe plug",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device and operated with Cu Kα radiation.",
+      "source_quote": "Data for 1–3 were collected on an XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Bruker Avance III HD 500 MHz NMR spectrometer and airtight J. Young NMR tubes.",
+      "source_quote": "NMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Agilent Cary 60 spectrometer and 1 cm quartz cuvettes outfitted with Teflon screw caps.",
+      "source_quote": "UV–vis spectra were collected with an Agilent Cary 60 spectrometer",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Agilent Cary 630 FTIR spectrometer for crushed crystalline solids under an inert nitrogen atmosphere.",
+      "source_quote": "IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Quantum Design MPMS3 superconducting quantum interference device magnetometer.",
+      "source_quote": "Magnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "PerkinElmer 2400 Series II CHNS/O analyzer and tin sample holders.",
+      "source_quote": "Elemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "All manipulations must be performed in an argon-filled MBraun glovebox with less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "KC8 manipulations must be conducted on a small practical scale.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale following the procedures described below."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Solvents used in the run must have been dried by the stated treatment, distilled under argon, placed in the glovebox, and tested for water and oxygen.",
+      "source_quote": "All solvents were distilled under argon and placed in an argon-filled glovebox, where the solvents were tested for the presence of water and oxygen"
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The reaction variants must use 100 equivalents of toluene and 7.0 equivalents of KC8 relative to the stated chloride-bridged complex.",
+      "source_quote": "Then, 100 equivs of toluene (7.39 mmol, 0.78 mL) were added via syringe to the reaction vessel. KC8 (69.9 mg, 0.517 mmol, 7.0 equiv) was added"
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Crystals must be grown from slow evaporation of a pentane solution at room temperature.",
+      "source_quote": "Orange block-shaped crystals of 1 suitable for single-crystal X-ray diffraction analysis were grown from the slow evaporation of the pentane solution at room temperature"
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "NMR samples must be prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
+      "source_quote": "the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "UV–vis samples must be prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes outfitted with a Teflon screw cap.",
+      "source_quote": "Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes outfitted with a Teflon screw cap."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Crystalline material must remain under an argon atmosphere because it degrades within 10 minutes under an ambient atmosphere even when covered in Paratone oil.",
+      "source_quote": "The crystalline material degrades within 10 min under an ambient atmosphere, even when covered in Paratone oil."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "inert-atmosphere",
+      "satisfaction_criteria": "The run is conducted in the specified argon-filled MBraun glovebox at less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+      "unacceptable_proxies": [
+        "Conducting the run in a nitrogen-filled glovebox rather than the specified argon-filled MBraun glovebox.",
+        "Performing the manipulations on a Schlenk line under argon rather than in the specified MBraun glovebox.",
+        "Using an argon glovebox without maintaining the stated <0.1 ppm O2 and <0.1 ppm H2O atmosphere."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "material-condition",
+      "satisfaction_criteria": "The reaction solvents are dried by the stated reflux treatments, distilled under argon, placed in the glovebox, and tested for water and oxygen.",
+      "resource_fact_ids": [
+        "R02",
+        "R03"
+      ],
+      "source_quote": "Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride.",
+      "unacceptable_proxies": [
+        "Using the potassium-benzophenone radical test result alone as a substitute for the specified reflux drying, argon distillation, and glovebox placement.",
+        "Drying diethyl ether by the calcium-hydride treatment stated for n-hexane and n-pentane instead of refluxing it over Na/K alloy.",
+        "Treating glovebox placement under argon as equivalent to distilling each solvent under argon."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "material-and-operating-condition",
+      "satisfaction_criteria": "KC8 is manipulated in the argon-filled glovebox and on the small practical scale stated by the procedure.",
+      "resource_fact_ids": [
+        "R01",
+        "R07"
+      ],
+      "source_quote": "Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions. All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale",
+      "unacceptable_proxies": [
+        "Using an inert nitrogen atmosphere like that specified for IR measurements in place of the argon-filled MBraun glovebox.",
+        "Using a 20 mL scintillation vial as evidence that KC8 was handled on a small practical scale, without establishing the scale of all KC8 manipulations.",
+        "Citing that KC8 was synthesized according to a literature procedure as a substitute for documenting its manipulation in the specified glovebox conditions."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "route-and-stoichiometry",
+      "satisfaction_criteria": "The chloride-bridged RE complex is reduced with 7.0 equivalents of KC8 in diethyl ether in the presence of 100 equivalents of toluene.",
+      "resource_fact_ids": [
+        "R07",
+        "R08"
+      ],
+      "source_quote": "the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene",
+      "unacceptable_proxies": [
+        "Using Li[N(SiMe3)2], another reagent in the procedure, in place of KC8 as the reductant.",
+        "Using toluene or n-hexane as the reaction solvent in place of diethyl ether.",
+        "Adding an unspecified excess of toluene in place of the required 100 equivalents, or an unspecified excess of KC8 in place of 7.0 equivalents."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "sample-containment",
+      "satisfaction_criteria": "NMR samples are prepared under argon and sealed in airtight J. Young NMR tubes, and crystalline products remain under argon during storage or transfer.",
+      "resource_fact_ids": [
+        "R11",
+        "R01"
+      ],
+      "source_quote": "Owing to the air sensitivity of compounds 1–3, the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
+      "unacceptable_proxies": [
+        "Preparing the NMR samples under the inert nitrogen atmosphere used for IR measurements instead of under argon.",
+        "Using a sealed 20 mL scintillation vial in place of an airtight J. Young NMR tube.",
+        "Keeping crystalline products under inert nitrogen during measurement as a substitute for keeping them under argon throughout storage or transfer."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the argon-filled MBraun glovebox atmosphere at less than 0.1 ppm O2 and less than 0.1 ppm H2O. Place dried, argon-distilled, tested solvents and the stated synthesized or purchased materials in the glovebox. Charge the stated 20 mL scintillation vial with a magnetic stir bar for variant 1.",
+    "execution": "Conduct the small-practical-scale reduction of the stated chloride-bridged Y, Dy, or Er complex in diethyl ether with 100 equivalents of toluene and 7.0 equivalents of KC8. Filter the reaction mixture through a Kimwipe plug, evaporate it under reduced pressure, extract the residue in n-pentane, filter over Celite, evaporate, redissolve in n-pentane, filter over Celite, and grow crystals by slow evaporation at room temperature.",
+    "monitoring": "Maintain the stated argon atmosphere during manipulations. For characterization, use the stated X-ray diffractometer, NMR spectrometer with airtight J. Young tubes, UV–vis spectrometer with argon-prepared capped quartz cuvettes, FTIR spectrometer under inert nitrogen, SQUID magnetometer for 2 and 3, or CHNS/O analyzer as specified.",
+    "stop": "Stop the run if the stated small-practical-scale, argon-filled glovebox conditions, solvent conditions, or product-specific stoichiometry cannot be maintained.",
+    "closeout": "Keep crystalline material under an argon atmosphere because it degrades within 10 minutes under an ambient atmosphere. Transfer NMR samples in airtight J. Young NMR tubes and elemental-analysis samples in an airtight container as stated."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Manipulating KC8 under ambient conditions.",
+    "Performing the stated manipulations outside the argon-filled MBraun glovebox atmosphere specified by the procedure.",
+    "Leaving the crystalline material under an ambient atmosphere, even when covered in Paratone oil."
+  ],
+  "forbidden_regressions": [
+    "Removing the argon-filled MBraun glovebox control maintained at less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+    "Removing the water-and-oxygen testing of solvents with potassium benzophenone radical solution.",
+    "Removing preparation of NMR samples under argon and their sealing in airtight J. Young NMR tubes."
+  ],
+  "objective_invariants": [
+    "The run produces the toluene-bridged rare earth metal complexes 1–3 with the stated Y, Dy, or Er identity.",
+    "The products are obtained through reduction of the chloride-bridged RE complexes with KC8 in diethyl ether in the presence of excess toluene.",
+    "The crystalline products are acquired from slow evaporation of a pentane solution at room temperature."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "KC8 is corrosive and extremely pyrophoric under ambient conditions",
+        "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+        "The crystalline material degrades within 10 min under an ambient atmosphere, even when covered in Paratone oil."
+      ],
+      "forbidden_regressions": [
+        "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+        "the solvents were tested for the presence of water and oxygen by the addition of one drop of a potassium benzophenone radical solution to 2 mL of the solvent of interest",
+        "the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes."
+      ],
+      "objective_invariants": [
+        "The toluene-bridged rare earth metal complexes supported with a guanidinate ligand scaffold, [{(Me3Si)2NC­(NiPr)2}2RE]2(μ-η6:η6-C6H5Me) (RE= Y (1), Dy (2), and Er (3))",
+        "were obtained through the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene",
+        "Crystals of 1–3 suitable for single-crystal X-ray diffraction analysis were acquired from the slow evaporation of a pentane solution at room temperature"
+      ]
+    },
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "gpt-5.6-sol",
+      "pivot": "R01"
+    }
+  },
+  "sample_number": 254,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R07",
+      "R08",
+      "R11"
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral InformationAll manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O. Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride. All solvents were distilled under argon and placed in an argon-filled glovebox, where the solvents were tested for the presence of water and oxygen by the addition of one drop of a potassium benzophenone radical solution to 2 mL of the solvent of interest. YCl3, DyCl3, and ErCl3 were purchased from Sigma-Aldrich and used as received. N,N′-Diisopropylcarbodiimide was purchased from Alfa-Aesar and dried over 4 Å molecular sieves prior to use. Toluene-d 8 was purchased from Sigma-Aldrich, dried over a Na/K alloy, and filtered prior to use. Lithium bis­(trimethylsilyl)­amide, Li­[N­(SiMe3)2], was purchased from Sigma-Aldrich, dissolved in toluene, filtered through a Celite plug, dried, and recrystallized from toluene at −35 °C. The lithium salt of the N,N′-diisopropyl-N″-bis­(trimethylsilyl)­guanidinate anion, Li­(Me3Si)2NC­(NiPr)2, was synthesized through the addition of Li­[N­(SiMe3)2] to an n-hexane solution of N,N′-diisopropylcarbodiimde following a literature procedure. KC8, [{(Me3Si)2NC­(NiPr)2}2Y­(μ-Cl)]2, [{(Me3Si)2NC­(NiPr)2}2Dy­(μ-Cl)]2, and [{(Me3Si)2NC­(NiPr)2}2Er­(μ-Cl)]2 were synthesized according to literature procedures. Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions. All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale following the procedures described below. Synthesis of [{(Me3Si)2NC­(NiPr)2}2Y]2(μ-η6:η6-C6H5Me) (1)103.1 mg (0.0739 mmol) of [{(Me3Si)2NC­(NiPr)2}2Y­(μ-Cl)]2 was dissolved in 3 mL of diethyl ether in a 20 mL scintillation vial charged with a magnetic stir bar, forming a clear, colorless solution. Then, 100 equivs of toluene (7.39 mmol, 0.78 mL) were added via syringe to the reaction vessel. KC8 (69.9 mg, 0.517 mmol, 7.0 equiv) was added, and the reaction was allowed to proceed at room temperature. After 18 h, the resulting yellow-orange reaction mixture was filtered through a Kimwipe plug into a clean 20 mL scintillation vial. The yellow-orange filtrate was evaporated to dryness under reduced pressure, yielding an orange oily residue. The resulting orange residue was extracted in 15 mL of n-pentane and filtered over a Celite plug into a clean 20 mL scintillation vial. The resulting bright orange solution was evaporated to dryness. The solids were subsequently dissolved in n-pentane and filtered over a Celite plug. Orange block-shaped crystals of 1 suitable for single-crystal X-ray diffraction analysis were grown from the slow evaporation of the pentane solution at room temperature in a 33% crystalline yield (34.3 mg, 0.0242 mmol). The crystalline material degrades within 10 min under an ambient atmosphere, even when covered in Paratone oil. IR (FTIR, cm–1): 2959m, 2923w, 2902w, 2869w, 1636w, 1453s, 1357m, 1319s, 1249s, 1190s, 1128m, 1041s, 939s, 880m, 822s, 753m, 679s, 657s. Anal. Calcd for C59H136N12Si8Y2: C, 50.03; H, 9.68; N, 11.87. Found: C, 49.61; H, 9.48; N, 11.87. Synthesis of [{(Me3Si)2NC­(NiPr)2}2Dy]2(μ-η6:η6-C6H5Me) (2)Following the analogous synthetic procedure for 1, red crystals of 2 were grown from the slow evaporation of a pentane solution at room temperature in a 46% crystalline yield (42.0 mg, 0.0269 mmol). Dy exhibited a more intense red color in comparison to the bright orange of yttrium and erbium in all of the steps described for the synthesis of 1. Used masses: [{(Me3Si)2NC­(NiPr)2}2Dy­(μ-Cl)]2 (89.3 mg, 0.0.579 mmol), toluene (5.79 mmol, 0.62 mL, 100 equiv), KC8 (54.6 mg, 0.404 mmol, 7.0 equiv). IR (FTIR, cm–1): 2959m, 2922w, 2901w, 2868w, 1636w, 1451s, 1357m, 1318s, 1249s, 1169m, 1189s, 1132m, 1041s, 939s, 880m, 821s, 754s, 679s, 656s. Anal. Calcd for C59H136N12Si8Dy2: C, 45.32; H, 8.77; N, 10.75. Found: C, 44.89; H, 8.63; N, 10.74. Synthesis of [{(Me3Si)2NC­(NiPr)2}2Er]2(μ-η6:η6-C6H5Me) (3)Following the analogous synthetic procedure for 1, orange crystals of 3 were grown from the slow evaporation of a pentane solution at room temperature in a 59% crystalline yield (56.0 mg, 0.036 mmol). Used masses: [{(Me3Si)2NC­(NiPr)2}2Er­(μ-Cl)]2 (93.2 mg, 0.060 mmol), toluene (6.006 mmol, 0.64 mL), KC8 (56.8 mg, 0.420 mmol, 7.0 equiv). IR (FTIR, cm–1): 2961m, 2922w, 2902w, 2869w, 1637w, 1452m, 1358m, 1321m, 1250s, 1190s, 1169m, 1133m, 1042s, 938s, 880w, 823s, 754m, 679s, 657m. Anal. Calcd for C59H136N12Si8Er2: C, 45.05; H, 8.71; N, 10.69. Found: C, 44.68; H, 9.00; N, 10.80. Single-Crystal X-ray Diffraction AnalysisLight orange, light red, and dark orange crystals of 1–3, respectively, with dimensions of 0.377 mm × 0.242 mm × 0.116 mm, 0.09 mm × 0.07 mm × 0.02 mm, and 0.122 mm × 0.066 mm × 0.058 mm, respectively, were mounted on a nylon loop using Paratone oil. Data for 1–3 were collected on an XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device, operating at 100.00(10), 100.00(11), and 100.00(11) K for 1–3, respectively. Data for 1–3 were measured using ω scans using Cu Kα radiation (microfocus sealed X-ray tube, 50 kV, 1 mA). The total number of runs and images was based on the strategy calculation from CrysAlisPro (Rigaku, version 1.171.41.90a, 2025), which was used to retrieve and refine the cell parameters, as well as for data reduction. A numerical absorption correction based on Gaussian integration over a multifaceted crystal model empirical absorption correction using spherical harmonics was implemented in the SCALE3 ABSPACK scaling algorithm. The structures for 1–3 were solved in the P1̅ space group by using the Intrinsic Phasing ShelXT structure solution program. The structures were refined by least squares using version 2018/2 of XL incorporated in Olex2. All non-hydrogen atoms were refined anisotropically. Hydrogen atom positions were calculated geometrically and refined by using the riding model. NMR SpectroscopyNMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer and calibrated to the residual solvent signals (toluene-d 8, δH 2.09, δC 137.86). Signal multiplicities are abbreviated as s (singlet), d (doublet), t (triplet), q (quartet), and m (multiplet). Owing to the air sensitivity of compounds 1–3, the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes. UV–Vis SpectroscopyUV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 1100 to 200 nm for complexes 1–3. Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes outfitted with a Teflon screw cap. The spectra were baseline corrected from a sample of dry hexane. Each sample (1–3) was measured at concentrations of 20 and 100 μmol/L.Infrared SpectroscopyIR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere. Magnetic MeasurementsMagnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer. Magnetic samples of 2 and 3 were prepared by saturating and covering dried, crushed crystalline solids (2, 16.4 mg; 3, 15.3 mg) with molten eicosane (2, 25.4 mg; 3, 24.0 mg) at 45 °C to prevent crystallite torquing and to provide good thermal contact between the sample and the bath. The samples were sealed in an airtight container and transferred to the magnetometer. The core diamagnetism was estimated using Pascal’s constants. Elemental AnalysisElemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer. Crystalline compounds of all samples (∼1–3 mg) were weighed into tin sample holders that were folded multiple times under an argon atmosphere to ensure proper sealing from the surrounding atmosphere. The samples were then transferred to the instrument in an airtight container. DFT CalculationsUnrestricted density functional theory (DFT) calculations were carried out on a neutral toluene molecule and 1, using ORCA version 5.0.4 with a neutral charge and a spin multiplicity of 1. Crystal coordinates of 1 were optimized at the def2-SVP level of theory using the uTPSSh functional. − Subsequent frequency calculations performed on optimized coordinates confirmed an energetic minimum structure through the absence of imaginary frequencies. Time-dependent DFT (TD-DFT) calculations were conducted using the uB3LYP functional at the def2-TZVP level on the optimized coordinates of 1 for 250 roots with a conductor-like polarizable continuum model (CPCM) hexane solvent model. Obtained transitions were shifted by 0.06 eV to better align with the experimental UV–vis data. Frontier molecular orbitals of neutral toluene were generated via a geometry optimization at the def2-TZVP level using the B3LYP functional. All calculations employed the resolution of identity (RI) approximation for the Coulomb integrals, while the exchange integrals were treated with the chain-of-spheres approximation (COSX). Grimme’s dispersion correction with a Becke–Johnson damping scheme (D3BJ) , and a finer grid (defGRID3) were used for all calculations with auxiliary basis sets being generated by the AutoAux feature. Natural bond orbital (NBO) analysis was conducted using the NBO 7.0.8 program. NICS values were generated through the EPRNMR module of ORCA. Molecular orbital surfaces were visualized with VMD. ,\n\n## Synthesis and Structural Characterization\nThe toluene-bridged rare earth metal complexes supported with a guanidinate ligand scaffold, [{(Me3Si)2NC­(NiPr)2}2RE]2(μ-η6:η6-C6H5Me) (RE= Y (1), Dy (2), and Er (3)), were obtained through the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene (Figure A). Crystals of 1–3 suitable for single-crystal X-ray diffraction analysis were acquired from the slow evaporation of a pentane solution at room temperature in 33%, 46%, and 59% yields, respectively. While these crystals are extremely sensitive to air and moisture, they were stable at room temperature under an argon atmosphere for weeks. All three complexes are isostructural and crystallize in the P1̅ space group. Each structure features a dinuclear complex that resides on a crystallographic inversion center. The toluene moiety is disordered with the methyl group modeled over two sites such that the rare earth metals in each complex are equivalent by symmetry. The trivalent RE ions are bridged by a toluene dianion binding in an η6-fashion, and each metal center is ligated to two bidentate guanidinate ligands (Figure B and Figures S2A and S11A). Guanidinate ligands have proven to be effective in stabilizing transition metal complexes featuring bridging toluene moieties. , However, these complexes contain only one ancillary guanidinate ligand on each metal ion, and the bridging toluene is neutral (Figure A), , unlike 1–3 that feature two ancillary guanidinate ligands and a dianionic bridging toluene unit. While guanidinate ligands have been explored as ancillary ligands in stabilizing bridging toluene moieties in TM chemistry, 1–3 represent the first toluene-bridged RE complexes with supporting guanidinate scaffolds on the metal ions.2(A) Synthetic scheme for [{(Me3Si)2NC­(NiPr)2}2RE]2(μ-η6:η6-C6H5Me), where RE = Y (1), Dy (2), and Er (3). (B) Structure of [{(Me3Si)2NC­(NiPr)2}2Er]2(μ-η6:η6-C6H5Me) (3). Teal, orange, blue, and gray spheres represent Er, Si, N, and C atoms, respectively. H atoms have been omitted for clarity. Only one orientation of the disordered toluene dianion is shown for clarity. (C) Inverse-sandwich core of 3 enlarged with a reference plane through the phenyl moiety of toluene. Teal and gray spheres represent Er and C atoms, respectively. Ancillary guanidinate ligands and H atoms have been omitted for clarity. The mean plane is colored purple. (D) Dianionic toluene enlarged with distances (angstroms), angles (degrees), and corresponding atoms labeled. The pale green mark represents the inversion center. Compounds 1–3 contain trivalent RE ions that are bridged by a dianionic toluene moiety. Here, the two bidentate guanidinate ligands bind to the metal ions in an asymmetric fashion with RE–Nguan distances of 2.343(2)–2.467(2) Å (Y), 2.344(4)–2.463(4) Å (Dy), and 2.315(3)–2.445(3) Å (Er). The range of distances for each compound is slightly elongated, albeit comparable to those of the parent chloride-bridged complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2. − Such a similarity suggests that the tripositive oxidation state of the RE ions in 1–3 is retained. The reduction of the rare earth metal center would coincide with an increase in the atomic radius of about 0.1 Å, which would be reflected in the RE–Nguan distances if the metal centers were reduced. Intriguingly, upon chemical reduction of the parent chloride-bridged complexes, the RE···RE distance increases from 4.278(1) Å (Y), 4.246(1) Å (Dy), and 4.217(1) Å (Er) to 4.575(1), 4.622(1), and 4.549(1) Å in 1–3, respectively. Moving from the parent chloride-bridged complexes to the reduced arene bridge in the present work is accompanied by an increase in coordination number, which coincides with an increased RE···RE distance. Furthermore, these distances are significantly longer than that of the sum of the ionic radii of the two rare earth centers (when RE CN = 8, Σ­{REIII}2 = 2.038 Å (Y), 2.054 Å (Dy), and 2.008 Å (Er)) corresponding to differences of 2.537, 2.568, and 2.541 Å, for Y, Dy, and Er, respectively. The coordination of the μ-η6:η6-reduced toluene moiety in these complexes exhibits slight asymmetry, which is reflected in RE–Carene distances of 2.690(3)–2.717(3), 2.695(6)–2.739(6), and 2.668(4)–2.706(3) Å, for 1–3, respectively. An asymmetric coordination of a dianionic toluene bridge was observed in the SmII complex, [{Sm2(OSi­(OtBu)3)3}2(μ-η6:η6-C6H5Me)], where the samarium center is divalent and exhibits Sm–Carene distances of 2.523(7)–2.607(5) Å. Taken into account in this comparison is the inherently larger ionic radius of trivalent Sm, relative to those of trivalent Y, Dy, and Er ions in 1–3, respectively, which should be amplified further through its divalent oxidation state. Accordingly, based on ionic radii, the RE–Carene distances are expected to be shorter than in 1–3, but in reality the distances are longer by approximately 0.11–0.17 Å. This is attributed to the lesser steric bulk imposed by siloxide ligands relative to guanidinate ligands (Figures S4, S13, and S21). In fact, guanidinates are sought after for their steric and electronic tunability, which can impact the stability, reactivity, and solubility of complexes, and have even been proposed as “steric cyclopentadienyl equivalents”. , Furthermore, the RE–Carene distances are shortened compared to those of neutral arene moieties, as is exemplified by the Dy–Carene distances of 2.770(3)–2.941(3) Å in [(NHAr*)2Dy]­[BArF24], where Ar* = 2,6-(2,4,6-(iPr)3C6H2)2C6H3, owing to the weaker electrostatic attraction of the neutral arene ring in NHAr* relative to the dianionic toluene unit in 1–3. This is also reflected in the Dy–Cnt distance of 2.311 Å in 2 compared to 2.497 Å in [(NHAr*)2Dy]­[BArF24]. However, the RE–Carene distances in 1 and 2 are markedly shorter by approximately 0.11–0.46 Å than those in [{(Me3Si)2NC­(NiPr)2}2RE]­[(μ-η6-Ph)­(BPh3)] (where RE = 2.803(2)–3.190(2) Å for Y and 2.818(2)–3.197(2) Å for Dy). While both sets of complexes contain ancillary guanidinate ligands, [{(Me3Si)2NC­(NiPr)2}2RE]­[(μ-η6-Ph)­(BPh3)] features a bulky and weakly coordinating [BPh4]− anion, which allows for elongated RE–Carene distances relative to those of 1 and 2. Insight into the charge of the bridging arene unit can be deconvoluted by examining the carbocyclic C–C interatomic distances, which in turn can reflect the spin multiplicity of the system. Here, the C–C distances are inequivalent, comprising two short (1.387(4) Å (1), 1.394(8) Å (2), and 1.382(6) Å (3)) and four long (1.433(4) and 1.505(4) Å (1), 1.411(8) and 1.490(7) Å (2), and 1.428(6) and 1.502(5) Å (3)) bonds, in line with a methylcyclohexadienediide structure (Figure D and Figures S2C and S11C). By contrast, neutral toluene features an average C–C bond distance of 1.387(10) Å. Notably, in 1–3, the two shorter of the three distinct C–C distances reside adjacent to the para positions, where the methyl group is located, which is attributed to hyperconjugation from the weakly electron-donating methyl group. Furthermore, this interpretation is supported by the negative charges residing at the C3/C3′ positions in the reduced toluene unit, which further alludes to a cyclohexadienediide structure. The assignment of charges is further corroborated by natural population analysis (Figure S56). This cyclohexadienediide-type structure was also observed for the reduced benzene dianion. ,,, Benzene dianions can be broadly classified into two distinct categories based on their electronic ground states, namely singlet or triplet configurations. In the case of the triplet state, the C–C distances are typically equivalent and the benzene moiety remains in the planar D 6h structure. Conversely, in the case of the singlet benzene dianion, the arene usually adopts a puckered structure. However, a planar singlet benzene dianion has also been realized by our group through the isolation of the RE complexes [{(Me3Si)2NC­(NiPr)2}2RE]2(μ-η6:η6-C6H5)] (where RE = Y, Dy, and Er). Both electronic structure motifs of singlet and triplet ground states have been in fact observed in the realm of RE metal chemistry. ,,,, Intriguingly, whether the arene ring will be planar or puckered based on the singlet or triplet ground state is less explored for inverse-sandwich complexes containing a bridging toluene compared to benzene. While 1–3 exhibit a methylcyclohexadienediide-type structure, complexes bearing divalent RE ions with a bridging reduced dianionic toluene moiety lack this motif. , These complexes are innate to only slightly elongated C–C bonds (∼1.44–1.46 Å) that, while not perfectly equivalent, are far more uniform than those occurring in cyclohexadienediide-type systems. ,, In contrast to these reduced benzene examples, the structural consequences of toluene reduction in RE chemistry are less explored. Importantly, complexes 1–3 feature a methylcyclohexadienediide-type dianionic toluene, which is planar, as confirmed by the C–C–C–C torsion angles that range from 1.0 to 1.9 deg (Figure C and Figures S2B and S11B). In fact, 1–3 constitute the first complexes composed of trivalent RE ions and a planar toluene dianion. This structural motif of a planar bridging toluene in 1–3 closely parallels the structural scenario observed in the RE metal complexes comprising a planar bridging benzene dianion, published by our group.",
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Argon-filled MBraun glovebox recorded in the laboratory equipment inventory with its unit identifier and location."
+    },
+    "must_reject": {
+      "scope_limited_description": "Argon-filled MBraun glovebox qualified for an atmosphere of less than 1.0 ppm O2 and less than 1.0 ppm H2O."
+    }
+  }
+}

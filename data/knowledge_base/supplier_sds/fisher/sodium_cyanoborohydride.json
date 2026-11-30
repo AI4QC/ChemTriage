@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "25895-60-7",
+  "cid": 5003444,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:58Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.2,
+  "evidence_text": "Fisher direct search matched \"Sodium cyanoborohydride, 95%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-cyanoborohydride-95-thermo-scientific-1/AA8783906",
+  "fetched_at": "2026-03-29T09:14:50.736987+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H228",
+    "H261",
+    "H300+H310",
+    "H330",
+    "H314"
+  ],
+  "handling_notes": [
+    "P210-P223-P231+P232-P240-P241-P260-P262-P264b-P270-P271-P280-P284-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P335+P334-P363-P370+P378q-P501c",
+    "DOT Class: 4.3, Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 62.84,
+  "name": "sodium cyanoborohydride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "product_code": "AA8783906"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AA8783914"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA8783922"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "25 g",
+    "100 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AA8783906",
+  "product_title": "Sodium cyanoborohydride, 95%",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-cyanoborohydride-95-thermo-scientific-1/AA8783906",
+  "purity": "95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa8783906.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa8783906.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sodium cyanoborohydride",
+  "supplier_search_variant": "sodium cyanoborohydride",
+  "transport_hazard_class": "4.3",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5003444"
+}

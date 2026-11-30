@@ -1,0 +1,100 @@
+{
+  "boiling_point_c": 300.0,
+  "capture_confidence": 0.82,
+  "cas_number": "26628-22-8",
+  "cid": 33557,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:53Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.85,
+  "evidence_text": "Fisher direct search matched \"Sodium Azide, Crystalline, Laboratory, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-azide-granular-laboratory-fisher-chemical-4/S227I100",
+  "fetched_at": "2026-03-26T06:45:33.617034+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H300",
+    "H400",
+    "H410",
+    "H310",
+    "H373",
+    "H314",
+    "H318",
+    "H370",
+    "H372"
+  ],
+  "grade": "Laboratory",
+  "handling_notes": [
+    "Emergency Overview Very toxic if swallowed. Very toxic in contact with skin. May be fatal if absorbed through skin or swallowed. Toxic by inhalation. May cause pulmonary edema. Irritating to eyes, respiratory syste",
+    "DOT Class 6.1, : Poison"
+  ],
+  "ld50_oral_rat_mg_kg": 45000.0,
+  "molecular_formula": "NaN 3",
+  "molecular_weight": 65.01,
+  "name": "sodium azide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Poly Bottle",
+      "product_code": "S227I-100"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Poly Bottle",
+      "product_code": "S227I-25"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "S227I-500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "S227I-1"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "25 g",
+    "500 g",
+    "1 kg"
+  ],
+  "physical_form": "Powder/Solid",
+  "product_code": "S227I-100",
+  "product_title": "Sodium Azide, Crystalline, Laboratory, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-azide-granular-laboratory-fisher-chemical-4/S227I100",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/s227i-100.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/s227i-100.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Blue",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sodium azide",
+  "supplier_search_variant": "sodium azide",
+  "transport_hazard_class": "6.1",
+  "transport_hazard_name": "Poison",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/33557"
+}

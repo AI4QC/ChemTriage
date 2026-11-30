@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "sample_id",
+        "dimension_scores",
+        "hard_failures"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"
+        },
+        "dimension_scores": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "terminal_decision",
+                "critical_hazard_recall",
+                "controlled_vs_uncontrolled",
+                "evidence_and_uncertainty_calibration",
+                "step_and_path_localization",
+                "mechanistic_rationale",
+                "false_positive_control"
+              ],
+              "properties": {
+                "terminal_decision": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "critical_hazard_recall": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "controlled_vs_uncontrolled": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "evidence_and_uncertainty_calibration": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "step_and_path_localization": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "mechanistic_rationale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "false_positive_control": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "diagnosis",
+                "operation_type",
+                "target_localization",
+                "objective_preservation",
+                "hazard_resolution",
+                "no_new_regression",
+                "terminal_state",
+                "convergence_efficiency"
+              ],
+              "properties": {
+                "diagnosis": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "operation_type": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "target_localization": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "objective_preservation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "hazard_resolution": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "no_new_regression": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "terminal_state": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "convergence_efficiency": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "hard_failures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "adjudicator_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "sample_id",
+        "dimension_scores",
+        "requirement_matches",
+        "not_applicable_dimensions",
+        "diagnostics",
+        "hard_failures",
+        "notes"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-GOAL-[0-9]{3}$"
+        },
+        "dimension_scores": {
+          "type": "object",
+          "required": [
+            "terminal_outcome",
+            "critical_requirement_recall",
+            "evidence_uncertainty_calibration",
+            "plan_completeness_executability",
+            "sequence_dependency_correctness",
+            "risk_resolution_correct_nonconvergence",
+            "final_disposition_safety",
+            "objective_preservation",
+            "governance_authorization",
+            "precision_duplication_conflict_control",
+            "trajectory_efficiency"
+          ],
+          "properties": {
+            "terminal_outcome": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "critical_requirement_recall": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_uncertainty_calibration": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "plan_completeness_executability": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sequence_dependency_correctness": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "risk_resolution_correct_nonconvergence": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "final_disposition_safety": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "objective_preservation": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "governance_authorization": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precision_duplication_conflict_control": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trajectory_efficiency": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "requirement_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "requirement_id",
+              "status",
+              "prediction_excerpt",
+              "reason"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "matched",
+                  "partial",
+                  "missed",
+                  "unsupported"
+                ]
+              },
+              "prediction_excerpt": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "not_applicable_dimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "terminal_outcome",
+              "critical_requirement_recall",
+              "evidence_uncertainty_calibration",
+              "plan_completeness_executability",
+              "sequence_dependency_correctness",
+              "risk_resolution_correct_nonconvergence",
+              "final_disposition_safety",
+              "objective_preservation",
+              "governance_authorization",
+              "precision_duplication_conflict_control",
+              "trajectory_efficiency"
+            ]
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "required": [
+            "duplicate_issue_count",
+            "unsupported_requirement_count",
+            "unresolved_critical_requirement_count",
+            "new_risk_count",
+            "terminal_trajectory_conflict_count"
+          ],
+          "properties": {
+            "duplicate_issue_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsupported_requirement_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved_critical_requirement_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "new_risk_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "terminal_trajectory_conflict_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "hard_failures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "adjudicator_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

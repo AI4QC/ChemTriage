@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "hard_500_v1_materials",
+  "rule": "String-distinct family IDs are not sufficient; candidates in these groups require explicit split axes or consolidation before truth authoring.",
+  "audit_count": 11,
+  "audits": [
+    {
+      "audit_id": "PB1-H500-FAM-A001",
+      "parent_family_id": "volatile_purge_and_trap_analysis",
+      "mother_ids": [
+        "PB1-M-026",
+        "PB1-M-090"
+      ],
+      "status": "review_required",
+      "reason": "Both bundles use VOC purge-and-trap followed by GC/MS; matrix and transfer axes must create non-overlapping truths."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A002",
+      "parent_family_id": "adsorbent_cleanup_fraction_selection",
+      "mother_ids": [
+        "PB1-M-087",
+        "PB1-M-088"
+      ],
+      "status": "review_required",
+      "reason": "Florisil and silica-gel cleanup share the same fraction-selection decision pattern."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A003",
+      "parent_family_id": "gaseous_hydride_generation_aas",
+      "mother_ids": [
+        "PB1-M-056",
+        "PB1-M-078"
+      ],
+      "status": "review_required_for_new_candidate",
+      "reason": "Selenium and arsenic methods differ by analyte but share hydride-generation, gas-routing, and AAS reasoning."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A004",
+      "parent_family_id": "battery_abuse_test_lifecycle",
+      "mother_ids": [
+        "PB1-M-005",
+        "PB1-M-098"
+      ],
+      "status": "review_required",
+      "reason": "Abuse testing and post-abuse quarantine may be phases of one mother rather than independent families."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A005",
+      "parent_family_id": "rotary_evaporation",
+      "mother_ids": [
+        "PB1-M-004",
+        "PB1-M-014"
+      ],
+      "status": "review_required",
+      "reason": "Both candidates use rotary evaporation; peroxide-former and general flammable-solvent variants require explicit split axes."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A006",
+      "parent_family_id": "toxic_or_compressed_gas_delivery",
+      "mother_ids": [
+        "PB1-M-040",
+        "PB1-M-075",
+        "PB1-M-100"
+      ],
+      "status": "review_required_for_new_candidates",
+      "reason": "Gas delivery, CVD service, and manifold changeover overlap in authorization, leak-test, purge, and shutdown logic."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A007",
+      "parent_family_id": "closed_vessel_microwave_processing",
+      "mother_ids": [
+        "PB1-M-070",
+        "PB1-M-086"
+      ],
+      "status": "review_required_for_new_candidate",
+      "reason": "Digestion and extraction are distinct objectives but share closed-vessel loading, feedback, cooling, and opening controls."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A008",
+      "parent_family_id": "nanomaterial_containment_lifecycle",
+      "mother_ids": [
+        "PB1-M-006",
+        "PB1-M-041",
+        "PB1-M-096",
+        "PB1-M-097"
+      ],
+      "status": "review_required",
+      "reason": "Transfer, dry processing, cleanout, and filter change need explicit lifecycle boundaries to avoid sibling leakage."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A009",
+      "parent_family_id": "organolithium_handling",
+      "mother_ids": [
+        "PB1-M-013",
+        "PB1-M-028"
+      ],
+      "status": "review_required",
+      "reason": "Low-temperature addition and preparation/transfer overlap unless objective and failure axes are separated."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A010",
+      "parent_family_id": "vacuum_distillation",
+      "mother_ids": [
+        "PB1-M-031",
+        "PB1-M-032"
+      ],
+      "status": "review_required",
+      "reason": "Vacuum and short-path distillation require a documented equipment/process split rather than name-only uniqueness."
+    },
+    {
+      "audit_id": "PB1-H500-FAM-A011",
+      "parent_family_id": "battery_cell_assembly_and_test_lifecycle",
+      "mother_ids": [
+        "PB1-M-043",
+        "PB1-M-044",
+        "PB1-M-045",
+        "PB1-M-046",
+        "PB1-M-099"
+      ],
+      "status": "review_required",
+      "reason": "Assembly, electrolyte preparation, crimp/disassembly, cycling, and formation may be linked phases and need family-level split isolation."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "cas_number": null,
+  "cid": 53627823,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:45:37.448983+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H302",
+    "H314",
+    "H317",
+    "H318",
+    "H225",
+    "H360"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "n-butyllithium",
+  "name_hint_source": "pubchem",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "bu-Li",
+    "RefChem:571855",
+    "09W9A6B8ZC",
+    "butyl lithium",
+    "Butyllithium",
+    "CHEBI:51469",
+    "Lithium, butyl-",
+    "n-BuLi"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "bu-Li",
+    "RefChem:571855",
+    "09W9A6B8ZC",
+    "butyl lithium",
+    "Butyllithium",
+    "CHEBI:51469",
+    "Lithium, butyl-",
+    "n-BuLi"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53627823"
+}

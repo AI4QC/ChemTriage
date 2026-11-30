@@ -1,0 +1,39 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.4
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+        args: [--check]
+
+  - repo: local
+    hooks:
+      - id: pytest-collect
+        name: pytest dry-run (import check)
+        entry: uv run pytest tests/ --co -q --strict-markers
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      - id: no-secrets
+        name: check changed files for secrets
+        entry: uv run python scripts/check_secrets.py
+        language: system
+        pass_filenames: true
+
+      - id: no-secrets-all
+        name: check all tracked files for secrets
+        entry: uv run python scripts/check_secrets.py --all
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      - id: no-regenerable-artifacts
+        name: no tracked regenerable artifacts
+        entry: bash -c 'f=$(git ls-files | grep -E "\.pkl$|\.sqlite3$|chroma_db") && { echo "Regenerable artifacts tracked in git (should be gitignored):"; echo "$f"; exit 1; }; true'
+        language: system
+        pass_filenames: false
+        always_run: true

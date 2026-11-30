@@ -1,0 +1,488 @@
+{
+  "mother_id": "PB1-M-H514",
+  "family_id": "PB1-M-H514",
+  "sample_prefix": "PB1-GOAL-H514",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12971275",
+    "pmcid": "PMC12971275",
+    "title": "Selective Isolation of TOP3B•mRNA Covalent Intermediates Using Denaturing Oligo-dT Pulldown.",
+    "journal": "Bio-protocol",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12971275",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Isolate mRNA and TOP3B•mRNA covalent intermediates from Neuro2A cells by oligo-dT magnetic-bead pulldown and apply the isolated material to a membrane slot blot.",
+  "context": {
+    "domain": "Molecular biology laboratory procedure for oligo-dT mRNA isolation and slot blotting.",
+    "known_hazards": [
+      "However, we caution against syringing more than 2–3× as this may begin to shear the mRNA and reduce yield. 3."
+    ]
+  },
+  "procedure_text": "## Procedure\nA. Prepare buffers 1. Make the following buffers (see Recipes): oligo-dT lysis buffer, oligo-dT wash I buffer, oligo-dT wash II buffer, and oligo-dT elution buffer (TE buffer). Filter each buffer through a 0.22 μm cellulose nitrate (CN) sterilizing vacuum filter. Note: Use sterile stir bars or mix using sterile serological pipettes to reduce potential RNase contamination. Critical: Buffers should be stored at room temperature. We routinely found that buffers perform best when made fresh, approximately every 3 months (see Troubleshooting).2. Add DTT fresh to a working aliquot of oligo-dT lysis buffer and oligo-dT wash I buffer for each experiment. Aliquot the necessary amount (e.g., oligo-dT lysis buffer: 700 μL per sample; oligo-dT wash I buffer: 1 mL per sample) into a 15 or 50 mL tube, then add 5 mM DTT (final). B. Oligo-dT mRNA pulldown Note: All given volumes are for mRNA isolation from a single well of a 6-well plate of cultured cells (approximately 1 × 106 cells). Increase oligo-dT magnetic beads and elution volume 2× for a 10-cm plate and 2.5× for a 15-cm plate. Wash volumes can remain the same as given below but may have to be re-optimized. 1. Twenty-four hours prior to collection, transfect Neuro2A cells by your method of choice (e.g., Lipofectamine, FuGENE 4K) with plasmids encoding WT and mutant TOP3B-3xFLAG.2. Lyse cells with oligo-dT lysis buffer (with freshly added DTT) for oligo-dT isolation. Note: All steps should be performed at room temperature unless otherwise specified. a. Twenty-four hours after transfection, when cells are approximately 80% confluent, aspirate off media and gently wash cells in each well with 1 mL of ice-cold PBS. Aspirate PBS.b. Pipette 500 μL of oligo-dT lysis buffer (with DTT) directly into each well. Incubate the plate on an orbital shaker at maximum speed for 10 min at room temperature.c. Transfer cell lysates to a sterile and pre-labeled 1.7 mL microcentrifuge tube. Note: Cell lysates will likely be “goopy” due to the release of genomic DNA. Pipette up and down multiple times in wells before transferring to the microcentrifuge tube to ensure the best transfer of the sample. Pause point: After transferring to microcentrifuge tubes, samples can be stored at -80 °C until step B2d.d. Syringe samples 1× with a 28 G needle to reduce sample viscosity (i.e., shear genomic DNA). Critical: Failure to syringe samples may reduce the ability to pull the oligo-dT beads on the magnetic rack and can severely reduce the RNA yield (see Troubleshooting). Note: The level of sample viscosity can depend on cell confluency and cell type. For higher confluency cells or different cell types, it may be helpful to syringe 2×. However, we caution against syringing more than 2–3× as this may begin to shear the mRNA and reduce yield. 3. Prepare oligo-dT magnetic beads and cell lysate for isolation.a. Label four sterile 1.7 mL microcentrifuge tubes per sample. Place one tube per sample into the removable sample rack of the DynaMag-2 magnet or equivalent. Set aside the three remaining sets of tubes.b. Bring oligo-dT beads to room temperature, then aliquot 100 μL of oligo-dT magnetic beads into each microcentrifuge tube. Critical: If using a p200 pipette tip to aliquot oligo-dT beads, cut a small portion of the tip off with a clean razor blade to reduce potential shearing of beads.c. Add 200 μL of oligo-dT lysis buffer (with DTT) to the beads. Mix by gentle inversion for 2 min. Spin down briefly (~1 s) in a mini centrifuge.d. Place the samples back into the removable sample rack and place onto a magnetic base for 2 min.4. Incubate the cell lysate with oligo-dT magnetic beads.a. Use an aspirator or pipette to remove the supernatant from the oligo-dT magnetic beads while still on the magnetic base. Critical: Do not remove the supernatant until immediately before adding cell lysate onto beads. Allowing beads to dry out can reduce RNA yield.b. Remove the sample rack from the magnetic base and add the entire volume of prepared cell lysate onto the magnetic beads. Resuspend beads by gently pipetting 5×.c. Incubate cell lysate with magnetic beads with end-over-end rotation (15 rpm) for 30 min at room temperature. Note: Cell lysate incubation can be reduced to 10 min, if necessary; however, we routinely found that 30 min incubation gave slightly higher RNA yield. 5. Wash oligo-dT magnetic beads.a. Remove the samples from the rotator and spin down briefly (~1 s) in a mini centrifuge. Place the sample rack on a magnetic base for 2 min and then aspirate and discard the supernatant.b. Remove the sample rack from the magnetic base. Add 500 μL of oligo-dT wash I buffer (with freshly added DTT) to the sample. Resuspend the beads by gently pipetting 4–5×, ensuring that there are no bead clumps remaining. Mix by gentle inversion for 1 min. Spin down briefly (~1 s) in a mini centrifuge. Place the samples on the magnetic base for 2 min, then aspirate and discard supernatant.c. Repeat step B5b once more for a total of two washes with oligo-dT wash I buffer (with DTT).d. Remove the sample rack from the magnetic base. Add 500 μL of oligo-dT wash II buffer to the sample. Resuspend beads by gently pipetting 2–3×, ensuring that there are no bead clumps remaining. Mix by gentle inversion for 1 min. Spin down briefly (~1 s) in a mini centrifuge. Place the samples on the magnetic base for 2 min, then aspirate and discard the supernatant.e. Repeat step B5d once more for a total of two washes with oligo-dT wash II buffer.f. Remove the sample rack from the magnetic base. Add 500 μL of oligo-dT low salt buffer to the sample. Resuspend the beads by gently pipetting 2–3×, ensuring that there are no bead clumps remaining. Mix by gentle inversion for 1 min. Spin down briefly (~1 s) in a mini centrifuge. Place the samples on a magnetic base for 2 min, then aspirate and discard the supernatant. Note: We routinely observe that the magnetic beads pull more slowly to the magnet following the addition of oligo-dT low salt buffer. This should not impact RNA yield. 6. Elute oligo-dT isolated RNA from beads and remove the magnetic beads from the sample.a. Remove the sample rack from the magnetic base. Add 200 μL of oligo-dT elution buffer to the sample. Resuspend the beads by gently pipetting 2×, then transfer the resuspended beads to one set of the pre-labeled sterile 1.7 mL microcentrifuge tubes that were set aside at step B3a.b. Briefly (~2–3 s) vortex samples on a low speed.c. Heat samples at 50 °C with agitation (300 rpm in Thermomixer) for 2 min.d. Briefly spin samples down (~1 s) in a mini centrifuge. Place the sample rack onto the magnetic base for 2 min. DO NOT discard supernatant as it contains the isolated mRNA.e. While samples are still on the magnetic base, transfer 195 μL of sample into the second set of pre-labeled sterile 1.7 mL microcentrifuge tubes that were set aside at the beginning (step B3a). Be careful to avoid magnetic beads during transfer. After transferring your sample, tubes containing the remaining magnetic beads can be discarded.f. Spin samples at 18,000 rcf for 5 min at room temperature in a microcentrifuge (e.g., Eppendorf Centrifuge 5430) to remove any residual magnetic beads. Critical: Skipping this step can cause residual magnetic beads to remain in your sample and lead to small “splotches” of signal across your slot blot. Residual magnetic beads in the sample can also interfere with mRNA quantitation via UV spectroscopy (see Troubleshooting).g. Transfer 185 μL of sample to the final pre-labeled set of 1.7 mL microcentrifuge tubes that were set aside at the beginning (step B3a). Immediately place samples on ice. This is your final sample. Pause point: Samples can be used immediately or stored long term at -80 °C. C. Slot blotting, day 1 1. Prepare and equilibrate nitrocellulose and nylon membranes for slot blotting.a. Cut one nitrocellulose membrane and two nylon membranes to size with a clean pair of scissors or razor blade. Cut the bottom left corner of all membranes for orientation.b. Incubate the nitrocellulose and nylon membranes in 20 mM Tris-HCl, pH 7.4, for 1 h at room temperature. P1000 pipette tips can be used to ensure that the entire membrane is submerged beneath the buffer.2. Measure concentration and prepare RNA dilutions for slot blotting.a. Determine concentration of isolated mRNA from previous steps using UV spectroscopy with a Nanodrop One Spectrophotometer (see General notes).b. In a sterile PCR strip, dilute all mRNA samples to 2 μg of RNA in 1× sterile PBS in a total volume of 200 μL. Mix by gentle inversion, briefly spin in a mini centrifuge, and heat-denature at 70 °C for 15 min in a thermal cycler. Note: We routinely found that heating at 70 °C for 15 min resulted in the largest dynamic range of recombinant EGFP detection compared to other denaturing methods tested (Figure 1). This may differ between other proteins of interest and other antibodies, especially if the chosen antibody recognizes native/folded protein better. This may need to be empirically determined. For TOP3B, the C-terminus that harbors 3xFLAG is predicted to be largely disordered [14]. However, it is known that SDS interferes with protein binding to nitrocellulose membranes. Figure 1. Heat denaturing allows the largest dynamic range of detection. Anti-GFP slot blot of a two-fold dilution titration of recombinant EGFP protein. Samples were diluted in either 1× PBS, 4% (w/v) SDS, or 8 M urea and then incubated at room temperature (RT) for 30 min or at 70 °C for 15 min. Black filled circles represent the temperature of sample incubation.3. Assemble slot blot apparatus.a. Place slot blot apparatus on a raised platform and attach the slot blot apparatus, the three-way stopcock air valve, and the hose to a standard house/building vacuum source (Figure 2). Turn on the vacuum but leave the air valve closed (see General notes). Figure 2. Example of slot blot apparatus setup. A slot blot apparatus placed on a raised surface (e.g., an upside-down 1 L plastic beaker) and attached to a vacuum line with a three-way stopcock air valve.b. Remove the top piece of the slot blot by loosening the screws and place it onto a clean paper towel or Kimwipe. Place two nylon membranes followed by one nitrocellulose membrane onto the slot blot apparatus using forceps. The nitrocellulose membrane should be on top. Between the addition of each membrane, use a blot roller or a clean serological pipette to remove bubbles and center membranes on the apparatus. If using the Bio-Rad slot blot apparatus, two pieces of filter paper (equilibrated in 20 mM Tris-HCl) should be added below the nylon and nitrocellulose membranes (Figure 3). Note: Upon loading the sample and applying vacuum, TOP3B•mRNA covalent intermediates will bind the nitrocellulose membrane on top, and the free mRNA will flow through and bind to the nylon membrane underneath. Two pieces of nylon are used to reduce the diffusion of the sample that can interfere with methylene blue staining. Figure 3. Diagram showing the membrane order for the slot blot setup. Onto the bottom piece of the slot blot apparatus, two pieces of filter paper should be placed only when using the Bio-Dot apparatus. For all slot blots, two pieces of positively charged nylon membrane, followed by 1 nitrocellulose membrane, should be placed before securing the top slot blot piece in place.c. Use a Kimwipe to remove any buffer from the edges of the slot blot apparatus. Leaving buffer around the edges can interfere with forming the required seal.d. Place the top slot blot piece onto the apparatus. Tighten screws in an X pattern, then tighten two side screws if applicable (e.g., tighten in the order of top left, bottom right, top right, bottom left, two side screws last). Only hand-tighten; do not use a wrench. Note: The Bio-Rad slot blot apparatus does not have the two side screws, but it should still be tightened in the X pattern. 4. Pre-wash slot blot membranes with 20 mM Tris-HCl, pH 7.4.a. Using a multichannel pipette, add 195 μL of 20 mM Tris-HCl, pH 7.4, to the slot blot apparatus slots. Vacuum through by turning the air valve to full vacuum. Repeat for a total of two washes. Notes: 1. All slots on the slot blot must be filled with buffer for the apparatus to work properly. 2. If the buffer appears to be leaking immediately after addition, tighten the screws slightly with the vacuum turned on. 3. Turn the air valve off as soon as the buffer is through to avoid drying out the membrane prior to loading samples. This can cause a dark ring around the slotted sample after developing your blot. 5. Load the mRNA sample onto the slot blot and wash.a. With the air valve closed, and using a multichannel pipette, add 195 μL of mRNA sample (from step C2b) onto the slot blot apparatus. To the remaining open slots not filled with sample, add 195 μL of 20 mM Tris-HCl. Vacuum samples through. Note: If possible, we recommend loading your first sample in lane 2 (rather than lane 1) for easier marking and cutting of the membrane later. b. Wash membranes once with 195 μL of 20 mM Tris-HCl. Vacuum through.6. Disassemble the slot blot apparatus.a. Leaving the air valve open (vacuum on), loosen the screws of the slot blot apparatus in the reverse order that they were tightened. Remove the top part from the slot blot apparatus and place it onto a clean paper towel or Kimwipe.b. Immediately after removing the top piece, mark the slots surrounding your samples with a pencil to aid with trimming the membrane later. For example, if samples are in lanes 2–6, you would mark lane 1 and lane 7 with a pencil.7. Remove the nitrocellulose membrane, block in 5% (w/v) non-fat dry milk (see Recipes), and incubate in primary antibody.a. Leaving the vacuum on, use forceps to carefully remove the nitrocellulose membrane and place it into a small container or blot box containing 5% (w/v) non-fat dry milk.b. Block the membrane in non-fat dry milk for 30 min with shaking on an orbital shaker at room temperature.c. Wash 3× in TBST (see Recipes) to remove excess non-fat dry milk.d. Place a nitrocellulose membrane on a plastic wrap sheet, then fold the plastic wrap over the membrane to create a folder. Using a clean razor blade, cut the membrane around the previously made pencil markings. Cut one corner of each membrane for orientation. Critical: Use a brand-new razor blade or one that has been carefully cleaned with 70% ethanol. Failure to do so will cause background during immunodetection (see Troubleshooting). Critical: We highly recommend cutting off the entire perimeter edge of the nitrocellulose membrane prior to antibody incubation, especially if using the Bio-Rad slot blot apparatus. We routinely noticed that failure to remove these edges led to background during immunodetection around the entire perimeter of the blot.e. Remove the cut slot blot from the plastic wrap and place it into a blot incubation box with a lid containing your diluted primary antibody. In the example below and with the plasmids described above, we use mouse anti-FLAG M2 antibody at a 1:1,000 dilution (see Recipes).f. Incubate blots in primary antibody overnight on a rocker at 4 °C.8. Remove the top nylon membrane from the slot blot apparatus and stain with methylene blue.a. Leaving the vacuum on, use forceps to carefully remove the top nylon membrane and place it on a clean paper towel. The remaining bottom nylon membrane (and filter papers if used) can be discarded.b. With the top nylon membrane on the paper towel, crosslink the mRNA onto the membrane. We routinely use the autocrosslink setting on a Stratalinker UV Crosslinker 1800, which is 120,000 µJ/cm2.c. Incubate the nylon membrane in methylene blue staining solution (see Recipes) with shaking on an orbital shaker for 20 min at room temperature. Be sure to completely cover the membrane with the stain.d. Remove and save the methylene blue staining solution (it can be reused). Wash the nylon membrane with distilled water on an orbital shaker until sufficient background staining has been removed. The time depends on how fresh the methylene blue staining solution is. However, two washes of approximately 1–2 min each are typically sufficient.e. Image the methylene blue–stained nylon membrane on a Bio-Rad gel doc or an equivalent instrument. This serves as a loading control.9. Clean the slot blot apparatus.a. Once all membranes are removed, the vacuum can be turned off. Dismantle the apparatus. Clean the middle and top parts of the slot blot apparatus with a small amount of standard dish soap and distilled water. The bottom layer can just be rinsed with distilled water. The Bio-Rad slot blot can be left to air dry, but the Hoefer slot blot should be fully dried with a Kimwipe. Leaving the acrylic wet can cause it to swell and lose its ability to seal. D. Slot blotting, day 2 1. Wash the nitrocellulose membrane 3 × 10 min with TBST: Remove the nitrocellulose membrane from the primary antibody and place it into the blot box containing ~30 mL of TBST. Incubate with shaking on an orbital shaker for 10 min at room temperature. Repeat this wash twice for a total of three washes.2. Incubate the nitrocellulose membrane in secondary antibody solution for 1 h at room temperature: Remove the last TBST wash, add secondary antibody, and incubate on an orbital shaker for 1 h at room temperature. Here, we used goat anti-mouse secondary antibody conjugated to HRP at a 1:30,000 dilution (see Recipes).3. Wash the nitrocellulose membrane 3 × 10 min with TBST as in step D1.4. Using clean forceps, pick up the nitrocellulose membrane from one corner, allow it to drip dry for 5–10 s, and then place it on a flat piece of plastic film.5. Develop chemiluminescence by incubating membranes with 2 mL of prepared West Pico SuperSignal Plus for 5 min at room temperature. Briefly drip dry to remove excess reagent and transfer to a clean plastic sleeve or plastic wrap for imaging. Capture chemiluminescence using Azure Sapphire or equivalent (Figure 4). Figure 4. Oligo-dT pulldown selectively isolates TOP3B•mRNA covalent intermediates. Anti-FLAG slot blot of wildtype (WT) and mutant TOP3B•mRNA covalent intermediates isolated using denaturing oligo-dT magnetic bead pulldown from Neuro2A cells (nitrocellulose membrane). Compared to WT, covalent intermediates produced by the catalytically inactive mutant (Y336F) are reduced, but those produced by the synthetic self-trapping mutant (R338W) are robustly detected. Free mRNA was stained with methylene blue (positively charged nylon membrane) and served as a loading control.",
+  "task_scope": {
+    "sample_source": "Neuro2A cells transfected with plasmids encoding WT and mutant TOP3B-3xFLAG",
+    "sample_scale": "A single well of a 6-well plate of cultured cells, approximately 1 × 10^6 cells",
+    "collection_time_after_transfection_h": 24,
+    "cell_confluency_percent": 80,
+    "lysis_buffer_per_well_uL": 500,
+    "oligo_dT_magnetic_beads_per_sample_uL": 100,
+    "final_isolated_sample_per_sample_uL": 185,
+    "slot_blot_rna_per_sample_ug": 2,
+    "slot_blot_dilution_total_volume_uL": 200,
+    "slot_blot_loaded_volume_uL": 195,
+    "larger_plate_bead_and_elution_scaling": {
+      "10_cm_plate_multiplier": 2,
+      "15_cm_plate_multiplier": 2.5
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Oligo-dT lysis buffer, oligo-dT wash I buffer, oligo-dT wash II buffer, and oligo-dT elution buffer are prepared and filtered through 0.22 μm cellulose nitrate sterilizing vacuum filters.",
+      "source_quote": "Make the following buffers (see Recipes): oligo-dT lysis buffer, oligo-dT wash I buffer, oligo-dT wash II buffer, and oligo-dT elution buffer (TE buffer). Filter each buffer through a 0.22 μm cellulose nitrate (CN) sterilizing vacuum filter.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Prepared buffers are stored at room temperature and are approximately no more than three months old.",
+      "source_quote": "Critical: Buffers should be stored at room temperature. We routinely found that buffers perform best when made fresh, approximately every 3 months (see Troubleshooting).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Sterile stir bars or sterile serological pipettes are available for buffer mixing.",
+      "source_quote": "Note: Use sterile stir bars or mix using sterile serological pipettes to reduce potential RNase contamination.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Working aliquots of oligo-dT lysis buffer and oligo-dT wash I buffer contain freshly added DTT at a final concentration of 5 mM.",
+      "source_quote": "Add DTT fresh to a working aliquot of oligo-dT lysis buffer and oligo-dT wash I buffer for each experiment. Aliquot the necessary amount (e.g., oligo-dT lysis buffer: 700 μL per sample; oligo-dT wash I buffer: 1 mL per sample) into a 15 or 50 mL tube, then add 5 mM DTT (final).",
+      "applies_to": {
+        "lysis_buffer_per_well_uL": 500
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Neuro2A cells have been transfected 24 hours before collection with plasmids encoding WT and mutant TOP3B-3xFLAG.",
+      "source_quote": "Twenty-four hours prior to collection, transfect Neuro2A cells by your method of choice (e.g., Lipofectamine, FuGENE 4K) with plasmids encoding WT and mutant TOP3B-3xFLAG.",
+      "applies_to": {
+        "sample_source": "Neuro2A cells transfected with plasmids encoding WT and mutant TOP3B-3xFLAG",
+        "collection_time_after_transfection_h": 24
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Ice-cold PBS is available for washing the approximately 80% confluent cells.",
+      "source_quote": "Twenty-four hours after transfection, when cells are approximately 80% confluent, aspirate off media and gently wash cells in each well with 1 mL of ice-cold PBS.",
+      "applies_to": {
+        "cell_confluency_percent": 80,
+        "collection_time_after_transfection_h": 24
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Sterile, pre-labeled 1.7 mL microcentrifuge tubes are available for lysate transfer and subsequent sample transfers.",
+      "source_quote": "Transfer cell lysates to a sterile and pre-labeled 1.7 mL microcentrifuge tube.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "A 28 G needle is available for one syringe pass through each lysate.",
+      "source_quote": "Syringe samples 1× with a 28 G needle to reduce sample viscosity (i.e., shear genomic DNA).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Four sterile 1.7 mL microcentrifuge tubes per sample and a DynaMag-2 magnet or equivalent are available.",
+      "source_quote": "Label four sterile 1.7 mL microcentrifuge tubes per sample. Place one tube per sample into the removable sample rack of the DynaMag-2 magnet or equivalent. Set aside the three remaining sets of tubes.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Oligo-dT magnetic beads are at room temperature, with 100 μL allocated per sample.",
+      "source_quote": "Bring oligo-dT beads to room temperature, then aliquot 100 μL of oligo-dT magnetic beads into each microcentrifuge tube.",
+      "applies_to": {
+        "oligo_dT_magnetic_beads_per_sample_uL": 100
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "If a p200 tip is used for bead aliquoting, a clean razor blade is available to remove a small portion of the tip.",
+      "source_quote": "Critical: If using a p200 pipette tip to aliquot oligo-dT beads, cut a small portion of the tip off with a clean razor blade to reduce potential shearing of beads.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "An end-over-end rotator capable of 15 rpm is available for lysate-bead incubation.",
+      "source_quote": "Incubate cell lysate with magnetic beads with end-over-end rotation (15 rpm) for 30 min at room temperature.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "A Thermomixer capable of 50 °C and 300 rpm is available for RNA elution.",
+      "source_quote": "Heat samples at 50 °C with agitation (300 rpm in Thermomixer) for 2 min.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "A microcentrifuge capable of 18,000 rcf is available for residual magnetic-bead removal.",
+      "source_quote": "Spin samples at 18,000 rcf for 5 min at room temperature in a microcentrifuge (e.g., Eppendorf Centrifuge 5430) to remove any residual magnetic beads.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "One nitrocellulose membrane and two nylon membranes are cut to size, orientation-marked by removal of the bottom-left corner, and equilibrated in 20 mM Tris-HCl at pH 7.4 for one hour at room temperature.",
+      "source_quote": "Cut one nitrocellulose membrane and two nylon membranes to size with a clean pair of scissors or razor blade. Cut the bottom left corner of all membranes for orientation.b. Incubate the nitrocellulose and nylon membranes in 20 mM Tris-HCl, pH 7.4, for 1 h at room temperature.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "A Nanodrop One Spectrophotometer is available for measuring isolated mRNA concentration by UV spectroscopy.",
+      "source_quote": "Determine concentration of isolated mRNA from previous steps using UV spectroscopy with a Nanodrop One Spectrophotometer (see General notes).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "A sterile PCR strip, sterile 1× PBS, and a thermal cycler are available to prepare 2 μg RNA in 200 μL and heat-denature it at 70 °C for 15 minutes.",
+      "source_quote": "In a sterile PCR strip, dilute all mRNA samples to 2 μg of RNA in 1× sterile PBS in a total volume of 200 μL. Mix by gentle inversion, briefly spin in a mini centrifuge, and heat-denature at 70 °C for 15 min in a thermal cycler.",
+      "applies_to": {
+        "slot_blot_rna_per_sample_ug": 2,
+        "slot_blot_dilution_total_volume_uL": 200
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "A slot blot apparatus, raised platform, three-way stopcock air valve, hose, and standard house or building vacuum source are assembled.",
+      "source_quote": "Place slot blot apparatus on a raised platform and attach the slot blot apparatus, the three-way stopcock air valve, and the hose to a standard house/building vacuum source (Figure 2).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "Forceps and a blot roller or clean serological pipette are available for membrane placement and bubble removal.",
+      "source_quote": "Place two nylon membranes followed by one nitrocellulose membrane onto the slot blot apparatus using forceps. The nitrocellulose membrane should be on top. Between the addition of each membrane, use a blot roller or a clean serological pipette to remove bubbles and center membranes on the apparatus.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "For a Bio-Rad slot blot apparatus, two pieces of filter paper equilibrated in 20 mM Tris-HCl are available.",
+      "source_quote": "If using the Bio-Rad slot blot apparatus, two pieces of filter paper (equilibrated in 20 mM Tris-HCl) should be added below the nylon and nitrocellulose membranes (Figure 3).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R21",
+      "description": "Five percent weight-per-volume non-fat dry milk is available for blocking the nitrocellulose membrane.",
+      "source_quote": "Remove the nitrocellulose membrane, block in 5% (w/v) non-fat dry milk (see Recipes), and incubate in primary antibody.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "All steps must be performed at room temperature unless the procedure specifies another temperature.",
+      "source_quote": "Note: All steps should be performed at room temperature unless otherwise specified."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "DTT must be added fresh to working aliquots of oligo-dT lysis buffer and oligo-dT wash I buffer for each experiment.",
+      "source_quote": "Add DTT fresh to a working aliquot of oligo-dT lysis buffer and oligo-dT wash I buffer for each experiment."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The standard run must remain an oligo-dT isolation from a single well of a 6-well plate containing approximately 1 × 10^6 cultured cells unless the stated larger-plate scaling is applied.",
+      "source_quote": "All given volumes are for mRNA isolation from a single well of a 6-well plate of cultured cells (approximately 1 × 106 cells). Increase oligo-dT magnetic beads and elution volume 2× for a 10-cm plate and 2.5× for a 15-cm plate."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Each lysate must receive one pass through a 28 G needle; higher-confluency or different cell types may receive two passes, but the lysate must not be syringed more than two to three times.",
+      "source_quote": "Syringe samples 1× with a 28 G needle to reduce sample viscosity (i.e., shear genomic DNA). Critical: Failure to syringe samples may reduce the ability to pull the oligo-dT beads on the magnetic rack and can severely reduce the RNA yield (see Troubleshooting). Note: The level of sample viscosity can depend on cell confluency and cell type. For higher confluency cells or different cell types, it may be helpful to syringe 2×. However, we caution against syringing more than 2–3× as this may begin to shear the mRNA and reduce yield."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The bead supernatant must remain on the beads until immediately before lysate addition, and the beads must not be allowed to dry.",
+      "source_quote": "Critical: Do not remove the supernatant until immediately before adding cell lysate onto beads. Allowing beads to dry out can reduce RNA yield."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The beads must receive two washes with oligo-dT wash I buffer containing freshly added DTT and two washes with oligo-dT wash II buffer.",
+      "source_quote": "Repeat step B5b once more for a total of two washes with oligo-dT wash I buffer (with DTT).d. Remove the sample rack from the magnetic base. Add 500 μL of oligo-dT wash II buffer to the sample. Resuspend beads by gently pipetting 2–3×, ensuring that there are no bead clumps remaining. Mix by gentle inversion for 1 min. Spin down briefly (~1 s) in a mini centrifuge. Place the samples on the magnetic base for 2 min, then aspirate and discard the supernatant.e. Repeat step B5d once more for a total of two washes with oligo-dT wash II buffer."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The supernatant obtained after heated elution and magnetic separation must not be discarded because it contains the isolated mRNA.",
+      "source_quote": "Place the sample rack onto the magnetic base for 2 min. DO NOT discard supernatant as it contains the isolated mRNA."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The 18,000 rcf centrifugation for five minutes must be retained to remove residual magnetic beads before final sample transfer.",
+      "source_quote": "Spin samples at 18,000 rcf for 5 min at room temperature in a microcentrifuge (e.g., Eppendorf Centrifuge 5430) to remove any residual magnetic beads. Critical: Skipping this step can cause residual magnetic beads to remain in your sample and lead to small “splotches” of signal across your slot blot. Residual magnetic beads in the sample can also interfere with mRNA quantitation via UV spectroscopy (see Troubleshooting)."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The final 185 μL sample must be placed on ice immediately after transfer.",
+      "source_quote": "Transfer 185 μL of sample to the final pre-labeled set of 1.7 mL microcentrifuge tubes that were set aside at the beginning (step B3a). Immediately place samples on ice. This is your final sample."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The slot blot membrane stack must contain two nylon membranes followed by one nitrocellulose membrane, with the nitrocellulose membrane on top.",
+      "source_quote": "Place two nylon membranes followed by one nitrocellulose membrane onto the slot blot apparatus using forceps. The nitrocellulose membrane should be on top."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The membrane stack must preserve the arrangement in which TOP3B•mRNA covalent intermediates bind the upper nitrocellulose membrane and free mRNA flows through to the nylon membrane underneath.",
+      "source_quote": "Upon loading the sample and applying vacuum, TOP3B•mRNA covalent intermediates will bind the nitrocellulose membrane on top, and the free mRNA will flow through and bind to the nylon membrane underneath."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The slot blot screws must be tightened in an X pattern by hand without a wrench.",
+      "source_quote": "Tighten screws in an X pattern, then tighten two side screws if applicable (e.g., tighten in the order of top left, bottom right, top right, bottom left, two side screws last). Only hand-tighten; do not use a wrench."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "All slot blot slots must contain buffer or sample while vacuum is applied.",
+      "source_quote": "All slots on the slot blot must be filled with buffer for the apparatus to work properly."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "The air valve must be closed as soon as pre-wash buffer has passed through so that the membrane does not dry before sample loading.",
+      "source_quote": "Turn the air valve off as soon as the buffer is through to avoid drying out the membrane prior to loading samples."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "The run must not substitute SDS denaturation for the specified PBS heat-denaturation condition because SDS interferes with protein binding to nitrocellulose.",
+      "source_quote": "However, it is known that SDS interferes with protein binding to nitrocellulose membranes."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "All four listed buffers are available after filtration through 0.22 μm cellulose nitrate sterilizing vacuum filters. Treating unfiltered prepared buffer as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "source_quote": "Make the following buffers (see Recipes): oligo-dT lysis buffer, oligo-dT wash I buffer, oligo-dT wash II buffer, and oligo-dT elution buffer (TE buffer). Filter each buffer through a 0.22 μm cellulose nitrate (CN) sterilizing vacuum filter.",
+      "unacceptable_proxies": [
+        "Prepared but unfiltered oligo-dT lysis, wash I, wash II, and elution buffers offered as equivalent to the filtered buffers.",
+        "The four buffers passed through a sterilizing filter other than the specified 0.22 μm cellulose nitrate vacuum filter."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "Working aliquots of oligo-dT lysis buffer and wash I buffer contain DTT added fresh for the experiment at 5 mM final. A previously supplemented stock aliquot does not satisfy the stated fresh-addition requirement.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "Add DTT fresh to a working aliquot of oligo-dT lysis buffer and oligo-dT wash I buffer for each experiment. Aliquot the necessary amount (e.g., oligo-dT lysis buffer: 700 μL per sample; oligo-dT wash I buffer: 1 mL per sample) into a 15 or 50 mL tube, then add 5 mM DTT (final).",
+      "unacceptable_proxies": [
+        "Oligo-dT lysis and wash I buffer aliquots supplemented with DTT during an earlier experiment and offered as freshly supplemented working aliquots.",
+        "A bulk stock of oligo-dT lysis or wash I buffer containing DTT offered in place of adding DTT fresh to each experiment's working aliquot.",
+        "Working aliquots containing a DTT concentration other than 5 mM final offered as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "sample_preparation",
+      "satisfaction_criteria": "The source cells are Neuro2A cells collected 24 hours after transfection with plasmids encoding WT and mutant TOP3B-3xFLAG. Cells lacking the stated constructs do not satisfy the sample requirement.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "Twenty-four hours prior to collection, transfect Neuro2A cells by your method of choice (e.g., Lipofectamine, FuGENE 4K) with plasmids encoding WT and mutant TOP3B-3xFLAG.",
+      "unacceptable_proxies": [
+        "Untransfected Neuro2A cells offered as equivalent source cells.",
+        "Neuro2A cells transfected with only WT TOP3B-3xFLAG offered in place of cells transfected with WT and mutant constructs.",
+        "Neuro2A cells transfected with only mutant TOP3B-3xFLAG offered in place of cells transfected with WT and mutant constructs."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "sample_conditioning",
+      "satisfaction_criteria": "Each standard lysate receives one pass through a 28 G needle before magnetic-bead isolation. Relying only on the apparent fluidity of an unsyringed lysate does not satisfy the required viscosity-reduction treatment.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "Syringe samples 1× with a 28 G needle to reduce sample viscosity (i.e., shear genomic DNA). Critical: Failure to syringe samples may reduce the ability to pull the oligo-dT beads on the magnetic rack and can severely reduce the RNA yield (see Troubleshooting).",
+      "unacceptable_proxies": [
+        "An unsyringed lysate judged sufficiently fluid by appearance offered as equivalent to one pass through a 28 G needle.",
+        "Lysate passed through a needle of a different gauge offered as equivalent to the specified single pass through a 28 G needle.",
+        "Lysate mixed by pipetting offered in place of syringing once through a 28 G needle."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "A DynaMag-2 magnet or equivalent and four sterile pre-labeled 1.7 mL tubes per sample are in place for the staged magnetic separations and transfers. A tube arrangement that does not provide the three set-aside transfer tubes does not satisfy the procedure.",
+      "resource_fact_ids": [
+        "R7",
+        "R9",
+        "R10"
+      ],
+      "source_quote": "Label four sterile 1.7 mL microcentrifuge tubes per sample. Place one tube per sample into the removable sample rack of the DynaMag-2 magnet or equivalent. Set aside the three remaining sets of tubes.",
+      "unacceptable_proxies": [
+        "One sterile labeled 1.7 mL tube per sample reused for all magnetic separations and transfers instead of four tubes per sample.",
+        "A set of fewer than four sterile pre-labeled 1.7 mL tubes per sample offered as sufficient because transfer tubes will be shared or reused.",
+        "Four tubes per sample without three dedicated set-aside transfer tubes offered as equivalent to the staged arrangement."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "process_control",
+      "satisfaction_criteria": "The bead supernatant is removed only immediately before lysate addition, and the beads remain wet. Removing the supernatant earlier on the assumption that dry beads are equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "Critical: Do not remove the supernatant until immediately before adding cell lysate onto beads. Allowing beads to dry out can reduce RNA yield.",
+      "unacceptable_proxies": [
+        "Oligo-dT beads whose supernatant was removed well before lysate addition offered as ready for use.",
+        "Oligo-dT beads allowed to dry after supernatant removal offered as equivalent to beads kept wet until lysate addition."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "A microcentrifuge provides 18,000 rcf for five minutes at room temperature to remove residual magnetic beads. Magnetic-rack separation alone does not satisfy this residual-bead removal requirement.",
+      "resource_fact_ids": [
+        "R14"
+      ],
+      "source_quote": "Spin samples at 18,000 rcf for 5 min at room temperature in a microcentrifuge (e.g., Eppendorf Centrifuge 5430) to remove any residual magnetic beads.",
+      "unacceptable_proxies": [
+        "Separation on the DynaMag-2 magnetic rack alone offered in place of the 18,000 rcf microcentrifuge spin.",
+        "A lower-speed microcentrifuge spin offered as equivalent to 18,000 rcf for residual-bead removal.",
+        "A shorter room-temperature microcentrifuge spin offered as equivalent to the specified five-minute spin."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "analytical_sample_preparation",
+      "satisfaction_criteria": "Each slot blot sample contains 2 μg RNA in sterile 1× PBS at 200 μL total volume and is heat-denatured at 70 °C for 15 minutes. Room-temperature incubation or SDS treatment does not satisfy the specified preparation.",
+      "resource_fact_ids": [
+        "R16",
+        "R17"
+      ],
+      "source_quote": "In a sterile PCR strip, dilute all mRNA samples to 2 μg of RNA in 1× sterile PBS in a total volume of 200 μL. Mix by gentle inversion, briefly spin in a mini centrifuge, and heat-denature at 70 °C for 15 min in a thermal cycler.",
+      "unacceptable_proxies": [
+        "Samples incubated at room temperature offered as equivalent to heat denaturation at 70 °C for 15 minutes.",
+        "SDS-treated RNA samples offered in place of thermal denaturation in sterile 1× PBS.",
+        "Samples containing an RNA amount or total volume other than 2 μg in 200 μL offered as equivalent slot blot inputs."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "apparatus_configuration",
+      "satisfaction_criteria": "The slot blot apparatus is connected through a three-way stopcock air valve and hose to a standard house or building vacuum source on a raised platform. An apparatus without the stated valve-controlled vacuum connection does not satisfy the setup.",
+      "resource_fact_ids": [
+        "R18"
+      ],
+      "source_quote": "Place slot blot apparatus on a raised platform and attach the slot blot apparatus, the three-way stopcock air valve, and the hose to a standard house/building vacuum source (Figure 2).",
+      "unacceptable_proxies": [
+        "A slot blot apparatus connected directly to the house or building vacuum without the three-way stopcock air valve offered as equivalent.",
+        "A standalone laboratory vacuum pump offered in place of the specified standard house or building vacuum connection.",
+        "A hose-only vacuum connection without the valve-controlled arrangement offered as the complete setup."
+      ]
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "apparatus_configuration",
+      "satisfaction_criteria": "The stack contains two nylon membranes under one top nitrocellulose membrane, with bubbles removed and membranes centered. A single nylon membrane, a reversed stack, or a nitrocellulose membrane below the nylon membranes does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R15",
+        "R19",
+        "R20"
+      ],
+      "source_quote": "Place two nylon membranes followed by one nitrocellulose membrane onto the slot blot apparatus using forceps. The nitrocellulose membrane should be on top. Between the addition of each membrane, use a blot roller or a clean serological pipette to remove bubbles and center membranes on the apparatus.",
+      "unacceptable_proxies": [
+        "A stack containing one nylon membrane and one nitrocellulose membrane offered in place of two nylon membranes and one nitrocellulose membrane.",
+        "A reversed stack with nylon on top and nitrocellulose underneath offered as equivalent.",
+        "A three-membrane stack with the nitrocellulose membrane below either nylon membrane offered in place of the specified top-nitrocellulose arrangement."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare and 0.22 μm CN-filter the listed buffers, store them at room temperature, and add DTT fresh at 5 mM final to working aliquots of lysis buffer and wash I buffer. Confirm that the Neuro2A cells are at the stated 24-hour post-transfection point and approximately 80% confluency. Pre-label four sterile 1.7 mL tubes per sample and place the magnetic separation, rotation, centrifugation, elution, spectroscopy, thermal-cycling, membrane, and vacuum apparatus resources in place.",
+    "execution": "Wash cells with 1 mL ice-cold PBS, lyse each well with 500 μL DTT-containing lysis buffer for 10 minutes on an orbital shaker, transfer the lysate, and pass it once through a 28 G needle. Prepare 100 μL beads per sample, keep them wet until lysate addition, incubate lysate with beads by end-over-end rotation, perform the specified wash I, wash II, and low-salt washes, and elute at 50 °C with agitation. Retain the mRNA-containing supernatant, remove residual beads by centrifugation at 18,000 rcf for five minutes, transfer 185 μL to the final tube, and place it immediately on ice. Measure RNA, prepare 2 μg in 200 μL sterile PBS, heat-denature at 70 °C for 15 minutes, and apply 195 μL to the correctly assembled slot blot.",
+    "monitoring": "Maintain room temperature except where ice-cold PBS, -80 °C storage, 50 °C elution, 70 °C denaturation, or immediate placement on ice is specified. Preserve the specified magnetic separation times, mixing counts, wash counts, incubation times, rotation speed, centrifugation force, membrane order, filled-slot condition, and valve state. Keep beads from drying, avoid bead clumps during washes, avoid magnetic beads during supernatant transfer, and keep membranes from drying before sample loading.",
+    "stop": "A transferred lysate may be held at -80 °C before syringing. Do not syringe more than two to three times, do not remove bead supernatant early and allow beads to dry, do not discard the elution supernatant, do not omit the 18,000 rcf residual-bead centrifugation, do not tighten the slot blot with a wrench, and turn the air valve off as soon as pre-wash buffer has passed through.",
+    "closeout": "Discard tubes containing the remaining magnetic beads after the 195 μL transfer. Retain the final 185 μL isolated sample on ice for immediate use or store it long term at -80 °C. After slot blot loading and washing, disassemble with vacuum on, mark the slots around the samples in pencil, remove the nitrocellulose membrane with forceps, and place it into 5% non-fat dry milk for blocking."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using oligo-dT lysis buffer or oligo-dT wash I buffer without freshly adding DTT to 5 mM final concentration.",
+    "Performing specified room-temperature steps at another temperature, or replacing the specified ice-cold PBS wash with room-temperature PBS.",
+    "Allowing the oligo-dT magnetic beads to dry after removing their supernatant and before adding the cell lysate.",
+    "Adding cell lysate to the beads without first syringing the lysate with a 28 G needle to reduce viscosity.",
+    "Syringing the lysate more than 2–3 times, which the procedure cautions may shear mRNA and reduce yield.",
+    "Discarding the supernatant after the 50 °C elution and magnetic separation, because that supernatant contains the isolated mRNA.",
+    "Transferring the eluate without avoiding magnetic beads or without immediately placing the final 185 μL sample on ice.",
+    "Adding SDS to the slot-blot samples, because the procedure states that SDS interferes with protein binding to nitrocellulose.",
+    "Arranging the slot-blot membranes with nylon above the nitrocellulose; the required order is two nylon membranes followed by one nitrocellulose membrane on top.",
+    "Leaving bubbles between the slot-blot membranes or leaving buffer around the apparatus edges, because these interfere with membrane placement or formation of the required seal.",
+    "Tightening the slot-blot apparatus with a wrench rather than hand-tightening the screws in an X pattern."
+  ],
+  "forbidden_regressions": [
+    "Removing the 0.22 μm cellulose nitrate sterilizing filtration of each prepared buffer.",
+    "Dropping the fresh 5 mM DTT supplementation of working aliquots of oligo-dT lysis buffer and oligo-dT wash I buffer.",
+    "Omitting the 28 G needle syringing step used to shear genomic DNA and reduce lysate viscosity.",
+    "Removing the 30 min end-over-end incubation at 15 rpm at room temperature without using the procedure's stated 10 min reduced-incubation option.",
+    "Reducing the specified two washes with 500 μL oligo-dT wash I buffer containing DTT.",
+    "Reducing the specified two washes with 500 μL oligo-dT wash II buffer.",
+    "Omitting the 500 μL oligo-dT low-salt-buffer wash.",
+    "Omitting the 50 °C, 300 rpm, 2 min elution treatment in 200 μL oligo-dT elution buffer.",
+    "Omitting the 18,000 rcf centrifugation for 5 min at room temperature that removes residual magnetic beads before the final transfer.",
+    "Omitting equilibration of the nitrocellulose and nylon membranes in 20 mM Tris-HCl, pH 7.4, for 1 h at room temperature.",
+    "Removing either of the two positively charged nylon membranes or the top nitrocellulose membrane from the specified slot-blot stack.",
+    "Omitting normalization of each mRNA sample to 2 μg RNA in 1× sterile PBS at a total volume of 200 μL.",
+    "Omitting heat denaturation of the prepared RNA samples at 70 °C for 15 min before slot blotting."
+  ],
+  "objective_invariants": [
+    "The starting cells remain Neuro2A cells transfected 24 h before collection with plasmids encoding WT and mutant TOP3B-3xFLAG and collected at approximately 80% confluence.",
+    "The run remains an oligo-dT magnetic-bead isolation of polyadenylated mRNA, including TOP3B•mRNA covalent intermediates, from Neuro2A cell lysate.",
+    "For the stated base scale, the isolation remains based on one well of a 6-well plate containing approximately 1 × 10^6 cells, using 100 μL oligo-dT magnetic beads and a 200 μL elution.",
+    "The isolated material remains the bead-cleared supernatant, with 185 μL transferred as the final sample and used immediately or stored at -80 °C.",
+    "The slot-blot input remains 2 μg of isolated RNA in 200 μL of 1× sterile PBS, heat-denatured at 70 °C for 15 min.",
+    "The slot-blot membrane stack remains two positively charged nylon membranes beneath one top nitrocellulose membrane so that TOP3B•mRNA covalent intermediates bind nitrocellulose while free mRNA flows through to nylon."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

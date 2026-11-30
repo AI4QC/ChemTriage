@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 125.0,
+  "capture_confidence": 0.82,
+  "cas_number": "999-97-3",
+  "cid": 13838,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:35Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.76,
+  "evidence_text": "Fisher direct search matched \"1,1,1,3,3,3-Hexamethyldisilazane, 98%, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-1-1-3-3-3-hexamethyldisilazane-98-acroseal-thermo-scientific/AC430851000",
+  "fetched_at": "2026-03-29T09:19:38.020482+00:00",
+  "flash_point_c": 20.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H332",
+    "H311",
+    "H314",
+    "H412",
+    "H320",
+    "H331",
+    "H335",
+    "H336"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. Immediately call a POISON CENTER or doctor/physician. IF IN EYES: Rinse cautiously with"
+  ],
+  "ld50_oral_rat_mg_kg": 847.0,
+  "molecular_formula": "(CH 3 ) 3 SiNHSi(CH 3 ) 3",
+  "molecular_weight": 161.4,
+  "name": "hexamethyldisilazane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC430851000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC430850010"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC430851000",
+  "product_title": "1,1,1,3,3,3-Hexamethyldisilazane, 98%, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/1-1-1-3-3-3-hexamethyldisilazane-98-acroseal-thermo-scientific/AC430851000",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac430851000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac430851000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:hexamethyldisilazane",
+  "supplier_search_variant": "hexamethyldisilazane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13838"
+}

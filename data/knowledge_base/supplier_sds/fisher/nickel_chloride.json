@@ -1,0 +1,104 @@
+{
+  "active_metal": "nickel",
+  "boiling_point_c": 973.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7791-20-0",
+  "cid": 24385,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:24Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.92,
+  "evidence_text": "Fisher direct search matched \"Nickel Chloride Hexahydrate (Crystalline/Certified), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/nickel-chloride-hexahydrate-crystalline-certified-fisher-chemical-4/N54250",
+  "exposure_limits": {
+    "osha_pel": "0.1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:48:49.385291+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H315",
+    "H317",
+    "H331",
+    "H334",
+    "H341",
+    "H350",
+    "H360",
+    "H372",
+    "H400"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Cancer hazard. May cause harm to the unborn child. May cause allergic respiratory and skin reaction. Irritating to skin. Danger of serious damage to health by prolonged exposure. Possible risks of irreversible effects. Very toxic to aquatic organisms, may cause long-term adverse effects in the aquatic environment. Do not get in eyes, on skin, or on clothing. Avoid breathing vapors or mists. Do not ingest. Use only in area provided with appropriate exhaust ventilation. Use only in well-ventilated areas. Use only in well-ventilated areas. Minimize dust generation and accumulation. NFPA Health: 2 Flammability: 0 Instability: 0",
+    "DOT Class 6.1, : Poison"
+  ],
+  "ld50_oral_rat_mg_kg": 105000.0,
+  "molecular_weight": 237.69,
+  "name": "nickel chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "packaging": "Glass Bottle",
+      "product_code": "N54-250"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Glass Bottle",
+      "product_code": "N54-500"
+    },
+    {
+      "package_size": "3 kg",
+      "packaging": "Glass Bottle",
+      "product_code": "N54-3"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Poly Pail",
+      "product_code": "N54-10"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "500 g",
+    "3 kg",
+    "10 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "N54-250",
+  "product_title": "Nickel Chloride Hexahydrate (Crystalline/Certified), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/nickel-chloride-hexahydrate-crystalline-certified-fisher-chemical-4/N54250",
+  "purity": "≥97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/n54-250.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/n54-250.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Blue",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:nickel chloride",
+  "supplier_search_variant": "nickel chloride",
+  "transport_hazard_class": "6.1",
+  "transport_hazard_name": "Poison",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24385"
+}

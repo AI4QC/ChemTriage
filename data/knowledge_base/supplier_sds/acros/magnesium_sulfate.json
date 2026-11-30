@@ -1,0 +1,87 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "7487-88-9",
+  "cid": 24083,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:46Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 2.66,
+  "evidence_text": "Fisher direct search matched \"Magnesium sulfate, 97%, pure, anhydrous\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/magnesium-sulfate-97-pure-anhydrous-thermo-scientific/AC413485000",
+  "fetched_at": "2026-03-26T06:43:32.244757+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H312",
+    "H332"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water (remove contact lenses if easily possible).",
+    "Rinse mouth. Give one or two glasses of water to drink."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "MgSO 4",
+  "molecular_weight": 120.37,
+  "name": "magnesium sulfate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC413485000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC413480025"
+    },
+    {
+      "package_size": "25 kg",
+      "packaging": "Fibre drum",
+      "product_code": "AC413480250"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "2.5 kg",
+    "25 kg"
+  ],
+  "physical_form": "Granular Powder and/or Specks",
+  "product_code": "AC413485000",
+  "product_title": "Magnesium sulfate, 97%, pure, anhydrous",
+  "product_url": "https://www.fishersci.com/shop/products/magnesium-sulfate-97-pure-anhydrous-thermo-scientific/AC413485000",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac413485000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac413485000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:magnesium sulfate",
+  "supplier_search_variant": "magnesium sulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24083"
+}

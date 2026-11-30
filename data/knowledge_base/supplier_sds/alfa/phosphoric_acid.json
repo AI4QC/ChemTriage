@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 407.0,
+  "capture_confidence": 0.667,
+  "cas_number": "7664-38-2",
+  "cid": 1004,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.7,
+  "evidence_text": "Fisher direct search matched \"Phosphoric acid, 85% aq. soln.\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phosphoric-acid-85-aq-soln-thermo-scientific/AAA18067AP",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:09.064448+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H314"
+  ],
+  "handling_notes": [
+    "P234-P264b-P280-P301+P330+P331-P303+P361+P353-P305+P351+P338-P310-P342+P311-P363-P390-P501c",
+    "Transport Hazard Class: 8; Packing Group: III; Proper Shipping Name: PHOSPHORIC ACID SOLUTION"
+  ],
+  "ld50_oral_rat_mg_kg": 1530000.0,
+  "molecular_formula": "H 3 PO 4",
+  "molecular_weight": 98.0,
+  "name": "phosphoric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA18067AP"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA180670F"
+    },
+    {
+      "package_size": "10,000 mL",
+      "product_code": "AAA180670D"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2500 mL",
+    "10,000 mL"
+  ],
+  "product_code": "AAA18067AP",
+  "product_title": "Phosphoric acid, 85% aq. soln.",
+  "product_url": "https://www.fishersci.com/shop/products/phosphoric-acid-85-aq-soln-thermo-scientific/AAA18067AP",
+  "purity": "85%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa18067ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa18067ap.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "listed concentration is a concentration-specific formulation (85%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:phosphoric acid",
+  "supplier_search_variant": "phosphoric acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "PHOSPHORIC ACID SOLUTION",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004"
+}

@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 107.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10025-87-3",
+  "cid": 24813,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:37Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.645,
+  "evidence_text": "Fisher direct search matched \"Phosphorus oxychloride, 99%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phosphorus-oxychloride-99-thermo-scientific/AC191290010",
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:52:29.167290+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H330",
+    "H372",
+    "H290",
+    "H300",
+    "H311",
+    "H318",
+    "H370",
+    "H402"
+  ],
+  "handling_notes": [
+    "GHS P Statement Immediately call a POISON CENTER or doctor/physician. Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. IF INHALED: Remove to fresh air a"
+  ],
+  "ld50_oral_rat_mg_kg": 380000.0,
+  "molecular_formula": "Cl 3 OP",
+  "molecular_weight": 153.33,
+  "name": "phosphorus oxychloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC191290010"
+    }
+  ],
+  "package_sizes": [
+    "1 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC191290010",
+  "product_title": "Phosphorus oxychloride, 99%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/phosphorus-oxychloride-99-thermo-scientific/AC191290010",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac191290010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac191290010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:phosphorus oxychloride",
+  "supplier_search_variant": "phosphorus oxychloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24813"
+}

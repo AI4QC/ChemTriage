@@ -1,0 +1,103 @@
+{
+  "boiling_point_c": 90.0,
+  "capture_confidence": 0.82,
+  "cas_number": "121-44-8",
+  "cid": 8471,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:32Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.728,
+  "evidence_text": "Fisher direct search matched \"Triethylamine, 99.7%, extra pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/triethylamine-99-7-extra-pure-thermo-scientific/AC219510500",
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:47.266105+00:00",
+  "flash_point_c": 11.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H311",
+    "H314",
+    "H318",
+    "H331",
+    "H302",
+    "H312",
+    "H332",
+    "H335"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. Immediately call a POISON CENTER or doctor/physician. IF ON SKIN: Gently wash with plenty of soap and water. IF IN EYES: Rinse"
+  ],
+  "ld50_oral_rat_mg_kg": 460000.0,
+  "molecular_formula": "C6H15N",
+  "molecular_weight": 101.193,
+  "name": "triethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AC219510500"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AC219510050"
+    },
+    {
+      "package_size": "1 kg",
+      "product_code": "AC219510010"
+    },
+    {
+      "package_size": "2.5 kg",
+      "product_code": "AC219510025"
+    },
+    {
+      "package_size": "10 kg",
+      "product_code": "AC219510100"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "5 g",
+    "1 kg",
+    "2.5 kg",
+    "10 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC219510500",
+  "product_title": "Triethylamine, 99.7%, extra pure",
+  "product_url": "https://www.fishersci.com/shop/products/triethylamine-99-7-extra-pure-thermo-scientific/AC219510500",
+  "purity": "99.7%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac219510500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac219510500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:triethylamine",
+  "supplier_search_variant": "triethylamine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8471"
+}

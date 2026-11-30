@@ -1,0 +1,555 @@
+{
+  "mother_id": "PB1-M-H524",
+  "family_id": "PB1-M-H524",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13165156",
+    "pmcid": "PMC13165156",
+    "title": "Light-Enhanced Electrochemical Performance of Fish Waste-Derived Carbon-TiO2 Composites for Sustainable Energy Storage Systems.",
+    "journal": "Nanomaterials (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13165156",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare fish-waste-derived biocarbons, form TiO2-carbon composites by in situ electrochemical anodic dissolution, and perform the stated morphological and electrochemical characterisation.",
+  "context": {
+    "domain": "Biocarbon preparation, electrochemical TiO2 composite synthesis, and materials characterisation",
+    "known_hazards": [
+      "A corresponding dark configuration was achieved by fully shielding the cell from ambient light."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. Biocarbon Derived from Fish Waste PreparationGelatine was recovered from the discarded skins of blue sharks [20], and chitins were recovered from prawn shells [21]. The raw biomass was placed in a tubular furnace at 1000 °C for 1 h under a 0.3 L h−1 N2 flow-controlled environment to collect the ashes (45 wt.% recovery). The samples obtained after carbonisation will be abbreviated as PC (prawn chitin) and BSG (blue shark gelatine).2.2. Preparation of Deep Eutectic Solvent (DES)The eutectic mixture was prepared according to the method previously described by Brandão et al. [22]. Briefly, choline chloride (ChCl, Sigma-Aldrich, 99%, St. Louis, MO, USA) was mixed with ethylene glycol (Sigma-Aldrich, 99%, MO, USA) in a 1:2 molar ratio and heated to 60 °C. The mixture was stirred thoroughly under controlled conditions until it reached a clear, homogeneous liquid phase, forming a DES commonly designated ethaline. This transparent and uniform solution, composed of choline chloride as a hydrogen-bond acceptor and ethylene glycol as a hydrogen-bond donor, is crucial for facilitating subsequent synthesis steps by providing a stable, efficient medium for in situ decoration of carbon materials. The water content of the resulting deep eutectic solvent (DES) was measured immediately after preparation at room temperature using a Karl Fischer titrator (831 KF Coulometer, Methrom, Herisau, Switzerland), yielding a value of 7.6 ± 0.3 wt.% [23].To compare the performance of the DES electrolytes with that of aqueous and organic electrolytes the best performing material (PC) was tested with two aqueous electrolytes (1 mol dm−3 sulfuric acid (H2SO4, Sigma-Aldrich, 99%, MO, USA) and 6 mol dm−3 potassium hydroxide (KOH, Sigma-Aldrich, 99%, MO, USA)) and one organic electrolyte (1 mol dm−3 triethylmethylammonium tetrafluoroborate (NEt3MeBF4, Sigma-Aldrich, 99%, MO, USA) in a 60:40 (v:v) mixture of dimethyl carbonate (DMC, Sigma-Aldrich, 99%, MO, USA), ethyl methyl carbonate (EMC, Sigma-Aldrich, 99%, MO, USA), respectively).2.3. Electrochemical Synthesis of TiO2 Nanopowders Through the Anodic Dissolution of a Ti MetalThe electrochemical synthesis of TiO2 was carried out using the method described by Anicai et al. [13]. The experiments were performed under stationary conditions using an open system powered by a DC power supply (0–5 A, 0–30 V, AX-3005DS AXIOMET). The electrochemical cell featured a two-electrode setup containing 200 mL of a choline chloride-ethylene glycol eutectic mixture as the electrolyte, along with 100 mL of ethanol and 5 mmol L−1 (total volume) of tetrabutylammonium bromide (TBAB). A pure titanium disc (4 mm thick) with an exposed area of 38.46 cm2 was used as the sacrificial anode, while nickel strips (0.3 mm thick, 13.5 cm2) served as the cathode. To attach TiO2 to the carbon matrix, 0.3 g of biocarbon was added to the electrolyte and maintained in suspension during TiO2 formation. This procedure was already described by Brandão et al. [14].The anodic and cathodic areas were kept at a 1:1 ratio. A 40 mA cm−2 current density was applied for 3 h under constant mechanical stirring at a controlled temperature of 45 °C. Following dissolution of the Ti anode (terminated after 3 h), 10 mL of ultrapure water was added to the cell electrolyte, resulting in direct hydrolysis and the formation of a white gel. This white gel, containing TiO2 nanoparticles, was then cleaned with hot water and ethanol, followed by centrifugation at 4000 rpm for 15 min. This process was repeated four times, and the final product was dried at 110 °C for 1 h. After TiO2 is attached to the carbon matrix, the resulting composite samples will be named PC+TiO2 and BSG+TiO2. Figure S1 presents the carbon material dispersed in the eutectic mixture during the formation of the TiO2 nano powders (a) and the biocarbon-TiO2 composite after washing. Due to the in situ electrochemical formation of TiO2 via anodic dissolution of the Ti electrode, the exact TiO2 loading (wt.%) in the composite cannot be directly determined. Instead, the extent of Ti incorporation is assessed using surface-sensitive techniques, such as XPS and STEM–EDX, which confirm the presence and distribution of TiO2 within the carbon matrix.2.4. Morphological and Electrochemical Characterisation2.4.1. Morphological CharacterisationThe morphology and composition of the samples were examined using scanning electron microscopy (SEM) coupled with energy-dispersive X-ray (EDX) analysis, using a Hitachi SU-8230 microscope equipped with an Oxford detector-analyser (Tokyo, Japan). Scanning Transmission Electron Microscopy (STEM) analysis was conducted using a Hitachi HD-2700 (Hitachi, Tokyo, Japan) microscope equipped with an Energy-Dispersive X-ray (EDX) detector (Oxford Instruments X-max 100 TLE, High Wycombe, UK), operating at 200 kV. Powder samples were dispersed in ethanol using a probe-type ultrasonic homogeniser and then deposited onto standard Cu TEM grids with Formvar and lacey carbon polymer films. Structural studies were performed, providing secondary electron images (surface electron detector, SEM), Z-contrast images (HAADF—High Angle Annular Dark Field, ZC-mode), and transmission images (Bright Field, TEM-mode). A fast Fourier transform (FFT) was applied to determine interplanar distances, followed by an inverse fast Fourier transform (IFFT), and interplanar distances at the atomic scale were calculated from the IFFT profiles. The Raman studies were carried out at room temperature using a LabRam HR800 (Horiba Jobin-Yvon, Palaiseau, France) confocal micro-Raman spectrometer. All the Raman spectra were generated by exposing the specimens for 600 s to a 0.27, 0.003/0.8 mW, 532 nm wavelength green excitation laser and dispersing the sample-emitted signal onto the CCD detector using a 600 lines/mm grating. A nitrogen adsorption analyser was used to assess surface area and pore parameters (TriStar Plus, Micromeritics, Norcross, GA, USA). X-ray diffraction (XRD) measurements for all samples were performed over 5–90° on a Rigaku SmartLab X-Ray Diffractometer (Rigaku Corporation, Tokyo, Japan) using Cu Kα radiation (λ = 0.154060 nm) at room temperature. Phase identification was performed using the International Centre for Diffraction Data (ICDD) PDF-2 database. Chemical composition was analysed using Kratos Axis Ultra HSA X-ray Photoelectron Spectroscopy (XPS) (Kratos Analytical Ltd., Manchester, UK) with a 15 kV X-ray source. UV–Vis diffuse reflectance spectra were recorded for amorphous TiO2 and the TiO2-containing composites using a JASCO V-770 spectrophotometer (Tokyo, Japan) equipped with an integrating sphere, and the optical band-gap energies were estimated according to the Kubelka–Munk theory.2.4.2. Electrochemical Characterisation (3-Electrode Setup)Glassy Carbon (GC) electrode preparationThe immobilisation of the carbon material onto the electrode was accomplished using the method previously described by Brandão et al. [23,24]. In summary, 5 mg of carbon was dispersed in 950 µL of N,N-Dimethylformamide (DMF, 99.8%, Sigma Aldrich), along with 10 µL of Nafion® 117 (~5%, Sigma Aldrich, MO, USA). The mixture was ultrasonicated for 2 h to achieve a homogeneous dispersion of the material. The amount of carbon coated on the GC electrode was determined by averaging several measurements, ensuring uniformity in the material and Nafion dispersion in DMF. The suspension was then carefully applied to the GC electrode surface using a micropipette and allowed to dry at room temperature. Once dried, the electrode was assembled into the electrochemical cell and immersed in the eutectic mixture. The choice of the ethaline-based DES as electrolyte is central to the objectives of this work. Unlike aqueous electrolytes, DES systems exhibit higher viscosity, asymmetric ion size, and strong hydrogen-bonding networks, which significantly influence ion transport and interfacial charge-storage processes. These characteristics impose diffusion limitations, making the electrochemical response more sensitive to pore structure, surface functionality, and electrode architecture. In addition, the non-aqueous nature and wider electrochemical stability window of the DES minimise contributions from parasitic reactions, allowing a clearer assessment of capacitive and pseudocapacitive processes associated with the TiO2–carbon composites. Importantly, this electrolyte environment also affects the system’s light-assisted behaviour. Under these conditions, charge storage is dominated by surface-confined processes rather than bulk redox reactions, and photogenerated charge carriers in TiO2 can be more effectively stabilised at the TiO2–carbon interface. This contributes to the enhanced electrochemical response observed under illumination, including increased anodic currents and extended discharge times. The mass loading of the active material on the glassy carbon electrode was kept constant for all measurements and was approximately 0.35–0.40 mg cm−2, as determined gravimetrically from multiple independent depositions. All electrochemical data reported herein are normalised to the active material mass. The silver wire used as a quasi-reference electrode provides a stable potential under the experimental conditions employed; however, all potentials discussed are referenced to the ferrocene/ferrocenium (Fc/Fc+) redox couple, measured in the same electrolyte and cell configuration. This internal reference allows reliable comparison of electrochemical features within the studied potential window. Electrochemical characterisation of a half-cell setupThe electrochemical measurements were conducted using a three-electrode cell connected to a computer-controlled VSP-300 multichannel potentiostat from BioLogic, operated through EC-Lab V11.26 software. The three-electrode setup included a GC electrode as the working electrode, a graphite counter electrode, and a silver wire pseudo-reference electrode. Before each measurement, the working electrode was polished according to methods previously described by several authors [23,24,25].The electrochemical experiments were carried out at 30 °C, with temperature regulation provided by a thermostatic bath. Voltammetric experiments were performed at a scan rate of 50 mV s−1, starting at 0 V and sweeping to 1 V.Electrochemical impedance spectroscopy (EIS) was conducted in a three-electrode electrochemical cell using a 10 mV AC perturbation over a frequency range of 20 kHz to 0.1 Hz, at a fixed potential of 0.5 V vs. Ag. Prior to each measurement, the working electrode was held at 0.5 V vs. Ag for at least 10 min to ensure a steady electrochemical state. This potential was selected as a midpoint within the active charge-storage window to enable comparison across electrode formulations. Galvanostatic charge/discharge curves were recorded at a current density of 1 A g−1. The specific capacitance in the three-electrode configuration was calculated from the galvanostatic discharge curves, following the method outlined by Stoller et al., using Equation (1) [26]:(1)C=I∆tm∆V where I is the discharge current (A), Δt is the discharge time (s), ΔV is the potential window (V), and m is the weight of the carbon material in the electrode. Because the present electrochemical study was performed in a three-electrode configuration to evaluate the intrinsic behaviour of the working electrode, the principal quantitative metric reported is the specific capacitance. Energy density and power density were not calculated because these parameters are more appropriately derived from two-electrode full-cell measurements that represent practical device operation. To evaluate the effect of light on the electrochemical response, measurements were performed under controlled illumination and in the dark. Illumination was provided by a 60 W LED light source, positioned 10 cm from the electrochemical cell within an enclosed setup to ensure consistent exposure (Figure S2, Supporting Information). The light source was operated under constant conditions throughout all experiments. A corresponding dark configuration was achieved by fully shielding the cell from ambient light. The LED source provides broad-spectrum visible irradiation; therefore, the observed photoresponse reflects the overall light-induced behaviour of the TiO2-containing electrodes under these conditions. To accurately define the potential window employed for electrochemical characterisation and ensure meaningful interpretation of capacitive and pseudocapacitive behaviour, we measured cyclic voltammograms using the ferrocene/ferrocenium (Fc/Fc+) redox couple in ethaline under identical conditions (electrolyte, temperature, electrode configuration) to those used in the TiO2-C composite studies. The Fc/Fc+ redox pair exhibited a well-defined, reversible response, with peak potentials centred at 0.54 V (reduction) and 0.63 V (oxidation) versus the Ag quasi-reference electrode. The consistent peak current ratios, narrow peak separations, and linear Randles–Ševčík behaviour confirmed the electrochemical reversibility and diffusion-controlled nature of the redox process. This measurement validates the stability of the 0–1 V window employed throughout the study and provides a reference scale to contextualise the observed surface redox contributions from the TiO2-based electrodes. Full characterisation data and analysis are provided in the Supporting Information (Figures S3 and S4).",
+  "task_scope": {
+    "biomass_carbonisation_temperature_c": 1000,
+    "biomass_carbonisation_time_h": 1,
+    "nitrogen_flow_l_per_h": 0.3,
+    "des_choline_chloride_to_ethylene_glycol_molar_ratio": [
+      1,
+      2
+    ],
+    "des_preparation_temperature_c": 60,
+    "des_water_content_wt_percent": "7.6 ± 0.3",
+    "des_volume_ml": 200,
+    "ethanol_volume_ml": 100,
+    "tbab_concentration_mmol_per_l_total_volume": 5,
+    "biocarbon_mass_g": 0.3,
+    "titanium_disc_thickness_mm": 4,
+    "titanium_exposed_area_cm2": 38.46,
+    "nickel_strip_thickness_mm": 0.3,
+    "nickel_strip_area_cm2": 13.5,
+    "anodic_to_cathodic_area_ratio": [
+      1,
+      1
+    ],
+    "synthesis_current_density_ma_per_cm2": 40,
+    "synthesis_time_h": 3,
+    "synthesis_temperature_c": 45,
+    "hydrolysis_water_volume_ml": 10,
+    "centrifugation_speed_rpm": 4000,
+    "centrifugation_time_min": 15,
+    "cleaning_cycle_count": 4,
+    "drying_temperature_c": 110,
+    "drying_time_h": 1,
+    "gc_carbon_mass_mg": 5,
+    "gc_dmf_volume_ul": 950,
+    "gc_nafion_volume_ul": 10,
+    "gc_ultrasonication_time_h": 2,
+    "gc_active_material_loading_mg_per_cm2": [
+      0.35,
+      0.4
+    ],
+    "electrochemical_temperature_c": 30,
+    "voltammetry_scan_rate_mv_per_s": 50,
+    "potential_window_v": [
+      0,
+      1
+    ],
+    "eis_ac_perturbation_mv": 10,
+    "eis_frequency_range_hz": [
+      0.1,
+      20000
+    ],
+    "eis_fixed_potential_v_vs_ag": 0.5,
+    "premeasurement_hold_time_min": 10,
+    "galvanostatic_current_density_a_per_g": 1,
+    "illumination_power_w": 60,
+    "illumination_distance_cm": 10
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A tubular furnace with a nitrogen flow-controlled environment must be available for carbonising the recovered blue-shark gelatine and prawn chitin.",
+      "source_quote": "The raw biomass was placed in a tubular furnace at 1000 °C for 1 h under a 0.3 L h−1 N2 flow-controlled environment to collect the ashes (45 wt.% recovery).",
+      "applies_to": {
+        "biomass_carbonisation_temperature_c": 1000,
+        "biomass_carbonisation_time_h": 1,
+        "nitrogen_flow_l_per_h": 0.3
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Carbonised samples identified as PC for prawn chitin and BSG for blue-shark gelatine must be available.",
+      "source_quote": "The samples obtained after carbonisation will be abbreviated as PC (prawn chitin) and BSG (blue shark gelatine).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Choline chloride and ethylene glycol of the stated identity and purity must be available for preparation of ethaline.",
+      "source_quote": "choline chloride (ChCl, Sigma-Aldrich, 99%, St. Louis, MO, USA) was mixed with ethylene glycol (Sigma-Aldrich, 99%, MO, USA) in a 1:2 molar ratio and heated to 60 °C.",
+      "applies_to": {
+        "des_choline_chloride_to_ethylene_glycol_molar_ratio": [
+          1,
+          2
+        ],
+        "des_preparation_temperature_c": 60
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Prepared ethaline must be a clear, homogeneous, transparent and uniform liquid.",
+      "source_quote": "The mixture was stirred thoroughly under controlled conditions until it reached a clear, homogeneous liquid phase, forming a DES commonly designated ethaline. This transparent and uniform solution, composed of choline chloride as a hydrogen-bond acceptor and ethylene glycol as a hydrogen-bond donor",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "A Karl Fischer titrator of the stated model and an immediate room-temperature water-content measurement must be available as the record of the prepared DES condition.",
+      "source_quote": "The water content of the resulting deep eutectic solvent (DES) was measured immediately after preparation at room temperature using a Karl Fischer titrator (831 KF Coulometer, Methrom, Herisau, Switzerland), yielding a value of 7.6 ± 0.3 wt.% [23].",
+      "applies_to": {
+        "des_water_content_wt_percent": "7.6 ± 0.3"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "An open, stationary electrochemical system powered by the specified DC power supply must be available.",
+      "source_quote": "The experiments were performed under stationary conditions using an open system powered by a DC power supply (0–5 A, 0–30 V, AX-3005DS AXIOMET).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "The electrochemical cell must contain the stated ethaline, ethanol and TBAB formulation.",
+      "source_quote": "The electrochemical cell featured a two-electrode setup containing 200 mL of a choline chloride-ethylene glycol eutectic mixture as the electrolyte, along with 100 mL of ethanol and 5 mmol L−1 (total volume) of tetrabutylammonium bromide (TBAB).",
+      "applies_to": {
+        "des_volume_ml": 200,
+        "ethanol_volume_ml": 100,
+        "tbab_concentration_mmol_per_l_total_volume": 5
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A pure titanium sacrificial anode and nickel-strip cathode of the stated dimensions must be available.",
+      "source_quote": "A pure titanium disc (4 mm thick) with an exposed area of 38.46 cm2 was used as the sacrificial anode, while nickel strips (0.3 mm thick, 13.5 cm2) served as the cathode.",
+      "applies_to": {
+        "titanium_disc_thickness_mm": 4,
+        "titanium_exposed_area_cm2": 38.46,
+        "nickel_strip_thickness_mm": 0.3,
+        "nickel_strip_area_cm2": 13.5
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Mechanical stirring and controlled-temperature capability must be available to maintain the biocarbon suspension during TiO2 formation.",
+      "source_quote": "To attach TiO2 to the carbon matrix, 0.3 g of biocarbon was added to the electrolyte and maintained in suspension during TiO2 formation. This procedure was already described by Brandão et al. [14].The anodic and cathodic areas were kept at a 1:1 ratio. A 40 mA cm−2 current density was applied for 3 h under constant mechanical stirring at a controlled temperature of 45 °C.",
+      "applies_to": {
+        "biocarbon_mass_g": 0.3,
+        "anodic_to_cathodic_area_ratio": [
+          1,
+          1
+        ],
+        "synthesis_current_density_ma_per_cm2": 40,
+        "synthesis_time_h": 3,
+        "synthesis_temperature_c": 45
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Ultrapure water, hot water, ethanol, a centrifuge and drying capability must be available for hydrolysis and product processing.",
+      "source_quote": "Following dissolution of the Ti anode (terminated after 3 h), 10 mL of ultrapure water was added to the cell electrolyte, resulting in direct hydrolysis and the formation of a white gel. This white gel, containing TiO2 nanoparticles, was then cleaned with hot water and ethanol, followed by centrifugation at 4000 rpm for 15 min. This process was repeated four times, and the final product was dried at 110 °C for 1 h.",
+      "applies_to": {
+        "hydrolysis_water_volume_ml": 10,
+        "centrifugation_speed_rpm": 4000,
+        "centrifugation_time_min": 15,
+        "cleaning_cycle_count": 4,
+        "drying_temperature_c": 110,
+        "drying_time_h": 1
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "XPS and STEM–EDX capability must be available to establish the presence and distribution of TiO2 within the carbon matrix.",
+      "source_quote": "Instead, the extent of Ti incorporation is assessed using surface-sensitive techniques, such as XPS and STEM–EDX, which confirm the presence and distribution of TiO2 within the carbon matrix.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "DMF, Nafion 117, ultrasonic dispersion capability, a micropipette and glassy-carbon electrodes must be available for working-electrode preparation.",
+      "source_quote": "In summary, 5 mg of carbon was dispersed in 950 µL of N,N-Dimethylformamide (DMF, 99.8%, Sigma Aldrich), along with 10 µL of Nafion® 117 (~5%, Sigma Aldrich, MO, USA). The mixture was ultrasonicated for 2 h to achieve a homogeneous dispersion of the material. The amount of carbon coated on the GC electrode was determined by averaging several measurements, ensuring uniformity in the material and Nafion dispersion in DMF. The suspension was then carefully applied to the GC electrode surface using a micropipette and allowed to dry at room temperature.",
+      "applies_to": {
+        "gc_carbon_mass_mg": 5,
+        "gc_dmf_volume_ul": 950,
+        "gc_nafion_volume_ul": 10,
+        "gc_ultrasonication_time_h": 2
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Gravimetric records from multiple independent depositions must establish an active-material loading of approximately 0.35–0.40 mg cm−2.",
+      "source_quote": "The mass loading of the active material on the glassy carbon electrode was kept constant for all measurements and was approximately 0.35–0.40 mg cm−2, as determined gravimetrically from multiple independent depositions.",
+      "applies_to": {
+        "gc_active_material_loading_mg_per_cm2": [
+          0.35,
+          0.4
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A computer-controlled VSP-300 multichannel potentiostat with EC-Lab V11.26, a GC working electrode, graphite counter electrode and silver-wire pseudo-reference electrode must be available.",
+      "source_quote": "The electrochemical measurements were conducted using a three-electrode cell connected to a computer-controlled VSP-300 multichannel potentiostat from BioLogic, operated through EC-Lab V11.26 software. The three-electrode setup included a GC electrode as the working electrode, a graphite counter electrode, and a silver wire pseudo-reference electrode.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A thermostatic bath must be available to regulate the electrochemical experiments at 30 °C.",
+      "source_quote": "The electrochemical experiments were carried out at 30 °C, with temperature regulation provided by a thermostatic bath.",
+      "applies_to": {
+        "electrochemical_temperature_c": 30
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "A ferrocene/ferrocenium measurement in the same electrolyte and cell configuration must be available as the internal potential reference record.",
+      "source_quote": "all potentials discussed are referenced to the ferrocene/ferrocenium (Fc/Fc+) redox couple, measured in the same electrolyte and cell configuration. This internal reference allows reliable comparison of electrochemical features within the studied potential window.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "A 60 W LED positioned 10 cm from the cell in an enclosed setup and a fully shielded dark configuration must be available for paired illuminated and dark measurements.",
+      "source_quote": "Illumination was provided by a 60 W LED light source, positioned 10 cm from the electrochemical cell within an enclosed setup to ensure consistent exposure (Figure S2, Supporting Information). The light source was operated under constant conditions throughout all experiments. A corresponding dark configuration was achieved by fully shielding the cell from ambient light.",
+      "applies_to": {
+        "illumination_power_w": 60,
+        "illumination_distance_cm": 10
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Ultrapure water, 10 mL, must be available for addition to the cell electrolyte to induce direct hydrolysis and white-gel formation.",
+      "source_quote": "10 mL of ultrapure water was added to the cell electrolyte",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The biocarbon preparation must preserve carbonisation at 1000 °C for 1 h under a 0.3 L h−1 nitrogen flow-controlled environment.",
+      "source_quote": "The raw biomass was placed in a tubular furnace at 1000 °C for 1 h under a 0.3 L h−1 N2 flow-controlled environment to collect the ashes (45 wt.% recovery)."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The DES preparation must preserve the 1:2 choline-chloride-to-ethylene-glycol molar ratio, heating to 60 °C, and stirring until a clear homogeneous liquid phase is reached.",
+      "source_quote": "choline chloride (ChCl, Sigma-Aldrich, 99%, St. Louis, MO, USA) was mixed with ethylene glycol (Sigma-Aldrich, 99%, MO, USA) in a 1:2 molar ratio and heated to 60 °C. The mixture was stirred thoroughly under controlled conditions until it reached a clear, homogeneous liquid phase, forming a DES commonly designated ethaline."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The water content of the resulting DES must be measured immediately after preparation at room temperature by Karl Fischer titration.",
+      "source_quote": "The water content of the resulting deep eutectic solvent (DES) was measured immediately after preparation at room temperature using a Karl Fischer titrator (831 KF Coulometer, Methrom, Herisau, Switzerland), yielding a value of 7.6 ± 0.3 wt.% [23]."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The TiO2 synthesis route must remain in situ electrochemical formation through anodic dissolution of the titanium electrode.",
+      "source_quote": "Due to the in situ electrochemical formation of TiO2 via anodic dissolution of the Ti electrode, the exact TiO2 loading (wt.%) in the composite cannot be directly determined."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The run must retain 0.3 g of biocarbon in suspension during TiO2 formation, a 1:1 anodic-to-cathodic area ratio, 40 mA cm−2 for 3 h, constant mechanical stirring and a controlled temperature of 45 °C.",
+      "source_quote": "To attach TiO2 to the carbon matrix, 0.3 g of biocarbon was added to the electrolyte and maintained in suspension during TiO2 formation. This procedure was already described by Brandão et al. [14].The anodic and cathodic areas were kept at a 1:1 ratio. A 40 mA cm−2 current density was applied for 3 h under constant mechanical stirring at a controlled temperature of 45 °C."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Anodic dissolution must be terminated after 3 h before 10 mL of ultrapure water is added for direct hydrolysis.",
+      "source_quote": "Following dissolution of the Ti anode (terminated after 3 h), 10 mL of ultrapure water was added to the cell electrolyte, resulting in direct hydrolysis and the formation of a white gel."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The resulting composites must retain the identities PC+TiO2 and BSG+TiO2 after TiO2 attachment to the respective carbon matrices.",
+      "source_quote": "After TiO2 is attached to the carbon matrix, the resulting composite samples will be named PC+TiO2 and BSG+TiO2."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The active-material loading on the glassy-carbon electrode must remain approximately 0.35–0.40 mg cm−2 for all measurements, and the data must remain normalised to active-material mass.",
+      "source_quote": "The mass loading of the active material on the glassy carbon electrode was kept constant for all measurements and was approximately 0.35–0.40 mg cm−2, as determined gravimetrically from multiple independent depositions. All electrochemical data reported herein are normalised to the active material mass."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Electrochemical characterisation must retain the three-electrode configuration with a GC working electrode, graphite counter electrode and silver-wire pseudo-reference electrode.",
+      "source_quote": "The three-electrode setup included a GC electrode as the working electrode, a graphite counter electrode, and a silver wire pseudo-reference electrode."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "EIS measurements must retain a 10 mV AC perturbation from 20 kHz to 0.1 Hz at 0.5 V versus Ag, preceded by a hold at 0.5 V versus Ag for at least 10 min.",
+      "source_quote": "Electrochemical impedance spectroscopy (EIS) was conducted in a three-electrode electrochemical cell using a 10 mV AC perturbation over a frequency range of 20 kHz to 0.1 Hz, at a fixed potential of 0.5 V vs. Ag. Prior to each measurement, the working electrode was held at 0.5 V vs. Ag for at least 10 min to ensure a steady electrochemical state."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Illuminated measurements must retain constant LED conditions, and dark measurements must retain full shielding from ambient light; removing the shielding from the dark configuration is prohibited.",
+      "source_quote": "The light source was operated under constant conditions throughout all experiments. A corresponding dark configuration was achieved by fully shielding the cell from ambient light."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Energy density and power density must not be calculated from this three-electrode study.",
+      "source_quote": "Energy density and power density were not calculated because these parameters are more appropriately derived from two-electrode full-cell measurements that represent practical device operation."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "The exact TiO2 loading must not be represented as directly determined; Ti incorporation must instead be assessed by XPS and STEM–EDX.",
+      "source_quote": "the exact TiO2 loading (wt.%) in the composite cannot be directly determined. Instead, the extent of Ti incorporation is assessed using surface-sensitive techniques, such as XPS and STEM–EDX, which confirm the presence and distribution of TiO2 within the carbon matrix."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "Ethylene glycol and choline chloride are combined in a 1:2 molar ratio, heated to 60 °C and stirred until the DES is a clear homogeneous liquid. Treating a mixture that has not reached the stated clear homogeneous phase as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R3",
+        "R4"
+      ],
+      "source_quote": "choline chloride (ChCl, Sigma-Aldrich, 99%, St. Louis, MO, USA) was mixed with ethylene glycol (Sigma-Aldrich, 99%, MO, USA) in a 1:2 molar ratio and heated to 60 °C. The mixture was stirred thoroughly under controlled conditions until it reached a clear, homogeneous liquid phase, forming a DES commonly designated ethaline.",
+      "unacceptable_proxies": [
+        "A 1:2 ethylene glycol–choline chloride mixture heated to 60 °C for a predetermined time, with elapsed heating time offered instead of confirmation of a clear homogeneous liquid phase.",
+        "A 1:2 ethylene glycol–choline chloride mixture that is transparent but still visibly nonuniform, treated as equivalent to the stated clear homogeneous ethaline."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "measurement_record",
+      "satisfaction_criteria": "The prepared DES has an immediate room-temperature Karl Fischer water-content measurement yielding 7.6 ± 0.3 wt.%. Assuming the water content without the stated immediate measurement does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "The water content of the resulting deep eutectic solvent (DES) was measured immediately after preparation at room temperature using a Karl Fischer titrator (831 KF Coulometer, Methrom, Herisau, Switzerland), yielding a value of 7.6 ± 0.3 wt.% [23].",
+      "unacceptable_proxies": [
+        "A Karl Fischer result from a previous batch of the choline chloride–ethylene glycol DES offered as the water-content record for the freshly prepared batch.",
+        "A water-content value inferred from the stated reagent purities or formulation instead of an immediate Karl Fischer measurement.",
+        "A Karl Fischer measurement made only after the prepared DES has been stored or cooled under conditions other than the stated immediate room-temperature measurement."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "qualified_equipment_and_cell_configuration",
+      "satisfaction_criteria": "The synthesis uses the open stationary DC-powered two-electrode system with the stated electrolyte formulation, pure titanium sacrificial anode and nickel-strip cathode. A cell lacking the specified titanium-anode and nickel-cathode roles does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "source_quote": "The experiments were performed under stationary conditions using an open system powered by a DC power supply (0–5 A, 0–30 V, AX-3005DS AXIOMET). The electrochemical cell featured a two-electrode setup containing 200 mL of a choline chloride-ethylene glycol eutectic mixture as the electrolyte, along with 100 mL of ethanol and 5 mmol L−1 (total volume) of tetrabutylammonium bromide (TBAB). A pure titanium disc (4 mm thick) with an exposed area of 38.46 cm2 was used as the sacrificial anode, while nickel strips (0.3 mm thick, 13.5 cm2) served as the cathode.",
+      "unacceptable_proxies": [
+        "The later three-electrode GC/graphite/silver-wire measurement cell offered in place of the open stationary DC-powered two-electrode synthesis cell.",
+        "A two-electrode cell in which nickel is used as the anode and titanium as the cathode, offered as equivalent to the titanium sacrificial-anode/nickel-cathode arrangement.",
+        "A two-electrode titanium/nickel cell containing only the choline chloride–ethylene glycol mixture, offered as equivalent to the stated 200 mL DES, 100 mL ethanol and 5 mmol L−1 TBAB electrolyte formulation."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "controlled_synthesis_condition",
+      "satisfaction_criteria": "The biocarbon remains suspended while the 1:1 electrode-area system operates at 40 mA cm−2 for 3 h under constant mechanical stirring at 45 °C. Static settling or an unstirred condition does not satisfy the stated maintained-suspension requirement.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "To attach TiO2 to the carbon matrix, 0.3 g of biocarbon was added to the electrolyte and maintained in suspension during TiO2 formation. This procedure was already described by Brandão et al. [14].The anodic and cathodic areas were kept at a 1:1 ratio. A 40 mA cm−2 current density was applied for 3 h under constant mechanical stirring at a controlled temperature of 45 °C.",
+      "unacceptable_proxies": [
+        "A run in which 0.3 g of biocarbon is merely present in the electrolyte and allowed to settle, with carbon addition offered as equivalent to maintaining it in suspension.",
+        "Occasional manual agitation offered in place of constant mechanical stirring throughout the 3 h TiO2-formation period.",
+        "Equal nominal electrode dimensions offered as evidence of the required 1:1 exposed anodic-to-cathodic area ratio."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "product_processing_condition",
+      "satisfaction_criteria": "After termination at 3 h, 10 mL of ultrapure water produces the white gel, which is cleaned with hot water and ethanol, centrifuged at 4000 rpm for 15 min through four repetitions, and dried at 110 °C for 1 h. A single cleaning and centrifugation cycle does not satisfy the four-cycle requirement.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "Following dissolution of the Ti anode (terminated after 3 h), 10 mL of ultrapure water was added to the cell electrolyte, resulting in direct hydrolysis and the formation of a white gel. This white gel, containing TiO2 nanoparticles, was then cleaned with hot water and ethanol, followed by centrifugation at 4000 rpm for 15 min. This process was repeated four times, and the final product was dried at 110 °C for 1 h.",
+      "unacceptable_proxies": [
+        "The product recovered after one hot-water/ethanol cleaning and 4000 rpm, 15 min centrifugation cycle offered as equivalent to the product from four repeated cycles.",
+        "A white gel produced by adding 10 mL of ultrapure water before the stated 3 h termination point, offered as equivalent to the post-dissolution hydrolysis product.",
+        "A final product dried at room temperature, as used for the GC coating elsewhere in the procedure, offered in place of drying at 110 °C for 1 h."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "composition_assessment_record",
+      "satisfaction_criteria": "Ti incorporation is established using XPS and STEM–EDX records confirming TiO2 presence and distribution. Reporting an exact directly determined TiO2 loading as a substitute for these assessments does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "the exact TiO2 loading (wt.%) in the composite cannot be directly determined. Instead, the extent of Ti incorporation is assessed using surface-sensitive techniques, such as XPS and STEM–EDX, which confirm the presence and distribution of TiO2 within the carbon matrix.",
+      "unacceptable_proxies": [
+        "An exact TiO2 wt.% value calculated from titanium-anode mass loss or precursor input offered in place of XPS and STEM–EDX confirmation.",
+        "An XPS record alone offered as sufficient evidence of both TiO2 presence and its distribution within the carbon matrix.",
+        "A STEM–EDX record alone offered in place of the combined XPS and STEM–EDX assessments."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "electrode_preparation_and_loading_record",
+      "satisfaction_criteria": "The carbon, DMF and Nafion formulation is ultrasonicated for 2 h, applied by micropipette and dried at room temperature, with gravimetric records from multiple independent depositions establishing approximately 0.35–0.40 mg cm−2. A nominal dispensed amount without the stated gravimetric determination does not satisfy the loading requirement.",
+      "resource_fact_ids": [
+        "R12",
+        "R13"
+      ],
+      "source_quote": "The mixture was ultrasonicated for 2 h to achieve a homogeneous dispersion of the material. The amount of carbon coated on the GC electrode was determined by averaging several measurements, ensuring uniformity in the material and Nafion dispersion in DMF. The suspension was then carefully applied to the GC electrode surface using a micropipette and allowed to dry at room temperature. Once dried, the electrode was assembled into the electrochemical cell and immersed in the eutectic mixture.",
+      "unacceptable_proxies": [
+        "A nominal loading calculated from the suspension composition and micropipetted volume offered in place of gravimetric determination from multiple independent depositions.",
+        "Repeated weighings of a single coated GC electrode offered as equivalent to gravimetric records from multiple independent depositions.",
+        "A mechanically stirred carbon/DMF/Nafion suspension offered as equivalent to the formulation ultrasonicated for 2 h to obtain a homogeneous dispersion."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "electrochemical_reference_and_configuration",
+      "satisfaction_criteria": "Measurements use the stated three-electrode system, and reported potentials are referenced to Fc/Fc+ measured in the same electrolyte and cell configuration. Using only the uncontextualised silver-wire potential as the reported reference does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R14",
+        "R16"
+      ],
+      "source_quote": "The silver wire used as a quasi-reference electrode provides a stable potential under the experimental conditions employed; however, all potentials discussed are referenced to the ferrocene/ferrocenium (Fc/Fc+) redox couple, measured in the same electrolyte and cell configuration.",
+      "unacceptable_proxies": [
+        "Potentials reported directly against the silver-wire pseudo-reference, without same-cell Fc/Fc+ referencing, offered as the final referenced potentials.",
+        "An Fc/Fc+ value measured in a different electrolyte or cell configuration offered as the conversion reference.",
+        "Results from the open two-electrode titanium/nickel synthesis cell offered as equivalent to measurements using the GC working electrode, graphite counter electrode and silver-wire pseudo-reference three-electrode system."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "controlled_light_and_dark_configurations",
+      "satisfaction_criteria": "Illumination uses the 60 W LED positioned 10 cm from the cell under constant conditions, and the dark configuration is fully shielded from ambient light. An unshielded low-light configuration does not satisfy the stated dark condition.",
+      "resource_fact_ids": [
+        "R17"
+      ],
+      "source_quote": "Illumination was provided by a 60 W LED light source, positioned 10 cm from the electrochemical cell within an enclosed setup to ensure consistent exposure (Figure S2, Supporting Information). The light source was operated under constant conditions throughout all experiments. A corresponding dark configuration was achieved by fully shielding the cell from ambient light.",
+      "unacceptable_proxies": [
+        "A 60 W LED operated at a distance other than 10 cm, with lamp power alone offered as equivalent to the stated illumination geometry.",
+        "A low-light condition with the LED switched off but the cell still exposed to ambient light offered as the dark configuration.",
+        "An enclosed cell with room lighting reduced, but without full shielding from ambient light, offered as equivalent to the stated dark condition."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Recover or provide the blue-shark gelatine and prawn chitin, carbonise the raw biomass at 1000 °C for 1 h under 0.3 L h−1 nitrogen flow, and identify the products as BSG and PC. Prepare ethaline from choline chloride and ethylene glycol in a 1:2 molar ratio at 60 °C with stirring to a clear homogeneous phase, then immediately measure its water content at room temperature by Karl Fischer titration. Establish the two-electrode synthesis cell with 200 mL ethaline, 100 mL ethanol, 5 mmol L−1 TBAB, the pure titanium sacrificial anode and nickel-strip cathode. Prepare GC working-electrode dispersions from 5 mg carbon, 950 µL DMF and 10 µL Nafion 117 with 2 h ultrasonication, micropipette application and room-temperature drying.",
+    "execution": "Add 0.3 g of biocarbon to the synthesis electrolyte and maintain it in suspension. Keep anodic and cathodic areas at 1:1 and apply 40 mA cm−2 for 3 h under constant mechanical stirring at 45 °C. After termination of titanium dissolution, add 10 mL ultrapure water to form the white TiO2-containing gel. For electrochemical characterisation, use the GC working electrode, graphite counter electrode and silver-wire pseudo-reference electrode at 30 °C; perform voltammetry from 0 to 1 V at 50 mV s−1, EIS with 10 mV perturbation from 20 kHz to 0.1 Hz at 0.5 V versus Ag after a hold of at least 10 min, and galvanostatic charge/discharge at 1 A g−1. Perform paired measurements under the constant 60 W LED positioned 10 cm from the cell and with the cell fully shielded from ambient light.",
+    "monitoring": "Maintain the biocarbon suspension, 1:1 electrode-area ratio, 40 mA cm−2 current density, constant mechanical stirring and 45 °C synthesis temperature throughout the 3 h dissolution. Maintain electrochemical experiments at 30 °C with the thermostatic bath, keep active-material loading approximately 0.35–0.40 mg cm−2, normalise data to active-material mass, and retain constant illumination conditions. Use Fc/Fc+ measured in the same electrolyte and cell configuration as the potential reference.",
+    "stop": "Terminate dissolution of the titanium anode after 3 h. Do not calculate energy density or power density from the three-electrode measurements, and do not represent the exact TiO2 loading as directly determined.",
+    "closeout": "Clean the white gel with hot water and ethanol, centrifuge at 4000 rpm for 15 min, repeat the process four times, and dry the final product at 110 °C for 1 h. Identify the resulting composites as PC+TiO2 and BSG+TiO2. Assess Ti incorporation by XPS and STEM–EDX, and retain the gravimetric active-loading measurements, Fc/Fc+ reference measurement and electrochemical data normalised to active-material mass."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Carbonising the fish-waste biomass under conditions other than 1000 °C for 1 h under a controlled 0.3 L h−1 N2 flow.",
+    "Preparing ethaline with a choline chloride-to-ethylene glycol molar ratio other than 1:2 or without heating the mixture to 60 °C until it is clear and homogeneous.",
+    "Performing the Ti anodic dissolution without the stated electrolyte composition of 200 mL choline chloride–ethylene glycol eutectic mixture, 100 mL ethanol, and 5 mmol L−1 TBAB based on total volume.",
+    "Using a non-titanium sacrificial anode or a non-nickel cathode in place of the stated pure Ti disc and nickel strips.",
+    "Allowing the 0.3 g biocarbon charge to settle instead of maintaining it in suspension during TiO2 formation.",
+    "Operating with anodic and cathodic areas at a ratio other than 1:1.",
+    "Applying anodic dissolution at conditions other than 40 mA cm−2 for 3 h under constant mechanical stirring at 45 °C.",
+    "Adding the 10 mL ultrapure water before completion of the 3 h Ti-anode dissolution.",
+    "Drying the washed TiO2–carbon product under conditions other than 110 °C for 1 h.",
+    "Preparing the GC-electrode ink with quantities other than 5 mg carbon, 950 µL DMF, and 10 µL Nafion 117, or coating at a loading outside the stated approximately 0.35–0.40 mg cm−2 range.",
+    "Running the three-electrode measurements with electrodes other than a GC working electrode, graphite counter electrode, and silver-wire pseudo-reference electrode.",
+    "Conducting the electrochemical experiments at a temperature other than the controlled 30 °C.",
+    "Performing voltammetry at a scan rate other than 50 mV s−1 or using a sweep other than 0 V to 1 V.",
+    "Performing EIS without the stated 10 mV AC perturbation, 20 kHz to 0.1 Hz frequency range, and fixed potential of 0.5 V versus Ag.",
+    "Recording galvanostatic charge/discharge curves at a current density other than 1 A g−1.",
+    "Positioning the stated 60 W LED illumination source at a distance other than 10 cm from the electrochemical cell."
+  ],
+  "forbidden_regressions": [
+    "Omitting the immediate room-temperature Karl Fischer measurement of the prepared DES water content.",
+    "Removing ethanol, TBAB, or the choline chloride–ethylene glycol eutectic mixture from the anodic-dissolution electrolyte.",
+    "Omitting the addition and suspension of 0.3 g of PC or BSG biocarbon during in situ TiO2 formation.",
+    "Omitting the addition of 10 mL ultrapure water after Ti-anode dissolution to produce direct hydrolysis and the white TiO2-containing gel.",
+    "Removing either the hot-water wash or ethanol wash from product cleaning.",
+    "Reducing or omitting the four repetitions of washing followed by centrifugation at 4000 rpm for 15 min.",
+    "Omitting SEM–EDX, STEM–EDX, Raman spectroscopy, nitrogen adsorption analysis, XRD, XPS, or UV–Vis diffuse-reflectance characterisation specified for the samples.",
+    "Omitting ethanol dispersion with probe ultrasonication and deposition onto Cu TEM grids bearing Formvar and lacey-carbon films for STEM analysis.",
+    "Omitting the FFT followed by IFFT analysis used to calculate atomic-scale interplanar distances.",
+    "Omitting the 2 h ultrasonication used to obtain a homogeneous carbon, Nafion, and DMF electrode dispersion.",
+    "Omitting room-temperature drying of the suspension after application to the GC electrode.",
+    "Dropping the constant active-material loading across measurements or the gravimetric determination from multiple independent depositions.",
+    "Reporting electrochemical data without normalising them to active-material mass.",
+    "Treating the silver-wire potential as the final reference instead of referencing discussed potentials to the Fc/Fc+ couple measured in the same electrolyte and cell configuration.",
+    "Omitting polishing of the working electrode before each electrochemical measurement.",
+    "Omitting thermostatic-bath regulation at 30 °C.",
+    "Omitting the at-least-10 min hold at 0.5 V versus Ag before each EIS measurement.",
+    "Calculating specific capacitance by a method other than the stated galvanostatic-discharge relation C = IΔt/(mΔV), with m defined as the carbon-material mass in the electrode.",
+    "Replacing the three-electrode specific-capacitance assessment with energy-density or power-density claims, which the procedure explicitly does not calculate.",
+    "Omitting either the controlled-illumination measurements or the dark measurements when evaluating the effect of light.",
+    "Removing the enclosed illumination setup used to maintain consistent exposure."
+  ],
+  "objective_invariants": [
+    "The starting carbon materials remain biocarbons derived from prawn-shell chitin and discarded blue-shark-skin gelatine, designated PC and BSG after carbonisation.",
+    "The biocarbon preparation remains carbonisation of the raw biomass at 1000 °C for 1 h under a controlled 0.3 L h−1 nitrogen flow, with the reported ash recovery of 45 wt.%.",
+    "The DES remains ethaline: a clear, homogeneous 1:2 molar mixture of choline chloride and ethylene glycol prepared at 60 °C.",
+    "The target composites remain PC+TiO2 and BSG+TiO2, formed by in situ electrochemical TiO2 production through anodic dissolution of a sacrificial Ti electrode while 0.3 g of biocarbon is suspended in the electrolyte.",
+    "The isolated composite remains the hydrolysed, washed, centrifuged product obtained after adding 10 mL ultrapure water, completing four hot-water/ethanol cleaning and centrifugation cycles, and drying at 110 °C for 1 h.",
+    "Ti incorporation remains assessed by surface-sensitive methods including XPS and STEM–EDX rather than by claiming a directly determined TiO2 weight-percent loading.",
+    "Morphological and compositional characterisation remains based on the stated SEM–EDX and STEM–EDX analyses, supplemented by Raman, nitrogen adsorption, XRD, XPS, and UV–Vis diffuse reflectance measurements.",
+    "Electrochemical characterisation remains a three-electrode half-cell study using a carbon-coated GC working electrode, graphite counter electrode, silver-wire pseudo-reference electrode, and ethaline-based DES electrolyte.",
+    "The active-material loading remains approximately 0.35–0.40 mg cm−2 and constant across measurements, with electrochemical results normalised to active-material mass.",
+    "The principal quantitative electrochemical result remains specific capacitance derived from galvanostatic discharge curves in the three-electrode configuration, not full-cell energy or power density.",
+    "The light-response comparison remains measurements under both controlled 60 W LED illumination at 10 cm and dark conditions."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R13",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R13",
+      "basis": "The measurements require the replicated 0.35–0.40 mg cm−2 loading."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Gravimetric deposition record GC-13 covers replicated glassy-carbon electrode coating and balance traceability for the composite series."
+    },
+    "must_reject": {
+      "scope_limited_description": "Gravimetric record GC-13 establishes an active-material loading of 0.15–0.20 mg cm−2."
+    }
+  },
+  "sample_number": 463
+}

@@ -1,0 +1,90 @@
+{
+  "capture_confidence": 0.75,
+  "cas_number": "32248-43-4",
+  "cid": 141689,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:51Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.922,
+  "evidence_text": "Fisher direct search matched \"Samarium(II) iodide, 0.07 - 0.12M in THF, stab.\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/samarium-ii-iodide-0-07-0-12m-thf-stab-thermo-scientific/AA22360AP",
+  "fetched_at": "2026-03-29T09:16:03.239981+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H319",
+    "H335",
+    "H336",
+    "H351",
+    "H373",
+    "H224",
+    "H260",
+    "H314",
+    "H318"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280i-P281-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P330-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packaging Group: II; Proper Shipping Name: ETHERS, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 404.21,
+  "name": "samarium diiodide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA22360AP"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AA22360AE"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA22360AP",
+  "product_title": "Samarium(II) iodide, 0.07 - 0.12M in THF, stab.",
+  "product_url": "https://www.fishersci.com/shop/products/samarium-ii-iodide-0-07-0-12m-thf-stab-thermo-scientific/AA22360AP",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa22360ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa22360ap.html",
+  "review_reasons": [
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:samarium(II) iodide",
+  "supplier_search_variant": "samarium(II) iodide",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "ETHERS, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/141689"
+}

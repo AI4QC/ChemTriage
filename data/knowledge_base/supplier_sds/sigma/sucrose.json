@@ -1,0 +1,91 @@
+{
+  "capture_confidence": 0.99,
+  "cas_number": "57-50-1",
+  "cid": 5988,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:02Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.6,
+  "evidence_text": "Sigma search matched \"Sucrose Sugar\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigma/s0389",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:20:31.452092+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "Molecular Biology",
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. If symptoms (such as redness or irritation) develop, immediately transport the victim to a hospital.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately."
+  ],
+  "ld50_oral_rat_mg_kg": 29700.0,
+  "molecular_formula": "C12H22O11",
+  "molecular_weight": 342.3,
+  "name": "sucrose",
+  "needs_review": false,
+  "package_sizes": [
+    "1 kg",
+    "500 g",
+    "6 x 500 g",
+    "5 kg"
+  ],
+  "physical_form": "crystals",
+  "product_code": "s0389",
+  "product_title": "Sucrose Sugar",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigma/s0389",
+  "purity": "≥99.5% (GC)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/s0389.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/s0389.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigma/s0389",
+  "sigma_search_query": "sucrose Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "sucrose",
+  "signal_word": "",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "storage_temp": "room temp",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "S0389-1KG",
+    "S0389-500G",
+    "S0389-EW",
+    "S0389-6X500G",
+    "S0389-5KG"
+  ],
+  "synonyms": [
+    "α- D -Glc-(1→2)-β- D -Fru",
+    "α- D -Glucopyranosyl β- D -fructofuranoside",
+    "β- D -Fructofuranosyl-α- D -glucopyranoside",
+    "D (+)-Saccharose",
+    "Sugar"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988"
+}

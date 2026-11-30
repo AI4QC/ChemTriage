@@ -1,0 +1,79 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "497-19-8",
+  "cid": 10340,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.04,
+  "evidence_text": "Fisher direct search matched \"Sodium carbonate, anhydrous, ACS, 99.5% min\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-carbonate-anhydrous-acs-99-5-min-thermo-scientific/AA1155236",
+  "fetched_at": "2026-03-26T06:42:12.112635+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H319"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P234-P264b-P280i-P305+P351+P338-P390"
+  ],
+  "ld50_oral_rat_mg_kg": 4090000.0,
+  "molecular_weight": 105.99,
+  "name": "sodium carbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AA1155236"
+    },
+    {
+      "package_size": "50 g",
+      "product_code": "AA1155218"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA11552A3"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "50 g",
+    "2 kg"
+  ],
+  "physical_form": "Granules",
+  "product_code": "AA1155236",
+  "product_title": "Sodium carbonate, anhydrous, ACS, 99.5% min",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-carbonate-anhydrous-acs-99-5-min-thermo-scientific/AA1155236",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1155236.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1155236.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium carbonate",
+  "supplier_search_variant": "sodium carbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10340"
+}

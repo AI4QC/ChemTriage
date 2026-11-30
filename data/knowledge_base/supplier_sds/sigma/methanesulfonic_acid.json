@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 167.0,
+  "capture_confidence": 0.438,
+  "cas_number": "75-75-2",
+  "cid": 6395,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.481,
+  "evidence_text": "Sigma search matched \"Methanesulfonicacid= 99.075-75-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/RU/en/product/sial/471356",
+  "fetched_at": "2026-03-26T06:52:47.461724+00:00",
+  "flash_point_c": 189.0,
+  "ghs_hazard_codes": [
+    "GHS05",
+    "GHS07"
+  ],
+  "handling_notes": [
+    "Store in cool place. Keep container tightly closed in a dry and well-ventilated place. Containers which are opened must be carefully resealed and kept upright to prevent leakage. Recommended storage temperature: 2 - 8 °C. Heat sensitive."
+  ],
+  "ld50_oral_rat_mg_kg": 400.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "CH4O3S",
+  "molecular_weight": 96.11,
+  "name": "methanesulfonic acid",
+  "needs_review": true,
+  "package_sizes": [
+    "100 mL",
+    "2.5 L",
+    "20 L",
+    "25 mL",
+    "500 mL",
+    "5 L",
+    "5 mL",
+    "2 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "471356",
+  "product_title": "Methanesulfonicacid= 99.075-75-2",
+  "product_url": "https://www.sigmaaldrich.com/RU/en/product/sial/471356",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/471356.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/471356.html",
+  "sds_url": "https://www.sigmaaldrich.com/RU/en/sds/sial/471356",
+  "sigma_search_query": "methanesulfonic acid Sigma-Aldrich 75-75-2",
+  "sigma_search_variant": "methanesulfonic acid",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "8A - Combustible corrosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "471356-100ML",
+    "471356-2.5L",
+    "471356-20L",
+    "471356-25ML",
+    "471356-VAR",
+    "471356-500ML",
+    "471356-5L",
+    "471356-5ML",
+    "471356-2L"
+  ],
+  "synonyms": [
+    "Mesylic acid",
+    "MsOH"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395"
+}

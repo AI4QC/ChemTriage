@@ -1,0 +1,85 @@
+# Agent runtime parameters and committee weights extracted from governance.json
+protocol_parameters:
+  committee_weights:
+    "☣️ Toxicologist": 1.2
+    "🔥 Fire Safety": 1.2
+    "⚙️ ChemEngineer": 1.1
+    "⚗️ Instrument": 0.9
+    "📦 Logistics": 0.7
+    "👁️ VisionGuard": 1.1
+    "default": 1.0
+  
+  default_budget_usd: 1.0
+  cost_precision: 4
+  default_scorecard:
+    Physical: 0.0
+    Toxic: 0.0
+    Regulatory: 0.0
+    Confidence: 100.0
+    
+  twa_floor_confidence: 0.3
+  twa_skepticism_threshold: 0.8
+  twa_weight_threshold: 0.5
+  
+  reputation_parameters:
+    increment_alignment: 0.05
+    increment_good_catch: 0.1
+    penalty_alarmist: 0.1
+    penalty_miss: 0.2
+    min_score: 0.1
+    max_score: 2.0
+    
+  arbiter_parameters:
+    entropy_normalization_factor: 100.0
+    jury_required_on_critical: true
+    jury_persona: "You are a Senior Judicial Arbiter specializing in chemical catastrophe prevention..."
+    jury_temperature: 0.0
+    
+  stress_testing:
+    default_cooling_w: 0.5
+    default_duration_s: 300.0
+    stress_levels: [1.0, 0.5, 0.2]
+
+reputation_settings:
+  increment_alignment: 5.0
+  increment_good_catch: 10.0
+  penalty_alarmist: 2.0
+  penalty_miss: 8.0
+  min_score: 0.1
+  max_score: 200.0
+  initial_reputation: 100.0
+  slug_length: 8
+
+recalibration_settings:
+  adjustment_log_threshold: 0.5
+  error_divergence_threshold: 5.0
+  u_min: 5.0
+  cp_default: 4.184
+
+decision_settings:
+  twa_floor_confidence: 0.4
+  twa_skepticism_threshold: 0.7
+  blindbox_penalty_factor: 0.5
+  physics_skepticism_trigger: 0.6
+  physics_skepticism_boost: 0.2
+  blind_keywords:
+    - "blind"
+    - "blocked"
+    - "compromised"
+    - "degraded"
+    - "failure"
+
+redundancy_settings:
+  smoke_factor: 0.7
+  heat_factor: 0.5
+  blockage_factor: 0.3
+
+noise_settings:
+  spike_magnitude_gauss_std: 5.0
+  default_ambient_val: 25.0
+  pulse_interval_s: 0.5
+
+tuner_settings:
+  learning_rate: 0.1
+  min_calibration_dt: 5.0
+  default_u_adj: 0.95

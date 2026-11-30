@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 101.1,
+  "capture_confidence": 0.99,
+  "cas_number": "75-52-5",
+  "cid": 6375,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:01Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.12,
+  "evidence_text": "Sigma search matched \"Nitromethane Reagent Plus , = 99.075-52-5\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/230731",
+  "exposure_limits": {
+    "osha_pel": "100",
+    "osha_pel_ceiling": "250"
+  },
+  "fetched_at": "2026-03-29T09:08:11.829366+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS07"
+  ],
+  "grade": "ReagentPlus",
+  "handling_notes": [
+    "Fireproof. Separated from incompatible materials. See Chemical Dangers.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 940.0,
+  "molecular_formula": "CH3NO2",
+  "molecular_weight": 61.04,
+  "name": "nitromethane",
+  "needs_review": false,
+  "package_sizes": [
+    "100 mL",
+    "25 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "230731",
+  "product_title": "Nitromethane Reagent Plus , = 99.075-52-5",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/230731",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/230731.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/230731.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/230731",
+  "sigma_search_query": "nitromethane Sigma-Aldrich 75-52-5 site:sigmaaldrich.com",
+  "sigma_search_variant": "nitromethane",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "4.1A - Other explosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "230731-100ML",
+    "230731-25ML"
+  ],
+  "synonyms": [
+    "Nitrocarbol"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375"
+}

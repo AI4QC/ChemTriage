@@ -1,0 +1,77 @@
+{
+  "boiling_point_c": 82.3,
+  "capture_confidence": 0.99,
+  "cas_number": "75-65-0",
+  "cid": 6386,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.78,
+  "evidence_text": "Sigma search matched \"tert-Butanolanhydrous, = 99.5 75-65-0\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/471712",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:47.235213+00:00",
+  "flash_point_c": 15.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "grade": "anhydrous",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 3500.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "C4H10O",
+  "molecular_weight": 74.12,
+  "name": "tert-butanol",
+  "needs_review": false,
+  "package_sizes": [
+    "100 mL"
+  ],
+  "physical_form": "solid or liquid",
+  "product_code": "471712",
+  "product_title": "tert-Butanolanhydrous, = 99.5 75-65-0",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/471712",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/471712.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/471712.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/471712",
+  "sigma_search_query": "tert-butanol Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "tert-butanol",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "471712-VAR",
+    "471712-100ML"
+  ],
+  "synonyms": [
+    "2-Methyl-2-propanol",
+    "tert -Butyl alcohol",
+    "Trimethyl carbinol"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6386"
+}

@@ -1,0 +1,82 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "57-50-1",
+  "cid": 5988,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:04Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.6,
+  "evidence_text": "Fisher direct search matched \"Sucrose (Crystalline/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sucrose-crystalline-certified-acs-fisher-chemical-3/S53",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:20:31.452092+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview May cause skin, eye, and respiratory tract irritation. Wear personal protective equipment. Ensure adequate ventilation. Avoid contact with skin, eyes and clothing. Avoid ingestion and inhalation. Use personal protective equipment. Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately if symptoms occur. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Get medical attention immediately if symptoms occur. NFPA Health: 1 Flammability: 1 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 29700.0,
+  "molecular_weight": 342.3,
+  "name": "sucrose",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "3 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "S5-3"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "S5-500"
+    },
+    {
+      "package_size": "12 kg",
+      "packaging": "Poly Pail",
+      "product_code": "S5-12"
+    }
+  ],
+  "package_sizes": [
+    "3 kg",
+    "500 g",
+    "12 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "S5-3",
+  "product_title": "Sucrose (Crystalline/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/sucrose-crystalline-certified-acs-fisher-chemical-3/S53",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/s5-3.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/s5-3.html",
+  "signal_word": "Caution",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sucrose",
+  "supplier_search_variant": "sucrose",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988"
+}

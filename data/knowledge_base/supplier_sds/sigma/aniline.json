@@ -1,0 +1,75 @@
+{
+  "boiling_point_c": 184.0,
+  "capture_confidence": 0.99,
+  "cas_number": "4165-61-1",
+  "cid": 6115,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.076,
+  "evidence_text": "Sigma search matched \"Aniline-2,3,4,5,6-d5 D 98atom 4165-61-1\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/175692",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:19.504055+00:00",
+  "flash_point_c": 70.0,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS08",
+    "GHS05",
+    "GHS09"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 250000.0,
+  "molecular_formula": "C6D5H2N",
+  "molecular_weight": 98.16,
+  "name": "aniline",
+  "needs_review": false,
+  "package_sizes": [
+    "5 g",
+    "1 g"
+  ],
+  "product_code": "175692",
+  "product_title": "Aniline-2,3,4,5,6-d5 D 98atom 4165-61-1",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/175692",
+  "purity": "99% (CP)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/175692.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/175692.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/175692",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ aniline Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1A - Combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "175692-5G",
+    "175692-1G"
+  ],
+  "synonyms": [
+    "2,3,4,5,6-Pentadeuterioaniline"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6115"
+}

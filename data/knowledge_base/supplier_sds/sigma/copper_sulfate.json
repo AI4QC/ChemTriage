@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 650.0,
+  "capture_confidence": 0.7,
+  "cas_number": "7758-98-7",
+  "cid": 24462,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.603,
+  "evidence_text": "Sigma search index matched Copper(II) sulfate anhydrous, powder, 99.99% trace metals basis",
+  "evidence_url": "https://b2b.sigmaaldrich.com/NO/en/product/aldrich/451657",
+  "fetched_at": "2026-03-29T09:05:01.655739+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS07",
+    "GHS09"
+  ],
+  "grade": "anhydrous",
+  "handling_notes": [
+    "Well closed. Dry. Store only in original container. Store in an area without drain or sewer access.",
+    "Rinse skin with plenty of water or shower. Refer for medical attention if skin irritation occurs.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "INGESTION: induce vomiting and administer gastric lavage; give a saline cathartic, fluid therapy, and transfusions if required; calcium disodium EDTA has been found moderately effective.",
+    "SKIN AND EYES: wash affected tissues with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 20.0,
+  "molecular_formula": "CuO4S",
+  "molecular_weight": 159.61,
+  "name": "copper sulfate",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "50 g",
+    "6 x 10 g",
+    "6 x 50 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "451657",
+  "product_title": "Copper(II) sulfate anhydrous, powder, 99.99% trace metals basis",
+  "product_url": "https://b2b.sigmaaldrich.com/NO/en/product/aldrich/451657",
+  "purity": "≥99.99% trace metals basis",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/451657.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/451657.html",
+  "sds_url": "https://b2b.sigmaaldrich.com/NO/en/sds/aldrich/451657",
+  "sigma_search_query": "copper sulfate sigma aldrich 7758-98-7 site:sigimaaldrich.com",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "451657-10G",
+    "451657-10G-PW",
+    "451657-50G",
+    "451657-50G-PW",
+    "451657-6X10G",
+    "451657-6X50G"
+  ],
+  "synonyms": [
+    "Cupric sulfate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24462"
+}

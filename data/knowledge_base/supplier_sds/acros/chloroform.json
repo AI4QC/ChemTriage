@@ -1,0 +1,96 @@
+{
+  "boiling_point_c": 61.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-66-3, 513-35-9",
+  "cid": 6212,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:17Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.48,
+  "evidence_text": "Fisher direct search matched \"Chloroform, 99.9%, Extra Dry, stabilized, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chloroform-99-9-extra-dry-stabilized-acroseal-thermo-scientific-1/AC326820025",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H331",
+    "H351",
+    "H361",
+    "H372",
+    "H336",
+    "H373",
+    "H318"
+  ],
+  "grade": "Extra Dry",
+  "handling_notes": [
+    "GHS P Statement IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing.  Call a POISON CENTER or doctor/physician.  IF ON SKIN: Wash with plenty of soap and water.  Do not breathe dust/fume/gas/mist/vapors/spray.  IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing.  Wear protective gloves/protective clothing/eye protection/face protection."
+  ],
+  "ld50_oral_rat_mg_kg": 2180000.0,
+  "molecular_formula": "CHCl 3",
+  "molecular_weight": 119.38,
+  "name": "chloroform",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC326820025"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC326821000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC326820010"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "100 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC326820025",
+  "product_title": "Chloroform, 99.9%, Extra Dry, stabilized, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/chloroform-99-9-extra-dry-stabilized-acroseal-thermo-scientific-1/AC326820025",
+  "purity": "99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac326820025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac326820025.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:chloroform",
+  "supplier_search_variant": "chloroform",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212"
+}

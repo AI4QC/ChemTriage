@@ -1,0 +1,101 @@
+{
+  "boiling_point_c": 83.4,
+  "capture_confidence": 0.99,
+  "cas_number": "107-06-2",
+  "cid": 11,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.256,
+  "evidence_text": "Sigma search matched \"1,2-DichloroethaneOmniSolv107-06-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/mm/dx0796",
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-29T09:07:44.377965+00:00",
+  "flash_point_c": 13.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS06",
+    "GHS08"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Cool. Dry. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Administration of oxygen may be needed. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer immediately for medical attention.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "ld50_oral_rat_mg_kg": 413.0,
+  "molecular_formula": "C2H4Cl2",
+  "molecular_weight": 98.96,
+  "name": "1,2-dichloroethane",
+  "needs_review": false,
+  "package_sizes": [
+    "1 L",
+    "4 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "dx0796",
+  "product_title": "1,2-DichloroethaneOmniSolv107-06-2",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/mm/dx0796",
+  "purity": "≥99% (GC)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/dx0796.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/dx0796.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/mm/dx0796",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"1,2-dichloroethane\" \"107-06-2\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "room temp",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "US1DX0796P/1",
+    "DX0796P-1",
+    "US1DX0796/6",
+    "DX0796-1",
+    "US1DX0796/1",
+    "DX0796-6",
+    "EMD_CHEM-DX0796P-1",
+    "EMD_CHEM-DX0796-6",
+    "EMD_CHEM-DX0796-1"
+  ],
+  "synonyms": [
+    "Dichloroethane",
+    "Ethylene chloride",
+    "Ethylene dichloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11"
+}

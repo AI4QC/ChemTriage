@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": -33.35,
+  "capture_confidence": 0.82,
+  "cas_number": "7664-41-7",
+  "cid": 222,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.779,
+  "evidence_text": "Fisher direct search matched \"Ammonia, 7M in methanol\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ammonia-7m-methanol-thermo-scientific/AAH30382AE",
+  "exposure_limits": {
+    "osha_pel": "50",
+    "osha_pel_ceiling": "35"
+  },
+  "fetched_at": "2026-03-26T06:40:45.867939+00:00",
+  "flash_point_c": 14.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301+H311",
+    "H331",
+    "H314",
+    "H370",
+    "H311"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P284-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: FLAMMABLE LIQUID, TOXIC, CORROSIVE, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": 350000.0,
+  "molecular_formula": "NH 3",
+  "molecular_weight": 17.03,
+  "name": "ammonia",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AAH30382AE"
+    },
+    {
+      "package_size": "1000 mL",
+      "product_code": "AAH30382AU"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1000 mL"
+  ],
+  "product_code": "AAH30382AE",
+  "product_title": "Ammonia, 7M in methanol",
+  "product_url": "https://www.fishersci.com/shop/products/ammonia-7m-methanol-thermo-scientific/AAH30382AE",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aah30382ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aah30382ae.html",
+  "review_reasons": [
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:ammonia",
+  "supplier_search_variant": "ammonia",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "FLAMMABLE LIQUID, TOXIC, CORROSIVE, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222"
+}

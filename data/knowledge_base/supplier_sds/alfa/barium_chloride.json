@@ -1,0 +1,80 @@
+{
+  "boiling_point_c": 1560.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10326-27-9",
+  "cid": 25204,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.097,
+  "evidence_text": "Fisher direct search matched \"Barium chloride dihydrate, ACS\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/barium-chloride-dihydrate-acs-thermo-scientific/AA1231036",
+  "fetched_at": "2026-03-29T09:22:17.008375+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H319",
+    "H332"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P261-P264b-P270-P271-P280i-P301+P310-P304+P340-P305+P351+P338-P312-P330-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: III; Proper Shipping Name: BARIUM COMPOUNDS, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": 178.0,
+  "molecular_weight": 244.28,
+  "name": "barium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AA1231036"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA12310A3"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "2 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA1231036",
+  "product_title": "Barium chloride dihydrate, ACS",
+  "product_url": "https://www.fishersci.com/shop/products/barium-chloride-dihydrate-acs-thermo-scientific/AA1231036",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1231036.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1231036.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:barium chloride",
+  "supplier_search_variant": "barium chloride",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "BARIUM COMPOUNDS, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25204"
+}

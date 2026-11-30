@@ -1,0 +1,99 @@
+{
+  "boiling_point_c": 182.0,
+  "capture_confidence": 0.82,
+  "cas_number": "108-95-2",
+  "cid": 996,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:35Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.0576,
+  "evidence_text": "Fisher direct search matched \"Fisher Scientific Phenol (Liquid/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phenol-liquid-certified-fisher-chemical-4/A931I500",
+  "fetched_at": "2026-03-26T06:41:27.247987+00:00",
+  "flash_point_c": 79.4,
+  "ghs_hazard_codes": [
+    "H301",
+    "H311",
+    "H314",
+    "H331",
+    "H341",
+    "H373",
+    "H318",
+    "H411",
+    "H302",
+    "H360"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Combustible liquid. Toxic by inhalation. Causes burns by all exposure routes. May cause central nervous system effects. Possible risks of irreversible effects. Danger of serious damage to health by prolonged exposure. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. NFPA Health: 4 Flammability: 2 Instability: 0",
+    "DOT Class 6.1, : Poison"
+  ],
+  "ld50_oral_rat_mg_kg": 530000.0,
+  "name": "phenol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "A931I-500"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A931I-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A931I-4"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Lined Steel Drum",
+      "product_code": "A931I-200"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "4 L",
+    "200 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A931I-500",
+  "product_title": "Phenol (Liquid/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/phenol-liquid-certified-fisher-chemical-4/A931I500",
+  "purity": "≥89%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a931i-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a931i-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:phenol",
+  "supplier_search_variant": "phenol",
+  "transport_hazard_class": "6.1",
+  "transport_hazard_name": "Poison",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/996"
+}

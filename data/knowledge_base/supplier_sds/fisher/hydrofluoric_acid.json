@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 105.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7664-39-3",
+  "cid": 14917,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.29,
+  "evidence_text": "Fisher direct search matched \"Hydrofluoric Acid (TraceMetal™ Grade), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrofluoric-acid-tracemetal-grade-fisher-chemical-3/A513500",
+  "exposure_limits": {
+    "osha_pel": "3 ppm"
+  },
+  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H300",
+    "H310",
+    "H314",
+    "H330",
+    "H318",
+    "H280",
+    "H370",
+    "H372",
+    "H290",
+    "H311"
+  ],
+  "grade": "TraceMetal",
+  "handling_notes": [
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 20.01,
+  "name": "hydrofluoric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "LDPE Bottle",
+      "product_code": "A513-500"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A513-4"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A513-500",
+  "product_title": "Hydrofluoric Acid (TraceMetal™ Grade), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/hydrofluoric-acid-tracemetal-grade-fisher-chemical-3/A513500",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a513-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a513-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917"
+}

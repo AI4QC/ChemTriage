@@ -1,0 +1,101 @@
+{
+  "boiling_point_c": 75.0,
+  "capture_confidence": 0.82,
+  "cas_number": "141-78-6",
+  "cid": 8857,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:51Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.902,
+  "evidence_text": "Fisher direct search matched \"Ethyl Acetate (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethyl-acetate-certified-acs-fisher-chemical-7/E1454",
+  "exposure_limits": {
+    "osha_pel": "400",
+    "osha_pel_ceiling": "1400"
+  },
+  "fetched_at": "2026-03-26T06:37:42.284260+00:00",
+  "flash_point_c": 7.2,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H320",
+    "H332",
+    "H335",
+    "H370"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Highly flammable. Vapors may cause drowsiness and dizziness. Repeated exposure may cause skin dryness or cracking. May cause central nervous system effects. May cause skin and respiratory tract irritation. May be harmful by inhalation, in contact with skin and if swallowed. Use only under a chemical fume hood. Use explosion-proof equipment. Wear personal protective equipment. Do not breathe vapors or spray mist. Do not get in eyes, on skin, or on clothing. Keep away from open flames, hot surfaces and sources of ignition. Keep away from open flames, hot surfaces and sources of ignition. Use only non-sparking tools. NFPA Health: 1 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 88.11,
+  "name": "ethyl acetate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "E145-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "E145-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Steel Drum",
+      "product_code": "E145-200"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "E145-500"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "20 L",
+    "200 L",
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "E145-4",
+  "product_title": "Ethyl Acetate (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/ethyl-acetate-certified-acs-fisher-chemical-7/E1454",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/e145-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/e145-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ethyl acetate",
+  "supplier_search_variant": "ethyl acetate",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857"
+}

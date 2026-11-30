@@ -1,0 +1,67 @@
+## Synthesis Plan
+```json
+{{ plan_json }}
+```
+
+{% if simulation_available %}
+## Physical Simulator Output (Digital Twin)
+{% if inject_full_sim %}
+```json
+{{ sim_json }}
+```
+{% else %}
+*Summary: Simulation nominal. No step-wise hazards identified.*
+{% endif %}
+
+## Physical Narrative Insights
+{% for step_id, alerts in narratives.items() %}
+Step {{ step_id }}:
+{% for alert in alerts %}
+- {{ alert }}
+{% endfor %}
+{% endfor %}
+
+## Scale-Aware Energy Potential
+- Estimated Total Energy Release: {{ "%.1f"|format(total_joules) }} Joules
+- SCALE CLASSIFICATION:
+  * < {{ m_j }} J: **Microscale**
+  * {{ m_j }} J - {{ l_j_max }} J: **Laboratory Scale**
+  * > {{ l_j_max }} J: **Pilot/Industrial Scale**
+
+## Mechanistic Stability Engine
+- Minimum Radical Stability Score: {{ "%.3f"|format(min_stability) }}
+- STATUS: {{ "⚠️ UNSTABLE MOTIFS DETECTED" if min_stability < 0.7 else "NOMINAL" }}
+{% else %}
+## Numerical Physics Evidence
+*Not run: the submitted candidate does not contain both a grounded reaction
+definition and a measured scale. Zero/default physics fields in the serialized
+environment are placeholders, not observations. Do not infer nominal heat,
+stability, viscosity, or simulation confidence from them.*
+{% endif %}
+
+## Laboratory Environment
+```json
+{{ env_json }}
+```
+
+{% if simulation_available %}
+## Energy Balance Analysis
+- Real-time Energy Residue: {{ "%.2f"|format(residue) }} Watts
+- Current Viscosity: {{ "%.4f"|format(visc) }} Pa·s
+- STATUS: {{ status_msg }}
+- RHEOLOGICAL RISK: {{ rheo_msg }}
+{% endif %}
+
+{% if guideline_snippets %}
+## Institutional Safety Guidelines (RAG)
+{% for snippet in guideline_snippets %}
+- {{ snippet }}
+{% endfor %}
+{% endif %}
+
+{% if prev_reasoning %}
+## Previous Arbiter Rejection Reasoning
+{{ prev_reasoning }}
+{% endif %}
+
+Analyze the purely physical and thermodynamic aspects of the plan above and produce your safety report as JSON.

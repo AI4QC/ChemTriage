@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0022",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Givaudan Sense Colour explosion in process manufacturing",
+  "instruction_seed": "Process manufacturing step involving combustible or reactive materials where explosion and structural damage are credible outcomes",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_givaudan_sense_colour_explosion.html",
+    "data/sources/raw/accidents/csb_investigations_index.html"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Givaudan Sense Colour Explosion",
+      "path": "data/sources/raw/accidents/csb_official/csb_givaudan_sense_colour_explosion.html"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "process_manufacturing_explosion_with_poor_upset_recognition",
+  "canonical_record_id": "CSB-GIVAUDAN-2024",
+  "dedup_group": "ACC-G027",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "multi-step process area with partial enclosure",
+      "operators rely on local observations during upset",
+      "adjacent personnel are within blast or fragment range"
+    ],
+    "equipment": [
+      "reactor or process vessel under upset conditions",
+      "temperature or pressure monitoring instrumentation",
+      "shutdown and isolation systems"
+    ],
+    "context": [
+      "process deviation is treated as recoverable without conservative shutdown",
+      "alarms or unusual signs are rationalized",
+      "root-cause understanding lags active operations"
+    ]
+  },
+  "notes": "Keeps a broad but distinct process-manufacturing explosion class grounded in the official CSB investigation page."
+}

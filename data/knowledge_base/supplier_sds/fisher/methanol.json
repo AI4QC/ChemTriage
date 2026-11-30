@@ -1,0 +1,124 @@
+{
+  "boiling_point_c": 64.7,
+  "capture_confidence": 0.82,
+  "cas_number": "67-56-1",
+  "cid": 887,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:15Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.791,
+  "evidence_text": "Fisher direct search matched \"Methanol (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methanol-certified-acs-fisher-chemical-10/A412500",
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:51.630691+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H311",
+    "H331",
+    "H370",
+    "H351",
+    "H360",
+    "H302",
+    "H319",
+    "H336"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Cannot be made non-poisonous. Vapor harmful. Toxic by inhalation, in contact with skin and if swallowed. Irritating to eyes and skin. May cause irritation of respiratory tract. Toxic: danger of ve",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "molecular_weight": 32.04,
+  "name": "methanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "A412-500"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A412-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A412-4"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Poly Bottle",
+      "product_code": "A412P-4"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Safe-Cote™ Amber Glass",
+      "product_code": "A412SK-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "A412-20"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Unichrome Steel Pail",
+      "product_code": "A434-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Steel Drum",
+      "product_code": "A412-200"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "4 L",
+    "20 L",
+    "200 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A412-500",
+  "product_title": "Methanol (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/methanol-certified-acs-fisher-chemical-10/A412500",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a412-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a412-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:methanol",
+  "supplier_search_variant": "methanol",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887"
+}

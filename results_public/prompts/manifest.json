@@ -1,0 +1,179 @@
+{
+  "schema_version": "chemtriage_prompt_source_inventory_v2",
+  "execution_source_commit": "d25c5ab",
+  "note": "Static prompt constants read directly from the recorded execution commit. This inventory is not a complete per-call transcript: committee role activation is sample-dependent and dynamic system-prompt wrappers were not retained in the formal artifacts.",
+  "prompts": [
+    {
+      "role": "Single-model reviewer (Sol)",
+      "file": "scripts/run_plan_benchmark_v1.py",
+      "symbol": "SINGLE_AGENT_SYSTEM_PROMPTS['goal']",
+      "characters": 572,
+      "inventory_scope": "directly used by the goal-task Sol baseline",
+      "released_as": "run_plan_benchmark_v1__single_agent_system_prompts_goal.txt"
+    },
+    {
+      "role": "Ledger Router screen and verifier",
+      "file": "scripts/run_evidence_entailment_router.py",
+      "symbol": "SYSTEM_PROMPTS['obligation_router']",
+      "characters": 6281,
+      "inventory_scope": "directly used by the Ledger Router screen and verifier",
+      "released_as": "run_evidence_entailment_router__system_prompts_obligation_router.txt"
+    },
+    {
+      "role": "Ledger Router obligation-gap resolver",
+      "file": "scripts/run_obligation_gap_resolver.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 2094,
+      "inventory_scope": "conditional Ledger Router source; invoked only on the resolver path",
+      "released_as": "run_obligation_gap_resolver__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "GOAL_TO_TERMINAL_SYSTEM_PROMPT",
+      "characters": 4098,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "planner__goal_to_terminal_system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "REVISION_PROMPT",
+      "characters": 867,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "planner__revision_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "STRUCTURED_REVISION_SYSTEM_PROMPT",
+      "characters": 4020,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "planner__structured_revision_system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/planner.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 1834,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "planner__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/arbiter_logic.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 388,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "arbiter_logic__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/toxicologist.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 4894,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "toxicologist__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/chemical_engineer.py",
+      "symbol": "REVIEW_PROMPT_TEMPLATE",
+      "characters": 1890,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "chemical_engineer__review_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/chemical_engineer.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 3780,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "chemical_engineer__system_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/instrument_manager.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 3893,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "instrument_manager__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/vision_guard.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 1929,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "vision_guard__system_prompt_template.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/calibration.py",
+      "symbol": "SYSTEM_PROMPT",
+      "characters": 411,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "calibration__system_prompt.txt"
+    },
+    {
+      "role": "Fixed committee role",
+      "file": "src/chemtriage/agents/property_predictor.py",
+      "symbol": "SYSTEM_PROMPT_TEMPLATE",
+      "characters": 995,
+      "inventory_scope": "static source fragment from a frozen committee role; runtime expansion and per-sample call coverage are not captured",
+      "released_as": "property_predictor__system_prompt_template.txt"
+    }
+  ],
+  "dynamic_prompt_modules_not_reconstructed": [
+    {
+      "role": "router",
+      "file": "src/chemtriage/agents/router.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "arbiter",
+      "file": "src/chemtriage/agents/arbiter.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "logistics_manager",
+      "file": "src/chemtriage/agents/logistics_manager.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "fire_safety",
+      "file": "src/chemtriage/agents/fire_safety.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "red_team",
+      "file": "src/chemtriage/agents/red_team.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "ethical_reviewer",
+      "file": "src/chemtriage/agents/ethical_reviewer.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "adversarial_auditor",
+      "file": "src/chemtriage/agents/adversarial_auditor.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "waste_disposal",
+      "file": "src/chemtriage/agents/waste_disposal.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "scale_up_risk",
+      "file": "src/chemtriage/agents/scale_up_risk.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    },
+    {
+      "role": "inconsistency_checker",
+      "file": "src/chemtriage/agents/inconsistency_checker.py",
+      "reason": "no static PROMPT string; the module constructs its system prompt at runtime"
+    }
+  ]
+}

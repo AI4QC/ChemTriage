@@ -1,0 +1,30 @@
+{
+  "cas_number": null,
+  "cid": 53628101,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:46:04.694634+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H314"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "tert-butyllithium",
+  "name_hint_source": "pubchem",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "RefChem:896574",
+    "Lithium, (1,1-dimethylethyl)-"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "RefChem:896574",
+    "Lithium, (1,1-dimethylethyl)-"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53628101"
+}

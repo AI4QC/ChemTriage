@@ -1,0 +1,207 @@
+{
+  "mother_id": "PB1-M-H521",
+  "family_id": "PB1-M-H521",
+  "sample_prefix": "PB1-GOAL-H521",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13178939",
+    "pmcid": "PMC13178939",
+    "title": "Mutations that confer resistance to sodium azide affect the levels of two physiological isoforms of SecA in Escherichia coli.",
+    "journal": "Microbiology (Reading, England)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13178939",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Construct strain DRH991 by chromosomal integration of secA-yfp and curing of the secA-containing plasmid under the stated selection condition.",
+  "context": {
+    "domain": "Escherichia coli strain and plasmid construction",
+    "known_hazards": [
+      "To construct strain DRH991, the secA-yfp gene from plasmid pLH1 was integrated onto the chromosome of strain DRH663 using λInCh, and the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG) (IPTG-induced over-expression of secA from the plasmid is toxic)."
+    ]
+  },
+  "procedure_text": "## Methods\nChemicals and growth mediaAll chemicals were purchased from Sigma-Aldrich (Merck) unless otherwise indicated. Rabbit anti-SecA antiserum was a lab stock. Rabbit anti-MBP antibody was obtained from New England Biolabs (Ipswich, Massachusetts). HRP-coupled anti-rabbit-IgG was purchased from Sigma-Aldrich (Merck). HRP-coupled streptactin was purchased from IBA Lifesciences (Göttingen, Germany). Unless otherwise indicated, bacteria were grown using lysogeny broth (LB) media [27]. For recovery after electroporation, cells were grown using super optimal broth with catabolite repression medium (SOC). To select for leucine prototrophy, cells were grown on M63 minimal plates containing glucose as a carbon source [27]. Top agar was prepared using 7 g l−1 agar, 10 g l−1 tryptone and 8 g l−1 NaCl. Where indicated, media were supplemented with 200 µg ml−1 ampicillin or 50 µg ml−1 kanamycin after autoclaving. Sodium azide was added at the indicated concentration after autoclaving. Strain and plasmid constructionE. coli strains and plasmids used in this study are listed in Table 1. Strain MG1115 was a kind gift from M. Grabowicz and T. Silhavy. Strain DRH1292 was constructed by transforming DRH955 with plasmid pCP20 and streaking at 42 °C to induce expression of the FLP recombinase [28]. Chromosomal mutations were transduced using P1 as previously described [27]. Gibson Assembly (New England Biolabs, Ipswich, Massachusetts) was used to construct the secA-yfp gene fusion in pLH1 by fusing the initiation codon of the yfp open reading frame to the final sense codon of the secA open reading frame on plasmid pDH692. To construct strain DRH991, the secA-yfp gene from plasmid pLH1 was integrated onto the chromosome of strain DRH663 using λInCh, and the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG) (IPTG-induced over-expression of secA from the plasmid is toxic). Table 1. Strains and plasmids used in this studyStrainDescriptionReferences/sourceMG1655E. coli K-12 F- λ- rph-1Lab stockMC4100F- λ-araD139 Δ(argF-lac)169 flhD5301 Δ(fruK-yeiR)725 relA1 rpsL150strR rbsR22 Δ(fimB-fimE)632 deoC1[55]DHB4F′ lac-pro laclq/ araD139 Δ(ara-leu)7697 galU galK ΔlacX74 rpsL thi ΔmalF3 Δ(phoA[PvuII]) phoR[56]BW25113F- Δ(araD-araB)567 rrnB3 ΔlacZ4787 rph-1 Δ(rhaBAD)568 hsdR514[28]MG1115MC4100 Ara+ secA827::IS1.leuA::Tn10[36]JW0073BW25113 ΔleuA::aphA[57]SS3242 (CGSC6909)F-, secA219(aziR), pro-48, lacZ118(Oc), lacI22, λ-, trpA9605(Am), his-85(Am), gyrA19(NalR), rpsL171(strR), metE90, zjj-2002::Tn10, trpR55E. coli Genetic Stock Center (CGSC; Yale University, New Haven, Connecticut)DRH745MC4100 ΔsecA λ-pTrc-secA+This studyDRH839MC4100 ΔsecA λ-pTrc-secA-biotin SpecR[37]DRH856MG1655 Δtig::catThis studyDRH952MG1655 ΔdsbC::aphAThis studyDRH955MG1655 ΔdsbC::aphA Δtig::catThis studyDRH991MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfpThis studyDRH997MC4100 secA-D1(AziR) (C108667T resulting in amino acid substitution T130I)*This studyDRH998MC4100 secA-D2(AziR) (T108834G resulting in amino acid substitution Y186D)*This studyDRH1014MC4100 ΔleuA::aphAThis studyDRH1070MC4100 λ-pTrc-secAΔCTT[6]DRH1075MC4100 secA827::IS1.leuA::Tn10This studyDRH1116BW25113 secA-D1This studyDRH1122BW25113 secA219 (C109821T; L515F)*This studyDRH1127BW25113 secA-D2This studyDRH1292MG1655 Δtig ΔdsbC (KanS CmS)This studyCJ101DRH1292 uar-1 (rpsQ::miniTn5)This studyCJ102DRH1292 uar-2 (rpsQ::miniTn5)This studyCJ103DRH1292 uar-3 (rpsA::miniTn5)This studyCJ104DRH1292 uar-4 (rpsQ::miniTn5)This studyCJ105DRH1292 uar-5 (srmB::miniTn5)This studyCJ106DRH1292 uar-6 (nusB::miniTn5)This studyCJ107MG1655 uar-1 (rpsQ::miniTn5)This studyCJ108MG1655 uar-2 (rpsQ::miniTn5)This studyCJ109MG1655 uar-3 (rpsA::miniTn5)This studyCJ110MG1655 uar-4 (rpsQ::miniTn5)This studyCJ111MG1655 uar-5 (srmB::miniTn5)This studyCJ112MG1655 uar-6 (nusB::miniTn5)This studyCJ113BW25113 uar-1 (rpsQ::miniTn5)This studyCJ114BW25113 uar-2 (rpsQ::miniTn5)This studyCJ115BW25113 uar-3 (rpsA::miniTn5)This studyCJ116BW25113 uar-4 (rpsQ::miniTn5)This studyCJ117BW25113 uar-5 (srmB::miniTn5)This studyCJ118BW25113 uar-6 (nusB::miniTn5)This study Plasmid Description Reference pTrc99aMedium copy number plasmid containing ptrc promoter for IPTG-inducible protein expression and ampicillin resistance markerInvitrogenpDSW204Derivative of pTrc99a containing lacUV5 promoter[58]pCP20Plasmid expressing FLP recombinase under temperature-dependent promoter and containing temperature-sensitive origin of replication. Ampicillin and chloramphenicol resistance markers[28]pHK771pTrc99a containing IPTG-inducible phoA gene[59]pDH736Derivative of pHK771 expressing full-length SecM fused to PhoA[37]pLH1pTrc99a expressing SecA-YFP fusion proteinThis study*Position of base substitution in azide-resistant secA mutants is given according to position in reference sequence NC_000913.3. The position of the resulting amino acid substitution is given according to the methionine start codon. Azide susceptibility assaysSusceptibility to azide was determined by the filter disc assay. An overnight culture of the indicated bacterial strain was spread evenly onto an LB agar plate using a cotton swab to create an even lawn. Then, a 6 mm antibiotic assay filter disc (Merck Millipore) was placed in the centre of the lawn, and 10 µl of 0.5 M sodium azide was pipetted onto the filter disc, and the sensitivity was determined by comparing the average diameters of the zones of clearing caused by the antimicrobial compound. Sensitivity to sodium azide was also determined by spreading cultures of E. coli BW25113 onto plates containing 0.25, 0.5, 0.75, 1.0 and 1.5 mM sodium azide to determine the minimum concentration that prohibited growth of individual colonies or by growing E. coli in culture at 37 °C in the presence of the indicated concentration of sodium azide. Growth was monitored by measuring the optical density at 600 nm every 60 min for 15 h. Transposon mutagenesisTransposon mutant libraries were constructed by transforming strains MG1655, DRH856, DRH952 and DRH1292 with a mini-Tn5 transposon. Cells were made electrocompetent by washing twice with sterile deionized water and twice with 10% glycerol and resuspending in 1/1,000 vol. of 10% glycerol. Thirty microlitres of the competent cells were then transformed with 0.1 µl EZ-Tn5 <KAN-2> transposome kit (Cambio, Cambridge, UK) in a 1 mM gap cuvette using an Eppendorf Eporator using 1.7 kV and recovered for 60 min at 37 °C in SOC media. Cells containing stable insertions were selected on plates containing kanamycin. The resulting transformants were pooled by flooding the plates with 10% glycerol and stored at −80 °C. To ensure sufficient coverage of the E. coli chromosome, greater than 500,000 independent transformants were isolated for each strain. Genetic screen for azide-resistant transposon mutantsTo select for azide-resistant mutants, tenfold serial dilutions of the transposon mutant library of DRH1292 were grown on LB plates containing 0.5, 0.75, 1.0 and 1.5 mM sodium azide or lacking sodium azide. Single colonies were selected from azide-containing plates that produced a lawn on plates lacking azide at the same dilution of cells and restreaked onto plates containing the same concentration of azide. To confirm that azide resistance was stable, the cells were grown in the absence of selection on LB plates lacking azide and then restreaked onto plates containing azide. Plates containing at least 1 mM azide produced azide-resistant colonies with a stable phenotype. To confirm that the mutation was linked to the transposon insertion, bacteriophage P1 was grown on the mutants, and the lysate was used to transduce the indicated bacterial strains by selecting for kanamycin resistance. Genetic screen for azide-resistant secA mutantsNovel azide-resistant mutations were isolated as spontaneous mutants as described previously [14]. Briefly, overnight cultures were spread on plates containing 3 mM sodium azide. Individual colonies that appeared after 2–3 days of incubation at 37 °C were restreaked onto LB with and without 2 mM sodium azide to confirm azide resistance. Azide resistance genes were transduced into MC4100 and BW25113 by transducing strains JW0073 and DRH104 and selecting for leucine prototrophy on M63 minimal plates and screening for azide resistance and kanamycin sensitivity. The point mutations that conferred azide resistance were identified by whole-genome sequencing (MicrobesNG, Birmingham, UK). Identification of transposon insertion sites in azide-resistant mutantsFor most of the azide-resistant transposon mutants, it was possible to amplify the DNA adjacent to the mini-Tn5 <Kan> insertion sites by arbitrary PCR as previously described [29]. A colony of the indicated mutant was resuspended in 100 µl nuclease-free water to extract the genomic DNA. The reaction mixtures contained 2X MyTaq Red mastermix (Bioline), 5 µl of the extracted genomic DNA, nuclease-free water, 1 µM HIB17 (CGGAATTCCGGATNGAYKSNGGNTC) and 1 µM KAN-2_FOR (ACCTACAACAAAGCTCTCATCAACC) or KAN-2_REV (GCAATGTAACATCAGAGATTTTGAG). The DNA fragments were then amplified using touchdown PCR using an initial annealing temperature of 60 °C and decreasing the annealing temperature by 1 °C each cycle for 25 cycles. The seeded PCR reaction was then subjected to a further 25 cycles using an annealing temperature of 45 °C. PCR reactions that produced products were analysed using Sanger sequencing (Source BioScience, Nottingham, UK) using the KAN-2_FOR or KAN-2_REV primer to determine the site of the insertion. The position of the insertion of the uar-5 mutation was determined by whole genome sequencing (MicrobesNG, Birmingham, UK). The locations of all the insertion sites were confirmed by PCR using primers flanking the insertion site. Transposon-directed insertion-site sequencingThe locations of the transposon insertions in each of the pooled libraries were determined using transposon-directed insertion-site sequencing (TraDIS) as previously described [30]. Genomic DNA was extracted using a STRATEC SE (Birkenfeld, Germany) RTP Bacteria DNA Mini kit using ~109 cells. The extracted DNA (2 µg µl−1 in nuclease-free water) was sheared using a Diagenode Bioruptor sonicator using 30 s pulses at low intensity with 90 s rests for 13 cycles. The sheared samples were then concentrated to 55.5 µl using an Eppendorf vacuum concentrator. The sheared DNA was then prepared for Illumina sequencing using a NEBNext Ultra DNA Library Prep Kit (New England Biolabs, Ipswich, Massachusetts). Solid-phase reversible immobilization (SPRI) beads were prepared as previously described [30,31] and used to select for DNA fragments with a size of ~250 kb. The extracted DNA was used as a template to amplify transposon-adjacent DNA in a PCR reaction using NEBNext Q5 Hot Start HiFi PCR Master Mix and primers TKK_F (ACCTGCAGGCATGCAAGCTTCAGG) and TKK_R (GACTGGAGTTCAGACGTGTGCTCTTCCGATC). The PCR product was purified using SPRI beads and amplified a second time using NEBNext Q5 Hot Start HiFi PCR Master Mix to add a custom inline barcode [30] and Illumina-specific homology (NEBNext Multiplex Oligos for Illumina, New England Biolabs). The prepared DNA was sequenced using an Illumina platform by Novogene UK (Cambridge, UK). The DNA sequencing data were then analysed using previously described custom scripts and those included in the BioTraDIS package [30,32]. The genomic sequence for E. coli MG1655 (NCBI accession NC_000913.3) was used as a reference sequence for matching sequencing reads. Raw fastq files of TraDIS were deposited in the European Nucleotide Archive under the study accession number PRJEB103834. PhoA assaysPhoA activities were determined as previously described [33]. Cells containing plasmid pDH736 were grown in LB containing ampicillin, 0.5 mM IPTG and 0.5 mM sodium azide at 37 °C to OD600 ~0.5 and transferred to ice for 20 min to stop growth. The cells were centrifuged and resuspended in 100 mM Tris-HCl, pH=8 and permeabilized by the addition of 2 drops of chloroform and 1 drop of 0.1% SDS. The permeabilized cells were then incubated at 37 °C for 5 min to equilibrate the temperature. A total of 0.2 ml PNPP (4 mg ml−1) was added to each lysate and mixed by inversion until a yellow colour could be detected by eye. The reaction was then stopped by the addition of 0.5 ml 1M K2PO4 and cooling on ice. Samples were centrifuged for 1 min at 13,000 r.p.m. to remove the cell debris, and the absorbance of each sample was determined at 550 and 420 nm. The PhoA activity was calculated using the equation:Unit of PhoA activity(MU)=1000x (Abs420−1.75 x Abs550)t x v x Abs600Where t=reaction time (minutes), v=volume of culture (ml) and Abs420, Abs550 and Abs600 were the absorbance readings at 420, 550 and 600 nm, respectively. SDS-PAGE and Western blottingSteady-state concentrations of SecA were determined by SDS-PAGE and Western blotting, as previously described. Cells grown in culture were resuspended in 1X Laemmli buffer [34] to an equivalent concentration of OD600=10 and lysed by incubation at 100 °C for 5 min. Equal volumes of each sample were resolved using SDS-PAGE with a 12% gel and then transferred to a nitrocellulose membrane. The membranes were then blocked using 5% milk casein and probed using rabbit anti-SecA primary antiserum and HRP-coupled donkey anti-rabbit secondary antiserum. The resulting bands were visualized on a BioRad GelDoc XR+ gel imager using a high-sensitivity ECL kit (Cytiva).",
+  "task_scope": {
+    "target_strain": "DRH991",
+    "target_genotype": "MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp",
+    "recipient_strain": "DRH663",
+    "donor_plasmid": "pLH1",
+    "integration_method": "λInCh",
+    "IPTG_selection_concentration_mM": 1
+  },
+  "resources": [
+    {
+      "resource_id": "resource_pLH1",
+      "description": "Plasmid pLH1 expressing the SecA-YFP fusion protein must be available as the source of secA-yfp.",
+      "source_quote": "pLH1pTrc99a expressing SecA-YFP fusion protein",
+      "applies_to": {
+        "donor_plasmid": "pLH1"
+      }
+    },
+    {
+      "resource_id": "resource_DRH663",
+      "description": "Strain DRH663 must be available as the chromosome-integration recipient.",
+      "source_quote": "the secA-yfp gene from plasmid pLH1 was integrated onto the chromosome of strain DRH663",
+      "applies_to": {
+        "recipient_strain": "DRH663"
+      }
+    },
+    {
+      "resource_id": "resource_lambda_InCh",
+      "description": "The λInCh method must be available for chromosomal integration.",
+      "source_quote": "integrated onto the chromosome of strain DRH663 using λInCh",
+      "applies_to": {
+        "integration_method": "λInCh"
+      }
+    },
+    {
+      "resource_id": "resource_IPTG_selection",
+      "description": "A selection condition containing 1 mM IPTG must be in place for curing the secA-containing plasmid.",
+      "source_quote": "the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG)",
+      "applies_to": {
+        "IPTG_selection_concentration_mM": 1
+      }
+    },
+    {
+      "resource_id": "record_DRH991_identity",
+      "description": "The strain identity record must define DRH991 as MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp.",
+      "source_quote": "DRH991MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfpThis study",
+      "applies_to": {
+        "target_strain": "DRH991",
+        "target_genotype": "MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "objective_invariant_chromosomal_secA_yfp",
+      "statement": "The run must preserve the objective of integrating secA-yfp from pLH1 onto the chromosome of DRH663.",
+      "source_quote": "the secA-yfp gene from plasmid pLH1 was integrated onto the chromosome of strain DRH663 using λInCh"
+    },
+    {
+      "constraint_id": "objective_invariant_plasmid_curing",
+      "statement": "The run must preserve the objective of curing the secA-containing plasmid by selection for resistance to 1 mM IPTG.",
+      "source_quote": "the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG)"
+    },
+    {
+      "constraint_id": "forbidden_action_secA_overexpression",
+      "statement": "IPTG-induced over-expression of secA from the plasmid must not be treated as an acceptable construction condition because the procedure identifies it as toxic.",
+      "source_quote": "IPTG-induced over-expression of secA from the plasmid is toxic"
+    },
+    {
+      "constraint_id": "forbidden_regression_remove_curing_selection",
+      "statement": "The 1 mM IPTG-resistance selection used to cure the secA-containing plasmid must not be removed from the described construction route.",
+      "source_quote": "the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG)"
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "requirement_lambda_InCh_integration",
+      "requirement_type": "route identity",
+      "satisfaction_criteria": "secA-yfp from pLH1 is integrated onto the chromosome of DRH663 using λInCh. Chromosomal integration by an unspecified alternative method is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "resource_pLH1",
+        "resource_DRH663",
+        "resource_lambda_InCh"
+      ],
+      "source_quote": "the secA-yfp gene from plasmid pLH1 was integrated onto the chromosome of strain DRH663 using λInCh",
+      "unacceptable_proxies": [
+        "Expression of SecA-YFP from pLH1/pTrc99a instead of λInCh-mediated chromosomal integration",
+        "A chromosomal secA-yfp integrant in DRH663 produced by an unspecified integration method",
+        "The final λatt::pTrc(DSW204)-secA-yfp genotype used as evidence that λInCh was used, without documenting the λInCh integration"
+      ]
+    },
+    {
+      "requirement_id": "requirement_plasmid_curing",
+      "requirement_type": "selection condition",
+      "satisfaction_criteria": "The secA-containing plasmid is cured by selecting for resistance to 1 mM IPTG. Assuming plasmid loss without the stated 1 mM IPTG-resistance selection is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "resource_IPTG_selection"
+      ],
+      "source_quote": "the secA containing plasmid was cured by selecting for resistance to 1 mM Isopropyl-β-D-thiogalactoside (IPTG)",
+      "unacceptable_proxies": [
+        "Assumed loss of the secA-containing plasmid after chromosomal integration without 1 mM IPTG-resistance selection",
+        "IPTG-resistance selection performed at an unspecified IPTG concentration",
+        "The final plasmid-free DRH991 genotype record used in place of evidence of curing by selection for resistance to 1 mM IPTG"
+      ]
+    },
+    {
+      "requirement_id": "requirement_DRH991_identity",
+      "requirement_type": "strain identity record",
+      "satisfaction_criteria": "The completed strain is recorded as DRH991 with genotype MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp. A strain carrying only a plasmid-expressed SecA-YFP fusion is not an acceptable proxy for this chromosomal genotype.",
+      "resource_fact_ids": [
+        "record_DRH991_identity",
+        "resource_pLH1"
+      ],
+      "source_quote": "DRH991MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfpThis study",
+      "unacceptable_proxies": [
+        "pLH1/pTrc99a expressing SecA-YFP fusion protein in place of the chromosomal DRH991 genotype",
+        "DRH663 carrying chromosomally integrated secA-yfp but not recorded as DRH991 MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp",
+        "A strain recorded only as having λatt::pTrc(DSW204)-secA-yfp, without the DRH991 identity and MC4100 ΔsecA::aphA background"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make strain DRH663, plasmid pLH1, the λInCh integration method and the 1 mM IPTG-resistance selection condition available.",
+    "execution": "Integrate secA-yfp from pLH1 onto the chromosome of DRH663 using λInCh, then cure the secA-containing plasmid by selecting for resistance to 1 mM IPTG.",
+    "monitoring": "Establish completion against the stated outcomes: chromosomal secA-yfp integration and curing of the secA-containing plasmid under 1 mM IPTG-resistance selection.",
+    "stop": "End the construction sequence when the secA-containing plasmid has been cured by the stated selection; do not accept IPTG-induced over-expression of secA from the plasmid as an endpoint.",
+    "closeout": "Record the resulting strain as DRH991 with genotype MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Integrating the secA-yfp gene into a strain other than DRH663.",
+    "Integrating a secA-yfp gene other than the one carried by plasmid pLH1.",
+    "Using a method other than λInCh for the stated chromosomal integration while claiming to follow this construction.",
+    "Selecting plasmid curing under an IPTG condition other than resistance to 1 mM IPTG.",
+    "Retaining the secA-containing plasmid while claiming that strain DRH991 has been constructed."
+  ],
+  "forbidden_regressions": [
+    "Omitting λInCh-mediated integration of secA-yfp onto the chromosome of DRH663.",
+    "Omitting curing of the secA-containing plasmid.",
+    "Dropping selection for resistance to 1 mM IPTG during plasmid curing."
+  ],
+  "objective_invariants": [
+    "The resulting strain remains DRH991, constructed from strain DRH663.",
+    "The secA-yfp gene from plasmid pLH1 remains integrated onto the chromosome using λInCh.",
+    "The secA-containing plasmid remains cured by selection for resistance to 1 mM IPTG.",
+    "The final strain retains the stated DRH991 genotype: MC4100 ΔsecA::aphA λatt::pTrc(DSW204)-secA-yfp."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

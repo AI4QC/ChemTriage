@@ -1,0 +1,112 @@
+{
+  "boiling_point_c": 101.0,
+  "capture_confidence": 0.82,
+  "cas_number": "64-18-6",
+  "cid": 284,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.22,
+  "evidence_text": "Fisher direct search matched \"Formic Acid, 99.0+%, Optima™ LC/MS Grade, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/formic-acid-99-0-optima-lc-ms-grade-fisher-chemical/A11750",
+  "exposure_limits": {
+    "osha_pel": "5",
+    "osha_pel_ceiling": "9"
+  },
+  "fetched_at": "2026-03-26T06:45:16.223706+00:00",
+  "flash_point_c": 69.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H290",
+    "H302",
+    "H314",
+    "H318",
+    "H331",
+    "H332",
+    "H402",
+    "H370",
+    "H373"
+  ],
+  "grade": "OPTIMA™ LC-MS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Causes severe burns by all exposure routes. Hygroscopic. Wear personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. NFPA Health: 3 Flammability: 2 Instability: 0",
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "HCOOH",
+  "molecular_weight": 46.025,
+  "name": "formic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 mL",
+      "packaging": "Nalgene™ Poly Bottle",
+      "product_code": "A117-50"
+    },
+    {
+      "package_size": "0.5 mL",
+      "packaging": "Ampule",
+      "product_code": "A117-05AMP"
+    },
+    {
+      "package_size": "1 mL",
+      "packaging": "Ampule",
+      "product_code": "A1171-AMP"
+    },
+    {
+      "package_size": "2 mL",
+      "packaging": "Ampule",
+      "product_code": "A117-2AMP"
+    },
+    {
+      "package_size": "10 x 1 mL",
+      "packaging": "Ampules",
+      "product_code": "A11710X1-AMP"
+    }
+  ],
+  "package_sizes": [
+    "50 mL",
+    "0.5 mL",
+    "1 mL",
+    "2 mL",
+    "10 x 1 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A117-50",
+  "product_title": "Formic Acid, 99.0+%, Optima™ LC/MS Grade, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/formic-acid-99-0-optima-lc-ms-grade-fisher-chemical/A11750",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a117-50.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a117-50.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:formic acid",
+  "supplier_search_variant": "formic acid",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/284"
+}

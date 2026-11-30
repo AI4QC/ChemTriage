@@ -1,0 +1,101 @@
+{
+  "boiling_point_c": 61.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-66-3, 513-35-9",
+  "cid": 6212,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.48,
+  "evidence_text": "Fisher direct search matched \"Chloroform (HPLC), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chloroform-hplc-fisher-chemical-4/C6074",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H331",
+    "H351",
+    "H361",
+    "H372",
+    "H336",
+    "H373",
+    "H318"
+  ],
+  "grade": "Mobile phase for HPLC applications",
+  "handling_notes": [
+    "Emergency Overview Harmful if swallowed. Irritating to eyes, respiratory system and skin. Symptoms of overexposure are dizziness, headache, tiredness, nausea, unconsciousness, cessation of breathing.",
+    "DOT Class 6.1, : Poison"
+  ],
+  "ld50_oral_rat_mg_kg": 2180000.0,
+  "molecular_weight": 119.38,
+  "name": "chloroform",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "C607-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "C607-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Safe-Cote™ Amber Glass",
+      "product_code": "C607SK-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Safe-Cote™ Amber Glass",
+      "product_code": "C607SK-1"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "C607-4",
+  "product_title": "Chloroform (HPLC), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/chloroform-hplc-fisher-chemical-4/C6074",
+  "purity": "≥99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/c607-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/c607-4.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Blue",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:chloroform",
+  "supplier_search_variant": "chloroform",
+  "transport_hazard_class": "6.1",
+  "transport_hazard_name": "Poison",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212"
+}

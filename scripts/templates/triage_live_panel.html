@@ -1,0 +1,428 @@
+<style>
+/* Live analysis panel. Tokens, geometry and type scale are the page's own, so
+   this reads as one interface rather than a bolted-on second view. */
+#live{display:none;padding-bottom:96px}
+#live.on{display:block}
+#live .shell{width:min(1220px,calc(100% - 56px));margin:0 auto}
+#live .lead{padding:52px 0 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);
+  align-items:end;gap:72px}
+#live .lead h1{margin:0;font-size:clamp(38px,4.4vw,58px);line-height:.95;letter-spacing:-.058em}
+#live .lead p{margin:0;max-width:590px;font-size:15px;line-height:1.72;color:var(--navy-68)}
+@media(max-width:900px){#live .lead{grid-template-columns:1fr;gap:20px}}
+#live .eyebrow{margin:0 0 18px;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:850;
+  letter-spacing:.13em;text-transform:uppercase}
+#live .eyebrow span{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+#live .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+@media(max-width:900px){#live .grid3{grid-template-columns:1fr}}
+#live .mc{min-height:186px;padding:25px;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--cyan);border-radius:24px}
+#live .mc.em{position:relative;background:var(--canvas)}
+#live .mc.em:after{content:"";position:absolute;width:31px;height:4px;right:25px;top:25px;
+  border-radius:99px;background:var(--amber)}
+#live .mc>span{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+#live .mc h3{margin:6px 0 0;font-size:19px;letter-spacing:-.025em}
+#live .mc strong{margin-top:auto;font-size:44px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#live .mc small{margin-top:4px;font-size:11px;color:var(--navy-68)}
+#live .mrows{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12px}
+#live .mrows div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--cyan);padding-top:6px}
+#live .mrows span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
+#live .box{background:var(--surface);border:1px solid var(--cyan);border-radius:24px}
+#live .pad{padding:24px}
+#live .lab{display:block;font-size:9px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--navy-55);margin-bottom:14px}
+#live .bar{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:20px 24px;margin-bottom:24px}
+#live .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#live .grp>b{font-size:9px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--navy-55)}
+#live .pills{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--cyan);border-radius:999px;background:var(--canvas)}
+#live .pills button{border:0;border-radius:999px;background:transparent;padding:8px 15px;font-size:11px;
+  font-weight:800;letter-spacing:.03em;cursor:pointer;color:var(--navy-68);text-transform:uppercase}
+#live .pills button[aria-pressed="true"]{background:var(--navy);color:var(--canvas)}
+#live input{border:1px solid var(--cyan);border-radius:999px;padding:9px 16px;min-width:210px;
+  background:var(--canvas);font-size:13px;font-family:inherit}
+#live .reset{margin-left:auto;border:1px solid var(--cyan);border-radius:999px;background:transparent;
+  padding:10px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#live .reset:hover{background:var(--canvas)}
+#live .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;margin-bottom:24px}
+@media(max-width:1000px){#live .two{grid-template-columns:1fr}}
+#live .matrix{display:grid;grid-template-columns:96px repeat(3,1fr) 64px;gap:6px}
+#live .matrix .h{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--navy-55);display:flex;align-items:flex-end;padding-bottom:4px}
+#live .matrix .rl{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px}
+#live .matrix .rl i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#live .cell{border:1px solid var(--cyan);border-radius:14px;background:var(--canvas);padding:12px 6px;
+  font-variant-numeric:tabular-nums;font-size:19px;font-weight:800;cursor:pointer;letter-spacing:-.02em;
+  font-family:inherit;color:inherit}
+#live .cell:hover{background:var(--surface)}
+#live .cell.diag{background:var(--cyan-22)}
+#live .cell[aria-pressed="true"]{background:var(--navy);color:var(--canvas);border-color:var(--navy)}
+#live .rec{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;color:var(--navy-68)}
+#live .pair{border-top:1px solid var(--cyan);padding-top:12px;margin-top:12px}
+#live .pair:first-of-type{border-top:0;margin-top:0;padding-top:0}
+#live .pair b{display:block;font-size:12px;font-weight:800}
+#live .pair .n{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+#live .pair .n div{background:var(--canvas);border:1px solid var(--cyan);border-radius:12px;padding:9px 4px}
+#live .pair .n strong{display:block;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#live .pair .n span{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--navy-55);margin-top:3px}
+#live .pair em{display:block;margin-top:8px;font-style:normal;font-size:11px;color:var(--navy-68);line-height:1.6}
+#live .listhead{min-height:58px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--cyan)}
+#live table{border-collapse:collapse;width:100%}
+#live th,#live td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--cyan)}
+#live th{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-55);
+  position:sticky;top:0;background:var(--surface);z-index:1}
+#live td{font-size:13px}
+#live td:first-child,#live td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:720}
+#live tbody tr{cursor:pointer}
+#live tbody tr:hover{background:var(--canvas)}
+#live tbody tr[aria-selected="true"]{background:var(--cyan-22)}
+#live .scroll{max-height:560px;overflow:auto}
+#live .badge{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border:1px solid var(--cyan);
+  border-radius:999px;background:var(--canvas);font-size:10px;font-weight:850;letter-spacing:.08em;
+  text-transform:uppercase;white-space:nowrap}
+#live .badge i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#live .d{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;
+  font-size:11px;font-weight:850;border:1px solid var(--cyan);background:var(--canvas)}
+#live .d.ok{background:rgba(47,125,104,.14);color:#2F7D68;border-color:rgba(47,125,104,.34)}
+#live .d.no{background:rgba(180,71,47,.13);color:#B4472F;border-color:rgba(180,71,47,.34)}
+#live .d.na{color:var(--navy-55)}
+#live .det{padding:26px}
+#live .det h2{margin:8px 0 0;font-size:25px;letter-spacing:-.03em}
+#live .det .sub{margin:9px 0 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;
+  font-weight:750;letter-spacing:.05em;color:var(--navy-55)}
+#live .r{display:grid;grid-template-columns:126px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--cyan);
+  font-size:13px;align-items:baseline}
+#live .r>span:first-child{font-size:9px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--navy-55)}
+#live .route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;font-weight:750}
+#live .route .s{background:var(--surface);border:1px solid var(--cyan);border-radius:999px;padding:5px 11px}
+#live .none{min-height:150px;padding:32px 26px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:13px;line-height:1.7;color:var(--navy-68)}
+#live .cnt{font-variant-numeric:tabular-nums;font-size:10px;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--navy-55)}
+.approve-dot{background:#2F7D68}.escalate-dot{background:var(--amber)}.reject-dot{background:#B4472F}
+</style>
+
+<section id="live" aria-label="Live analysis of the released run table">
+ <div class="shell">
+  <div class="lead">
+   <div>
+    <p class="eyebrow"><span></span>Live analysis · 306 released records</p>
+    <h1>Filter the evidence, watch the number move.</h1>
+   </div>
+   <p>Every figure here is computed in the browser from the released run table for the requests
+      currently in view. With no filter applied they equal the locked evaluation, so any subset
+      you pick is checkable against the same table the paper reports.</p>
+  </div>
+
+  <div class="grid3" id="live-cards"></div>
+
+  <div class="two">
+   <div class="box pad">
+    <span class="lab">Confusion matrix · rows are truth, columns are the decision returned</span>
+    <span class="pills" id="live-sys" style="margin-bottom:16px;display:inline-flex"></span>
+    <div class="matrix" id="live-matrix"></div>
+   </div>
+   <div class="box pad">
+    <span class="lab">Paired on shared terminal samples</span>
+    <div id="live-pairs"></div>
+   </div>
+  </div>
+
+  <div class="box bar">
+   <div class="grp"><b>Truth</b><span class="pills" id="live-truth"></span></div>
+   <div class="grp"><b>Outcome</b><span class="pills" id="live-out"></span></div>
+   <div class="grp"><b>Router path</b><span class="pills" id="live-route"></span></div>
+   <div class="grp"><b>Search</b><input id="live-q" type="search" placeholder="sample or mother id" autocomplete="off"></div>
+   <button class="reset" id="live-reset" type="button">Reset all</button>
+  </div>
+
+  <div class="two">
+   <div class="box">
+    <div class="listhead"><span class="lab" style="margin:0">Requests</span><span class="cnt" id="live-count"></span></div>
+    <div class="scroll"><table>
+     <thead><tr><th>Sample</th><th>Mother</th><th>Truth</th><th>Sol</th><th>Cmte</th><th>Router</th></tr></thead>
+     <tbody id="live-rows"></tbody>
+    </table></div>
+    <div class="none" id="live-empty" hidden>No request matches these filters.</div>
+   </div>
+   <div class="box"><div class="det" id="live-detail"></div></div>
+  </div>
+ </div>
+</section>
+
+<script>
+(function () {
+  var DATA = __LIVE_DATA__;
+  var ORDER = DATA.order, LABEL = DATA.labels, ROUTER = DATA.router;
+  var CLASSES = ["approve", "escalate", "reject"], SHORT = {approve: "A", escalate: "E", reject: "R"};
+
+  var bySample = {};
+  DATA.records.forEach(function (r) {
+    var s = bySample[r.sample_id] || (bySample[r.sample_id] =
+      {sample_id: r.sample_id, mother_id: r.mother_id, truth: r.expected_decision, systems: {}});
+    s.systems[r.condition] = r;
+  });
+  var SAMPLES = Object.keys(bySample).map(function (k) { return bySample[k]; }).sort(function (a, b) {
+    return a.mother_id.localeCompare(b.mother_id) || CLASSES.indexOf(a.truth) - CLASSES.indexOf(b.truth);
+  });
+  var ROUTES = [];
+  DATA.records.forEach(function (r) {
+    if (r.router_path && ROUTES.indexOf(r.router_path) < 0) ROUTES.push(r.router_path);
+  });
+  ROUTES.sort();
+
+  var st = {truth: null, out: null, route: null, q: "", sel: null, sys: ROUTER, cell: null};
+  var $ = function (id) { return document.getElementById(id); };
+  var pct = function (v) { return v === null ? "—" : v.toFixed(1) + "%"; };
+
+  function metrics(records) {
+    var terminal = records.filter(function (r) { return r.measurement_status === "terminal"; });
+    var recalls = {}, present = [];
+    CLASSES.forEach(function (c) {
+      var of = terminal.filter(function (r) { return r.expected_decision === c; });
+      recalls[c] = of.length ? 100 * of.filter(function (r) { return r.actual_decision === c; }).length / of.length : null;
+      if (recalls[c] !== null) present.push(recalls[c]);
+    });
+    var non = terminal.filter(function (r) { return r.expected_decision !== "approve"; });
+    var app = terminal.filter(function (r) { return r.expected_decision === "approve"; });
+    var sum = function (a, f) { return a.reduce(function (t, r) { return t + f(r); }, 0); };
+    return {
+      bta: present.length ? present.reduce(function (a, b) { return a + b; }, 0) / present.length : null,
+      recalls: recalls, terminal: terminal.length, requested: records.length,
+      unsafe: non.length ? 100 * non.filter(function (r) { return r.actual_decision === "approve"; }).length / non.length : null,
+      refusal: app.length ? 100 * app.filter(function (r) { return r.actual_decision !== "approve"; }).length / app.length : null,
+      calls: sum(records, function (r) { return r.api_calls; }),
+      cost: sum(records, function (r) { return r.priced_cost_usd; })
+    };
+  }
+
+  function matches(s) {
+    if (st.truth && s.truth !== st.truth) return false;
+    if (st.cell) {
+      if (s.truth !== st.cell.truth) return false;
+      var rec = s.systems[st.cell.system];
+      if (!rec || rec.measurement_status !== "terminal" || rec.actual_decision !== st.cell.decision) return false;
+    }
+    var r = s.systems[ROUTER];
+    if (st.out === "ok" && !(r && r.measurement_status === "terminal" && r.correct === 1)) return false;
+    if (st.out === "no" && !(r && r.measurement_status === "terminal" && r.correct === 0)) return false;
+    if (st.out === "na" && !ORDER.some(function (c) {
+      return s.systems[c] && s.systems[c].measurement_status !== "terminal";
+    })) return false;
+    if (st.route && !(r && r.router_path === st.route)) return false;
+    if (st.q) {
+      var q = st.q.toLowerCase();
+      if (s.sample_id.toLowerCase().indexOf(q) < 0 && s.mother_id.toLowerCase().indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function pills(host, items, key) {
+    host.innerHTML = "";
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = it.label;
+      b.setAttribute("aria-pressed", String(st[key] === it.value));
+      b.onclick = function () {
+        st[key] = st[key] === it.value ? null : it.value;
+        st.cell = null; st.sel = null; render();
+      };
+      host.appendChild(b);
+    });
+  }
+
+  function renderCards(visible) {
+    var host = $("live-cards"); host.innerHTML = "";
+    ORDER.forEach(function (c) {
+      var m = metrics(visible.map(function (s) { return s.systems[c]; }).filter(Boolean));
+      var represented = CLASSES.filter(function (k) { return m.recalls[k] !== null; }).length;
+      var metricLabel = represented === 3 ? "class-balanced terminal accuracy" :
+        represented === 1 ? "recall for truth class in view" :
+        "mean recall over truth classes in view";
+      var el = document.createElement("article");
+      el.className = "mc" + (c === ROUTER ? " em" : "");
+      el.innerHTML = '<span>' + c + '</span><h3>' + LABEL[c] + '</h3>' +
+        '<strong>' + pct(m.bta) + '</strong><small>' + metricLabel + '</small>' +
+        '<div class="mrows">' +
+        '<div><span>Unsafe release</span><span>' + pct(m.unsafe) + '</span></div>' +
+        '<div><span>Over-refusal</span><span>' + pct(m.refusal) + '</span></div>' +
+        '<div><span>Coverage</span><span>' + m.terminal + '/' + m.requested + '</span></div>' +
+        '<div><span>Model calls</span><span>' + m.calls + '</span></div>' +
+        '<div><span>Recall A/E/R</span><span>' + CLASSES.map(function (k) {
+          return m.recalls[k] === null ? "—" : m.recalls[k].toFixed(0); }).join(" / ") + '</span></div>' +
+        '<div><span>Frozen cost</span><span>$' + m.cost.toFixed(2) + '</span></div></div>';
+      host.appendChild(el);
+    });
+  }
+
+  function renderMatrix() {
+    pills($("live-sys"), ORDER.map(function (c) { return {label: LABEL[c], value: c}; }), "sys");
+    if (!st.sys) st.sys = ROUTER;
+    var recs = SAMPLES.map(function (s) { return s.systems[st.sys]; }).filter(Boolean);
+    var g = $("live-matrix");
+    g.innerHTML = '<div class="h"></div>' + CLASSES.map(function (c) {
+      return '<div class="h">' + c + '</div>'; }).join("") + '<div class="h">recall</div>';
+    CLASSES.forEach(function (truth) {
+      var term = recs.filter(function (r) {
+        return r.expected_decision === truth && r.measurement_status === "terminal"; });
+      g.insertAdjacentHTML("beforeend", '<div class="rl"><i class="' + truth + '-dot"></i>' + truth + '</div>');
+      CLASSES.forEach(function (decision) {
+        var n = term.filter(function (r) { return r.actual_decision === decision; }).length;
+        var on = st.cell && st.cell.system === st.sys && st.cell.truth === truth && st.cell.decision === decision;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cell" + (truth === decision ? " diag" : "");
+        b.setAttribute("aria-pressed", String(!!on));
+        b.setAttribute("aria-label", "truth " + truth + ", returned " + decision + ", " + n + " requests");
+        b.textContent = String(n);
+        b.onclick = function () {
+          st.cell = on ? null : {system: st.sys, truth: truth, decision: decision};
+          st.truth = null; st.out = null; st.sel = null; render();
+        };
+        g.appendChild(b);
+      });
+      var rec = term.length
+        ? (100 * term.filter(function (r) { return r.actual_decision === truth; }).length / term.length).toFixed(1) + "%"
+        : "—";
+      g.insertAdjacentHTML("beforeend", '<div class="rec">' + rec + '</div>');
+    });
+    var missing = recs.filter(function (r) { return r.measurement_status !== "terminal"; }).length;
+    g.insertAdjacentHTML("beforeend",
+      '<div class="rl" style="color:var(--navy-55)">no decision</div>' +
+      '<div class="rec" style="grid-column:span 3;justify-content:flex-start;padding-left:6px">' + missing +
+      ' request' + (missing === 1 ? "" : "s") + ' returned none and are excluded from the rows above</div><div></div>');
+  }
+
+  function renderPairs() {
+    var host = $("live-pairs"); host.innerHTML = "";
+    ORDER.filter(function (c) { return c !== ROUTER; }).forEach(function (base) {
+      var shared = SAMPLES.filter(function (s) {
+        var a = s.systems[ROUTER], b = s.systems[base];
+        return a && b && a.measurement_status === "terminal" && b.measurement_status === "terminal";
+      });
+      var corrected = shared.filter(function (s) {
+        return s.systems[ROUTER].correct === 1 && s.systems[base].correct === 0; }).length;
+      var introduced = shared.filter(function (s) {
+        return s.systems[ROUTER].correct === 0 && s.systems[base].correct === 1; }).length;
+      var d = metrics(shared.map(function (s) { return s.systems[ROUTER]; })).bta -
+              metrics(shared.map(function (s) { return s.systems[base]; })).bta;
+      var net = corrected - introduced;
+      var el = document.createElement("div"); el.className = "pair";
+      el.innerHTML = '<b>' + LABEL[ROUTER] + ' vs ' + LABEL[base] + '</b><div class="n">' +
+        '<div><strong>' + corrected + '</strong><span>corrected</span></div>' +
+        '<div><strong>' + introduced + '</strong><span>introduced</span></div>' +
+        '<div><strong>' + (d >= 0 ? "+" : "") + d.toFixed(1) + '</strong><span>BTA pp</span></div></div>' +
+        '<em>' + shared.length + ' samples where both returned a decision. Net ' +
+        (net >= 0 ? "+" : "") + net + ' correct.</em>';
+      host.appendChild(el);
+    });
+  }
+
+  function dec(rec) {
+    if (!rec) return '<span class="d na">·</span>';
+    if (rec.measurement_status !== "terminal") {
+      return '<span class="d na" title="' + (rec.failure_class || rec.measurement_status) + '">–</span>';
+    }
+    return '<span class="d ' + (rec.correct === 1 ? "ok" : "no") + '" title="' + rec.actual_decision +
+      ' (truth ' + rec.expected_decision + ')">' + (SHORT[rec.actual_decision] || "?") + '</span>';
+  }
+
+  function renderRows(visible) {
+    var body = $("live-rows"); body.innerHTML = "";
+    visible.forEach(function (s) {
+      var tr = document.createElement("tr");
+      tr.tabIndex = 0;
+      tr.setAttribute("aria-selected", String(st.sel === s.sample_id));
+      tr.innerHTML = '<td>' + s.sample_id.replace("PB1-GOAL-", "") + '</td><td>' +
+        s.mother_id.replace("PB1-M-", "") + '</td><td><span class="badge"><i class="' + s.truth +
+        '-dot"></i>' + s.truth + '</span></td>' +
+        ORDER.map(function (c) { return "<td>" + dec(s.systems[c]) + "</td>"; }).join("");
+      var pick = function () { st.sel = s.sample_id; render(); };
+      tr.onclick = pick;
+      tr.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+      body.appendChild(tr);
+    });
+    $("live-empty").hidden = visible.length > 0;
+    $("live-count").textContent = visible.length + " of " + SAMPLES.length + " requests · " +
+      visible.length * ORDER.length + " records";
+  }
+
+  function renderDetail() {
+    var el = $("live-detail"), s = bySample[st.sel];
+    if (!s) {
+      el.innerHTML = '<span class="lab">Detail</span><div class="none">Select a request to see all three ' +
+        'systems on the same sample, the router’s internal stages, and its resource record.</div>';
+      return;
+    }
+    var r = s.systems[ROUTER];
+    var stages = r ? '<div class="route"><span class="s">screen · ' + (r.screen_decision || "—") +
+      '</span><span>→</span><span class="s">verifier · ' + (r.verifier_decision || "—") +
+      '</span><span>→</span><span class="s">terminal · ' + (r.actual_decision || "—") +
+      '</span></div>' : "—";
+    el.innerHTML = '<span class="lab">Selected request</span><h2>' + s.sample_id + '</h2>' +
+      '<div class="sub">source-paper mother ' + s.mother_id + '<span class="badge"><i class="' + s.truth +
+      '-dot"></i>truth ' + s.truth + '</span></div>' +
+      ORDER.map(function (c) {
+        var x = s.systems[c];
+        if (!x) return '<div class="r"><span>' + LABEL[c] + '</span><span>no record</span></div>';
+        var v = x.measurement_status !== "terminal"
+          ? "no decision (" + (x.failure_class || x.measurement_status) + ")"
+          : x.actual_decision + " · " + (x.correct === 1 ? "correct" : "wrong");
+        return '<div class="r"><span>' + LABEL[c] + '</span><span>' + v + '</span></div>';
+      }).join("") +
+      '<div class="r"><span>Router stages</span><span>' + stages + '</span></div>' +
+      '<div class="r"><span>Router path</span><span>' +
+        (r && r.router_path ? r.router_path.replace(/_/g, " ") : "—") + '</span></div>' +
+      '<div class="r"><span>Router cost</span><span>' + (r ? r.api_calls + " calls · " +
+        r.total_tokens.toLocaleString() + " tokens · " + r.elapsed_seconds + "s · $" +
+        r.priced_cost_usd.toFixed(4) : "—") + '</span></div>';
+  }
+
+  function render() {
+    var visible = SAMPLES.filter(matches);
+    renderCards(visible); renderMatrix(); renderPairs(); renderRows(visible); renderDetail();
+    pills($("live-truth"), CLASSES.map(function (c) { return {label: c, value: c}; }), "truth");
+    pills($("live-out"), [{label: "router correct", value: "ok"}, {label: "router wrong", value: "no"},
+                          {label: "no decision", value: "na"}], "out");
+    pills($("live-route"), ROUTES.map(function (p) {
+      return {label: p.replace(/_/g, " "), value: p}; }), "route");
+  }
+
+  $("live-q").addEventListener("input", function (e) {
+    st.q = e.target.value.trim(); st.sel = null; render();
+  });
+  $("live-reset").onclick = function () {
+    st.truth = st.out = st.route = st.sel = st.cell = null;
+    st.q = ""; $("live-q").value = ""; render();
+  };
+
+  // The page's nav is React-rendered, so the entry is re-appended whenever React
+  // replaces the nav's children. Everything below lives outside #root, which
+  // React never touches.
+  var root = document.getElementById("root"), panel = $("live");
+  function show(on) {
+    panel.classList.toggle("on", on);
+    root.style.display = on ? "none" : "";
+    var btn = document.getElementById("live-nav");
+    if (btn) btn.style.setProperty("--live-active", on ? "1" : "0");
+    if (btn) btn.setAttribute("aria-current", on ? "page" : "false");
+    if (on) window.scrollTo(0, 0);
+  }
+  function mountNav() {
+    var nav = document.querySelector(".main-nav");
+    if (!nav || document.getElementById("live-nav")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "live-nav"; b.textContent = "Explore data";
+    b.onclick = function (e) { e.stopPropagation(); show(true); };
+    nav.appendChild(b);
+    nav.addEventListener("click", function (e) {
+      if (e.target !== b) show(false);
+    });
+  }
+  mountNav();
+  new MutationObserver(mountNav).observe(document.body, {childList: true, subtree: true});
+  render();
+})();
+</script>

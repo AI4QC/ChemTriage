@@ -1,0 +1,330 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# UV
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
+#poetry.toml
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
+#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
+#pdm.lock
+#pdm.toml
+.pdm-python
+.pdm-build/
+
+# pixi
+#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
+#pixi.lock
+#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
+#   in the .venv directory. It is recommended not to include this directory in version control.
+.pixi
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#  and can be added to the global gitignore or merged into this file.  For a more nuclear
+#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
+#.idea/
+
+# Abstra
+# Abstra is an AI-powered process automation framework.
+# Ignore directories containing user credentials, local state, and settings.
+# Learn more at https://abstra.io/docs
+.abstra/
+
+# Visual Studio Code
+#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#  you could uncomment the following to ignore the entire vscode folder
+# .vscode/
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Cursor
+#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
+#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
+#  refer to https://docs.cursor.com/context/ignore-files
+.cursorignore
+.cursorindexingignore
+.cursor/
+.cursor/rules/
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# macOS
+.DS_Store
+
+# ChemTriage Audit Reports
+audit_report_*.json
+
+# ChemTriage Runtime Data
+# These files are generated at runtime and must not pollute git history.
+.chemtriage_cache.json
+.chemtriage_costs.json
+# Regenerable retrieval artifacts — rebuilt at runtime (see src/chemtriage/tools/rag.py), never commit
+**/chroma_db/
+**/*.pkl
+**/*.sqlite3
+**/*.sqlite3-journal
+**/cache/
+**/db/
+**/*.faiss
+**/*.ann
+data/thermo/experience/
+results/
+tests/.tmp/
+pytest_basetemp/
+tmp_pytest/
+
+# Advisor reference images (WeChat screenshots, not code)
+Weixin Image_*
+
+# AI assistant
+memory/
+# CodeGraph local index (generated; never commit)
+.codegraph/
+# ChromaDB database (regenerable via ingest_safety_docs.py)
+data/db/
+.chemtriage/sandboxes
+
+# Claude Code
+.claude/
+.mcp.json
+
+# CodeBuddy IDE (project data / local state — never commit)
+.codebuddy/
+
+# Gemini CLI (local settings + auto-generated context file — never commit)
+.gemini/
+GEMINI.md
+
+# Windsurf AI IDE
+.windsurf/
+
+# Aider
+.aider
+.aider.conf.yml
+
+# Continue.dev
+.continue/
+
+# Roo Code / Cline / Kiro / Taskmaster / Zencoder (AI coding agents)
+.roo/
+.cline/
+.kiro/
+.taskmaster/
+
+# Zed editor
+.zed/
+
+# Pytest temp directories
+.pytest_tmp*/
+
+# Local AI handoff notes (do not commit)
+NEW_SESSION_HANDOFF_20260720.md
+
+# Local archives — reviewed/cleaned-up later, never committed
+#   tests_archive/      : stale tests moved out of pytest collection (kept for later deletion)
+#   cleanup_archive/    : stray/dead/duplicate/legacy-dataset files pending final cleanup
+tests_archive/
+cleanup_archive/
+tables/
+references/over_refusal/pdf/
+data/human_candidates/candidates.jsonl
+data/human_candidates/raw49.jsonl
+data/human_candidates/sheet.md
+
+# LaTeX build products; main.pdf is regenerated by `latexmk -pdf paper/main.tex`
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/main.pdf
+paper/jcim_v1/build_si/*.aux
+paper/jcim_v1/build_si/*.bbl
+paper/jcim_v1/build_si/*.blg
+paper/jcim_v1/build_si/*.fdb_latexmk
+paper/jcim_v1/build_si/*.fls
+paper/jcim_v1/build_si/*.out
+paper/jcim_v1/build*/rendered*/
+paper/jcim_v1/overleaf_upload/
+paper/jcim_v1/figures/editable/qa_rendered*/
+paper/jcim_v1/figures/editable/rendered*/
+paper/jcim_v1/figures/editable/*.txt
+paper/jcim_v1/figures/assets/tabler/
+
+# Cost ledger and gap reports are per-run local state, not results.
+.chemconsensus_costs.json
+gaps.json
+
+# ORD 原始分片：1 GB 的 protobuf，脚本能按需重下，不进库
+data/human_candidates/ord_cache/
+
+# Full-text literature corpora used while writing the JCIM draft. Kept locally,
+# not tracked: large PDFs and extracted text that the manuscript build does not
+# need. The ledger, validation report, and bibliographies stay tracked.
+paper/jcim_v1/literature/song_cheng_coauthored_20260924/
+paper/jcim_v1/literature/consensus_overconfidence_20260924/

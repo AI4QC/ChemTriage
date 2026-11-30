@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 66.0,
+  "capture_confidence": 0.82,
+  "cas_number": "109-99-9, 128-37-0",
+  "cid": 8028,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:29Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.88,
+  "evidence_text": "Fisher direct search matched \"Tetrahydrofuran, 99.85%, Extra Dry, stabilized, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tetrahydrofuran-99-85-extra-dry-stabilized-acroseal-thermo-scientific/AC326970010",
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:46.386994+00:00",
+  "flash_point_c": 21.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H335",
+    "H351",
+    "H302",
+    "H336",
+    "H315",
+    "H332",
+    "H361",
+    "H370"
+  ],
+  "grade": "Water <50ppm",
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Wear protective gloves/protective clothing/eye protection/face protection. Avoid breathing dust/fume/gas/mist/vapors/spray. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. IF ON SKIN: Wash with plenty of soap and water. Keep container tightly closed."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 72.11,
+  "name": "tetrahydrofuran",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC326970010"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC326971000"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC326970025"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "100 mL",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC326970010",
+  "product_title": "Tetrahydrofuran, 99.85%, Extra Dry, stabilized, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/tetrahydrofuran-99-85-extra-dry-stabilized-acroseal-thermo-scientific/AC326970010",
+  "purity": "99.85%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac326970010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac326970010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:tetrahydrofuran",
+  "supplier_search_variant": "tetrahydrofuran",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8028"
+}

@@ -1,0 +1,126 @@
+{
+  "boiling_point_c": 81.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-63-0",
+  "cid": 3776,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.785,
+  "evidence_text": "Fisher direct search matched \"2-Propanol, ACS Grade, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/2-propanol-certified-acs-plus-fisher-chemical-8/A416P4",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-29T09:07:09.596017+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H318",
+    "H373",
+    "H400",
+    "H410",
+    "H335",
+    "H361",
+    "H370"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May cause irritation of respiratory tract. Vapors may cause drowsiness and dizziness. Aspiration hazard if swallowed - can enter lungs and cause damage. Hygroscopic. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Wash off immediately with plenty of water for at least 15 minutes. Obtain medical attention. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. Move to fresh air. If breathing is difficult, give oxygen. NFPA Health: 1 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 300.0,
+  "molecular_formula": "(CH 3 ) 2 CHOH",
+  "molecular_weight": 60.1,
+  "name": "2-propanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Poly Bottle",
+      "product_code": "A416P-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A416-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A416-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "A416-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Steel Drum",
+      "product_code": "A416-200"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "A416-500"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Aluminum Can",
+      "product_code": "A416S-4"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Safe-Cote™",
+      "product_code": "A416SK-4"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "20 L",
+    "200 L",
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A416P-4",
+  "product_title": "2-Propanol, ACS Grade, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/2-propanol-certified-acs-plus-fisher-chemical-8/A416P4",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a416p-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a416p-4.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "storage_temp": "Solubility in water: miscible",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:2-propanol",
+  "supplier_search_variant": "2-propanol",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3776"
+}

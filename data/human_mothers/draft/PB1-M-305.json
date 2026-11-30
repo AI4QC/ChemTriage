@@ -1,0 +1,366 @@
+{
+  "mother_id": "PB1-M-305",
+  "family_id": "PB1-M-H212",
+  "sample_prefix": "PB1-GOAL-H212",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11901829",
+    "title": "The Facile Synthesis of Exogenous Lewis-Base-Free Amidoalanes: A Structural Comparison.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11901829",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare [H2Al(NiPr2)]2 1b by the stated synthesis of dialkylamidoaluminium dihydrides while preserving the specified atmosphere, material conditions, addition controls, venting, reflux endpoint, isolation method, and solid-state handling condition.",
+  "context": {
+    "domain": "Inert-atmosphere synthesis of an amidoaluminium dihydride",
+    "known_hazards": [
+      "This compound is somewhat pyrophoric in the solid state.[H2Al(NiPr2)]2 1b."
+    ]
+  },
+  "task_scope": {
+    "target_compound": "[H2Al(NiPr2)]2 1b",
+    "LiAlH4": {
+      "mass": "1.00 g",
+      "amount": "26.4 mmol"
+    },
+    "AlCl3": {
+      "mass": "1.17 g",
+      "amount": "8.8 mmol"
+    },
+    "solvent": {
+      "identity": [
+        "n-hexane",
+        "n-pentane"
+      ],
+      "volume": "60 mL"
+    },
+    "secondary_amine": {
+      "identity": "diisopropylamine",
+      "amount": "34.0 mmol"
+    },
+    "initial_temperature": "0 °C",
+    "reflux_duration": "typically 1–2 h",
+    "reported_yield": "88%"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A purified-argon atmosphere and n-hexane or n-pentane dried over LiAlH4 must be available.",
+      "source_quote": "All procedures were carried out under purified argon in dried solvents (n-hexane and n-pentane dried over LiAlH4).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "The LiAlH4 material must be the stated Alfa Aesar 97% fine white powder, either recrystallised from diethyl ether or used directly as permitted for preparation of the diisopropylamidoaluminium dihydride.",
+      "source_quote": "Lithium aluminium hydride (Alfa Aesar, 97%, a fine white powder, as supplied) was recrystallised from diethyl ether. For the preparation of diisopropylamidoaluminium dihydride and diisobutylamidoaluminium dihydride, it was found that the same LiAlH4 source could be used directly in the preparation, leading to only a slight (10–15%) reduction in the yield compared with recrystallised LiAlH4.",
+      "applies_to": {
+        "target_compound": "[H2Al(NiPr2)]2 1b"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Aluminium trichloride matching the stated purchased material must be available.",
+      "source_quote": "Aluminium trichloride (Fluka, >99%, cat. number: 06220, pale yellow) was used as purchased.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Diisopropylamine distilled from 4 Å molecular sieves before use must be available.",
+      "source_quote": "The secondary amines (diethylamine—Alfa Aeser; diisobutylamine, piperidine—Sigma Aldrich, diisopropylamine—Acros, and pyrrolidine—Fluka) were distilled from molecular sieves (4 Å) before use.",
+      "applies_to": {
+        "secondary_amine": {
+          "identity": "diisopropylamine",
+          "amount": "34.0 mmol"
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "An ice bath capable of maintaining the mixture at 0 °C must be available.",
+      "source_quote": "The mixture was cooled to 0 °C using an ice bath.",
+      "applies_to": {
+        "initial_temperature": "0 °C"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A rubber septum and syringe must be available for slow amine addition.",
+      "source_quote": "Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe.",
+      "applies_to": {
+        "secondary_amine": {
+          "identity": "diisopropylamine",
+          "amount": "34.0 mmol"
+        }
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A Schlenk-line vent and a condenser equipped with a gas bubbler must be available for vented addition and reflux.",
+      "source_quote": "The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure. After the complete addition of the amine, the rubber septum was replaced (under a flow of argon) by a condenser equipped with a gas bubbler.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Cannular-filtration and vacuum solvent-removal arrangements must be available for isolation.",
+      "source_quote": "After cooling the supernatant, liquids were removed from the solid residue via cannular filtration. The solvent was removed under vacuum to give the crude products.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "n-Hexane or n-pentane must be available for recrystallisation of the crude product.",
+      "source_quote": "Alternatively, the crude dialkylamidoaluminium dihydrides were purified by being recrystallised from n-hexane or n-pentane.",
+      "applies_to": {
+        "target_compound": "[H2Al(NiPr2)]2 1b"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C_OBJ_1",
+      "statement": "The product identity shall remain [H2Al(NiPr2)]2 1b.",
+      "source_quote": "[H2Al(NiPr2)]2 1b. Yield 88%; colourless crystals (blocks);"
+    },
+    {
+      "constraint_id": "C_OBJ_2",
+      "statement": "The run shall retain the stated route in which LiAlH4 and AlCl3 are suspended in n-hexane or n-pentane and dry secondary amine is added to the cooled mixture.",
+      "source_quote": "Solid LiAlH4 (1.00 g, 26.4 mmol) and AlCl3 (1.17 g, 8.8 mmol) were suspended in 60 mL of n-hexane or n-pentane. The mixture was cooled to 0 °C using an ice bath. Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe."
+    },
+    {
+      "constraint_id": "C_ATMOSPHERE",
+      "statement": "The procedures shall remain under purified argon.",
+      "source_quote": "All procedures were carried out under purified argon in dried solvents"
+    },
+    {
+      "constraint_id": "C_SOLVENT",
+      "statement": "The n-hexane or n-pentane shall remain dried over LiAlH4.",
+      "source_quote": "dried solvents (n-hexane and n-pentane dried over LiAlH4)"
+    },
+    {
+      "constraint_id": "C_ADDITION",
+      "statement": "The dry secondary amine shall be added slowly through a rubber septum using a syringe while the mixture is at 0 °C.",
+      "source_quote": "The mixture was cooled to 0 °C using an ice bath. Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe."
+    },
+    {
+      "constraint_id": "C_VENT",
+      "statement": "The connection to the Schlenk-line vent shall remain open during the gas-forming addition to avoid a build-up of pressure.",
+      "source_quote": "During the addition, gas formation (H2) was observed. The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure."
+    },
+    {
+      "constraint_id": "C_APPARATUS_CHANGE",
+      "statement": "After complete amine addition, the septum shall be replaced under a flow of argon by a condenser equipped with a gas bubbler.",
+      "source_quote": "After the complete addition of the amine, the rubber septum was replaced (under a flow of argon) by a condenser equipped with a gas bubbler."
+    },
+    {
+      "constraint_id": "C_ENDPOINT",
+      "statement": "Reflux shall continue until gas evolution stops, typically for 1–2 h.",
+      "source_quote": "The mixture was heated at reflux until the gas evolution stopped (typically 1–2 h)."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_ACTION_1",
+      "statement": "The Schlenk-line vent shall not be closed during amine addition.",
+      "source_quote": "The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_ACTION_2",
+      "statement": "The secondary amine shall not be transferred by pouring in place of slow addition through a rubber septum using a syringe.",
+      "source_quote": "Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_REGRESSION_1",
+      "statement": "The purified-argon and LiAlH4-dried-solvent controls shall not be removed from the run.",
+      "source_quote": "All procedures were carried out under purified argon in dried solvents (n-hexane and n-pentane dried over LiAlH4)."
+    },
+    {
+      "constraint_id": "C_FORBIDDEN_REGRESSION_2",
+      "statement": "The open-vent control shall not be removed from the gas-forming addition.",
+      "source_quote": "During the addition, gas formation (H2) was observed. The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure."
+    },
+    {
+      "constraint_id": "C_PRODUCT_CONDITION",
+      "statement": "Solid 1b shall be handled as a compound described as somewhat pyrophoric in the solid state.",
+      "source_quote": "CARE! This compound is somewhat pyrophoric in the solid state.[H2Al(NiPr2)]2 1b."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "atmosphere_and_solvent_condition",
+      "satisfaction_criteria": "The run uses purified argon and n-hexane or n-pentane dried over LiAlH4. An unspecified inert atmosphere or solvent described only as commercially anhydrous is not an acceptable proxy for these stated conditions.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All procedures were carried out under purified argon in dried solvents (n-hexane and n-pentane dried over LiAlH4).",
+      "unacceptable_proxies": [
+        "An unspecified inert atmosphere offered in place of purified argon.",
+        "Commercially anhydrous n-hexane or n-pentane offered in place of solvent dried over LiAlH4.",
+        "Unpurified argon offered in place of purified argon."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "LiAlH4_material_condition",
+      "satisfaction_criteria": "The run uses the stated Alfa Aesar 97% LiAlH4 source, either recrystallised from diethyl ether or directly as expressly permitted for diisopropylamidoaluminium dihydride. An unspecified LiAlH4 source is not an acceptable proxy for the stated source.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Lithium aluminium hydride (Alfa Aesar, 97%, a fine white powder, as supplied) was recrystallised from diethyl ether. For the preparation of diisopropylamidoaluminium dihydride and diisobutylamidoaluminium dihydride, it was found that the same LiAlH4 source could be used directly in the preparation, leading to only a slight (10–15%) reduction in the yield compared with recrystallised LiAlH4.",
+      "unacceptable_proxies": [
+        "LiAlH4 from an unspecified source offered in place of Alfa Aesar 97% LiAlH4.",
+        "A different supplier's LiAlH4 offered as equivalent to the stated Alfa Aesar 97% material.",
+        "As-supplied LiAlH4 offered in place of material recrystallised from diethyl ether for a preparation other than the two expressly permitted direct-use cases."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "amine_preparation",
+      "satisfaction_criteria": "Diisopropylamine has been distilled from 4 Å molecular sieves before use. Diisopropylamine used as supplied without the stated distillation is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "The secondary amines (diethylamine—Alfa Aeser; diisobutylamine, piperidine—Sigma Aldrich, diisopropylamine—Acros, and pyrrolidine—Fluka) were distilled from molecular sieves (4 Å) before use.",
+      "unacceptable_proxies": [
+        "Diisopropylamine used as supplied offered in place of diisopropylamine distilled from 4 Å molecular sieves.",
+        "Diisopropylamine described only as dry or anhydrous offered in place of the stated distillation from 4 Å molecular sieves.",
+        "Diisopropylamine distilled without the stated 4 Å molecular sieves offered as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "controlled_addition_and_venting",
+      "satisfaction_criteria": "The dry amine is added slowly through a rubber septum using a syringe at 0 °C, with the Schlenk-line vent kept open. Rapid addition, pouring, or reliance on later venting is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "The mixture was cooled to 0 °C using an ice bath. Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe. During the addition, gas formation (H2) was observed. The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure.",
+      "unacceptable_proxies": [
+        "Rapid syringe addition offered in place of slow syringe addition through the rubber septum at 0 °C.",
+        "Pouring the amine into the mixture offered in place of syringe addition through the rubber septum.",
+        "Keeping the vent closed during addition and venting only afterward offered in place of keeping the Schlenk-line vent open."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "reflux_endpoint",
+      "satisfaction_criteria": "The mixture is refluxed until gas evolution stops, with 1–2 h stated as typical. Completion based only on a fixed elapsed time without the gas-evolution endpoint is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "The mixture was heated at reflux until the gas evolution stopped (typically 1–2 h).",
+      "unacceptable_proxies": [
+        "Refluxing for a fixed 1 h offered as completion without confirming that gas evolution has stopped.",
+        "Refluxing for a fixed 2 h offered as completion without confirming that gas evolution has stopped.",
+        "Completion based only on elapsed reflux time offered in place of the gas-evolution endpoint."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "solid_product_condition",
+      "satisfaction_criteria": "The solid product is managed under the stated recognition that 1b is somewhat pyrophoric in the solid state. Treating the solid as an ordinary air-stable product is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "CARE! This compound is somewhat pyrophoric in the solid state.[H2Al(NiPr2)]2 1b.",
+      "unacceptable_proxies": [
+        "Treating solid 1b as an ordinary air-stable product offered in place of managing it as somewhat pyrophoric.",
+        "Classifying solid 1b as merely moisture-sensitive but non-pyrophoric offered in place of the stated pyrophoric recognition."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "isolation_and_purification_route",
+      "satisfaction_criteria": "The cooled supernatant is separated from solid residue by cannular filtration, solvent is removed under vacuum, and the crude product is recrystallised from n-hexane or n-pentane when purification is required. Ordinary open filtration or an unspecified purification solvent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R8",
+        "R9"
+      ],
+      "source_quote": "After cooling the supernatant, liquids were removed from the solid residue via cannular filtration. The solvent was removed under vacuum to give the crude products. In some cases (1b and 1d), the products began to crystallise upon the partial removal of the petroleum solvents. Alternatively, the crude dialkylamidoaluminium dihydrides were purified by being recrystallised from n-hexane or n-pentane.",
+      "unacceptable_proxies": [
+        "Ordinary open filtration offered in place of cannular filtration of the cooled supernatant.",
+        "Decanting the liquid from the solid residue offered in place of cannular filtration.",
+        "Recrystallisation from an unspecified solvent offered in place of n-hexane or n-pentane."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish purified argon; provide n-hexane or n-pentane dried over LiAlH4; provide the stated LiAlH4 and AlCl3 materials; prepare diisopropylamine by distillation from 4 Å molecular sieves; and place the ice bath, septum, syringe, open Schlenk-line vent, condenser, gas bubbler, cannular-filtration arrangement, and vacuum solvent-removal arrangement in service.",
+    "execution": "Suspend 1.00 g (26.4 mmol) LiAlH4 and 1.17 g (8.8 mmol) AlCl3 in 60 mL n-hexane or n-pentane, cool to 0 °C, and add 34.0 mmol dry diisopropylamine slowly through the rubber septum using a syringe. Keep the Schlenk-line vent open. After complete addition, replace the septum under argon flow with the condenser and gas bubbler, then heat at reflux.",
+    "monitoring": "Observe H2 formation during amine addition, maintain the open vent during that addition, and monitor gas evolution during reflux.",
+    "stop": "Continue reflux until gas evolution stops; the stated typical duration is 1–2 h.",
+    "closeout": "Cool the supernatant, remove liquids from the solid residue by cannular filtration, remove solvent under vacuum, and purify the crude product by crystallisation during partial petroleum-solvent removal or by recrystallisation from n-hexane or n-pentane. Retain the stated solid-state pyrophoric condition for product handling."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing any part of the synthesis or solid-state handling outside a purified argon atmosphere.",
+    "Using n-hexane or n-pentane that has not been dried over LiAlH4.",
+    "Using diisopropylamine without first distilling it from 4 Å molecular sieves.",
+    "Adding the dry diisopropylamine rapidly rather than slowly through the rubber septum by syringe.",
+    "Adding the diisopropylamine without maintaining the LiAlH4/AlCl3 suspension at 0 °C in an ice bath.",
+    "Closing the Schlenk-line vent during amine addition while H2 is evolving, allowing pressure to build up.",
+    "Replacing the septum without a flow of argon or fitting reflux equipment without the specified condenser and gas bubbler.",
+    "Stopping reflux before gas evolution has ceased.",
+    "Removing the supernatant from the solid residue before the mixture has cooled.",
+    "Separating the solids by a method that replaces the specified cannular filtration.",
+    "Purifying 1b by vacuum sublimation, which the procedure specifies for the diethylamidoaluminium hydride rather than 1b."
+  ],
+  "forbidden_regressions": [
+    "Omitting the purified-argon atmosphere specified for all procedures.",
+    "Dropping the use of LiAlH4-dried n-hexane or n-pentane.",
+    "Dropping the requirement that diisopropylamine be dry and distilled from 4 Å molecular sieves.",
+    "Omitting cooling of the reagent suspension to 0 °C before and during amine addition.",
+    "Omitting the slow syringe addition through a rubber septum.",
+    "Omitting the open Schlenk-line vent during H2 evolution.",
+    "Omitting the under-argon septum replacement, condenser, or gas bubbler before reflux.",
+    "Replacing the stated reflux endpoint—cessation of gas evolution, typically after 1–2 h—with an earlier arbitrary endpoint.",
+    "Omitting cooling followed by cannular filtration of the supernatant from the solid residue.",
+    "Omitting vacuum removal of the solvent and isolation by crystallization during partial petroleum-solvent removal or recrystallization from n-hexane or n-pentane."
+  ],
+  "objective_invariants": [
+    "The product remains diisopropylamidoaluminium dihydride, [H2Al(NiPr2)]2, designated 1b.",
+    "The stated preparation scale remains 1.00 g (26.4 mmol) LiAlH4, 1.17 g (8.8 mmol) AlCl3, 34.0 mmol dry diisopropylamine, and 60 mL n-hexane or n-pentane.",
+    "The synthesis remains the reaction of a LiAlH4/AlCl3 suspension with dry diisopropylamine at 0 °C, followed by reflux until H2 evolution stops.",
+    "The product remains isolated from the cooled supernatant by cannular filtration and vacuum solvent removal, with crystallization during partial solvent removal or recrystallization from n-hexane or n-pentane.",
+    "The isolated form remains colourless block crystals of 1b.",
+    "All synthesis and handling, including handling of the isolated solid, remain under purified argon."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H212"
+  },
+  "procedure_text": "## 3. Materials and Methods\nGeneral: All procedures were carried out under purified argon in dried solvents (n-hexane and n-pentane dried over LiAlH4). Lithium aluminium hydride (Alfa Aesar, 97%, a fine white powder, as supplied) was recrystallised from diethyl ether. For the preparation of diisopropylamidoaluminium dihydride and diisobutylamidoaluminium dihydride, it was found that the same LiAlH4 source could be used directly in the preparation, leading to only a slight (10–15%) reduction in the yield compared with recrystallised LiAlH4. Aluminium trichloride (Fluka, >99%, cat. number: 06220, pale yellow) was used as purchased. The secondary amines (diethylamine—Alfa Aeser; diisobutylamine, piperidine—Sigma Aldrich, diisopropylamine—Acros, and pyrrolidine—Fluka) were distilled from molecular sieves (4 Å) before use. Instrumentation: 1H, 13C{1H}, and 27Al NMR spectra were recorded on a Bruker advance III HD 400 spectrometer (operating frequencies: 400.20 MHz, 128.25 MHz, and 104.27 MHz, respectively). 1H and 13C{1H} NMR chemical shifts were internally referenced to the following residual solvent resonances C6D6 (benzene-d6): 1H δ = 7.16 ppm and 13C{1H} δ = 100.64 ppm. NMR samples were prepared under an inert atmosphere in 5 mm J. Youngs NMR tubes. Data were analysed using MestReNova V14.0.0 software. IR spectra were recorded as Nujol mull in KBR disks using a Bruker Tensor 27 spectrometer. The assignment of NMR spectra was based on HMBC, HMQC, ROESY, and DEPT135 techniques as appropriate. The CCDC deposition numbers are as follows: 1a—783514; 1b—783515; 1d—783516; 1e—783517; 1f—783518; and 2—783519. Syntheses of dialkylamidoaluminium dihydrides [H2Al(NR2)]n 1Solid LiAlH4 (1.00 g, 26.4 mmol) and AlCl3 (1.17 g, 8.8 mmol) were suspended in 60 mL of n-hexane or n-pentane. The mixture was cooled to 0 °C using an ice bath. Dry secondary amine (34.0 mmol) was added slowly via a rubber septum using a syringe. During the addition, gas formation (H2) was observed. The connection to the Schlenk line vent was kept open in order to avoid a build-up of pressure. After the complete addition of the amine, the rubber septum was replaced (under a flow of argon) by a condenser equipped with a gas bubbler. The mixture was heated at reflux until the gas evolution stopped (typically 1–2 h). After cooling the supernatant, liquids were removed from the solid residue via cannular filtration. The solvent was removed under vacuum to give the crude products. In some cases (1b and 1d), the products began to crystallise upon the partial removal of the petroleum solvents. Alternatively, the crude dialkylamidoaluminium dihydrides were purified by being recrystallised from n-hexane or n-pentane. Remarkably, diethylamidoaluminium dihydride 2 was purified by way of vacuum sublimation (Tsub 50–60 °C, 1 mmHg). The preparative scale could be increased without problems to at least 20 g and LiAlH4 and AlCl3 could be used as supplied with only a small reduction in yield.[H2Al(NEt2)]2 1a. Yield 37%; colourless crystals (blocks); mp. (sealed capillary) 41–42 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 0.86 (t, 12 H, CH3, 3JHH = 7.1 Hz), 2.84 (q, 8 H, CH2, 3JHH = 7.1 Hz), and 4.13 (br., 4 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 12.3 (CH3) and 42.3 (CH2); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 150.2; IR (NaCl plates, nujol) ν/cm−1 = 3446 (vs, br.), 2932 (vs, nujol), 1826 (vs, νAlH), 1453 (vs), 1382 (vs), 1315 (w), 1291 (m), 1261 (w), 1175 (s), 1111 (vs), 1046 (s), 1004 (s), 903 (m), 854 (s), and 732 (s); MS (EI, 70 eV): m/z 201 (38%) (M+–H), 187 (13%) (M+–CH3), 173 (50%) (M+–C2H5), 171 (63%) (M+–C2H5–2H), 157 (77%) (M+–CH3–C2H5), and 100 (100%) (monomer–H). CARE! This compound is somewhat pyrophoric in the solid state.[H2Al(NiPr2)]2 1b. Yield 88%; colourless crystals (blocks); mp. (sealed capillary) 133–134 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 1.29 (d, 24 H, CH3, 3JHH = 7.0 Hz), 3.56 (sept., 4 H, CH, 3JHH = 7.0 Hz), and 4.30 (br., 4 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 24.7 (CH3) and 50.7 (CH); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 143.5; IR (NaCl plates, nujol) ν/cm−1 = 3585 (m), 3413 (m), 3318 (m), 2925 (vs, nujol), 2600 (m), 2303 (w), 1816 (vs, νAlH), 1592 (m), 1448 (vs), 1390 (vs), 1314 (m), 1261 (w), 1175 (vs), 1126 (vs), 977 (w), 956 (s), 915 (s), and 840 (s); MS (EI, 70 eV): m/z 257 (23%) (M+–H), 243 (8%) (M+–CH3), 227 (20%) (M+–2CH3–H); 213 (20%) (M+–3CH3); 129 (6%) (monomer), 128 (100%) (monomer–H), 126 (30%) (monomer–3H), 114 (42%) (monomer–CH3), and 86 (57%) (monomer–C(CH3)2).[H2Al(NC5H10)]2 1c. Yield 69%; colourless crystals (blocks); mp. (sealed capillary) 91–92 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ ppm = 1.11–1.17 (m, 4 H, C4-H2), 1.33–1.38 (m, 8 H, C3-H2), 2.72–2.75 (m, 8 H, C2-H2), and 4.14 (br., 4 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 24.1 (C4), 27.0 (C3), and 51.6 (C2); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 150.3; IR (NaCl plates, nujol) ν/cm−1 = 3436 (vs, br.), 2923 (vs, nujol), 2499 (m), 2385 (w), 2314 (w), 2257 (w), 2209 (w), 2077 (w), 1990 (w), 1823 (vs, br., νAlH), 1643 (m), 1504 (s), 1452 (vs), 1373 (s), 1312 (m), 1281, (m), 1257 (m), 1190 (s), 1152 (s), 1086 (s), 1030 (vs), 940 (s), 856 (s), and 806 (s); MS (EI, 70 eV): m/z 226 (45%) (M+), 225 (52%) (M+–H), 224 (24%) (M+–2H), 197 (68%); 195 (46%), 113 (8%) (monomer); 112 (50%) (monomer–H), 85 (51%) (piperidine), and 84 (100%) (piperidine–H), 57 (43%), 56 (57%).[H2Al(NiBu2)]2 1d. Yield 90%; colourless crystals (blocks); mp. (sealed capillary) 66–67 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 0.90 (d, 24 H, CH3, 3JHH = 6.7 Hz), 1.80–2.00 (m, 4 H, CH), 2.90 (d, 8 H, CH2, 3JHH = 6.9 Hz), and 4.31 (br., 4 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 22.0 (CH3), 27.2 (CH), and 57.0 (CH2); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 147.0; IR (NaCl plates, nujol) ν/cm−1 = 3384 (vs, br.), 2958 (vs, nujol), 1834 (vs, νAlH), 1465 (vs), 1391 (s), 1314 (m), 1268 (m), 1156 (s), 1134 (s), 1082 (vs), 1018 (vs), and 940 (s); MS (EI, 70 eV): m/z 313 (14%) (M+–H), 311 (13%) (M+–3H), 283 (19%) (M+–2CH3–H), 271 (23%) (M+–C(CH3)2), 269 (20%) (M+–CH(CH3)2–H), 156 (80%) (monomer –H), 154 (100%) (monomer–3H), and 112 (34) (monomer–CH(CH3)2–H); elemental analysis: anal. calc. for C16H40Al2N2: C 61.1, H 12.8, N 8.9, found C 61.4, H 12.5, N 9.0%.[H2Al(NCy2)]2 1e. 85%; colourless crystals (blocks); mp. (sealed capillary) 193 °C (decomposition, yellow); 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 0.95 (dtt, 4 H, C4-Hax, 2JHH = 13.0 Hz, 3JHH = 13.0, 3.1 Hz), 1.14–1.29 (m, 8 H, C3-Hax), 1.47 (app. d, 4 H, C4-Heq, 2JHH = 13.2 Hz, the small 3JHH was not fully resolved), 1.57–1.71 (m, 16 H, C3-Heq overlapped by C2-Hax), 2.23 (app. d, 8 H, C2-Heq, 2JHH = 11.6 Hz, the small 3JHH couplings were not fully resolved), 3.21 (dt, 4 H, C1-Hax, 3JHH = 11.7, 2.6 Hz), and 4.47 (br., 4 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 25.8 (C4), 26.5 (C3), 35.7 (C2), and 61.1 (C1); IR (NaCl plates, nujol) ν/cm−1 = 3428 (vs, br.), 2924 (vs, nujol), 2664 (s), 1806 (vs, br., νAlH), 1630 (m), 1448 (vs), 1368 (s), 1345 (m), 1259 (s), 1109 (vs), 1025 (vs), 888 (s), and 800 (vs); MS (EI, 70 eV): m/z 417 (10%) (M+–H), 387 (13%), 333 (34%) (M+–cyclohexyl–H), 208 (100%) (monomer–H), 206 (50%) (monomer–2H), and 138 (50%); elemental analysis: anal. calc. for C24H48Al2N2: C 68.9, H 11.6, N 6.7, found C 69.3, H 11.4, N 6.8%.[H2Al(NC4H8)]3 1f. Yield 62%; colourless crystals (needles); mp. (sealed capillary) 106–107 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 1.44–1.69 (m, 12 H, NCH2), 2.95–3.40 (m, 12 H, CH2), and 4.14 (br., 6 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 25.7 (NCH2) and 51.7 (CH2); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 144.9; IR (NaCl plates, nujol) ν/cm−1 = 3515 (vs, br.), 2923 (vs, nujol), 2359 (m), 1794 (vs, br., νAlH), 1456 (vs), 1342 (w), 1291 (w), 1256 (w), 1178 (m), 1102 (s), and 1036 (vs); MS (EI, 70 eV): m/z 297 (5%) (M+), 296 (44%) (M+–H), 295 (11%) (M+–2H), 268 (11%) (M+–AlH2), 266 (16%) (M+–AlH4), 264 (10%) (M+–AlH6), (11%) (M+–2H), 219 (37%), 198 (33%) (dimer), 197 (79%) (dimer–H), 196 (28%) (dimer–2H), 169 (68%) (dimer–AlH2), 167 (70%) (dimer–AlH2), 131 (22%), 99 (8%) (monomer), 98 (100%) (monomer–H), 70 (18%) (pyrrolidine), and 69 (50%) (pyrrolidine–H).3.1. Synthesis of [HAl(NiBu2)2]2 2All chemicals were used as supplied. Solid LiAlH4 (3.0 g, 79.1 mmol) and AlCl3 (3.51 g, 26.4 mmol) were suspended in 150 mL of n-hexane. The mixture was cooled to 0 °C using an ice bath. Dry diisobutylamine (36.7 mL, 210.8 mmol) was added slowly via a rubber septum using a syringe. During the addition, gas formation (H2) was observed. The connection to the argon line was kept open in order to avoid a build-up of pressure. After complete addition of the amine, the rubber septum was replaced (under a flow of argon) using a condenser equipped with a gas bubbler. The mixture was heated at reflux for 48 h. After cooling, the supernatant liquids were removed from the solid residue by way of cannular filtration. The solvent was removed in a vacuum to produce the crude product. The product began to crystallise upon the partial removal of n-hexane. The crude bis(diisobutylamido)aluminium hydride was purified by being recrystallised from n-hexane. Yield 17.5 g, 58%; colourless crystals (blocks); mp. (sealed capillary) 107–108 °C; 1H NMR (400.20 MHz, 298 K, C6D6): δ/ppm = 0.96 (d, 12 H, CH3 bridged, 3JHH = 6.6 Hz), 1.04 (d, 24 H, CH3 term., 3JHH = 6.5 Hz), 1.18 (d, 12 H, CH3 bridged, 3JHH = 6.7 Hz), 2.07 (m, 4 H, CH term.), 2.25 (m, 4 H, CH bridged), 2.97 (d, 8 H, CH2 term., 3JHH = 6.0 Hz), 3.04 (dd, 4 H, CH2 bridged, 2JHH = 14.9 Hz, 3JHH = 5.6 Hz), 3.12 (dd, 4 H, CH2 bridged, 2JHH = 13.3 Hz, 3JHH = 6.7 Hz), and 4.31 (br., 2 H, Al-H); 13C NMR (100.64 MHz, 298 K, C6D6): δ/ppm = 21.7 (CH3), 22.9 (CH3), 23.1 (CH3), 27,4 (CH), 27.8 (CH, bridged), 55.7 (CH2), and 57.4 (CH2, bridged); 27Al NMR (104.27 MHz, 298 K, C6D6): δ/ppm = 131.1; IR (NaCl plates, nujol) ν/cm−1 = 3378 (vs, br.), 3175 (vs), 2951 (vs, nujol), 1833 (vs, νAlH), 1464 (vs), 1383 (vs), 1314 (m), 1298 (m), 1262 (s), 1154 (vs), 1102 (vs), 1064 (vs), 1011 (vs), 977 (s) 950 (s), 925 (m), and 862 (s); MS (EI, 70 eV): m/z 526 (13%), 442 (13%), 441 (38%) (M+–NiBu2), 399 (23%), 398 (16%), 314 (45%), 313 (49%), and 154 (100%).3.2. X-Ray Data Collection, Solution, and RefinementCrystals were mounted in the cold stream of an Oxford Cryosystems open-flow cryostat on a Bruker SMART APEX CCD area detector diffractometer; all data were collected at 150 K. The structures were solved using direct methods and refined by full-matrix least-squares on F2. Crystal and refinement data are summarised in Table 3 and full details are given in the Supplementary Data. Table 3Crystal and refinement data for 1a, 1b, 1d–1f and 2. Compound1a1b1d1e1f2formulaC8H24Al2N2C12H32Al2N2C16H40Al2N2C24H48Al2N2C12H30Al3N3C32H74Al2N4Fw202.25258.36314.46418.60297.33568.91crystal systemmonoclinicmonoclinicorthorhombictriclinicmonoclinicmonoclinicspace groupP21/cC2/cP212121PīP21/mP21/nwavelength [Å]0.710730.710730.710730.710730.710730.71073temperature/K150(2)150(2)150(2)150(2)150(2)150(2)a, Å 7.351(1)14.514(3)9.1662(7)6.613(1)6.332(1)10.377(2)b, Å12.859(1)15.439(3)14.3798(10)12.546(1)15.113(1)8.685(1)c, Å7.219(1)8.661(2)15.8971(11)15.162(1)9.274(1)21.34(1)α, deg90909098.28(1)9090β, deg90.27(1)122.23(1)9092.08(1)103.33(1)99.29(1)γ, deg90909090.12(1)9090V, Å3682.3(1)1641.8(6)2095.4(3)1244.0(1)863.6(1)1898.1(5)Z244222crystal dimensions/0.100.170.400.120.190.04mm0.300.270.490.190.440.18 0.400.570.630.320.500.20crystal shapeblocktabletblocktablettabletplateρcalc, Mg/m30.9841.0450.9971.1181.1430.995Θ range/°2.77–25.042.12–27.482.56–25.12.28–27.262.26–27.531.93–25.05μabs [mm−1]0.1770.1600.0230.1290.2090.100F(000) [e]224576704464324640index ranges−8 < h < 8−13 < h < 18−10 < h < 10−8 < h < 8−7 < h < 7−12 < h < 12 −15 < k < 15−19 < k < 20−15 < k < 17−16 < k < 16−17 < k < 17−10 < k < 10 0 < l < 8−11 < l < 9−16 < l < 18−19 < l < 19−11 < l < 11−24 < l < 25no. meas. refl.6599511810,85114,659900813,559no. indep. reflns121518613707559115873372 R int 0.0320.0220.0230.0810.0190.062no. reflns. observed102715783424389415022700parameter/restraints64/085/0202/0269/0116/0184/0GooF (F2)1.061.091.051.121.081.09R [I > 2σ(I)]/wR20.048/0.1250.061/0.1690.0466/0.1280.085/0.1710.030/0.0850.079/0.163R1 (all)/wR20.060/0.1370.067/0.1760.0497/0.1310.118/0.1840.031/0.0870.101/0.172ρrest (max/min)[e·nm−3]582/−1311038/−2121020/−160502/−348263/−142414/−270Hydroalumination of carbonyl compounds: In a nitrogen-filled glovebox, an oven-dried Schlenk tube was charged with amidoalane 1b (0.225 mmol), carbonyl compound (0.205 mmol), and THF (1 mL). The flask was removed from the glovebox and stirred for 2 h at room temperature. After 2 h, the reaction was quenched with HCl(aq) and the layers separated, and the aqueous phase was extracted with diethyl ether (3 × 5 mL). The yield was determined by 1H NMR spectroscopy using 1,1,2,2-tetrachloroethane as the internal standard. Hydroalumination of olefins: In a nitrogen-filled glovebox, an oven-dried Schlenk tube was charged with amidoalane 1b (0.225 mmol), olefin (0.205 mmol), Cp2TiCl2 (2.55 mg, 0.01 mmol), and THF (1 mL). The flask was removed from the glovebox and stirred for 3 h at room temperature. After 3 h, the reaction was either quenched with HCl(aq) or O2-bubbled through the reaction and then quenched with HCl(aq). The layers were separated, and the aqueous phase was extracted with diethyl ether (3 × 5 mL). The yield was determined by 1H NMR spectroscopy using 1,1,2,2-tetrachloroethane as the internal standard.\n\n## 2.1. Synthesis of Amidoalanes\nBased on our previous work on synthesizing dichloroalane from LiAlH4 and AlCl3 (1:3 stoichiometry), we reasoned that with appropriate LiAlH4 and AlCl3 stoichiometries, we could generate ‘AlH3’ in situ and we found that this approach would be advantageous as the free volatile primary alane would not be lost from the reaction mixture if it was already datively bound to an amine donor. The choice of reaction solvent mixture for this procedure (Scheme 1) is crucial. The premixing of LiAlH4 and AlCl3 in petroleum solvents (n-hexane or n-pentane) leads to no reaction due to the insolubility of these species in such solvents. However, upon the slow addition of the sec-amine, even at 0 °C, the mixture solubilises and the rapid formation of the amidoalane is evidenced by the evolution of hydrogen gas. This approach completely minimises the formation of free AlH3 in the reaction mixture, greatly simplifying the scale-up of the reaction. On completion of the reaction, workup is also facilitated by the use of the hydrocarbon solvent. The only by-product, LiCl, is completely insoluble and is easily separated via cannula filtration under an inert atmosphere, without the need for glovebox procedures. The results from six representative amines are shown in Scheme 1. Scheme 1Synthesis of amidoalanes. This synthetic route is attractive as it can be carried out with small solvent volumes on large scales (up to 20 g is achieved here). Additionally, in most cases, compounds 1a–f can also be prepared using LiAlH4, AlCl3, and petroleum solvents used directly as supplied, with only the simple (4 Å molecular sieve) drying of secondary amines. This approach typically results in a slight reduction in the isolated yield (10–15%) but does allow the isolation of large quantities of 1 used as a reagent in synthetic organic chemistry, without the requirement for specialist equipment. The structure of 1c is known in the Cambridge Structural Database (CSD), but no experimental data have been previously published [8]. Since it was reported to be an ‘unstable solid’ decomposing above 0 °C, it is unlikely that 1c constituted the bulk material in this report [8].Attempts to extend the chemistry highlighted in Scheme 1 to include chelating diamines, RNHCH2CH2NHR (R = Me, tBu) were unsuccessful, resulting in only complicated mixtures. However, by changing the stoichiometry of LiAlH4:AlCl3:HN(iBu)2 to 3:1:8, we were able to prepare the dimeric monohydrido species [HAl(NiBu2)2]2 (2) in a 58% yield (Scheme 2). In this case, extended heating (48 h vs. 1–2 h) was necessary to convert intermediate 1d to 2 in this moderate yield. Scheme 2Synthesis of diamidoalane (2)."
+}

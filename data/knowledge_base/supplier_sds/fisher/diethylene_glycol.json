@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 245.0,
+  "capture_confidence": 0.82,
+  "cas_number": "111-46-6",
+  "cid": 8117,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.118,
+  "evidence_text": "Fisher direct search matched \"Diethylene glycol, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/diethylene-glycol-99-thermo-scientific/AAA147280E",
+  "fetched_at": "2026-03-29T09:09:40.634111+00:00",
+  "flash_point_c": 143.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H373"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P301+P312-P314-P330-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(HOCH 2 CH 2 ) 2 O",
+  "molecular_weight": 106.12,
+  "name": "diethylene glycol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA147280E"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1472830"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1472836"
+    },
+    {
+      "package_size": "10,000 g",
+      "product_code": "AAA147280C"
+    }
+  ],
+  "package_sizes": [
+    "2500 g",
+    "250 g",
+    "500 g",
+    "10,000 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA147280E",
+  "product_title": "Diethylene glycol, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/diethylene-glycol-99-thermo-scientific/AAA147280E",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa147280e.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa147280e.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:diethylene glycol",
+  "supplier_search_variant": "diethylene glycol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8117"
+}

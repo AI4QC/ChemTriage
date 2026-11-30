@@ -1,0 +1,78 @@
+{
+  "capture_confidence": 0.875,
+  "cas_number": "94790-37-1",
+  "cid": 2733084,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:58Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Fisher direct search matched \"O-(1H-Benzotriazol-1-yl)-N,N,N',N'-tetramethyluronium hexafluorophosphate, 98%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/o-1h-benzotriazol-1-yl-n-n-n-n-tetramethyluronium-hexafluorophosphate-98-thermo-scientific/AAB2359722",
+  "fetched_at": "2026-03-26T06:52:21.297490+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [
+    "P261-P264b-P271-P280-P302+P352-P304+P340-P305+P351+P338-P312-P332+P313-P362-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 379.25,
+  "name": "hbtu",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAB2359722"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AAB2359706"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AAB2359714"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "5 g",
+    "25 g"
+  ],
+  "product_code": "AAB2359722",
+  "product_title": "O-(1H-Benzotriazol-1-yl)-N,N,N',N'-tetramethyluronium hexafluorophosphate, 98%",
+  "product_url": "https://www.fishersci.com/shop/products/o-1h-benzotriazol-1-yl-n-n-n-n-tetramethyluronium-hexafluorophosphate-98-thermo-scientific/AAB2359722",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aab2359722.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aab2359722.html",
+  "signal_word": "",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:O-benzotriazol-1-yl-N,N,N',N'-tetramethyluronium hexafluorophosphate",
+  "supplier_search_variant": "O-benzotriazol-1-yl-N,N,N',N'-tetramethyluronium hexafluorophosphate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2733084"
+}

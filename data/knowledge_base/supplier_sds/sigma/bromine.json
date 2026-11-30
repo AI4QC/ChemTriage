@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 58.8,
+  "capture_confidence": 0.99,
+  "cas_number": "7726-95-6",
+  "cid": 24408,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.119,
+  "evidence_text": "Sigma search matched \"Bromine= 99.99 trace metals 7726-95-6\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/470864",
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:45:02.468945+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS05",
+    "GHS09"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [
+    "Provision to contain effluent from fire extinguishing. Separated from food and feedstuffs. See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Put clothes in sealable container. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Warning: Effects may be delayed for several hours. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to bromine may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying and supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to bromine.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to bromine.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed IMMEDIATELY with lukewarm water for at least 15 minutes.",
+    "5. IMMEDIATELY wash exposed skin areas THOROUGHLY with soap and water."
+  ],
+  "ld50_oral_rat_mg_kg": 2600000.0,
+  "molecular_formula": "Br2",
+  "molecular_weight": 159.81,
+  "name": "bromine",
+  "needs_review": false,
+  "package_sizes": [
+    "50 g",
+    "250 g"
+  ],
+  "product_code": "470864",
+  "product_title": "Bromine= 99.99 trace metals 7726-95-6",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/470864",
+  "purity": "≥99.5% (by Na 2 S 2 O 3 , titration)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/470864.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/470864.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/470864",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ bromine Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1B - Non-combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "470864-50G",
+    "470864-250G"
+  ],
+  "synonyms": [
+    "Dibromine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24408"
+}

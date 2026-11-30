@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CHEMTRIAGE_DISABLE_CELERY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "0.6.14"
+
+      - name: Install dependencies
+        run: |
+          uv pip install --system -e ".[dev,llm,rag,chemistry]"
+          uv pip install --system pytest-asyncio anyio respx
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --tb=short --strict-markers
+
+      - name: Build package
+        run: |
+          uv pip install --system build
+          python -m build
+
+      - name: Generate changelog from commits
+        id: changelog
+        run: |
+          # Get previous tag
+          PREV_TAG=$(git tag --sort=-creatordate | head -2 | tail -1)
+          CURRENT_TAG=${GITHUB_REF#refs/tags/}
+
+          if [ -z "$PREV_TAG" ] || [ "$PREV_TAG" = "$CURRENT_TAG" ]; then
+            echo "body=Initial release" >> "$GITHUB_OUTPUT"
+          else
+            CHANGELOG=$(git log --pretty=format:"- %s (%h)" "$PREV_TAG".."$CURRENT_TAG" | head -50)
+            # Write multiline output
+            {
+              echo "body<<CHANGELOG_EOF"
+              echo "## What's Changed"
+              echo ""
+              echo "$CHANGELOG"
+              echo ""
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$PREV_TAG...$CURRENT_TAG"
+              echo "CHANGELOG_EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: ${{ steps.changelog.outputs.body }}
+          files: dist/*
+          generate_release_notes: false

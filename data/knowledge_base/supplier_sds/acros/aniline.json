@@ -1,0 +1,102 @@
+{
+  "boiling_point_c": 181.0,
+  "capture_confidence": 0.82,
+  "cas_number": "62-53-3",
+  "cid": 6115,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:05Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.0213,
+  "evidence_text": "Fisher direct search matched \"Aniline, 99.8%, pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/aniline-99-8-pure-thermo-scientific/AC158191000",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:19.504055+00:00",
+  "flash_point_c": 76.0,
+  "ghs_hazard_codes": [
+    "H301",
+    "H311",
+    "H317",
+    "H318",
+    "H331",
+    "H341",
+    "H351",
+    "H372",
+    "H400",
+    "H330"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement IF ON SKIN: Wash with plenty of soap and water. Wear protective gloves/protective clothing/eye protection/face protection. IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. IF"
+  ],
+  "ld50_oral_rat_mg_kg": 250000.0,
+  "molecular_formula": "C 6 H 5 NH 2",
+  "molecular_weight": 93.13,
+  "name": "aniline",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC158191000"
+    },
+    {
+      "package_size": "5 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC158190050"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC158190010"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC158190025"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "5 mL",
+    "1 L",
+    "2.5 L"
+  ],
+  "physical_form": "Crystalline Powder, Crystals or Crystalline Mass",
+  "product_code": "AC158191000",
+  "product_title": "Aniline, 99.8%, pure",
+  "product_url": "https://www.fishersci.com/shop/products/aniline-99-8-pure-thermo-scientific/AC158191000",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac158191000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac158191000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Darkens to reddish-brown on storage",
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:aniline",
+  "supplier_search_variant": "aniline",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6115"
+}

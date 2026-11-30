@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 140.0,
+  "capture_confidence": 0.98,
+  "cas_number": "6192-52-5",
+  "cid": 6101,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:01Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 1.24,
+  "evidence_text": "Manual seed from Sigma product page for p-Toluenesulfonic acid monohydrate, ACS reagent, ≥98.5%.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/402885",
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
+  "flash_point_c": 184.0,
+  "ghs_hazard_codes": [
+    "GHS07"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Dry. Separated from strong bases and food and feedstuffs.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: wash thoroughly with copious amounts of water for at least 15 min.; call physician if irritation persists.",
+    "SKIN: wash thoroughly with large amounts of water for at least 15 min.",
+    "INGESTION: give large amount of water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "molecular_formula": "C7H8O3S · H2O",
+  "molecular_weight": 190.22,
+  "name": "p-toluenesulfonic acid",
+  "needs_review": false,
+  "package_sizes": [
+    "100 g",
+    "2.5 kg",
+    "5 g",
+    "500 g",
+    "5 kg",
+    "10 kg"
+  ],
+  "physical_form": "solid",
+  "product_code": "402885",
+  "product_title": "p-Toluenesulfonic acid monohydrate, ACS reagent, ≥98.5%",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/402885",
+  "purity": "≥98.5%",
+  "query_name": "p-toluenesulfonic acid",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/402885.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/402885.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/402885",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "8A - Combustible corrosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "402885-100G",
+    "402885-2.5KG",
+    "402885-VAR",
+    "402885-5G",
+    "402885-500G",
+    "402885-5KG",
+    "402885-10KG"
+  ],
+  "synonyms": [
+    "4-Methylbenzenesulfonic acid monohydrate",
+    "4-Toluenesulfonic acid monohydrate",
+    "PTSA monohydrate",
+    "TsOH monohydrate"
+  ],
+  "unit_price": "36.50",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101"
+}

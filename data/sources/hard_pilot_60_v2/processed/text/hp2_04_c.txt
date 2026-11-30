@@ -1,0 +1,1839 @@
+--- PAGE 1 ---
+United States                       Office of                    Office of Solid            EPA/540/R-97/501
+    Environmental Protection            Research and                 Waste and                  November 1996
+    Agency                              Development                  Emergency
+                                                                     Response
+
+
+
+    Federal Facilities Forum Issue
+FIELD SAMPLING AND SELECTING ON-SITE
+ANALYTICAL METHODS FOR EXPLOSIVES
+IN SOIL
+A. B. Crockett1, H. D. Craig2, T. F. Jenkins3, and W. E. Sisk4
+
+  The Federal Facilities Forum is a group of              It is imperative that any persons working
+U.S. Environmental Protection Agency                   on sites believed to be contaminated with
+(EPA) scientists and engineers, representing           explosive residues thoroughly familiarize
+EPA regional offices, committed to the                 themselves with the physical and toxic
+identification and resolution of issues affect-        properties of the materials potentially
+ing the characterization and remediation of            present and to take all measures as may be
+federal facility Superfund and Resource                prudent and/or prescribed by law to protect
+Conservation and Recovery Act (RCRA) sites.            life, health, and property. This publication
+Current forum members are identified in the            is not intended to include discussions of the
+text. The forum members identified a need to           safety issues associated with sites contam-
+provide Remedial Project Managers (RPMs)               inated with explosive residues. Examples of
+and other federal, state, and private personnel        safety issues to be considered include but are
+working on hazardous waste sites with a                not limited to: explosion hazards, toxicity of
+technical issue paper that identifies screening        secondary explosives, and/or personal
+procedures for characterizing soils contaminated       protective equipment. Information pertaining
+with explosive and propellant compounds.               to these concerns can be found in Roberts and
+Forum members Scott Marquess and Paul                  Hartley (1992) and Yinon (1990). Specifically,
+Leonard provided technical guidance and                this paper is not intended to serve as a guide
+direction in the development of this Issue paper       for sampling and analysis of unexploded
+and other Forum members provided comments.             ordnance, bulk high explosives, or where
+                                                       secondary explosives concentrations in soil
+   This paper was prepared by A. B. Crockett,          exceed 100,000 mg/kg (10%). These
+H. D. Craig, T. F. Jenkins, and W. E. Sisk.            conditions present a potential detonation
+Support for this project was provided by the           hazard, and as such, safety procedures and
+EPA National Exposure Research Labora-                 safety precautions should be identified
+tory's Characterization Research Division              before initiating site characterization activ-
+with the assistance of the Superfund Project's         ities in these environments. Finally, this
+Technology Support Center for Monitoring               paper does not address primary explosives or
+and Site Characterization. For further                 initiating compounds, such as lead azide, lead
+information, contact Ken Brown, Technology             styphnate, or mercury fulminate, which are
+Support Center Director, at (702) 798-2270,            extremely unstable and present a substantial
+Alan B. Crockett at (208) 526-1574, or Harry           safety risk at any concentration.
+Craig at (503) 326-3689.
+
+1
+  Idaho National Engineering and Environmental Laboratory, Lockheed Martin Idaho Technologies Company
+2
+  U.S. Environmental Protection Agency, Region 10
+3
+  U.S. Army Cold Regions Research and Engineering Laboratory
+4
+  U.S. Army Environmental Center
+
+Technology Support Center for                             Technology Innovation Office
+Monitoring and Site Characterization,                     Office of Solid Waste and Emergency Response,
+National Exposure Research Laboratory                     U.S. EPA, Washington, D.C.
+Characterization Research Division
+Las Vegas, NV 89193-3478                                  Walter W. Kovalick, Jr., Ph.D., Director
+
+                                                                 Printed on Recycled Paper
+                                                                                                           381asb96
+
+--- PAGE 2 ---
+Table 1. Analytical Methods for Commonly Occurring Explosives, Propellants, and
+         Impurities/Degradation Products.
+                                                                           Field          Laboratory
+Acronym      Compound Name                                                 Method          Method
+                                                                            Cs                N
+TNT          2,4,6-trinitrotoluene                                          Cp, Ip             N
+TNB          1,3,5-trinitrobenzene                                          Cs, Is             N
+DNB          1,3-dinitrobenzene                                              Cs                N
+2,4-DNT      2,4-dinitrotoluene                                            Cp, Cs              N
+2,6-DNT      2,6-dinitrotoluene                                             Cs, Is             N
+Tetryl       Methyl-2,4,6-trinitrophenylnitramine                            Cs                N
+2AmDNT       2-amino-4,6-dinitrotoluene                                                        N
+4AmDNT       4-amino-2,6-dinitrotoluene                                       Is               N
+NT           Nitrotoluene (3 isomers)                                                          N
+NB           Nitrobenzene                                                                      N
+Nitramines                                                                    Cs               N
+RDX          Hexahydro-1,3,5-trinitro-1,3,5-triazine                        Cp, Ip             N
+HMX          Octahydro-1,3,5,7-tetranitro-1,3,5,7-tetrazocine                 Cs               N
+NQ           Nitroguanidine                                                  Cs                G
+Nitrate Esters                                                                Cs
+NC           Nitrocellulose                                                  Cs                *L
+NG           Nitroglycerin                                                   Cs                *P
+PETN         Pentaerythritol tetranitrate                                     Cs               *P
+Ammonium Picrate/Picric Acid
+AP/PA        Ammonium 2,4,6-trinitrophenoxide/2,4,6-trinitrophenol          Cp, Is             A
+
+
+Cp = Colorimetric field method, primary target analyte(s).
+Cs = Colorimetric field method, secondary target analyte(s).
+Ip = Immunoassay field method, primary target analyte(s).
+Is = Immunoassay field method, secondary target analyte(s).
+N = EPA SW-846, Nitroaromatics and Nitramines by HPLC, Method 8330 (EPA 1995a).
+P = PETN and NG (Walsh unpublished CRREL method).
+G = Nitroguanidine (Walsh 1989).
+L = Nitrocellulose (Walsh unpublished CRREL method).
+A = Ammonium Picrate/Picric Acid (Thorne and Jenkins 1995a).
+
+*The performance of a number of field methods have not been assessed utilizing "approved" laboratory
+methods. It is recommended that verification of the performance of any analytical method be an integral
+part of a sampling/analysis projects quality assurance program.
+
+
+
+                                                    3
+
+--- PAGE 3 ---
+The frequency of occurrence of specific explosives
+                                                              Table 2. Occurrence of Analytes Detected in Soil
+in soils was assessed by Walsh et al. (1993), who
+                                                                       Contaminated with Explosives.
+compiled analytical data on soils collected from 44
+Army ammunition plants, arsenals, and depots, and two                               % Sample
+explosive ordnance disposal sites. Of the 1,155 samples                               with   Maximum Level
+analyzed by EPA Method 8330, a total of 319 samples           Compound               Analyte     (g/g)
+(28%) contained detectable levels of explosives. The                                Present
+frequency of occurrence and the maximum
+concentrations detected are shown in Table 2. TNT was         Nitroaromatics
+the most commonly occurring compound in                       TNT                        66           102,000
+contaminated samples and was detected in 66% of the
+contaminated samples and in 80% of the samples if the         TNB                        34             1790
+two explosive ordnance disposal sites are excluded.           DNB                        17              61
+Overall, either TNT or RDX or both were detected in
+72% of the samples containing explosive residues, and         2,4-DNT                    45              318
+94% if the ordnance sites are excluded. Thus, by              2,6-DNT                     7              4.5
+screening for TNT and RDX at ammunition plants,
+arsenals, and depots, 94% of the contaminated areas           2-AmDNT                    17              373
+could be identified (80% if only TNT was determined).
+                                                              4-AmDNT                     7              11
+This demonstrates the feasibility of screening for one or
+two compounds or classes of compounds to identify the         Tetryl                      9             1260
+initial extent of contamination at munitions sites. The
+two ordnance sites were predominantly contaminated            Nitramines
+with DNTs, probably from improper detonation of
+waste propellant. The table also shows that NB and            RDX                        27            13,900
+NTs were not detected in these samples; however, NTs          HMX                        12             5700
+are found in waste produced from the manufacture of
+DNT.
+                                                              TNT and/or RDX             72
+                                                              Derived from Walsh et al. (1993).
+OVERVIEW OF SAMPLING AND ANALYSIS
+FOR EXPLOSIVES IN SOIL
+                                                            with nondetectable levels. The remaining samples may
+   The environmental characteristics of munitions           indicate concentrations within a range of four orders of
+compounds in soil indicate that they are extremely          magnitude. Analyzing a small number of samples at an
+heterogenous in spatial distribution. Concentrations        off-site laboratory may result in inadequate site
+range from nondetectable levels (< 0.5 ppm) to percent      characterization for estimating soil quantities for
+levels (> 10,000 ppm) for samples collected within          remediation and may miss potentially reactive material.
+several feet of each other. In addition, the waste          Laboratory analytical costs vary depending on the
+disposal practices at these sites, such as OB/OD,           turnaround time required. Typical costs for EPA
+exacerbate the problem and may result in conditions         Method 8330 analysis range from $250 to $350 per
+ranging from no soil contamination up to solid              sample for 30-day turnaround, $500 to $600 for 7-day
+"chunks" of bulk secondary explosives, such as TNT or       turnaround, and approximately $1,000 per sample for
+RDX. Secondary explosives concentrations above 10%          3-day turnaround, if it is available.
+(> 100,000 ppm) in soil are also of concern from a
+potential reactivity standpoint and may affect sample          Because of the extremely heterogeneous distrib-
+and materials handling processes during remediation.        ution of explosives in soils, on-site analytical
+An explosives hazard safety analysis is needed for          methods are a valuable, cost-effective tool to assess
+materials handling equipment to prevent initiating          the nature and extent of contamination. Because
+forces that could propagate a detonation throughout the     costs per sample are lower, more samples can be
+soil mass.                                                  analyzed and the availability of near-real-time results
+                                                            permit redesign of the sampling scheme while in the
+  Reliance on laboratory analyses only for site             field. On-site screening also facilitates more effective
+characterization may result in a large percentage of the    use of off-site laboratories using more robust
+samples (up to 80% depending upon the site)                 analytical methods. Even if only on-site methods are
+
+
+
+
+                                                        4
+
+--- PAGE 4 ---
+used to determine the presence or absence of                 mean that more samples will be required to
+contamination (i.e., all positive samples are sent           characterize the exposure pathways of interest.
+off-site for laboratory analysis), analytical costs can be   Sampling variability typically contributes much more
+reduced considerably. Because on-site methods provide        to total error than analytical variability (EPA 1990,
+near-real-time feedback, the results of screening can be     1992a). Under these conditions, the major effort
+used to focus additional sampling on areas of known          should be to reduce sampling variability by taking
+contamination, thus possibly saving additional               more samples using less expensive methods (EPA
+mobilization and sampling efforts. This approach has         1992a).
+been successfully used for a Superfund remedial
+investigation of an OB/OD site (Craig et al. 1993).          EPA's Guidance for Data Useability in Risk
+                                                          Assessment (EPA 1992a) indicates that on-site
+   During site remediation, such as Superfund remedial methods can produce legally defensible data if
+actions, data are needed on a near-real-time basis to appropriate method quality control is available and
+assess the progress of cleanup. On-site methods can be if documentation is adequate. Field analyses can be
+used during remediation to guide excavation and used to decrease cost and turnaround time as long as
+materials handling activities and to evaluate the need supplemental data are available from an analytical
+for treatment on incremental quantities of soil (EPA method capable of quantifying multiple explosive
+1992b). Final attainment of soil cleanup levels should analytes (e.g., Method 8330) (EPA 1992a).
+be determined by an approved laboratory method, such Significant quality assurance oversight of field
+as EPA Method 8330. This approach was effectively analysis is recommended to enable the data to be
+used at a Superfund remedial action for an explosives widely used. The accuracy (correctness of the
+washout lagoon (Oresik et al. 1994; Markos et al. concentration value and a combination of both
+1995).                                                    systematic error [bias] and random error [precision])
+                                                          of on-site measurements may not be as high in the
+                                                          field as in fixed laboratories, but the quicker
+DATA QUALITY OBJECTIVES                                   turnaround and the possibility of analyzing a larger
+                                                          number of samples more than compensates for this
+   The EPA Data Quality Objectives process is factor. Remedial project managers, in consultation
+designed to facilitate the planning of environmental with chemists and quality assurance personnel,
+data collection activities by specifying the intended should set accuracy levels for each method and
+use of the data (what decision is to be made), the proficiency standards for the on-site analyst.
+decision criteria (action level), and the tolerable error
+rates (EPA 1994; ASTM 1996). Integrated use of               On-site methods may be useful for analysis of
+on-site and laboratory methods for explosives in soil waste treatment residues, such as incineration ash,
+facilitate achieving such objectives as determining compost, and bioslurry reactor sludges. However,
+the horizontal and vertical extent of contamination, on-site methods should be evaluated against
+obtaining data to conduct a risk assessment, laboratory methods on a site and matrix-specific
+identifying candidate wastes for treatability studies, basis because of the possibility of matrix
+identifying the volume of soil to be remediated, interference. Treatability studies are used to evaluate
+determining whether soil presents a potential the potential of different treatment technologies to
+detonation hazard (reactive according to RCRA degrade target and intermediate compounds and to
+regulations), and determining whether remediation evaluate whether cleanup levels may be achieved for
+activities have met the cleanup criteria.                 site remediation. Treatability study waste for
+                                                          explosives-contaminated soils should be of higher
+   Environmental data such as rates of occurrence, than average concentration to evaluate the effects of
+average concentrations, and coefficients of variation heterogeneous concentrations and for potential
+are typically highly variable for contaminants toxicity effects for processes such as bioremediation.
+associated with explosive sites. These differences are
+a function of fate and transport properties,
+occurrence in different media, and interactions with         During remediation of soils contaminated
+other chemicals, in addition to use and disposal with explosives, monitoring the rate of
+practices. Information on frequency of occurrence degradation and determining when treatment
+and coefficient of variation determines the number of criteria have been met are necessary so that
+samples required to adequately characterize exposure residues below cleanup levels can be disposed
+pathways and is essential in designing sampling of and additional soil treated. Soils
+plans. Low frequencies of occurrence and high contaminated with explosives are currently
+coefficients of variation, such as with explosives, being treated by incineration, composting, and
+
+                                                         5
+
+--- PAGE 5 ---
+solidification/stabilization (Noland et al. 1984;           extreme short-range heterogeneity, sampling error
+Turkeltaub et al. 1989; EPA 1993; Craig and                 overwhelmed analytical error. Contaminant
+Sisk 1994; Miller and Anderson 1995; Channell               distributions were very site specific, dependant on a
+et al. 1996). Other biological treatment systems            number of variables such as waste disposal history,
+that have been evaluated for treating                       the physical and chemical properties of the specific
+explosives-contaminated soils include anaerobic             explosive, and the soil type. The conclusion was that
+bioslurry, aerobic bioslurry, white rot fungus,             to improve the quality of site characterization data,
+and land farming (Craig et al. 1995; Sundquist              the major effort should be placed on the use of
+et al. 1995).                                               higher sampling densities and composite sampling
+                                                            strategies to reduce sampling error.
+
+UNIQUE SAMPLING DESIGN                                        There are several practical approaches to reducing
+CONSIDERATIONS FOR EXPLOSIVES                               overall error during characterization of soils
+                                                            contaminated with explosives, including increasing
+Heterogeneity Problems and Solutions                        the number of samples or sampling density,
+                                                            collecting composite samples, using a stratified
+   The heterogeneous distribution of explosives             sampling design, and reducing within sample
+in soil is often alluded to but seldom quantified.          heterogeneity. Because explosives have very low
+The problem is probably considerably greater                volatility, loss of analytes during field preparation of
+for explosive residues in soil than most other              composite samples is not a major concern.
+organic waste. From available Superfund site data,
+the median coefficient of variation (CV) (standard            Increasing the Number of Samples - One simple
+deviation divided by the mean) for volatiles,               way to improve spatial resolution during
+extractables, pesticides/polychlorinated biphenyls          characterization is by collecting more samples using
+(PCBs), and tentatively identified compounds in             a finer sampling grid such as a 5-m grid spacing
+soils ranges from 0.21 to 54% for individual                instead of a 10-m spacing. Though desirable, this
+contaminants (EPA 1992b). Data from 10 munitions            approach has been rejected in the past because of the
+sites show the median CV for TNT was 284%, and              higher sampling and analytical laboratory costs.
+the TNT CV ranged from 127% to 335% for                     When inexpensive on-site analytical methods are
+individual sites. Comparable data for RDX are               used, this approach becomes feasible. The slightly
+median CV of 137% with a range of 129% to 203%,             lower accuracy associated with on-site methods is
+and the median CVs for 2,4-DNT and AP/PA were               more than compensated for by the greater number of
+414% and 184% respectively. If the natural                  samples that can be analyzed and the resultant
+variability of the chemicals of potential concern is        reduction in total error.
+large (e.g., CV > 30%), the major planning effort
+should be to collect more environmental samples
+(EPA 1992b).                                                   Collection of Composite Samples - The
+                                                            collection of composite samples is another very
+   Jenkins et al. (1996a, 1996b) recently conducted         effective means of reducing sampling error. Samples
+a study to quantify the short range sampling                are always taken to make inferences to a larger
+variability and analytical error of soils contaminated      volume of material, and a set of composite samples
+with explosives. Nine locations, three at each of           from a heterogeneous population provides a more
+three different facilities, were sampled. At each           precise estimate of the mean than a comparable
+location, seven core samples were collected from a          number of discrete samples. This occurs because
+circle with a radius of 61 cm: one from the center          compositing is a "physical process of averaging"
+and six equally spaced around the circumference.            (adequate mixing and subsampling of the composite
+The individual samples and a composite sample of            sample are essential to most compositing strategies).
+the seven samples were analyzed in duplicate,               Averages of samples have greater precision than the
+on-site, using the EnSys RIS c colorimetric soil test       individual samples. Decisions based on a set of
+kit for TNT (on-site method) and later by Method            composite samples will, for practical purposes,
+8330 at an off-site laboratory. Results showed              always provide greater statistical confidence than for
+extreme variation in concentration in five of the nine      a comparable set of individual samples. In the study
+locations, with the remaining four locations showing        discussed above by Jenkins et al. (1996a, 1996b), the
+more modest variability. For sites with modest              composite samples were much more representative of
+variability, only a small fraction of the total error was   each plot than the individual samples that made up
+because of analytical error, i.e., field sampling error     the composites. Using a composite sampling
+dominated total error. For the locations showing            strategy, usually allows the total number of samples
+
+                                                        6
+
+--- PAGE 6 ---
+analyzed to be reduced which reduces costs while          with RSDs below 3% at two other sites].
+improving characterization. Compositing should be         Subsampling in the field is much more challenging
+used only when analytical costs are significant. An       because complete sample processing is not feasible.
+American Society for Testing and Materials (ASTM)         However, most screening procedures specify
+guide was developed on composite sampling and             relatively small samples, typically a few grams.
+field subsampling (Gagner and Crockett, 1996),
+(ASTM, 1997).                                                To reduce within-sample heterogeneity, two
+                                                          methods can be employed: either homogenization
+   Stratified Sampling Designs - Stratified sampling      and extraction or analysis of a larger sample. Unless
+may also be effective in reducing field and               directed otherwise, an analyst should assume that
+subsampling errors. Using historical data and site        information representative of the entire contents of
+knowledge or results from preliminary on-site             the sample container is desired. Therefore, the
+methods, it may be possible to identify areas in          subsample extracted or directly analyzed should be
+which contaminant concentrations are expected to be       representative of the container. The smaller the
+moderately heterogeneous (pond bottom) or                 volume of that subsample removed for analysis and
+extremely heterogeneous (open detonation sites).          extraction, the more homogeneous the entire samples
+Different compositing and sampling strategies may         should be before subsampling (e.g., a representative
+be used to characterize different areas that may result   0.5-g subsample is more difficult to obtain than a
+in a more efficient characterization.                     20-g subsample from a 250-g sample). Collecting
+                                                          representative 2-g subsamples from 300 g of soil is
+   Another means of stratification is based on particle   difficult and can require considerable sample
+size. Because explosive residues often exist in a wide    processing such as drying, grinding, and riffle
+range of particle sizes (crystals to chunks), it is       splitting. Even in the laboratory, as discussed above,
+possible to sieve samples into various size fractions     obtaining representative subsamples is difficult. An
+that may reduce heterogeneity. If large chunks of         ASTM guide is being developed to help in this
+explosive are present, it may be practical to             regard (Gagner and Crockett 1996). While
+coarse-sieve a relatively large sample (many              sample-mixing procedures such as sieving to
+kilograms), medium-sieve a portion of those fines,        disaggregate particles, mixing in plastic bags, etc.,
+and subsample the fines from medium screening as          can and should be used to prepare a sample,
+well. This would yield three samples of different         extracting a larger sample is perhaps the easiest
+particle size and presumes that heterogeneity             method of improving representativeness. For this
+increases with coarseness. Each fraction would be         reason, 20 g of soil is extracted for the Cold Regions
+analyzed separately but not necessarily by the same       Research and Engineering Laboratory (CRREL)
+method (visual screening of the coarser fractions for     method, and the same approach may easily be used
+chunks of explosive may be possible) and then could       to improve results with most of the on-site methods
+be summed to yield the concentration on a weight or       shown in Table 3. The major disadvantage of
+area basis. In addition, aqueous disposal of explosive    extracting the larger sample is the larger volume of
+wastewaters such as washout lagoons or spill sites        waste solvent and solvent-contaminated soil that
+often results in preferential sorption to fine-grained    needs disposal.
+materials, such as fines or clays, particularly for
+nitroaromatics.                                              The effectiveness of proper mixing in the field is
+                                                          illustrated in the recent report by Jenkins et al.
+   Reducing Within Sample Heterogeneity - The             (1996a, 1996b). Duplicate laboratory analyses of the
+heterogeneity of explosives in soils is frequently        same samples, including drying, grinding, mixing,
+observed during the use of on-site analytical methods     and careful subsampling resulted in an RSD of 11%.
+in which duplicate subsamples are analyzed and            Because this field-mixing procedure was so effective
+differ by more than an order of magnitude. Grant et       in homogenizing the sample, the sampling and
+al. (1993) conducted a holding time study using           subsampling procedure is presented here (Jenkins et
+field-contaminated soils that were air-dried, ground      al. 1996a). Soil cores (0 to 15 cm in length and 5.6
+with a mortar and pestle, sieved, subsampled in           cm in diameter) were collected into plastic resealable
+triplicate, and analyzed using Method 8330. Even          bags, and vegetation was removed. The sample of
+with such sample preparation, the results failed to       dry soil, a mixture of sand and gravel, was placed
+yield satisfactory precision [the relative standard       into 23-cm aluminum pie pans, the soil was broken
+deviations (RSDs) often exceeded 25% compared             up using gloved hands, and large rocks were
+
+                                                      7
+
+--- PAGE 7 ---
+Table 3. Comparative Data for Selecting On-Site Analytical Methods for Explosives in Soil a.
+                                                                                                                         Criteria
+                Method/         Method Type                   Detection Range and                Type of Results            Samples per Batch       Soil          Sample                     Analysis Time -
+                 Kit            Analytes and EPA                 Range Factor                                                                      Sample       Preparation                  Production Rate
+                                Method No.                                                                                                          Size        & Extraction                   (one person)
+
+        CRREL                   Colorimetric             TNT: 1 to 22 mg/kg (22 X)         TNT, RDX: Quantitative    TNT: Batch or single           20 g    3 min shaking in 100    30 minute extract 6/samples;
+                                TNT, RDX, 2,4-DNT,       RDX: 1 to 20 mg/kg (20 X)         2,4-DNT: Semiquantitative RDX: 6 to 7/batch or single            mL acetone; settling;   TNT: 5 minutes/sample;
+                                Ammonium Picrate /Picric 2,4-DNT: 2 to 20 mg/kg (10X)      AP/PA: Quantitative       2,4-DNT & AP/PA: Single                filtration.             RDX: 30 minutes/6 RDX samples;
+                                Acid                     AP/PA: 1.3 to 69 mg/kg (53 X)                               or batched                                                     25 samples/day for TNT + RDX
+                                                                                                                                                                                    DNT: 30 minutes/6 samples
+                                                                                                                                                                                    AP/PA: 15 minutes/sample
+
+        EnSys RISc®             Colorimetric              TNT: 1 to 30 mg/kg (30 X)        Quantitative                 Single                      10 g    Dry < 10% moisture TNT: 30 to 35 minutes/10 samples in
+                                TNT: Method 8515 draft    RDX: 1 to 30 mg/kg (30 X)                                                                         (optional); 3 min        lab; estimated 40 to 45 minutes in
+                                RDX: Method 8510                                                                                                            shaking in 50 mL         field.
+                                proposed                                                                                                                    acetone; 5 min settling; RDX: 60 minutes/6 samples.
+                                                                                                                                                            filtration.              Optional drying time not included.
+
+         USACE                  Colorimetric              6 to 100 mg/kg (17 X)            Quantitative                 Single or batched           6g      1 min shaking in 35 mL10 to 20 samples/day depending on
+8
+
+
+
+
+                                TNT                                                                                                                         methanol; settling;   soil characteristics
+                                                                                                                                                            filtration as needed.
+
+        D TECHTM                Immunoassay - ELISA       TNT: 0.5 to 5.0 mg/kg (10 X)     Semiquantitative             4 (single or batch)         3 mL    3 min shaking in 6.5    30 minutes for 1 to 4 samples for
+                                TNT: Method 4050 draft    RDX: 0.5 to 6.0 mg/kg (12 X)     (concentration range)                                   (~4.5 g) mL acetone; settle 1    TNT or RDX.
+                                RDX: Method 4051 draft                                                                                                      to 10 min.
+
+        Idetek QuantixTM        Immunoassay - ELISA       TNT: 0.25 to 100 mg/kg (400 X) Quantitative                   20 to 40 (batch only)      ~4.2 g   3 min shaking in 21     2.5 to 3.5 hours for 20 to 40 samples.
+                                  Antigen-Antibody                                                                                                          mL acetone; settle      Idetek estimates - 2 hours for up to 40
+                                TNT                                                                                                                         several minutes.        TNT samples.
+
+        EnviroGardTM            Immunoassay - ELISA       Plate kit: 1 to 100 mg/kg (100 X) Plate: Quantitative          Plate: batch of 8           2g     Air dry soil, 2 min     Plate: 90 minutes for 8 samples
+                                TNT: Plate kit            Tube kit: 0.2 to 15 mg/kg (75 X) Tube: Semiquantitative        Tube: batch of 14                  shaking in 8 mL         Tube: 30 minutes for 14 samples
+                                TNT: Soil (tube) kit                                               (concentration range)                                    acetone; filter.        Drying time not included.
+
+        Ohmicron RaPID Assay® Immunoassay - ELISA         TNT: 0.07 to 5 mg/kg (71 X)      Quantitative                 5 to 51 (batch only)        10 g    1 min shaking in 20     1 hour for 20 extractions; 45 minutes
+                                 Magnetic particle/tube                                                                                                     mL methanol; settle     for analysis (51 samples)
+                                 kit                                                                                                                        5 min; filter
+                              TNT: Method 4050
+                              proposed
+    a
+        Expanded and modified from EPA 1995b
+
+--- PAGE 8 ---
+Table 3. Comparative Data for Selecting On-Site Analytical Methods for Explosives in Soil a (continued).
+                                                                                                                       Criteria
+        Method/                     Interferences and Cross-reactivities > 1% based on IC50 (see text)                             Recommended QA/QC                     Storage Conditions and                Skill Level
+        Kit                                                                                                                                                                Shelf Life of Kit or
+                                                                                                                                                                                Reagents
+
+        CRREL           TNT = TNT + TNB + DNB + DNTs + tetryl;                                                                Blank and calibration standards   Store at room temperature.              Medium
+                             - detection limits (ppm); TNB 0.5; DNB < 0.5; 2,4-DNT 0.5; 2,6-DNT 2.1; tetryl 0.9               analyzed daily before and after
+                        RDX = RDX + HMX + PETN+ NQ + NC + NG                                                                  sample analyses. Blank and spiked
+                             - detection limits (ppm); HMX 2.4; PETN 1; NQ 10; NC 42; NG 9                                    soil run daily.
+                        Soil moisture > 10%, and humics interfere with TNT and RDX; nitrate and nitrite interfere with RDX.
+                        2,4-DNT = 2,4-DNT + 2,6-DNT + TNT + TNB + tetryl; high copper, moisture and humics interfere.
+                        AP/PA = relatively free of humic and nitroaromatic interferences.
+
+        EnSys RISc®     TNT = TNT + TNB + DNB + DNTs + tetryl;                                                                Method and soil blanks and a         Store at room temperature.           TNT: Low
+                               - detection limits (ppm); TNB 0.5; DNB < 0.5; 2,4-DNT 0.5; 2,6-DNT 2.1; tetryl 0.9             control sample daily, one            Shelf life:                          RDX: Medium
+                        RDX = RDX + HMX + PETN + NQ + NC + NG                                                                 duplicate/20 samples.                TNT = 2 to 24 months at 27C
+                              - detection limits (ppm); HMX 2.4; PETN 1; NQ 10; NC 42; NG 9                                   Some positive field results (1:10)   RDX = 2 to 12 months at 27C
+                        Soil moisture > 10%, and humics interfere with TNT and RDX; nitrate and nitrite interfere with RDX.   should be confirmed.
+9
+
+
+
+
+         USACE          TNB interferes by raising minimum detection limit.                                                    Blank soil sample, and calibration   Store at room temperature            Medium
+                                                                                                                              standard prepared from clean site
+                                                                                                                              soil.
+
+        D TECHTM        Cross reactivity:                                                                                     Samples testing positive should be Store at room temperature or           Low
+                        TNT: tetryl = 35%; TNB = 23%; 2AmDNT = 11%; 2,4-DNT = 4%;                                             confirmed using standard methods. refrigerate; do not freeze or exceed
+                             AP/PA unknown but ~100% at lower limit of detection                                                                                 37C for prolonged period. Shelf
+                        RDX: HMX = 3%                                                                                                                            life 9 months at room temperature
+
+        Idetek QuantixTM Cross reactivity:                                                                                    Duplicate extractions                Refrigerate 2 to 8C, do not freeze or Medium-high, initial
+                         TNB = 47%; tetryl = 6.5%; 2,4-DNT = 2%; 4AmDNT = 2%                                                  1 in 10 replicate                    exceed 37C. Shelf life 9 to 12        training recommended
+                                                                                                                              2 sample wells/extract               months. Avoid direct light.
+
+        EnviroGardTM    Cross reactivity:                                                                                     Plate: Samples run in duplicate.     Store 4 to 8C; do not freeze or     Plate: Medium-high
+                        Plate: 4-AmDNT = 41%; 2,6-DNT = 41%; TNB = 7%; 2,4-DNT = 2%                                                                                exceed 37C. Do not expose           Tube: Medium
+                        Tube: 2,6-DNT = 20%; 4AmDNT = 17%; TNB = 3%; 2,4-DNT = 2%                                                                                  substrate to direct sunlight.
+                                                                                                                                                                   Shelf life: Plate 3 to 14 months.
+                                                                                                                                                                               Tube 3 to 6 months.
+
+        Ohmicron RaPID Cross reactivity:                                                                                      Duplicate standard curves; positive Refrigerate reagents 2 to 8C.        Medium-high, initial
+        Assay®         TNB = 65%; 2,4-Dinitroaniline = 6%; tetryl = 5%; 2,4-DNT = 4%; 2AmDNT = 3%;                            control sample supplied. Positive   Do not freeze.                        training recommended
+                       DNB = 2%                                                                                               results requiring action may need   Shelf life 3 to 12 months.
+                                                                                                                              confirmation by another method.
+    a
+        Expanded and modified from EPA 1995b
+
+--- PAGE 9 ---
+Table 3. Comparative Data for Selecting On-Site Analytical Methods for Explosives in Soil a (continued).
+                                                                                                                        Criteria
+          Method/            Training                     Costs                  Comparisons to Method 8330                  Other               Developer                              Additional Considerations
+           Kit              Availability          (not including labor)                  References                        References           Information
+
+         CRREL        Free video for TNT and $15/sample plus $1,500 for       Brouillard et al. 1993; EPA 1993, 1995a    Jenkins         Dr. Thomas F. Jenkins         Large work area (2 large desks); requires the most setup time;
+                      RDX, see text for address.Hach spectrometer.            (Method 8515), 1995b;                      et al. 1995;    CRREL                         possible TNB interference, no electricity or refrigeration
+                      None available for 2,4-                                 Jenkins 1990; Jenkins and Walsh 1992;      Thorne and      72 Lyme Road                  required; deionized water required; must assemble materials;
+                      DNT, AP/PA.                                             Markos et al. 1995; Lang et al. 1990;      Jenkins         Hanover, NH 03755-1290        glassware must be rinsed between analyses; larger volume of
+                                                                              Walsh and Jenkins 1991;                    1995b           (603) 646-4385                acetone waste, color indicative of compounds.
+                                                                              Jenkins et al. 1996a; Jenkins and Walsh
+                                                                              1991, 1992; Thorne and Jenkins 1995a
+
+         EnSys RISc® Training available.   $21/sample for TNT,                EPA 1995a (Method 8515); EPA 1995b;                        Strategic Diagnostics, Inc.   Large work area (desk size) power supply required to charge
+                     Applicable video on   $25/sample for RDX plus            IT 1995; Jenkins et al. 1996a, 1996b;                      375 Pheasant Run              Hach spectrometer; possible TNB interference; color indication
+                     CRREL method available,$160/day or $430/wk for lab       Markos et al. 1995; Myers et al. 1994.                     Newtown, PA 18940             of other compounds; requires acetone and deionized water;
+                     address in text.      station. Lab station cost =                                                                   (800) 544-8881                cuvettes must be rinsed between analyses. Nitrate and nitrate
+                                           $1,950                                                                                                                      interferences with RDX kit can be corrected using alumin-a-
+                                                                                                                                                                       cartridges from EnSys.
+
+          USACE       None available.         $4/sample or $5/sample if       IT 1995; Medary 1992                                       Dr. Richard Medary            Large work area (2 large desks); requires the most setup time;
+                                              filtered plus $1,500 for                                                                   U.S. Army Corps of Eng.       possible TNB interference; no electricity or refrigeration
+10
+
+
+
+
+                                              Hach spectrometer                                                                          601 E. 12th Street            required; must assemble materials; glassware must be rinsed
+                                                                                                                                         Kansas City, MO 64106         between analyses.
+                                                                                                                                         (816) 426-7882
+
+         D TECHTM     2 to 4 hours free on-site $30/sample for TNT or RDX     EPA 1995a (Methods 4050 and 4051);         Teaney et al.   Strategic Diagnostics, Inc.   Small working area; few setup requirements; no electricity or
+                      training.                 plus $300 for DTECHTOR        EPA 1995b; Haas and Simmons 1995;          1993.           375 Pheasant Run              refrigeration required; temperature dependent development
+                                                (optional)                    Markos et al. 1995; Myers et al. 1994;     Calif. EPA      Newtown, PA 18940             time (effect can be reduced by changing DTECHTOR setting);
+                                                                              Teaney and Hudak 1994                      1996a and       (800) 544-8881                significant amount of packing; relatively narrow range; no
+                                                                                                                         1996b                                         check on test; easy to transport or carry; kits can be
+                                                                                                                                                                       customized. Out-or range reruns require use of another kit.
+
+         Idetek       1 day free on-site      $21/sample for TNT plus         EPA 1995b; Haas and Simmons 1995;                          Idetek, Inc.                  Large work area (desk); requires setup time, electricity,
+         QuantixTM    training.               $5,880 for lab station or       Markos et al. 1995                                         1245 Reamwood Ave.            refrigeration and deionized water; requires careful washing of
+                                              $500/month rental.                                                                         Sunnyvale, CA 94089           microwells; replicate run for each sample, average of the two
+                                                                                                                                         (800) 433-8351                is the result; less temperature dependent. Out of range reruns
+                                                                                                                                                                       require use of another kit.
+
+         Enviro-      Free training available. Plate: $17/sample plus $4129   Haas and Simmons 1995                      Calif. EPA      Strategic Diagnostics, Inc. Large work area (desk size); requires setup time, refrigeration
+         GardTM                                for equip. & small supplies.                                              1996c           375 Pheasant Run            and power; acetone not supplied. Out-of-range reruns require
+                                               Tube: $20/sample plus $2409                                                               Newtown, PA 18940           use of another kit.
+                                               for equip. & small supplies.                                                              (800) 544-8881
+
+         Ohmicron    4 hours free on-site     $13 to $20/sample plus $5,500 EPA 1995b; Haas and Simmons 1995;            Calif. EPA      Strategic Diagnostics, Inc.   Large work area (desk); requires setup time, electricity and
+         RaPID Assay®training.                for equip. (purchase) or $800 Markos et al. 1995; Rubio et al. 1996        1996d           375 Pheasant Run              refrigeration; less temperature dependent; low detection limit;
+                                              for first month, $400 each                                                                 Newtown, PA 18940             all reagents supplied; reagents and kit need refrigeration.
+                                              additional month (rental).                                                                 (800) 544-8881                Out-of-range reruns require use of another kit.
+     a
+         Expanded and modified from EPA 1995b
+
+--- PAGE 10 ---
+removed (sieving may work well too). A second pie           Another study (Bauer et al. 1990) has shown that
+pan was used to cover the sample, which was then          explosives in spiked, air-dried soils are stable for a
+shaken and swirled vigorously to disperse and             62-day period under refrigeration. Data from the
+homogenize the soil. The sample was then coned            Grant et al. (1993) study indicate that air drying of
+and quartered, and 5 g subsamples were removed            field-contaminated soils may not result in
+from each quarter and composited to form the 20-g         significant losses of explosive contaminants.
+sample for analysis. Splits of the same sample were       Explosives in air-dried soils are stable at room
+obtained by remixing the soil and repeating the           temperature if they are kept in the dark.
+coning and quartering.
+                                                            Acetonitrile extracts of soil samples are expected
+  Wilson (1992) studied sample preparation                to be stable for at least 6 months under refrigeration.
+procedures for homogenizing compost prior to              Acetone extracts also are thought to be stable if the
+analysis for explosives. Wilson (1992) method             extracts are stored in the dark under refrigeration
+involves macerating air-dried compost using a No.         (acetone enhances photodegradation of explosives).
+4 Wiley mill followed by sample splitting using a
+Jones-type riffle splitter. The improved method           Explosion Hazards and Shipping Limitations
+decreased the RSD from more than 200% to 3% for
+TNT analyses.                                               The Department of Defense Explosive Safety
+                                                          Board approved the two-test protocol (Zero Gap and
+Sample Holding Times and Preservation                     Deflagration to Detonation Transition tests) in
+Procedures                                                March 1988 for determining the explosive reactivity
+                                                          of explosive-contaminated soil. Tests on TNT and
+  The EPA-specified holding time for nitroaromatic        RDX in sands with varied water content showed that
+compounds in soil is 7 days until extraction and          soils with 12% or more explosive are susceptible to
+extracts must be analyzed within the following 40         initiation by flame, and soils containing more than
+days (EPA 1995a). The specified sample pre-               15% explosives are subject to initiation by shock
+servation procedure is cooling to 4C. This criterion     (EPA 1993). Explosives exist as particles in soil
+was based on professional judgment rather than            ranging in size from crystals to chunks, which can
+experimental data.                                        detonate if initiated. However, if the concentration
+                                                          of explosives is less than 12%, the reaction will not
+  Two significant holding time studies have been          propagate. The water content of the soil has minimal
+conducted on explosives (Maskarinec et al. 1991;          effects on reactivity. The test results apply to total
+Grant et al. 1993, 1995). Based on spiking clean          weight percent of secondary explosives such as
+soils with explosives in acetonitrile, Maskarinec         TNT, RDX, HMX, DNT, TNB, and DNB. The tests
+recommended the following holding times and               do not apply to primary or initiating explosives such
+conditions: TNT—immediate freezing and 233 days           as lead azide, lead styphnate, and mercury
+at -20C; DNT—107 days at 4C; RDX—107 days               fulminate. As a conservative limit, the EPA Regions
+at 4C; and HMX—52 days at 4C. Grant spiked              and the U.S. Army Environmental Center consider
+soils with explosives dissolved in water to eliminate     soils containing more than 10% secondary
+any acetonitrile effects and also used a                  explosives, on a dry weight basis, to be susceptible
+field-contaminated soil. The results on spiked soils      to initiation and propagation (EPA 1993). If
+showed that RDX and HMX are stable for at least 8         chemical analyses indicate that a sample is below
+weeks when refrigerated (2C) or frozen (-15C)           10% explosives by dry weight, that sample is
+but that significant degradation of TNT and TNB           considered to be nonreactive. In most cases, this
+degradation can occur within 2 hours without              eliminates the requirement to conduct the expensive
+preservation.     Freezing     provides      adequate     two-test reactivity protocol.
+preservation of spiked 2,4-DNT for 8 weeks or
+longer. The results on field-contaminated soils did         In sampling to determine whether an explosion
+not show the rapid degradation of TNT and TNB             hazard exists, a biased sampling approach must be
+that was observed in the spiked soils, and                adopted (Sisk 1992). Soils suspected of having high
+refrigeration appeared satisfactory. Presumably, the      concentrations     of    explosives    should    be
+explosives still present in the field soil after many     grab-sampled and analyzed to determine whether
+years of exposure are less biologically available than    the level of explosives exceeds 10%. Samples to be
+in the spiked soils.                                      shipped for off-site analysis must be subsampled
+
+                                                     11
+
+--- PAGE 11 ---
+and analyzed on-site. Explosive residues are usually    concentrated in the top 5 to 10 cm of soil; therefore,
+                                                        deep samples must not be collected, blended, and
+                                                        analyzed to determine reactivity. Vertical
+                                                        compositing of surficial soils with high levels of
+                                                        explosives with deeper, relatively clean material
+                                                        provides a false indication of reactivity. Soils
+                                                        containing explosive residues over the 10% level
+                                                        can, using proper precautions, be blended with
+                                                        cleaner material to reduce the reactivity hazard and
+                                                        permit shipment to an off-site laboratory. The
+                                                        dilution factor must be provided with the sample. If
+                                                        analytical results indicate that explosives are present
+                                                        at a concentration of 10% or greater, the samples
+                                                        must be shipped to an explosives-capable laboratory
+                                                        for analysis. The samples must be packaged and
+                                                        shipped in accordance with applicable Department of
+                                                        Transportation and EPA regulations for reactive
+                                                        hazardous waste and Class A explosives (AEC 1994).
+
+                                                          In addition to the above information, the Army
+                                                        Environmental Center requires certain minimum
+                                                        safety precautions, as summarized below, for field
+                                                        sampling work at sites with unknown or greater than
+                                                        10% by weight of secondary explosives contam-
+                                                        ination (AEC 1994). An extensive records search
+                                                        and historical documentation review must be
+                                                        conducted regarding the contaminated area to
+                                                        identify the specific explosives present, determine
+                                                        how the area became contaminated, estimate the
+                                                        extent of contamination, and determine the period of
+                                                        use. Personnel responsible for taking, packaging,
+                                                        shipping, and analyzing samples must be
+                                                        knowledgeable and experienced in working with
+                                                        explosives. Soil samples must be taken using
+                                                        nonsparking tools, and wetting the sampling area
+                                                        with water may be necessary. If plastic equipment is
+                                                        used, it must be conductive and grounded. Sample
+                                                        containers must be chemically compatible with the
+                                                        specific explosive, and screw tops are prohibited.
+                                                        Samples are to be field screened for explosives if
+                                                        possible. Sufficient soil samples must be collected
+                                                        to characterize the site in a three-dimensional basis
+                                                        in terms of percent secondary explosives
+                                                        contamination with particular attention paid to
+                                                        identifying hot spots, chunks of explosives, layers of
+                                                        explosives, discolorations of the soil, etc.
+
+                                                          In screening samples for reactivity, it should be
+                                                        remembered that most screening procedures test for
+                                                        only one analyte or class of analyte. Without other
+                                                        supporting knowledge, concluding that a soil is not
+                                                        reactive based upon just one analysis could be
+                                                        dangerous. For assessing reactivity when multiple
+                                                        compounds are present at high levels, the CRREL
+
+                                                   12
+
+--- PAGE 12 ---
+and EnSys RIS c colorimetric methods for TNT and          (shaking with acetone versus ultrasonication with
+RDX are more appropriate than immunoassay test            acetonitrile) rather than the analytical methods
+kits because colorimetric tests detect a broader          which may also produce different results. However,
+range of explosive analytes. Some conservatism in         if a group of acetone extracts are analyzed by two
+evaluating potential reactivity using colorimetric        different on-site methods, the subsampling and ex-
+methods is appropriate. For example, Jenkins et al.       traction errors are minimized and any significant
+(1996c) recommended using a limit of 7%                   differences should be from the analytical methods.
+explosives for conservatively estimating the lower
+limit of potential reactivity. High levels of               Precision and Bias Tests for Measurements of
+explosives in soils may result in a low bias for          Relatively Homogenous Material - When multiple
+on-site methods because of low extraction                 splits of well-homogenized soil samples are
+efficiencies. Colorimetric tests of chemical              analyzed using different analytical methods,
+composition are used only to estimate potential           statistical procedures described in Grubbs (1973),
+reactivity. There are no on-site methods available to     Blackwood and Bradley (1991), and Christensen
+actually determine explosive reactivity. Explosive        and Blackwood (1993) may be used compare the
+reactivity is a determination made from validated         precision and bias of the methods. Grubbs (1973)
+laboratory analyses.                                      describes a statistical approach appropriate for
+                                                          comparing the precision of two methods that takes
+PROCEDURES FOR STATISTICALLY                              into account the high correlation between the
+COMPARING ON-SITE AND REFERENCE                           measurements from each method. An advantage of
+ANALYTICAL METHODS                                        Grubbs’ approach is that it provides unbiased
+                                                          estimates of each method’s precision by partitioning
+  When on-site methods are used, their performance        the variance of the measurement results into its
+needs to be evaluated and this is commonly done by        component parts (e.g., variance caused by
+analyzing splits of some soil samples by both the         subsampling and by the analytical method).
+on-site method and a reference method (commonly           Blackwood and Bradley (1991) extend Grubbs’
+Method 8330). The performance of the on-site              approach to a simultaneous test for equal precision
+method is then statistically compared to the              and bias of two methods. Christensen and
+reference method using a variety of methods,              Blackwood (1993) provide similar tests for
+depending upon the objective and the characteristics      evaluating more than two methods.
+of the data. In most cases, measures of precision and
+bias are determined. Precision refers to the                For comparisons involving bias alone, t-tests or
+agreement among a set of replicate measurements           analysis of variance may be performed. For
+and is commonly reported as the RSD (standard             comparing two methods, paired t-tests are
+deviation divided by the mean and expressed as a          appropriate for assessing relative bias (assuming
+percent), the coefficient of variation (standard          normality of the data, otherwise data
+deviation divided by the mean), or the relative           transformations to achieve normality must be
+percent difference. Bias refers to systematic             applied, or nonparametric tests used). A paired t-test
+deviation from the true value.                            can be used to test whether the concentration as
+                                                          determined by an on-site method is significantly
+  The following discussion of statistical methods         different from Method 8330 or any other reference
+applies to comparisons of analytical results based on     method. For comparing multiple methods, a
+paired sample data, e.g., soil samples are analyzed       randomized complete block analysis of variance can
+by both an on-site method and a reference method,         be used, where the methods are the treatments and
+or soil extracts are analyzed by two different on-site    each set of split samples constitutes a block.
+methods. Care must be taken in interpreting the
+result. For example, if subsamples of a jar of soil         These tests are best applied when the
+(splits) are analyzed by an on-site and reference         concentrations of explosives are all of
+method, the differences detected may be caused by         approximately the same magnitude. As the
+subsampling error (sample was not homogeneous             variability in the sample concentration increases, the
+and the splits actually contained different               capability of these tests for detecting differences in
+concentrations of explosives), extraction efficiency      precision or bias decreases. The variability in the
+
+
+                                                     13
+
+--- PAGE 13 ---
+true quantities in the samples is of concern, and high     whether the slope is significantly different from 1
+variability in sample results caused by poor               can reject the null hypothesis even when there is in
+precision rather than variability in the true              fact no difference in the true bias of the two
+concentration is well handled by these methods.            methods. A similar argument applies to tests of the
+                                                           intercept value being equal to zero.
+  Precision and Bias Tests for Measurements
+over Large Value Ranges - When the                           To perform a proper errors-in-variables regression
+concentrations of explosives cover a large range of        requires consideration of the measurement errors in
+values, regression methods for assessing precision         both variables. The appropriate methods are
+and accuracy become appropriate. Regression                outlined in Mandel (1984). These methods require
+analysis is useful because it allows characterization      estimating the ratio of the random error variance for
+of nonconstant precision and bias effects and              the on-site method to that of the reference analytical
+because the analysis used to obtain prediction             method. With split sample data, suitable estimates
+intervals for new measurements (e.g., the results of       of these ratios may generally be obtained by using
+an on-site method can be used to predict the               variance estimates from Grubbs’ test or the related
+concentration if the samples were analyzed by a            tests mentioned above.
+reference method).
+                                                             If the variance ratio is not constant over the range
+  In a regression analysis, the less precise on-site       under study, more complicated models than those
+method is generally treated as the dependent               analyzed in Mandel (1984) must be employed.
+variable and the more precise reference analytical         Alternatively, transformations of the data might
+method (e.g., SW-846 Method 8330) as the                   stabilize the variance ratio. Note that it is the
+independent variable. To the extent that the               variance ratio, not the individual variances, that
+relationship is linear and the slope differs from a        must remain constant. The ratio of variances for two
+value of 1.0, there is an indication of a constant         methods with nonconstant absolute variances but
+relative bias in the on-site method (i.e., the two         constant relative variances will still have a constant
+methods differ by a fixed percentage). Bias should         variance ratio.
+be expected if on-site methods based on wet-weight
+contaminant levels are compared to laboratory                Two other caveats about the use of regression
+methods based on the dry weight of soil samples.           techniques also are appropriate. First, standard
+Similarly, an intercept value significantly different      regression methods produce bias regression
+from zero indicates a constant absolute bias (i.e., the    parameters estimation and may produce misleading
+two methods differ by a fixed absolute quantity).          uncertainty intervals. Similarly, the interpretation
+There, may of course be both fixed and relative bias       of R-squared values also is affected. Second, per-
+components present.                                        forming regressions on data sets in which samples
+                                                           with concentrations below the detection limit (for
+  When uncertainty is associated with the                  one or both methods) have been eliminated may also
+concentration of an explosive as measured by the           result in biased regression estimates, no matter
+reference method, standard least squares regression        which regression analysis method is used.
+analysis can produce misleading results. Standard
+least squares regression assumes that the                    Comparison to Regulatory Thresholds, Action
+independent variable values are known exactly as in        Limits, etc. - When the purpose of sampling is to
+standard reference material. When the on-site              make a decision based on comparison of results to a
+method results contain appreciable error compared          specific value such as an action level for cleanup,
+to the reference method, regression and variability        on-site and reference analytical method results may
+estimates are biased. This is known as an                  be compared simply on the basis of how well the
+errors-in-variables problem.                               two methods agree regarding the decision. The
+                                                           appropriate statistical tests are based on the
+  Because of the errors-in-variables problem, the          binomial distribution and include tests of equality of
+slope coefficient in the regression of the on-site data    proportions and chi-square tests comparing the
+on the reference data will generally be biased low.        sensitivity and specificity (or false positive and false
+Hence a standard regression test to determine              negative rates) of the on-site method relative to the
+
+
+                                                      14
+
+--- PAGE 14 ---
+reference analytical method. Note that any measure
+of consistency between the two methods is affected         Table 4. Available On-Site Analytical Methods
+by how close the true values in the samples are to                  for Explosives in Soil.
+the action level. The closer the true values are to the
+action level, the less the two methods will agree,         Analyte(s)          Type Test        Developer/Test Kit
+even if they are of equal accuracy. For example, if
+                                                           A. Nitroaromatics   Colorimetric     CRREL1 , Ensys RISc ®
+the action level is 30 g/g and most samples have
+                                                               1. TNT          Colorimetric     CRREL, Ensys RIS c®
+levels of above 1000 g/g, the agreement between
+                                                                               Colorimetric     USACE 2
+the on-site method and reference should be very
+                                                                               Immunoassay      D TECH TM
+good. If, however, the concentration in most
+                                                                                                Idetek Quantix TM
+samples is 5 to 100 g/g , the two methods will be
+                                                                                                Ohmicron RaPID Assay®
+much more likely to disagree. This must be kept in
+                                                                                                EnviroGard TM
+mind when interpreting results, especially when
+                                                               2. TNB          Colorimetric     CRREL, EnSys RIS c®
+comparing across different studies that may have
+                                                                               Immunoassay      Ohmicron RaPID Assay®
+collected samples at considerably different analyte
+                                                               3. DNT          Colorimetric     CRREL, EnSys RIS c®
+levels.
+                                                               4. Tetryl       Colorimetric     CRREL
+                                                           B. Nitramines       Colorimetric     CRREL, EnSys RIS c®
+                                                               1. RDX          Colorimetric     CRREL, EnSys RIS c®
+SUMMARY OF ON-SITE ANALYTICAL                                                  Immunoassay      D TECH TM
+METHODS FOR EXPLOSIVES IN SOIL                                 2. HMX          Colorimetric     CRREL, EnSsy RIS c®
+                                                               3. NQ           Colorimetric     CRREL
+  There is considerable interest in field methods for
+                                                           C. Nitrate Esters   Colorimetric     CRREL
+rapidly and economically determining the presence
+                                                               1. NC           Colorimetric     CRREL
+and concentration of secondary explosives in soil.
+                                                               2. NG           Colorimetric     CRREL
+Such procedures allow much greater flexibility in
+                                                               3. PETN         Colorimetric     CRREL
+mapping the extent of contamination, redesigning a
+sampling plan based on near-real-time data,                D. AP/PA            Colorimetric     CRREL
+accruing more detailed characterization for a fixed        1
+                                                             U.S. Army Cold Regions Research and Engineering Laboratory.
+cost, and guiding continuous remedial efforts.             2
+                                                             U.S. Army Corps of Engineers, Kansas City District.
+Ideally, screening methods provide high-quality data
+on a near-real-time basis at low cost and of                   The two types of currently available on-site
+sufficient quality to meet all intended uses including     methods, colorimetric and immunoassay, are
+risk assessments and final site clearances without         fundamentally quite different. Both methods start
+the need for more rigorous procedures. While the           with extracting a 2- to 20-g soil sample with 6.5 to
+currently available screening procedures may not be        100 mL acetone or methanol for a period of 1 to 3
+ideal (not capable of providing compound specific          minutes followed by settling and possibly filtration.
+concentrations of multiple compounds simul-                The basic procedure in the CRREL and EnSys RIS c
+taneously), they have proved to be very valuable           colorimetric methods for TNT is to add a strong
+during the characterization and remediation of             base (KOH) to the acetone extract, which produces
+numerous sites. Currently, available field methods         the red-colored Janowsky anion. Absorbance is then
+that have been evaluated against standard analytical       measured at 540 nanometers (nm) using a
+methods and demonstrated in the field include              spectrophotometer. The TNT concentration is
+colorimetric and immunoassay methods (Table 4).            calculated by comparing results to a control sample.
+Each method has relative advantages and                    The RDX test involves a couple of more steps.
+disadvantages, so that one method may not be
+optimal for all applications. To assist in the                 The various immunoassay methods differ
+selection of one or more screening methods for             considerably in their steps with the D TECH method
+various users needs, Table 3 (modified and                 for TNT being the simplest. In the D TECH kit,
+expanded from EPA 1995b) provides information              antibodies specific for TNT and closely related
+on on-site test kits for detecting explosives in soil.     compounds are linked to solid particles. The TNT
+Selection criteria are discussed in the following          molecules in the soil extract are captured by the
+sections.                                                  solid particles and collected on the membrane of a
+
+
+                                                      15
+
+--- PAGE 15 ---
+cup assembly. A color-developing solution is added         one order of magnitude (10X), while other methods
+to the cup assembly and the presence (or absence) of       span two or more orders of magnitude (100 to
+TNT is determined by comparing the solution in the         400X). Because explosives concentrations in soil
+assembly cup to a color card or by using the simple        may range five orders of magnitude (100,000X),
+field test meter. The color is inversely proportional      reanalyzing many out-of-range samples may be
+to the concentration of TNT.                               necessary. The D TECH immunoassay methods
+                                                           require an additional test kit to run each sample
+Method Type, Analytes, and EPA Method                      dilution. Other immunoassay methods can run
+Number                                                     dilutions in the same analytical run, but one must
+                                                           prepare the dilutions without knowing whether they
+    The first criteria column in Table 3 lists the type    are needed. The CRREL, USACE, and EnSys RIS c
+of soil screening method, the analytes it detects, and     colorimetric procedures for RDX provide sufficient
+the EPA SW-846 draft or proposed method number.            reagent to allow running several dilutions at no
+A commercially available colorimetric kit, EnSys           additional cost. For the EnSys RIS c TNT kit, the
+RIS c, is used to determine TNT and RDX in soil.           color developed can simply be diluted and reread in
+EnSys RISc is the commercial version of the CRREL          the spectrophotometer. The procedures that the test
+method for TNT and RDX. In addition to the                 methods use for samples requiring dilution should
+CRREL method the U.S. Army Corps of Engineers              be evaluated as part of the site-specific data quality
+(USACE) developed a colorimetric method for                objectives.
+TNT. The EnSys RIS c and CRREL colorimetric
+methods can also be used to determine                          The detection range of a kit becomes much less
+nitroaromatics (TNB, DNB, DNTs, tetryl),                   relevant when the objective is to determine whether
+nitramines (HMX, and NQ), nitrate esters (NC, NG,          a soil is above or below a single action limit; the
+and PETN), and AP/PA.                                      same dilution can be used for all samples. In some
+                                                           cases, changing the range of a kit may be desirable
+    Two companies, Idetek Inc. and Strategic               to facilitate decision-making. If a method has a
+Diagnostics Inc. manufacture commercial enzyme             range 1 to 10 ppm and the contamination level of
+linked immunosorbent assay (ELISA) kits to detect          concern is 30 ppm, diluting all samples (using
+TNT in soil. Idetek, Inc. produces the Quantix kit         acetone or methanol or as directed by the
+(both a plate and tube method are available), and          instructions) by a factor of five would change the
+Strategic Diagnostics, Inc., offers D TECH, Enviro-        test kit range to 5 to 50 ppm and permit decisions to
+Gard, and Ohmicron RaPID Assay. D TECH kits are            be made without additional dilutions.
+also available for RDX. Other explosives
+compounds can sometimes be detected using                      Cleanup levels for explosives in soil vary
+immunoassay kits because their cross reactivity (see       considerably depending upon the site conditions,
+Interferences and Cross Reactivity section). The           compound present and their relative concentration,
+EnviroGard TNT immunoassay kit was formerly                threats to groundwater, results of risk assessments,
+produced by Millipore Corp.                                remedial technology, etc. (EPA 1993). Based on a
+                                                           review of data from many sites, Craig et al. (1995)
+Detection Limits and Range                                 suggested preliminary remediation goals of 30 ppm
+                                                           for TNT, 50 ppm for RDX, and 5 ppm for 2,4-DNT
+    The lower detection limits of most methods are         and 2,6-DNT.
+near or below 1 part per million (ppm). The
+detection range of a test kit can be important, and a      Type of Results
+broad range is generally more desirable. The
+importance of the range depends on the range of                The type of results provided by the various
+concentrations expected in samples, the ability to         screening      methods     are    quantitative    or
+estimate the approximate concentration from the            semiquantitative. The CRREL (TNT, RDX, and
+sample extract, the amount of effort required to           AP/PA), EnSys RIS c, USACE, Idetek Quantix,
+dilute and rerun a sample and the sampling and             Ohmicron RaPID Assay, and EnviroGard (Plate)
+analytical objective. Some test kits have a range          kits are quantitative methods, providing a numerical
+factor (upper limit of range ÷ lower limit) of just        value. The CRREL 2,4-DNT method is considered
+
+
+                                                      16
+
+--- PAGE 16 ---
+semiquantitative and provides a somewhat less               moisture is optional. For the CRREL methods,
+accurate numerical value. The D TECH and                    samples must contain 2 to 3% water by weight,
+EnviroGard (Tube) test kits are semiquantitative            therefore, water must be added to the extract for
+(concentration range), and indicate that the level of       very dry soils or incomplete color development will
+an analyte is within one of several ranges. For             occur, resulting in a false negative.
+example, the D TECH TNT soil kit, without
+dilution, indicates a concentration within one of the           The solvent extraction times of 1 to 3 minutes
+following ranges: < 0.5, 0.5 to 1.5, 1.5 to 2.5, 2.5 to     used in on-site methods result in incomplete
+4.5, 4.5 to 6.0, and > 6.0 ppm.                             extraction of explosives compared with the 18-hour
+                                                            ultrasonic bath extraction step used in EPA Method
+Samples per Batch                                           8330. The percent of explosives extracted is
+                                                            sample-specific but is generally higher for high
+   Several of the available test kits are designed to       concentration samples, higher for sandy soils, lower
+run batches of samples or single samples or both.           for clayey soils, and lower if 1-minute extractions
+Using a test kit designed for analyzing a large batch       are used relative to 3-minute extractions. For most
+to analyze one or two samples may not be very               soils, a 3-minute extraction time is adequate; ratios
+cost-effective or efficient. In most cases, samples         of 3-minute versus 18-hour extractions of TNT and
+may easily be batched for extraction and processed          RDX using acetone or methanol range from 66 to
+simultaneously.                                             109% as reported by Jenkins et al. (1996c). Jenkins
+                                                            recommends at least a 3-minute solvent extraction
+Sample Size                                                 procedure for explosives. When pinpointing
+                                                            concentrations, a short kinetic study should be
+    The size of the soil sample extracted contributes       conducted of the specific soils encountered at a site
+to the representativeness of a sample. Explosive            (Jenkins et al. 1996c). The kinetic study would
+residues in soil are quite heterogeneously distributed      involve analyzing an aliquot of extract after 3
+(Jenkins et al. 1996a, 1996b), and as the subsample         minutes of shaking, and again after 10, 30, and 60
+size actually extracted decreases, heterogeneity            minutes of standing followed by another 3 minutes
+increases. While sample preparation procedures              of shaking. If the concentration of explosives in-
+such as drying, mixing, sieving, and splitting can          creased significantly with the longer extraction time,
+reduce within sample heterogeneity, such                    a longer extraction period is needed. Jenkins et al.
+procedures can be time-consuming. Based on work             (1996a) found that 30-minute extraction times
+by Jenkins et al. (1996b), field compositing and            worked well for clay soils at the Volunteer Army
+homogenization        greatly      improve      sample      Ammunition Plant, Chattanooga, Tennessee. Where
+representativeness. The commercial test kits use 2 to       multiple analytes are of interest in each sample, a
+10 g of soil, while the CRREL methods extract 20 g          common extract may be used for both the
+of soil to improve the representativeness of the            colorimetric and immunoassay test methods.
+results. For some test kits, it is possible to extract a
+larger sample using solvent and glassware not               Analysis Time
+provided in the kit, and then using the required
+volume of extract for the analytical steps. The                 The analysis time or throughput for the
+smaller the sample size, the more important is the          colorimetric and immunoassay procedures ranges
+mixing of the sample before subsampling.                    from 3 to 11 minutes per sample for batch runs. The
+                                                            EnviroGard kits specify air drying of samples
+Sample Preparation and Extraction                           (which would add considerable time), and drying is
+                                                            optional with the EnSys RIS c colorimetric kits.
+    Soil extractions procedures for most of the             Cragin et al. (1985) investigated various procedures
+screening methods are similar, shaking 2 to 20 g of         for drying soils contaminated with explosives
+soil in 6.5 to 100 mL of solvent (acetone or                including air, oven, desiccator, and microwave
+methanol) for 1 to 3 minutes. This may be followed          drying. Air and desiccator drying appear to result in
+by settling or filtration or both. One test kit             only minor losses of explosives. Oven drying of
+(EnviroGard) specifies air drying and for the EnSys         highly contaminated soil (15% TNT) at 105C for
+RISc colorimetric test kits, drying to less than 10%        an unspecified period resulted in a 25% loss of
+
+
+                                                       17
+
+--- PAGE 17 ---
+TNT; however, oven drying of less-contaminated            both TNT and RDX are present. Another advantage
+samples, for only 1 hour, resulted in little loss of      of the broad response of some colorimetric methods
+TNT and 30 minutes of drying was estimated to be          is they may be used to detect compounds other than
+sufficient for analytical purposes. Microwave drying      the primary target analyte. For example, the
+was not recommended because of spotty heating and         colorimetric RDX methods may be used to screen
+drying. In addition, microwave drying should not be       for HMX when RDX levels are relatively low, and
+used because it may present a safety hazard and           for NQ, NC, NG, and PETN in the absence of RDX
+such drying degrades thermally unstable explosives        and HMX. The USACE colorimetric procedure is
+in the soil. The effective production rate depends on     more specific to TNT than the CRREL and EnSys
+the number of reruns required because a sample is         RIS c colorimetric methods, but has not been as
+out of the detection range.                               thoroughly evaluated. If a secondary target analyte
+                                                          is present at only low concentrations in a sample,
+Interferences and Cross-Reactivity                        the effect on the analytical result is minimal. If the
+                                                          objective is to determine the concentration of TNT
+    One of the major differences among the field          or RDX when relatively high levels of other
+methods is interference for colorimetric methods          nitroaromatics and nitramines are present,
+and cross-reactivity for immunoassay methods. The         immunoassay or the USACE methods may be
+colorimetric methods for TNT and RDX are broadly          appropriate.
+class sensitive; that is, they are able to detect the
+presence of the target analyte but also respond to            Extremes of temperature, pH and soil water con-
+many other similar compounds (nitroaromatics and          tent can interfere with on-site analytical methods.
+nitramines/nitrate esters, respectively). For             According to the California Military Environmental
+colorimetric methods, interference is defined as the      Coordination Committee, the following physical
+positive response of the method to secondary target       conditions are generally not recommended for both
+analytes or co-contaminants similar to the primary        colorimetric     and     immunoassay       methods,
+target analyte. Immunoassay methods are relatively        temperatures outside the 4 to 32 C range, pH levels
+specific for the primary target analytes that they are    less then 3 or greater than 11, and water content
+designed to detect. For immunoassay methods,              greater than 30% (CMECC 1996). Specific product
+cross-reactivity is defined as the positive response      literature should be consulted for more information.
+of the method to secondary target analytes or
+co-contaminants similar to the primary target                 Colorimetric Methods - For TNT methods, the
+analyte. The cross-reactive secondary target analytes     primary target analyte is TNT, and the secondary
+for TNT are mainly other nitroaromatics. The              target analytes are other nitroaromatics such as
+cross-reactivity to these compounds varies                TNB, DNB, 2,4-DNT, 2,6-DNT, and tetryl. For
+considerably among the four TNT immunoassay test          RDX methods, the primary target analyte is RDX,
+kits. The immunoassay test kit for RDX is quite           and the secondary target analytes are nitramines
+specific with only 3% cross-reactivity for HMX.           (HMX and NQ), and nitrate esters (NC, NG, and
+                                                          PETN). If the primary target analyte is the only
+    Depending upon the sampling objectives, broad         compound present in soil, the colorimetric methods
+sensitivity or specificity can be an advantage or         measure the concentration of that compound. If
+disadvantage. If the objective is to determine            multiple analytes are present in soil, the field
+whether any explosive residues are present in soil,       methods measure the primary target analyte plus the
+broad sensitivity is an advantage. For the CRREL          secondary target analytes, nitroaromatics for the
+and the EnSys RIS c colorimetric methods for TNT,         TNT test kit, and nitramines plus nitrate esters for
+the color development of the extracts can give the        the RDX test kits. In addition, the response of
+operator an indication of what type of compounds          colorimetric methods to the secondary target
+are present in soil, for example, TNT and TNB turn        analytes is equivalent to that of the primary target
+red, DNB turns purple, 2,4-DNT turns blue,                analyte, and remain constant throughout the
+2,6-DNT turns pink and tetryl turns orange. For the       concentration range of the methods, although the
+CRREL method and the EnSys RIS c RDX kit, RDX             observed colors may be different.
+turns pink as well as HMX, nitroglycerine, PETN,
+and nitrocellulose. An orange color indicates that
+
+
+                                                     18
+
+--- PAGE 18 ---
+If multiple analytes are present in soil,                              immunoassay kits to the secondary target analytes is
+colorimetric field results can be compared directly                        not equivalent to that of the primary target analyte.
+with EPA Method 8330 results. For example, if a                            Additionally the response does not remain constant
+soil sample (as analyzed by Method 8330) contains                          throughout the concentration range of the kits. In
+100 ppm each of TNT, TNB, RDX, HMX, and                                    addition, different immunoassay kits have different
+tetryl, the CRREL and the EnSys RIS c colorimetric                         cross-reactivities to secondary target analytes based
+methods for TNT would measure ~300 ppm (100                                on the antibodies used to develop each method.
+TNT + 100 TNB + 100 tetryl), and the RDX test kit                          Cross-reactivities for immunoassay kits are usually
+would measure ~200 ppm (100 RDX + 100 HMX).                                reported at the 50% response level (IC 50), typically
+If the sample did not contain tetryl, the TNT test kit                     the midpoint of the concentration range of the kits.
+would measure ~200 ppm (100 TNT + 100 TNB),                                Table 5 shows the reported cross-reactivities at IC 50
+and the RDX test kit would still measure ~200 ppm                          for the immunoassay kits. A complete
+(100 RDX + 100 HMX).                                                       cross-reactivity curve for the entire concentration
+                                                                           range should be obtained from the manufacturers for
+    Immunoassay Methods - For TNT kits, the                                the immunoassay kits being considered. Where
+primary target analyte is TNT, and the secondary                           multiple analytes exist in soil samples,
+target analytes are nitroaromatics TNB, DNTs,                              immunoassay results may not directly compare with
+Am-DNTs, and tetryl. For RDX kit, the primary                              EPA Method 8330 results. For example, an
+target analyte is RDX, and there is but little                             immunoassay kit may have cross-reactivities of 23%
+cross-reactivity with HMX (3%). If the primary                             for TNB and 35% for tetryl for the TNT test kit, and
+target analyte is the only compound present in soil,                       3% HMX cross-reactivity for the RDX test kit. The
+the immunoassay methods measure the                                        following simple example illustrates cross-reactivity
+concentration of that compound.                                            but in practice, it is not practical to calculate
+                                                                           contaminant concentrations in this manner because
+   If multiple analytes are present in soil, the                           of synergistic effects and because cross-reactivity is
+immunoassay kits measure the primary target                                nonlinear. Using the same sample as the
+analyte plus some percentage of the cross-reactive                         colorimetric example above, if a soil sample (as
+secondary target analytes. The response of                                 analyzed by Method 8330) contains 100 ppm each
+
+Table 5. On-Site Analytical Methods for Explosives in Soil, Percent Interference a or Cross-Reactivity b.
+                                                              Nitroaromatics                               Nitramines   Other
+  Test Method
+                          TNT      TNB       DNB     2,4-DNT      2,6-DNT      2AmDNT 4AmDNT      Tetryl   RDX   HMX    PETN
+
+  TNT
+
+  CRREL                    100      100       100       100         100         NC       NC        100     NC     NC
+
+  EnSys RISc®              100      100       100       100         100         NC       NC        100     NC     NC
+
+  USACE                    100                NC        NC
+
+  D TECH                   100       23                  4                       11       <1       35      <1      <1
+
+  Idetek Quantix           100       47        1         2                       0.5      2        6.5     <1      <1
+
+  EnviroGard: plate        100       7                   2           41          <1       41       <1      <1      <1
+             tube          100       3                   2           20          1        17       0.3
+
+  Ohmicron RaPID           100       65        2         4           <1          3        1         5      <1      <1
+  Assay
+
+  RDX
+
+  CRREL                     NC      NC        NC        NC           NC         NC       NC        NC      100    100    100
+            c
+  EnSys RIS ®              NC       NC        NC        NC           NC         NC       NC        NC      100    100    100
+
+  D TECH                      <1      <1      <1        <1           <1          <1       <1       <1      100     3     <1
+     a
+       Interference for colorimetric methods.
+     b
+       Cross-reactivity for immunoassay methods at 50% response (IC 50).
+     Blank cell = no data.
+
+
+                                                                     19
+
+--- PAGE 19 ---
+NC = No color development.
+
+
+
+
+of TNT, TNB, RDX, HMX, and tetryl, the TNT field         and nitrite, common plant nutrients in soil, are potential
+immunoassay kit would measure ~158 ppm (100 TNT          interferents with the CRREL and EnSys RIS c
++ 23 TNB + 35 tetryl), and the RDX field method          colorimetric procedures for RDX. An extra processing
+would measure ~103 ppm (100 RDX + 3 HMX). If the         step may be used to remove these interferents in soils
+same sample did not contain tetryl, the TNT test kit     that are rich in organic matter or that may have been
+would measure ~123 ppm (100 TNT + 23 TNB), and           recently fertilized.
+the RDX test kit would still measure ~103 ppm.
+                                                             The performance of field explosives analytical
+    Matrix Interferences - Both colorimetric and         methods on other solid-phase environmental treatment
+immunoassay methods may be subject to positive           matrices such as incineration ash, biotreatment residues
+matrix interference from humic substances in soils,      such as compost or sludges from slurry phase
+which results in yellow extracts. For colorimetric       bioreactors, cement-based solidification or stabilization
+methods, interference may be significant for samples     material, or granular activated carbon from
+containing less than 10 ppm of the target analyte.       groundwater treatment systems have not been
+Through careful visual analysis prior to colorimetric    extensively evaluated and will most likely be subject to
+analysis, these interferences can be observed. Many of   matrix interferences or low extraction efficiencies. The
+the immunoassay methods use a reverse coloration         performance of field methods on these matrices should
+process, and humic matrix interference results in less   be evaluated against laboratory methods on a
+color development, hence on-site method results are      site-specific basis.
+biased high as compared to laboratory results. Nitrate
+
+
+
+
+Recommended Quality Assurance/Quality                    efforts may be cost constrained, excess QC samples
+Control                                                  reduce the number of field samples that can be
+                                                         analyzed. Since sampling error (variability) is
+    The recommended quality assurance/quality            typically much greater than analytical error (Jenkins
+control (QA/QC) procedures vary considerably with        et al. 1996a, 1996b), especially for explosive
+the screening procedure. Some test methods do not        residues, overall error is more effectively reduced by
+specify QA/QC procedures and leave to the                increasing the number of field as opposed to the
+investigator the determination of the numbers of         number of QC samples. Good sample preparation
+blanks, duplicates, replicates, and standards that are   procedures and correlation of the field methods with
+run. During field application of these methods, it is    the laboratory HPLC method over the concentration
+common to send at least 10 to 20% of the positive        range of interest should be the primary performance
+samples to an off-site laboratory for analysis by EPA    criteria. Documentation of procedures and results
+Method 8330, and a smaller fraction of the nondetect     must be emphasized.
+samples also may be verified. In some cases, field
+methods are used to identify samples containing         During the initial evaluation of on-site and
+explosive residues. Samples containing explosives   off-site analytical methods, it may be desirable to
+are sent for on-site analysis. In any case, the QC  analyze a variety of QC samples to determine
+samples recommended by the method developer         sources of error. The methods can then be modified
+should be used.                                     to minimize error as efficiently as practical. This
+                                                    may involve collection and analysis of composite
+    While ensuring that field methods perform as versus grab samples, duplicates, replicates, splits of
+intended is essential, requiring laboratory type QC samples, splits of extracts, etc. For more complete
+requirements may be inappropriate for on-site information on the types and uses of various QC
+analytical methods. Because site characterization
+
+                                                    20
+
+--- PAGE 20 ---
+samples, see A Rational for the Assessment of Errors should be noted that the per-sample costs do not
+in the Sampling of Soils (EPA 1990).                 include labor hours.
+
+
+
+Storage Conditions and Shelf Life                          Comparisons to Laboratory Method, SW-846
+                                                           Method 8330
+    Storage conditions and shelf life of immunoassay
+kits are more critical than colorimetric methods. The          The objectives of the study or investigation, the
+reagents for some immunoassay kits should be               site-specific contaminants of concern, the concen-
+refrigerated but not frozen or exposed to high             tration ranges encountered or expected, and their
+temperatures. Their shelf life can vary from 3             relative concentration ratios affects the selection of
+months to more than 1 year. Colorimetric reagents          a particular on-site method. The accuracy of an on-
+can be stored at room temperature. The EnSys RIS c         site method is another selection criteria but care must
+                                                           be used in interpreting accuracy results from com-
+colorimetric kits have shelf lives of at least 2 months    parisons between reference analytical methods and
+and up to 1 or 2 years. Before ordering test kits, it is   on-site methods.
+important to know when they will be used to ensure
+that they will be used before the expiration date.             Colorimetric methods actually measure groups of
+                                                           compounds (i.e., nitroaromatics or nitramines) and
+Skill Level                                                immunoassay methods are more compound specific.
+                                                           Therefore the reported accuracy of a method may
+    The skill level necessary or required to run these     depend on the mix of explosives in the soil and the
+tests varies from low to moderate, requiring a few         reference method data used for the comparison (i.e.,
+hours to a day of training. The manufacturers of the       data on specific compounds, or total nitroaromatics
+kits generally provide on-site training. A free            or nitramines).
+training video tape on the CRREL TNT and RDX
+procedures (which also is useful for the EnSys RIS c        The precision and bias of the screening methods
+colorimetric kits) is available by submitting a written are  most appropriately assessed by comparison to
+                                                        established laboratory methods such as EPA Method
+request to Commander U.S. Army Environmental 8330. Methods of comparison that have been used
+Center, Attn: SFIM-AEC-ETT/Martin H. Stutz, include relative percent difference (RPD), linear
+Aberdeen Proving Ground, MD 21010. Training regression, correlation, coefficient of determination
+video tapes are also available from some kit (R2), percent false positive and false negative results,
+suppliers.                                              analysis of variance, and paired t-tests. It should also
+                                                        be remembered that the contribution of analytical
+Cost                                                    error is generally quite small compared to total error
+                                                        (field error is the major contributor).
+    As shown in Table 3, routine sample costs vary
+by method. The per-sample cost is affected by               Three studies have been conducted comparing
+consumable items and instrument costs to run the the performance of two or more on-site methods with
+method. In figuring costs per sample, it is important Method 8330. The procedures used in the studies for
+to include the costs of reruns for out-of-range making the comparisons are given here and a
+                                                        summary of the results of each study follows. EPA
+analyses. With the EnSys RISc colorimetric TNT kit,
+                                                        (1995b) calculated RPDs (the difference between the
+the color-developed extract may be simply diluted field and reference method concentration divided by
+and reread with the spectrometer. With all other the mean value and expressed as a percent),
+methods, the original soil extract needs to be established a comparison criterion of ± 50% for
+reanalyzed, which in the case of immunoassay RPDs, and determined the frequency with which
+procedures requires the use of another kit. various methods met that criteria within various
+Colorimetric methods typically have sufficient extra sample concentration ranges. EPA (1995b) also
+                                                                                                   2
+reagents to rerun samples with no increase in cost. It calculated regression lines and the R . Haas and
+
+                                                      21
+
+--- PAGE 21 ---
+Simmons (1995) compared on-site methods using             compared to total nitroaromatics or nitramines
+the percentage of false positives and false negatives     because the methods detect numerous related
+for determining whether samples were above or             explosives. As the level of nitroaromatics other than
+below two proposed remediation criteria for TNT in        TNT increases, the accuracy of the CRREL and
+soil, 48 and 64 mg/kg. They also plotted regression       EnSys RIS c methods should appear to decrease. But
+data and reported calculated R 2 values. Myers et al.     when compared to total nitroaromatics, the accuracy
+(1994) calculated regression lines with 99%               should increase. Thus, to attempt to identify the
+confidence intervals.                                     preferred screening method, it is important to
+                                                          determine specifically what analytical information is
+    While no study has compared all the field             desired from a screening procedure and the relative
+methods under the same conditions, the three studies      concentration of the explosives at a site. Readers
+evaluated multiple methods under slightly different       should consult the original studies for more details;
+field conditions (EPA 1995b; Haas and Simmons             however, some summary conclusions from the three
+1995, Myers et al. 1994). Summary data from these         cited studies follow.
+studies are provided in Table 6. The table includes
+the intercept and slope of regression lines for TNT           The EPA (1995b) study compared the CRREL,
+and RDX data for two concentration ranges, from the       EnSys RIS c, D TECH, Idetek Quantix, and
+detection limit to 100 mg/kg and from 100 to 1000         Ohmicron RaPID Assay methods for TNT. The study
+mg/kg. Also included are the correlation coefficient      concluded that "no single method significantly
+(r) and the mean RPD (absolute value of RPDs). The        out-performed other methods" and accuracies for all
+ideal regression line would have a slope of 1 and go      the on-site methods were comparable. CRREL,
+through the origin (intercept of 0). The correlation      EnSys RIS c, and Ohmicron were more accurate in
+coefficient shows the degree of association between       the greater-than-30-mg/kg TNT ranges, and D TECH
+the on-site method and Method 8330 and can range          was more accurate in the less-than-30-mg/kg range.
+between -1 and +1. For a perfect positive correlation     The same study compared the CRREL, EnSys RIS c,
+r = 1. The mean RPD closest to 0 shows the greatest       and D TECH methods for RDX in soil and
+agreement with the reference laboratory method. The       concluded that they were slightly less accurate than
+RPDs presented are for TNT or RDX. The accuracy           the corresponding TNT methods.
+of colorimetric methods should improve when
+
+Table 6. Comparison of On-Site Analytical Methods for TNT and RDX to EPA Method 8330.
+                                           MDL < TNT < 100 mg/kg
+
+Method                   Regression   Regression Correlation        Mean RPD        Number         Reference
+                         Intercept      Slope    Coefficient (r)   (absol. value)   Samples
+
+CRREL                       10           0.84         0.74**            72            86      EPA 1995b
+
+EnSys RIS c®                19           0.81         0.45**            90            123     EPA 1995b
+
+D TECH                      2.9          0.79         0.76**            63            103     EPA 1995b
+
+Idetek Quantix              13           0.62         0.46**            84            124     EPA 1995b
+
+Ohmicron RaPID Assay        16           1.2          0.51**            97            115     EPA 1995b
+
+D TECH a                    -17          6.7          0.81**            110           37      Haas & Simmons 1995
+ one outlier deleted a      3.7          2.4          0.91**                          36
+
+EnviroGard plate a          13           1.3          0.79**            122           36      Haas & Simmons 1995
+
+EnviroGard tube a           6.3          0.99         0.90**            95            21      Haas & Simmons 1995
+
+Idetek Quantix a            36           2.1          0.39*             131           37      Haas & Simmons 1995
+
+Ohmicron RaPID Assay a      18           1.8          0.83**            127           37      Haas & Simmons 1995
+
+
+
+                                                     22
+
+--- PAGE 22 ---
+EnSys RIS c a                     3.8           0.72         0.91**          56     12     Myers et al. 1994
+
+D TECH a                          5.4           0.94         0.30            88    10/11   Myers et al. 1994
+
+                                                    100 < TNT < 1000 mg/kg
+
+CRREL                             -25            1.4         0.67**          33     15     EPA 1995b
+
+EnSys RIS c®                      50             1.1         0.59**          57     21     EPA 1995b
+
+D TECH                           -250            2.2         0.59*           60     17     EPA 1995b
+
+Idetek Quantix                    210           0.09         0.30            65     22     EPA 1995b
+
+Ohmicron RaPID Assay              680           0.50         0.12            51     16     EPA 1995b
+
+                                                   MDL < RDX < 100 mg/kg
+
+CRREL                            -1.2           0.56         0.89**          74     64     EPA 1995b
+
+EnSys RIS c®                      6.4           0.57         0.50**          61    114     EPA 1995b
+D TECH                            2.7           0.20         0.49**          103    94     EPA 1995b
+         a
+D TECH                           -0.35          0.77         0.95**          66     27     Haas & Simmons 1995
+
+                                                   100 < RDX < 1000 mg/kg
+
+EnSys RIS c®                     -9.9           0.68         0.50**          83     32     EPA 1995b
+
+D TECH                            21            0.15         0.49*           127    25     EPA 1995b
+a
+  Statistics calculated from cited reference.
+* Statistically significant at the 95% probability level.
+** Statistically significant at the 99% probability level.
+
+
+
+
+                                                             23
+
+--- PAGE 23 ---
+Haas and Simmons (1995) evaluated                     Emerging Methods and Other Literature
+immunoassay kits for TNT (D TECH, EnviroGard              Reviewed
+Tube and Plate, Idetek Quantix, and Ohmicron
+RaPID Assay). They concluded that for                        Several other screening procedures exist that have
+semiquantitative screening, all kits have the potential   not been included in Table 3 because of the limited
+to accurately screen soil samples for contamination       information available on published methods or
+at risk-based levels (EPA 1993). The study found          commercial availability.
+that compared with HPLC analysis below 1 ppm
+several of the assays had significant bias.                  The Naval Research Laboratory Center for
+Measurements near the detection limit “are often          Bio/Molecular Science and Engineering has
+problematic” and above 1 ppm, the correlation             conducted developmental research on an antibody-
+between the immunoassay kits and HPLC was                 based continuous-flow immunosensor for TNT and
+“generally good.”                                         RDX and a fiber optic biosensor for TNT in water
+                                                          (Whelan et al. 1993; Shriver-Lake et al. 1995). Both
+    Myers et al. (1994) evaluated and compared the        methods have been evaluated as quantitative
+EnSys RIS c and D TECH methods for TNT in soil            methods for explosives in groundwater at two sites
+versus EPA Method 8330. The study found that              (Craig et al. 1996). These methods reportedly
+“EnSys demonstrated a good one-to-one linear              tolerate a certain percentage of acetone, and are
+correlation with RP-HPLC that can be attributed to        currently being evaluated for quantifying soil
+the procedure for extraction, i.e., a large sample size   extracts containing explosives. Research of and
+of dried homogenized soil.” For the D TECH kit,           instrument development for these methods are
+comparison was more difficult because of the              continuing.
+concentration range type data and because
+“one-to-one linear correlation with RP-HPLC was              The U.S. Army has been sponsoring the
+poorer.” Both methods were susceptible to                 development of a cone penetrometer capable of
+interferences: “Although both methods showed              detecting explosives in situ in soil, at levels
+strong tendencies to cross react with other               determined to be 0.5 ppm in laboratory tests (Adams
+nitroaromatics, sometimes resulting in false              et al. 1995). Field tests have been conducted in
+positives, in a sampling of 99 soils, neither method      which a probe is hydraulically pushed to depth by a
+produced a false negative.” The study concluded that      20-ton truck, samples are pyrolized in situ, and a
+the EnSys RIS c kit was well suited for analyses          sensor selective to nitrogen oxide is used to detect
+requiring good quantitative agreement with the            explosives. Research on this method is continuing.
+standard laboratory method and that the D TECH kit
+was “better suited for quick, on-site screening in           A very simple spot test (colorimetric) kit can be
+situations where all samples above a certain range        assembled to detect elevated levels of TNT and RDX
+will be sent forward to a laboratory for confirmation     (>100 ppm) on filter paper swipes of surfaces and
+by the standard method.”                                  soil. Samples can be analyzed in 1 to 2 minutes at
+                                                          very low cost using the highly portable kit. This
+Additional Considerations                                 nonquantitative test kit was developed at Los
+                                                          Alamos National Laboratory and has been used to
+    Other important factors in the selection of an        screen soil to ensure that explosive contamination
+on-site method are the size and type of working area      does not exceed the 10% levels prior to shipping to
+required, the temperature of the working area, the        an analytical laboratory for analysis (Baits 1991;
+need for electricity and refrigeration, the amount of     Haywood et al. 1995; McRea et al. 1995).
+waste produced, the need to transport solvents, the
+degree of portability, etc. Immunoassay methods are          A semiquantitative method for identifying explosives
+more sensitive than colorimetric methods to freezing      using thermal desorption followed by ion mobility
+and elevated temperatures, and the ambient                spectroscopy has been developed for security applications
+                                                          (Rodacy and Leslie 1992). The ion mobile spectroscopy
+temperature affects the speed at which color
+                                                          method has been tested on small quantities of soil samples
+development takes place on some immunoassay
+                                                          and is currently being evaluated for soil extracts
+methods. Most tests are best run out of the weather,
+                                                          (Atkinson, Crockett and Jenkins 1997). Research on this
+in a van, field trailer, or nearby building.
+                                                          method is continuing.
+
+                                                     24
+
+--- PAGE 24 ---
+The use of a mobile laboratory screening method      turing impurities and environmental transformation
+for detecting high explosives has been described         products, the two compounds account for a large part
+(Swanson et al. 1996). Ten-gram soil samples are         of the explosives contamination at active and former
+extracted with 10 mL of acetone by shaking for 1         U.S. military installations. While all of these explosive
+hour, and the extract is filtered. Analysis is by high   compounds can all be classified as semivolatile organic
+performance liquid chromatography using a                chemicals, their physical and chemical properties require
+photo-array detector, which takes about 15 minutes       different analytical approaches than normally used for
+per sample and quantifies TNT, HMX, RDX, TNB,            other semivolatiles.
+tetryl, 1,3-DNB, 2-AmDNT + 4-AmDNT, 2,4-DNT
++ 2,6-DNT, and all three NTs at detection limits of          Table 7 presents some of the important physical
+about 1 ppm.                                             and chemical properties for TNT and RDX, and
+                                                         some of their commonly encountered manufacturing
+    A thermal desorption/Fourier transform infrared      impurities and environmental transformation
+spectroscopy screening technique was under               products. The unique properties that differentiate
+investigation by Argonne National Laboratory for         these chemicals from other semivolatiles such as
+the U.S. Army Environmental Center. The estimated        PCBs and polynuclear aromatic hydrocarbons
+detection limit was about 80 ppm without further         (PNAs) are their thermal lability and polarity. Many
+modifications to the procedure (Clapper-Gowdy et         of these compounds thermally degrade or explode at
+al. 1992; Clapper et al. 1995), and no further           temperatures below 300C. Thus, methods based on
+research is being conducted.                             gas chromatography are not recommended for
+                                                         routine use. In addition, log K ow values range from
+   Fast determination (100 samples/10 h/person) of       0.06 to 2.01 compared with values of 4 to 5 for PCBs
+explosives in soil (TNT, DNT, and NT) using              and PNAs, indicating that these compounds are quite
+thermal     desorption     followed       by      gas    polar and that normal nonpolar extraction solvents
+chromatography/mass spectrometry analysis has            used for other semivolatile organics may not elute
+been reported. While no technical report on              successfully. For most routine analyses,
+screening explosives in soil is available, the           environmental soil samples are extracted with polar
+approach has been described in the literature for use    solvents. The sample extracts are analyzed using
+with other contaminants (McDonald et al. 1994;           reversed-phase      high     performance        liquid
+Abraham, Liu, and Robbat 1993).                          chromatography (RP-HPLC), often using SW-846
+                                                         Method 8330 (EPA 1995a).
+    Work is under way within CRREL to investigate
+the use of a simple thin-layer chromatographic           Soil Extraction
+method for use as a confirmation test following
+colorimetric-based procedures. This method can be           Extraction of TNT and RDX from soils has been
+applied to extracts that test positive for TNT or RDX    studied in terms of process kinetics and recovery
+to discriminate among the several analytes that may      using methanol and acetonitrile with several
+be present. Work is also under way using x-ray           extraction techniques including Soxhlet, shaking,
+fluorescence for screening for metals containing         and ultrasonication (Jenkins and Grant 1987).
+primary explosives.                                      Acetone, while an excellent solvent for these
+                                                         compounds, was not included in this study because
+                                                         extracts were to be analyzed using RP-HPLC-UV,
+SUMMARY OF THE EPA REFERENCE                             and acetone absorbs in the ultraviolet region used for
+METHOD FOR EXPLOSIVE COMPOUNDS,                          detection of the contaminants of interest.
+METHOD 8330
+                                                        Overall, methanol and acetonitrile were found to
+Properties of Secondary Explosives                   be equally good for extraction of TNT, but
+                                                     acetonitrile was clearly superior for RDX.
+   TNT and RDX have been the two secondary Equilibration of the soil with solvent using
+explosives used to the greatest extent by the U.S. ultrasonication or a Soxhlet extractor appears to
+military over the past 70 years. With their manufac- provide equivalent results; however, a subsequent
+
+                                                    25
+
+--- PAGE 25 ---
+Table 7. Physical and Chemical Properties of Predominant Nitroaromatics and Nitramines.
+ Compound         Molecular Melting Pt.           Boiling Pt.          Water            Vapor          log K ow
+                   Weight      (C)                   (C)            Solubility       Pressure
+                                                                     (mg/L at 20)    (torr at 20)
+
+ TNT                  227        80.1 - 81.6    240 (explodes)            130          1.1x10-6          1.86
+ TNB                  213          122.5              315                 385          2.2x10-4          1.18
+                                                                                                -4
+ 2,4-DNT              182       69.5 - 70.5           300                 270          1.4x10            2.01
+                                                 (decomposes)
+ Tetryl               287          129.5         (decomposes)             80           5.7x10 -9         1.65
+                                                                                                -9
+ RDX                  222          204.1         (decomposes)             42           4.1x10            0.86
+                                                                                                -14
+ HMX                  296           286          (decomposes)          5 at 25        3.3x10           0.061
+
+investigation indicated that tetryl, another secondary      diode array detectors, and wavelengths of maximum
+explosive often determined in conjunction with TNT          absorption can be selected to optimize detection.
+and RDX, is unstable at the temperatures required           However, 254 nm is still often used because of the low
+for Soxhlet extraction (Jenkins and Walsh 1994).            incidence of interference at this wavelength.
+That, combined with the ability to extract many
+samples simultaneously using the sonic bath                  Method Specifications and Validation
+approach,       makes         ultrasonication      the
+preferred technique.                                        Based on the research described above, SW-846
+                                                            Method 8330 (EPA 1995a) specifies the following:
+    Results of extraction studies indicate that even
+when acetonitrile is used with ultrasonic extraction,          1. Soil samples are air-dried and ground in a mortar
+the extraction is kinetically slow for weathered                  and pestle for homogenization.
+field-contaminated soils (Jenkins and Grant 1987;
+Jenkins et al. 1989). For that reason, SW-846                  2. A 2-g subsample is placed in an amber vial, 10
+Method 8330 (EPA 1995a) requires acetonitrile                     mL of acetonitrile is added, and the vial is placed
+extraction in an ultrasonic bath for 18 hours.                    in a temperature-controlled ultrasonic bath for 18
+                                                                  hours.
+RP-HPLC Determination
+                                                               3. The vial is removed from the bath and the soil is
+    Generally, detection of the analyte within the proper         allowed to settle, a 5-mL aliquot is removed and
+retention time window on two columns with different               diluted with 5 mL of aqueous CaCl 2 to assist in
+retention orders is required for confirmation of the              flocculation, and the diluted extract is filtered
+presence of these explosives. Method 8330 specifies               through a 0.45-m membrane.
+primary analysis on an LC-18 (octadecylsilane) column
+with confirmation on a cyanopropylsilane (LC-CN)               4. A 100-L portion is injected into an HPLC
+column (Jenkins et al. 1989).                                     equipped with a primary analytical column
+                                                                  (LC-18) and is eluted with methanol/water (1:1)
+    Walsh, Chalk, and Merritt (1973) were the first to            at 1.5 mL/min; retention times for the 14 target
+report on the use of RP-HPLC for the analysis of                  analytes range from 2.44 to 14.23 minutes.
+nitroaromatics in munitions waste. Most subsequent
+HPLC methods for these compounds rely on ultraviolet           5. If target analytes are detected, their presence is
+detection because of its sensitivity and ruggedness.              confirmed on a confirmation column (LC-CN).
+Initially, determination was specified at 254 nm
+because of the availability of fixed wavelength                6. The estimated quantitation limits in soil for most
+detectors based on the mercury vapor lamps and a                  analytes is about 0.25 mg/kg, with RDX and
+significant absorbance of all target analytes at this             HMX being somewhat higher at 1.0 and 2.2,
+wavelength. Current instruments are generally                     respectively. No limits are provided for the
+equipped with either variable wavelength detectors or             Am-DNTs.
+
+                                                       26
+
+--- PAGE 26 ---
+This procedure was subjected to a ruggedness test           Two basic types of on-site analytical methods are
+(Jenkins et al. 1989) and a full-scale collaborative        in wide use for explosives in soil: colorimetric and
+test (Bauer, Koza , and Jenkins 1990) was conducted         immunoassay. Colorimetric methods generally detect
+under the auspices of the Association of Official           broad classes of compounds such as nitroaromatics
+Analytical Chemists (AOAC). In addition to                  or nitramines, while immunoassay methods are more
+acceptance by the EPA Office of Solid Waste as              compound specific. Because TNT or RDX is usually
+SW-846 Method 8330 (EPA 1995a), this procedure              present in explosive-contaminated soils, the use of
+also has been adopted as Standard Method 991.09 by          procedures designed to detect only these or similar
+the AOAC (AOAC 1990) and as ASTM Method                     compounds can be very effective.
+D5143-90 (ASTM 1990). In addition, the procedure
+has been used successfully by a large number of                Selection of an on-site analytical method involves
+commercial laboratories for several years.                  evaluation of many factors including the specific
+                                                            objectives of the study, compounds of interest and
+                                                            other explosives present at the site, the number of
+SUMMARY                                                     samples to be run, the sample analysis rate,
+                                                            interferences or cross reactivity of the method, the
+   A large number of defense-related sites are              skill required, analytical costs per sample, and the
+contaminated with elevated levels of secondary              need for and availability of support facilities or
+explosives. Levels of contamination range from barely       services or both. Another factor that may be
+detectable to levels over 10% that need special handling    considered is the precision and accuracy of the
+because of the detonation potential. Characterization of    on-site analytical method, but it should be
+explosives-contaminated sites is particularly difficult     remembered that analytical error is generally small
+because of the very heterogeneous distribution of           compared to field error and that the precision and
+contamination in the environment and within samples.        accuracy of a method is dependent on the site
+To improve site characterization, several options exist     (compounds present and relative concentration) and
+including collecting more samples, providing on-site        the specific objectives (the question being asked).
+analytical data to help direct the investigation, sample
+compositing, improving homogenization of samples, and          Modifications to on-site methods may be able to
+extracting larger samples. On-site analytical methods are   improve method performance. In most cases, a larger
+essential to more economical and improved                   soil sample can be extracted to improve the
+characterization. What they lack in precision and           representativeness of the analytical sample. Also,
+accuracy when used to simultaneously identify specific      with heavy soils or soils with high organic matter
+multiple compounds, the on-site methods more than           content, conducting a short-term kinetic study may
+make up for in the increased number of samples that can     be useful to determine whether a 3-minute extraction
+be analyzed. While verification using a standard            period is adequate. The shaking and extraction phase
+analytical method such as EPA Method 8330 should be         of all on-site methods should last at least 3 minutes.
+part of any quality assurance program, reducing the         In all cases, a portion of the on-site analytical results
+number of samples analyzed by more expensive                should be confirmed by using a standard laboratory
+methodology can result in significantly reduced costs.      method. With appropriate use, on-site analytical
+Often 70 to 90% of the soil samples analyzed during an      methods are a valuable tool for characterization of
+explosives site investigation do not contain detectable     soils at hazardous waste sites and monitoring soil
+levels of contamination.                                    remediation operations.
+
+
+
+
+                                                       27
+
+--- PAGE 27 ---
+FEDERAL FACILITY FORUM MEMBERS
+
+        Region 1                        Region 5                      Floyd Nichols
+        U.S. EPA                        U.S. EPA                      (303) 312-6760
+        JFK Federal Building            77 W. Jackson Blvd.
+        Boston, MA 02203                Chicago, IL 60604             Region 9
+                                                                      U.S. EPA
+        Meghan Cassidy                  Craig Thomas                  75 Hawthorne Street
+        (617) 573-5785                  (312) 886-5907                San Francisco, CA
+                                                                      94105-3901
+        Region 2                        Judy Kleiman
+        U.S. EPA                        (312) 886-1482                Glenn Kistner
+        290 Broadway                                                  (415) 744-2252
+        New York, NY 10007-1866         Carol Witt Smith
+                                        (312) 886-6146                Sheryl Lauth
+        Bill Roach                                                    (415) 744-2410
+        (212) 264-8775                  Region 6
+                                        U.S. EPA                      Region 10
+        Region 3                        1445 Ross Avenue              U.S. EPA
+        U.S. EPA                        Dallas, TX 75202              1200 Sixth Avenue
+        341 Chestnut Bldg.                                            Seattle, WA 98101
+        Philadelphia, PA 19107          Nancy Morlock
+                                        (214) 665-6650                Harry Craig
+        Paul Leonard                                                  (503) 326-3689
+        (215) 566-3350                  Mary Abrahamson
+                                        (214) 665-6754                Kathy Stryker
+        Region 4                                                      (206) 553-1171
+        U.S. EPA                        Region 7
+        345 Courtland Street, N.E.      U.S. EPA                      Headquarters
+        Atlanta, GA 30365               726 Minnesota Avenue          U.S. EPA/OSWER
+                                        Kansas City, KS 66101         401 M Street, SW
+        Carl Froede (2nd Floor)                                       Washington, DC 20460
+        (404) 562-3555                  Scott Marquess
+                                        (913) 551-7131                Allison Abernathy
+        Jim Barksdale                                                 (202) 260-9925
+        (404) 562-3555                  Region 8
+                                        U.S. EPA
+                                        999 18th Street
+                                        Denver, CO 80202-2413
+
+
+
+NOTICE                                               ACKNOWLEDGMENT
+
+    The U.S. Environmental Protection Agency             Work partly performed under the auspices of
+(EPA), through its Office of Research and            the U.S. Department of Energy, Office Contract
+Development (ORD), funded and prepared this          No. DE-AC07-94ID13223, through Interagency
+Issue Paper. It has been peer reviewed by the EPA    Agreement No. DW89937192-01-2 with the U.S.
+and approved for publication. Mention of trade       Environmental Protection Agency. The EPA
+names or commercial products does not constitute     wishes to thank the U.S. Army Environmental
+endorsement or recommendation by EPA for use.        Center and CRREL for assisting in the preparation
+                                                     of this document.
+
+
+
+
+                                                28
+
+--- PAGE 28 ---
+REFERENCES                                            spectrometry. In: Field Analytical Methods for
+                                                      Hazardous Wastes and Toxic Chemicals,
+    Abraham, B.M., T. Liu, and A. Robbat, Jr.         Proceedings of the Fifth International Symposium,
+1993. Data comparison study between field and         EPA/A&WMA.
+laboratory detection of polychlorinated biphenyls
+and polycyclic aromatic hydrocarbons at Superfund         Bauer, C.F., S.M. Koza, and T.F. Jenkins.
+sites. Hazardous Waste & Hazardous Materials          1990. Collaborative test results for a liquid
+10:461-473.                                           chromatographic method for the determination of
+                                                      explosive residues in soil. J. Assoc. of Official
+    Adams, J.W., E.R. Cespedes, S.S. Cooper,          Anal. Chem. 73:541-552.
+W.M. Davis, W.J. Buttner, and W.C. Vickers.
+1995. Development and testing of cone                    Baytos, J.F. 1991. Field Spot-Test Kit for
+penetrometer sensor probe for in situ detection of    Explosives, Los Alamos National Laboratory, Los
+explosive contaminants. In: Field Screening           Alamos, New Mexico, LA-12071-MS, 6 pp.
+Methods for Hazardous Wastes and Toxic
+Chemicals, VIP-47, Air & Waste Management                 Blackwood, L.G., and E. L. Bradley. 1991. An
+Association, Pittsburgh, Pennsylvania, 1:491-501.     omnibus test for comparing two measuring devices.
+                                                      J. Qual. Tech. 23(1):12-16.
+    AEC. 1994. Standard Comments for Health
+and Safety Document Review, Memorandum for                 Brouillard, L., E.R. Young, and R. Cerar.
+Record, SFIM-AEC-TSS, July 18, 1994, U.S.             1993. Application of modified field screening
+Army Environmental Center, Aberdeen Proving           methods to evaluate select metals and 2,4,6-TNT
+Ground, Maryland, 9 pp.                               concentrations in surface soils at the Cornhusker
+                                                      Army Ammunition Plant, Grand Island, Nebraska.
+    AOAC. 1990. Munitions Residues in Soil,           In: Field Screening Methods for Hazardous Wastes
+Liquid Chromatographic Method, Official First         and Toxic Chemicals, Proceedings of the 1993
+Action, September 1990, Method 991.09, Second         U.S. EPA/A&WMA International Symposium,
+Supplement to the 15th Edition of Official            pp. 783-792.
+Methods of Analysis, Association of Official
+Analytical Chemists, pp. 78-80.                           California EPA. 1996a. D TECH™ TNT kit
+                                                      evaluation report.    Technology Certification
+    ASTM. 1990. Standard Test Method for              Program, available from Office of Pollution
+Analysis of Nitroaromatic and Nitramine Explosive     Prevention and Technology Development, 400 P
+in Soil by High Performance Liquid                    Street, Sacramento, CA 95814.
+Chromatography, D 5143, American Society for
+Testing and Materials, West Conshohocken,                 California EPA. 1996b. D TECH™ RDX kit
+Pennsylvania.                                         evaluation report.    Technology Certification
+                                                      Program, available from Office of Pollution
+    ASTM. 1996. Standard Practice for Generation      Prevention and Technology Development, 400 P
+of Environmental Data Related to Waste                Street, Sacramento, CA 95814.
+Management Activities: Development of Data
+Quality Objectives, D 5792, American Society for           California EPA. 1996c. EnviroGard™ 2,4,6-
+Testing    and      Materials,  Conshohocken,         trinitrotoluene (TNT) in soil test kit evaluation
+Pennsylvania.                                         report. Technology Certification Program,
+                                                      available from Office of Pollution Prevention and
+   ASTM. 1997. Standard Guide for Composite           Technology Development, 400 P Street,
+Sampling    and    Field   Subsampling      for       Sacramento, CA 95814.
+Environmental Waste Management Activities,
+D 6051, American Society for Testing and                  California EPA. 1996d. Ohmicron TNT RaPID
+Materials, West Conshohocken, Pennsylvania.           Assay®       evaluation   report.   Technology
+                                                      Certification Program, available from Office of
+    Atkinson, D.A., A.B. Crockett, and T.F.           Pollution     Prevention    and     Technology
+Jenkins. 1997. On-site analysis of soils              Development, 400 P Street, Sacramento, CA
+contaminated with explosives using ion mobility       95814.
+
+                                                 29
+
+--- PAGE 29 ---
+Channell, M., J. Wakeman, and H. Craig.               Craig, H., G. Ferguson, A. Markos, A.
+1996. Solidification/stabilization of metals and      Kusterbeck, L. Shriver-Lake, T. Jenkins, and P.
+explosives in soil. In: Proceedings of the Great      Thorne. 1996a. Field Demonstration of On-Site
+Plains Rocky Mountain Hazardous Substance             Analytical Methods for TNT and RDX in
+Research Center (HSRC)/Waste Management               Groundwater, In: Proceedings of the Great Plains
+Education and Research Consortium (WERC) Joint        Rocky Mountain Hazardous Substance Research
+Conference on the Environment, Albuquerque,           Center (HSRC)/Waste Management Education and
+New Mexico, May 21-23, 1996.                          Research Center (WERC) Joint Conference on the
+                                                      Environment, Albuquerque, New Mexico, May
+    Christensen, R., and L.G. Blackwood. 1993.        21-23, 1996.
+Tests for precision and accuracy of multiple
+measuring devices. Technometrics 35(4):411-420.          Cragin, J.H., D.C. Leggett, B.T. Foley, and
+                                                      P.W. Schumacher. 1985. TNT, RDX, and HMX
+    Clapper, M., J. Dermirgian, and G. Robitaille.    Explosives in Soils and Sediments, Special Report
+1995. A quantitative method using FT-IR to detect     85-15, U.S. Army Corps of Engineers, Cold
+explosives and selected semivolatiles in soil         Regions Research and Engineering Laboratory.
+samples. Spectroscopy 10(7):45-49.
+                                                          EPA. 1990. A Rational for the Assessment of
+    Clapper-Gowdy, M., J. Dermirgian, K. Lang,        Errors   in     the    Sampling     of   Soils,
+and G. Robitaille. 1992. A Quantitative Method to     EPA/600/4-90/013, U.S. Environmental Protection
+Detect Explosives and Selected Semivolatiles in       Agency, Environmental Monitoring Systems
+Soil Samples by Fourier Transform Infrared            Laboratory, Las Vegas, Nevada.
+Spectroscopy, ANL/CP-76749, Argonne National
+Laboratory, 17 pp.                                        EPA. 1992a. Guidance for Data Useability in
+                                                      Risk Assessment (Part A). Final Report, OSWER
+    CMECC. 1996. Field Analytical Measurement         Directive 9285.7-09A, U.S. Environmental
+Technologies, Applications, and Selection,            Protection Agency, Office of Emergency and
+California Military Environmental Coordination        Remedial Response, Washington, D.C., 290 pp.
+Committee, State of California Water Resources
+Control Board, call (916) 227-4368 for copies.            EPA. 1992b. Statistical Methods for
+                                                      Evaluating the Attainment of Cleanup Standards,
+    Craig, H.D., A. Markos, H. Lewis, and C.          Volume 3, Reference-Based Standards for Soils
+Thompson. 1993. Remedial Investigation of Site D      and Solid Media, EPA 230-R-94-004, U.S.
+at Naval Submarine Base, Bangor, Washington. In:      Environmental Protection Agency, Office of Policy
+Proceedings of the 1993 Federal Environmental         Planning and Evaluation, Washington, D.C.
+Restoration Conference, Washington, D.C.,
+Hazardous Material Control Resources Institute,           EPA. 1993. Handbook: Approaches for the
+May 25-27, 1993.                                      Remediation   of   Federal    Facility Sites
+                                                      Contaminated with Explosive or Radioactive
+    Craig, H., and W. Sisk. 1994. The composting      Wastes, EPA/625/R-93/013, U.S. Environmental
+alternative to incineration of explosives             Protection Agency, Office of Research and
+contaminated soils. In: Tech Trends, U.S.             Development, Washington, D.C., 116 pp.
+Environmental Protection Agency, EPA 542-N-
+94-008, U.S. Environmental Protection Agency,             EPA. 1994. Guidance for the Data Quality
+Office of Solid Waste and Emergency Response,         Objectives Process, EPA QA/G-4, Quality
+Washington, D.C.                                      Assurance Management Staff, U.S. Environmental
+                                                      Protection Agency, Washington, D.C., 68 pp.
+    Craig, H.D., W.E. Sisk, M.D. Nelson, and
+W.H. Dana. 1995. Bioremediation of explosives             EPA. 1995a. Method 8330, Nitroaromatics and
+contaminated soil: a status review. Tenth Annual      Nitramines by High Performance Liquid Chrom-
+Conference on Hazardous Waste Research, Great         atography (HPLC), In: Test Method for Evaluating
+Plains Rocky Mountain Hazardous Substance             Solid Waste, Physical/Chemical Methods, Office
+Research Center, Manhattan, Kansas, May 23-24,        of Solid Waste and Emergency Response, U.S.
+1995.                                                 Environmental Protection Agency, Washington
+                                                      D.C., SW-846, Revision 0, September 1994.
+
+                                                 30
+
+--- PAGE 30 ---
+EPA. 1995b. Field Screening Technologies
+Umatilla Explosive Washout Lagoon Soils. U.S.               Jenkins, T.F., M.E. Walsh, P.W. Schumacher,
+Environmental Protection Agency, Region 10,             P.H. Miyares, C.F. Bauer, and C.L. Grant. 1989.
+Seattle, Washington (unpublished draft report).         Liquid chromatographic method for the
+                                                        determination of extractable nitroaromatic and
+   Gagner, S., and A. Crockett. 1996.                   nitramine residues in soil. J. Assoc. of Official
+Compositing and Subsampling of Media Related to         Anal Chem. 72:890-899.
+Waste Management Activities, In: Proceeding
+Twelfth Annual Waste Testing & Quality                     Jenkins, T.F., 1990. Development of a
+Assurance Symposium, July 23-26, 1996,                  Simplified Field Screening Method for the
+American    Chemical     Society   and    U.S.          Determination of TNT in Soil, Special Report
+Environmental Protection Agency, pp. 22-29.             90-38, U.S. Army Corps of Engineers, Cold
+                                                        Regions Research and Engineering Laboratory.
+   Grant, C.L., T.F. Jenkins, and S.M. Golden.
+1993. Experimental Assessment of Analytical                 Jenkins, T.F., and M.E. Walsh. 1991. Field
+Holding Times for Nitroaromatic and Nitramine           Screening Method for 2,4-Dinitrotoluene in Soil,
+Explosives in Soil, Special Report 93-11, U.S.          Special Report 91-17, U.S. Army Corps of
+Army Corps of Engineers, 18 pp.                         Engineers, Cold Regions Research and
+                                                        Engineering Laboratory, 11 pp.
+     Grant, C.L., T.F. Jenkins, K.F. Myers, and E.F.
+McCormick. 1995. Holding-time estimates for soils           Jenkins, T.F., and M.E. Walsh. 1992.
+containing explosives residues: comparison of           Development of field screening methods for TNT,
+fortification vs. field contamination. Environ. Tox.    2,4-DNT and RDX in soil. Talanta 39(4):419-428.
+and Chem. 14(11):1865-1874.
+                                                            Jenkins, T.F., and M.E. Walsh. 1994.
+    Grubbs, F.E. 1973. Errors of measurement,           Instability of tetryl to Soxhlet extraction. J.
+precision, accuracy and the statistical comparison      Chromatography 662:178-184.
+of measuring instruments. Technometrics
+15:53-66.                                                  Jenkins, T.F., M.E. Walsh, P.W. Schumacher,
+                                                        and P.G. Thorne. 1995. Development of colori-
+    Haas, R.A., and B.P Simmons. 1995.                  metric field screening methods for munitions
+Measurement of Trinitrotoluene (TNT) and                compounds in soil. In: Environmental Monitoring
+Hexahydro-1,3,5-Trinitro-1,3,5-Triazine (RDX) in        and Hazardous Waste Site Remediation, SPIE
+Soil by Enzyme Immunoassay and High Per-                2504:324-333.
+formance Liquid Chromatography (EPA Method
+8330), California Environmental Protection                 Jenkins, T.F., C.L. Grant, G.S. Brar, P.G.
+Agency, Department of Toxic Substances Control,         Thorne, and T.A. Ranney. 1996a. Assessment of
+Hazardous Materials Laboratory, 20 pp.                  Sampling Error Associated with Collection and
+                                                        Analysis of Soil Samples at Explosive Con-
+    Haywood, W., D. McRae, J. Powell, and B.W.          taminated Sites, Special Report 96-15, U.S. Army
+Harris. 1995. An Assessment of High-Energy              Corps of Engineers, Cold Regions Research and
+Explosives and Metal Contamination in Soil at           Engineering Laboratory.
+TA-67(12), L-Site and TA-14, Q-Site,
+LA-12752-MS, Los Alamos National Laboratory,                Jenkins, T.F., C.L. Grant, G.S. Brar, P.G.
+18 pp.                                                  Thorne, P.W. Schumacher, and T.A. Ranney.
+                                                        1996b. Sample representativeness: the missing
+    IT. 1995. Final Predesign Investigations Report     element in explosives site characterization. In:
+Former Weldon Spring Ordnance Work, Project             Proceedings of the American Defense Preparedness
+No. 312455, IT Corporation, Kansas City, Kansas.        Association's 22nd Environmental Symposium and
+                                                        Exhibition, March 18-21, 1996, Orlando, Florida.
+    Jenkins, T.F. and C.L. Grant. 1987.
+Comparison of extraction techniques for munitions           Jenkins, T.F., P.W. Schumacher, J.G. Mason,
+residues in soil. Anal. Chem. 59:1326-1331.             and P.G. Thorne. 1996c. On-Site Analysis for High
+
+
+                                                   31
+
+--- PAGE 31 ---
+Concentrations of Explosives in Soil: Extraction     Immunoassay Field Screening Methods for TNT in
+Kinetics and Dilution Procedures, Special Report     Soil, Technical Report IRRP-94-4, U.S. Army
+96-10, U.S. Army Corps of Engineers, Cold Re-        Corps of Engineers, Waterways Experiment
+gions Research and Engineering Laboratory, 12 pp.    Station, Vicksburg, Mississippi, 28 pp.
+
+     Lang, K.T., T.F. Jenkins, and M.E. Walsh.           Noland, J.W., J.R. Marks and P.J. Marks.
+1990. Field detection kits for TNT and RDX in        1984. Task 2. Incineration Test of Explosives
+soil. In: Proceedings of Superfund 90, Military      Contaminated Soils at Savanna Army Depot
+Activities, pp. 889-895.                             Activity, Savanna, IL, DRXTH-TE-CR-84277.
+                                                     Prepared for U.S. Army Environmental Center,
+    Mandel, J. 1984. Fitting straight lines when     Aberdeen Proving Ground, Maryland.
+both variables are subject to error, Journal of
+Environmental Quality, 16:1-14.                          Oresik, W.L.S., M.T. Otten, and M.D. Nelson.
+                                                     1994. Minimizing soil remediation volume through
+    Markos, A.G., H. Craig, and G. Ferguson.         specification of excavation and materials handling
+1995. Comparison of field screening technologies     procedures. In: 1994 Federal Environmental
+implemented during phase I remediation of            Restoration II & Waste Minimization II Conference
+explosive washout lagoon soils. In: 1995 Federal     and Exhibition Proceedings, Volume I, Hazardous
+Environmental Restoration Conference IV              Material Control Resources Institute, April 27-29,
+Proceedings, Hazardous Material Control              1994, pp. 703-712.
+Resources Institute, Atlanta, Georgia.
+                                                        Roberts, W.C. and W.R. Hartley. 1992.
+    Maskarinec, M.P., C.K. Bayne, L.H. Johnson,      Drinking Water Health Advisory: Munitions.
+S.K. Holladay, R.A. Jenkins, and B.A. Tomkins.       Lewis Publishers, Boca Raton, Florida.
+1991. Stability of Explosives in Environmental
+Water and Soil Samples, ORNL/TM-11770, Oak               Rodacy, P. and P. Leslie. 1992. Ion Mobility
+Ridge National Laboratory, Oak Ridge, Tennessee,     Spectroscopy as a Means of Detecting Explosives
+98 pp.                                               in Soil Samples, Sand-92-1522C, Sandia National
+                                                     Laboratories, Albuquerque, New Mexico, 7 pp.
+    McDonald, W.C., M.D. Erickson, B.M.
+Abraham, and A. Robbat, Jr. 1994. Developments           Rubio, F.R., T.S. Lawruk, A.M. Gueco, D.P.
+and application of field mass spectrometers. Env.    Herzog, and J.R. Fleeker. 1996. Determination of
+Sci. and Tech. 28:336A-343A.                         TNT in soil and water by a magnetic particle-based
+                                                     enzyme immunoassay system. Proceedings of 11th
+   McRea, D., W. Haywood, J. Powell, and B.          Annual Waste Testing and Quality Assurance
+Harris. 1995. High Explosive Spot Test Analyses      Symposium, American Chemical Society, July
+of Samples from Operable Unit (OU) 1111,             23-28, 1995.
+LA-12753-MS, Los Alamos National Laboratory,
+New Mexico, 23 pp.                                      Shriver-Lake, L.C., K.A. Breslin, P.T. Charles,
+                                                     D.W. Conrad, J.P. Golden, and F.S. Ligler. 1995.
+    Medary, R.T. 1992. Inexpensive, rapid field      Detection of TNT in water using an evanescent
+screening test for 2,4,6-trinitrotoluene in soil.    wave fiber-optic biosensor. Anal. Chem.,
+Anal. Chim. Acta 258:341-346.                        67(14):2431-2435.
+
+     Miller, J.R. and R.G. Anderson. 1995. RCRA         Sisk, W. 1992. Reactivity testing and handling
+trial burn tests, Tooele Army Depot deactivation     explosive-contaminated soil, explosives and
+furnace, 9-31 August 1993. In: Proceedings 1995      munitions. In: 1992 Federal Environmental
+Annual Air and Waste Management Association          Restoration Conference Proceedings, Hazardous
+Meeting in San Antonio, Air & Waste Management       Material Control Resources Institute, Vienna, pp.
+Association, Pittsburgh, Pennsylvania.               91-92.
+
+   Myers, K.F., E.F. McCormick, A.B. Strong,             Sundquist, J.A., S. Sisodia and G. Olsen. 1995.
+P.G. Thorne, and T.F. Jenkins. 1994. Comparison      Comparative treatability studies of three biological
+of Commercial Colorimetric and Enzyme                treatment technologies for explosives-contaminated
+
+                                                32
+
+--- PAGE 32 ---
+soils. In: 21st Annual Environmental Symposium        are Present, San Antonio, Texas, U.S. EPA Office
+and Exhibition Proceedings, American Defense          of Research and Development, Risk Reduction
+Preparedness Association, Arlington, Virginia.        Engineering Laboratory, Cincinnati, Ohio,
+                                                      Contract No. 68-03-3413.
+    Swanson, A., H.E. Canavan, L.A. Kelly, and
+J.B. Roberts. 1996. Comparison of mobile                  Walsh, J.T., R.C. Chalk, and C. Merritt. 1973.
+laboratory screening methods for high explosive       Application of liquid chromatography to pollution
+with EPA SW-846 Method 8330. Proceedings of           abatement studies of munitions wastewater. Anal.
+Fourth International Conference On-Site Analysis,     Chem. 45:1215-1220.
+January 21-24, 1996.
+                                                         Walsh, M.E. 1989. Analytical Methods for
+   Teaney, G., J. Melby, and J. Stave. 1993. A        Determining Nitroguanidine in Soil and Water,
+novel field analytical method for TNT. Proceedings    Special Report 89-35, U.S. Army Corps of
+of the American Association of Analytical             Engineers, Cold Regions Research and
+Chemists.                                             Engineering Laboratory.
+
+     Teaney, G.B., and R.T. Hudak. 1994.                 Walsh, M.E., and T.F. Jenkins. 1991.
+Development of an enzyme immunoassay based            Development of a Field Screening Method for
+field screening system for the detection of RDX in    RDX in Soil, Special Report 91-7, U.S. Army
+soil and water. Proceedings of 87th Annual            Corps of Engineers, Cold Regions Research and
+Meeting and Exhibition, Air & Waste Management        Engineering Laboratory.
+Association, Cincinnati, Ohio, 94-RP143.05, 15
+pp.                                                      Walsh, M.E., T.F. Jenkins, P.S. Schnitker,
+                                                      J.W. Elwell, and M.H. Stutz. 1993. Evaluation of
+    Thorne, P.G. and T.F. Jenkins. 1995a.             SW-846 Method 8330 for Characterization of Sites
+Development of a Field Method for Ammonium            Contaminated with Residues of High Explosives,
+Picrate/Picric Acid in Soil and Water, Special        Special Report 93-5, U.S. Army Corps of
+Report 95-20, U.S. Army Cold Regions Research         Engineers, Cold Regions Research and
+and Engineering Laboratory, Hanover, New              Engineering Laboratory, 17 pp.
+Hampshire, 22 pp.
+                                                         Whelan, J.P., A.W. Kusterbeck, G.A.
+    Thorne, P.G. and T.F. Jenkins. 1995b. Field       Wemhoff, R. Bredehorst, and F.S. Ligler. 1993.
+screening method for picric acid/ammonium             Continuous-flow immunosensor for detection of
+picrate in soil and water. In: Field Screening        explosives. Anal. Chem. 65:3561-3565.
+Methods for Hazardous Wastes and Toxic
+Chemicals, VIP-47, Air & Waste Management                 Wilson, S.A. 1992. Preparation and Analysis of
+Association, Pittsburgh, Pennsylvania, 2:942-947.     Soil Compost Material for Inorganic and Explosive
+                                                      Constituents, ADA2630069XSP, U.S. Geological
+    Turkeltaub, R.B. et al. 1989. Onsite              Survey, Denver, Colorado, 41 pp.
+incineration of explosives contaminated soil. In:
+Proceedings of the U.S. EPA's Forum on                   Yinon, J. 1990. Toxicity and Metabolism of
+Remediation of Superfund Sites where Explosives       Explosives. CRC Press, Boca Raton, Florida.
+
+
+
+
+                                                 33

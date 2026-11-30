@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 161.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1493-13-6",
+  "cid": 62406,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:01Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.708,
+  "evidence_text": "Fisher direct search matched \"Trifluoromethanesulfonic acid, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/trifluoromethanesulfonic-acid-98-thermo-scientific/AAA1017318",
+  "fetched_at": "2026-03-29T09:09:45.911827+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H302",
+    "H314",
+    "H335",
+    "H318"
+  ],
+  "handling_notes": [
+    "P234-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P390-P501c",
+    "Transport Hazard Class: 8; Packing Group: II; Proper Shipping Name: CORROSIVE LIQUID, ACIDIC, ORGANIC, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": 2000.0,
+  "molecular_formula": "CF 3 SO 3 H",
+  "molecular_weight": 150.07,
+  "name": "triflic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1017318"
+    },
+    {
+      "package_size": "10 g",
+      "product_code": "AAA1017309"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1017330"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "10 g",
+    "250 g"
+  ],
+  "product_code": "AAA1017318",
+  "product_title": "Trifluoromethanesulfonic acid, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/trifluoromethanesulfonic-acid-98-thermo-scientific/AAA1017318",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1017318.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1017318.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:trifluoromethanesulfonic acid",
+  "supplier_search_variant": "trifluoromethanesulfonic acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "CORROSIVE LIQUID, ACIDIC, ORGANIC, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62406"
+}

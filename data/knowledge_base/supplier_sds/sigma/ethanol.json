@@ -1,0 +1,168 @@
+{
+  "boiling_point_c": 78.3,
+  "capture_confidence": 0.98,
+  "captured_at": "2026-03-29T12:52:29Z",
+  "cas_number": "64-17-5",
+  "cid": 702,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.789,
+  "evidence_text": "Verified against the live US Sigma product page for 459844 including sizes, prices, and safety data.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/459844",
+  "exposure_limits": {
+    "osha_pel": "1000",
+    "osha_pel_ceiling": "1900"
+  },
+  "fetched_at": "2026-03-26T06:35:46.161649+00:00",
+  "flash_point_c": 13.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Fireproof. Separated from : see Chemical Dangers.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Refer immediately for medical attention.",
+    "Excerpt from ERG Guide 127 [Flammable Liquids (Water-Miscible)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: Wash skin with soap and water. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "molecular_formula": "C2H6O",
+  "molecular_weight": 46.07,
+  "name": "ethanol",
+  "needs_review": false,
+  "physical_form": "liquid",
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "500 mL",
+      "price": "111.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "1 L",
+      "price": "183.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "2.5 L",
+      "price": "316.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 L",
+      "price": "493.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "6 x 500 mL",
+      "price": "536.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "6 x 1 L",
+      "price": "896.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 x 4 L",
+      "price": "1660.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "25 L",
+      "price": "3280.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "200 L",
+      "price": "11750.00"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "20 L",
+    "200 L",
+    "25 L",
+    "2.5 L",
+    "6 x 500 mL",
+    "6 x 1 L",
+    "4 L",
+    "4 x 2.5 L",
+    "4 x 4 L",
+    "500 mL",
+    "4 x 2 L",
+    "750 g",
+    "700 g"
+  ],
+  "product_code": "459844",
+  "product_title": "Ethyl alcohol, Pure, 200 proof, ACS reagent, >=99.5%",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/459844",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/459844.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/459844.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/459844",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "room temp",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "459844-1L",
+    "459844-HU-20L-P2",
+    "459844-200L",
+    "459844-20L-P2",
+    "459844-25L",
+    "459844-2.5L",
+    "459844-6X500ML",
+    "459844-6X1L",
+    "459844-4L",
+    "459844-4X2.5L",
+    "459844-4X4L",
+    "459844-500ML",
+    "459844-4X2L",
+    "459844-447RS-750G",
+    "459844-447FN-700G"
+  ],
+  "synonyms": [
+    "Ethanol",
+    "absolute alcohol",
+    "non-denatured ethanol"
+  ],
+  "unit_price": "111.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702"
+}

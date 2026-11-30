@@ -1,0 +1,372 @@
+{
+  "mother_id": "PB1-M-H421",
+  "family_id": "PB1-M-H421",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13080983",
+    "pmcid": "PMC13080983",
+    "title": "Synthesis, Crystal Structure, and Transport in Ordered Vacancy Compound Hg2SiTe4.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13080983",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare Hg2SiTe4 by the stated solid-state route and produce annealed powder and consolidated pellets for the described measurements.",
+  "context": {
+    "domain": "Solid-state synthesis and densification of Hg2SiTe4 under an inert atmosphere.",
+    "known_hazards": [
+      "## Experimental Section\nSynthesis Caution!",
+      "Mercury and tellurium are toxic if inhaled, and ball milling can generate airborne powder."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nSynthesis Caution! Mercury and tellurium are toxic if inhaled, and ball milling can generate airborne powder. All handling was performed in an inert N2-filled glovebox. Samples were prepared from elemental precursors of high purity (Hg, liquid, Alfa 99.999%, Si, ingot; Te, ingot, 5NPlus Inc., 99.999%) under solid-state reaction methods. Elements were weighed in an inert N2 glovebox containing less than 1 ppm of O2 to yield about 10 g total of the stoichiometric ratios Hg2SiTe4. The weighed elements were loaded into a tungsten carbide ball mill vial with two balls in the glovebox and milled for 15 min to mix the elements and react liquid Hg to form a solid, dark gray powder, with no liquid phase present. The resulting powder was loaded into a graphite die and subjected to a 15 min uniaxial press at 40 MPa with no heat applied in an evacuated chamber. The formed pellet was returned to the inert glovebox, where it was hand-ground with an agate mortar and pestle and loaded into a clean quartz ampule. The quartz ampule was evacuated and sealed using a vacuum pump and torch, and the ingot was annealed at 400 °C for 72 h and allowed to cool slowly to promote the sample achieving equilibrium. Cooled ampules were broken open, the ingot was extracted, and the powder was hand-ground and passed through a 200 mesh sieve, all inside the inert glovebox. Annealed powder as described above was used for pXRD experiments (Figure ), and densified pellets were used for microscopy experiments (Figure ), electronic measurements (Figure ), and determination of thermal conductivity (Figure a). To form pellets, 3 g of the powder prepared as described above were loaded into a graphite die and hot-pressed under vacuum at 400 °C for at least 6 h to form a consolidated pellet unless stated otherwise. Pellets were polished to a flatness of ±5 μm for measurements.1(a) Rietveld refinement of the I4̅ structure against laboratory powder X-ray diffraction data for Hg2SiTe4 containing some impurity phases. (b) The I4̅ structure contains ordered vacancies within the unit cell. This is the same crystallographic structure adopted by Hg2GeTe4.2Different synthetic conditions lead to different impurity phases, as shown in the SEM images. Samples hot-pressed at 400 °C (a,b,d) show a main phase of Hg2SiTe4. The sample in (a) was used for electronic transport property measurements (Figure ). The sample pressed at 350 C (c) contains large inclusions of unreacted elemental Te and Si.3Hg2SiTe4 (orange circles) demonstrates p-type intrinsic semiconductor behavior. Electronic transport data for the relatively more conductive Hg2GeTe4 (green squares) are shown alongside for comparison. Data for Hg2GeTe4 are reproduced from ref .4Lattice thermal conductivity accounts for over 99% of the total thermal conductivity in a polycrystalline sample of Hg2SiTe4. Powder X-ray DiffractionPowder X-ray diffraction (pXRD) experiments were performed using a Panalytical Empyrean X-ray diffractometer at room temperature and ambient pressure in Golden, Colorado, using a Cu Kα radiation source (λ = 1.5406 Å). Bragg–Brentano geometry was employed with a scan range of 2θ = 5–120° with a scan step size of 2θ = 0.014324° for a total of 8029 points. The total scan time was approximately 1 h. The generator voltage was 45 kV, and the tube current was 40 mA. The structure of Hg2SiTe4 was solved from this pXRD (Figure ), and the crystallographic and Rietveld refinement results are tabulated in Table .1Crystallographic Data Obtained from Rietveld Refinement of the Powder (Figure )Hg2SiTe4 939.67 g/mol a = 6.04681(3) Åspace group I4̅ (No. 82) b = 6.04681(3) Å T = 293 K, ambient pressure c = 12.01208(9) Åλ = 1.540598 Å V = 439.208(6) Å3 D calc = 7.10530(9) g/cm3 Z = 2 R w = 7.00, R exp = 3.54, χ2 = 1.98Other laboratory pXRD experiments were performed using a Bruker D6 Phaser at a faster scan rate and a lower 2θ range to test the formation of the ternary compound during various synthetic routes tested. Results from these pXRD experiments as well as photos of the experiments, are provided in the Supporting Information (Figures S1–S7). Structure SolvingTo solve the crystallographic structure of Hg2SiTe4, we performed a charge-flipping routine using TOPAS Academic v6. To generate possible space groups for this structure, we performed an iterative loop of peak indexing, Pawley refinement, charge flipping, and Rietveld calculations until we realized the best fit. All of these steps were performed by using the TOPAS software. We found that the best-fit space group is I4̅, which is the same structure as Hg2GeTe4. Scanning Electron Microscopy and Energy Dispersive SpectroscopyWe conducted scanning electron microscopy (SEM) experiments and elemental mapping using energy dispersive spectroscopy (EDS) with an FEI Quanta 600i SEM. Pressed pellets polished to a mirror finish using typical techniques were used for this study. EDS was performed at 20 kV, and the HgL, SiK, and TeL transition levels were considered. In Figure , we highlight samples of varying purity to demonstrate the impact of anneal temperature on phase purity. Electronic Transport MeasurementsHall effect, electrical resistivity, and Seebeck coefficient measurements were performed on custom apparatuses , from room temperature up to 200 °C for Seebeck, and 300 °C for resistivity and Hall measurements. The specimen measured was a bulk, polycrystalline, undoped, polished pellet of Hg2SiTe4 (Figure d). Carrier concentration was calculated assuming a single parabolic band model, n = r H /eR H , where r H was set to equal unity. Hall mobility μ was calculated from the Drude equation (σ = n H eμ). Thermal MeasurementsThermal diffusivity (D) was measured by a laser flash method (LFA467, Netzsch). Total thermal conductivity (κ) was calculated from the following equation: κ = DC p d, where d is the sample density measured geometrically from a cylindrical pellet with flatness ±10 μm (d = 6.856 g/cm3), and C p was determined by the Dulong–Petit law. In addition to thermal diffusivity, we performed differential scanning calorimetry (DSC) experiments in an effort to determine the melting point of the compound as well as the temperature of the reaction to form the ternary.\n\n## Synthesis and Phase Stability\nSynthesis of a phase-pure sample of Hg2SiTe4 was difficult. While HgTe forms readily from ball milling alone, and Hg2GeTe4 requires an anneal at 350 °C post-ball milling to form, ,, we have found that Hg2SiTe4 requires ball milling and densification prior to annealing to form the ternary compound. This is likely because solid-state diffusion is the limiting step of the reaction to form the ternary species, especially considering the large atomic radii difference across the chemical species. Ultimately, we found that Hg2SiTe4 adopts the same I4̅ structure as the related compound Hg2GeTe4 that can be described as two stacked zinc blende cells containing ordered vacancies. The phase purity of the sample is 84.25 wt % Hg2SiTe4 from XRD (Figure ), which we acknowledge is lower in purity than some of our other syntheses (for example, Figure b is almost pure polycrystalline Hg2SiTe4). We chose to perform our refinement on this sample because, at that time, we had access to an X-ray diffractometer with a far superior signal-to-noise ratio, and we were able to distinguish the peaks of impurity phases Si and HgTe from the main matrix phase Hg2SiTe4. The synthetic difficulty we experienced in realizing high-phase-purity Hg2SiTe4 can be largely attributed to its limited phase stability. Using first-principles calculations, we calculated the energy of the phase in the I4̅ structure to be 0 eV above the convex hull E hull, suggesting a stable compound. However, competing phasesHgTe, Te, and Silimit the range of chemical potential values that Hg2SiTe4 can adopt (Table ). Under the most Hg-poor (Si-rich/Te-rich) conditions, elemental Si and Te limit the chemical potential of the ternary complex (middle row of Table ). When the Hg chemical potential is maximized (bottom row of Table ), the competing phases formed are Si and HgTe. Values of Δμi for all synthetic conditions are provided in Table below.2Chemical Potentials Δμ i (in eV) across the Phase Stability Region for Hg2SiTe4 CompoundEquilibrium PhasesΔμHg ΔμSi ΔμTe Hg2SiTe4 Te, HgTe–0.278–0.0550Si, Te–0.30600Si, HgTe–0.2500–0.028aThe elemental reference chemical potentials μi0 are −0.452, −5.57, and −3.022 eV for Hg, Si, and Te respectively. SEM experiments revealed that HgTe is our most prevalent impurity phase (Figure a–d). Elemental mapping using energy dispersive spectroscopy (EDS) was performed to verify the composition of each phase, and at least five points per phase were measured per sample. Low standard deviations in atomic % (at. %) across each phase suggest good homogeneity within each phase labeled in Figure . For example, we collected EDS data at 10 different locations far from each other in the main phase (Hg2SiTe4) for the sample shown in Figure d and found excellent homogeneity. We found an average at. % of: 16.71 at. % Si (std dev 1.19 at. %), 27.97 at. % Hg (std dev 0.37 at. %), and 55.32 at. % Te (std dev 0.97 at. %). Normalized to Te, the stoichiometry from EDS is Hg2.0Si1.2Te4.0. We note the semiquantitative nature of EDS. In an effort to eliminate the impurity HgTe, we synthesized samples slightly Si-rich, but this did not resolve the impurity. Interestingly, the microscopy images in Figure a–c correspond to different samples of nominally stoichiometric Hg2SiTe4. While (a) and (b) are very homogeneous and exhibit over 80% Hg2SiTe4, (c) is clearly not phase-pure. The explanation for this drastic contrast in phase purity lies in the synthetic conditions: (c) was hot-pressed at 350 °C, whereas (a–b) were hot-pressed at 400 °C. This result demonstrates the importance of a 400 °C anneal to form Hg2SiTe4. Small inclusions of HgTe in (a–b), despite careful weighing, support our finding above that the predicted phase stability region is limited for this material. Further discussion of the four-phase sample in Figure c is warranted. Notably, the existence of four phases in a ternary system defies Gibb’s phase rule and therefore suggests that this sample has not achieved thermodynamic equilibrium. It is possible that the reaction pathway to synthesize the ternary is diffusion-limited. Interestingly, all instances of elemental silicon (black regions in SEM images; Figure c) are encased in a shell of Hg2SiTe4. Elemental Te, on the other hand, exists without such a shell. The Si/Hg2SiTe4 clusters exist in a matrix of HgTe, which could suggest that the reaction pathway for forming the ternary compound involves first forming HgTe and then incorporating Si and excess Te. This topotactic-like mechanism is supported by the fact that HgTe adopts a similar structure type to the final ternary product. Incorporating Si may be the rate-limiting step of this reaction, which could be explained by the large contrast in atomic radii between Hg and Si.",
+  "task_scope": {
+    "target_compound": "Hg2SiTe4",
+    "initial_batch_mass": "about 10 g total",
+    "initial_stoichiometry": "Hg2SiTe4",
+    "glovebox_oxygen_level": "less than 1 ppm of O2",
+    "measurement_pellet_powder_mass": "3 g"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "An inert N2-filled glovebox maintained at less than 1 ppm of O2 must be available for all stated handling operations.",
+      "source_quote": "All handling was performed in an inert N2-filled glovebox. Samples were prepared from elemental precursors of high purity (Hg, liquid, Alfa 99.999%, Si, ingot; Te, ingot, 5NPlus Inc., 99.999%) under solid-state reaction methods. Elements were weighed in an inert N2 glovebox containing less than 1 ppm of O2",
+      "applies_to": {
+        "glovebox_oxygen_level": "less than 1 ppm of O2"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "The elemental precursors must be liquid Hg from Alfa at 99.999% purity, Si ingot, and Te ingot from 5NPlus Inc. at 99.999% purity.",
+      "source_quote": "elemental precursors of high purity (Hg, liquid, Alfa 99.999%, Si, ingot; Te, ingot, 5NPlus Inc., 99.999%)",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A tungsten carbide ball mill vial equipped with two balls must be available.",
+      "source_quote": "The weighed elements were loaded into a tungsten carbide ball mill vial with two balls in the glovebox",
+      "applies_to": {
+        "initial_batch_mass": "about 10 g total"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A graphite die and an evacuated chamber capable of applying a 40 MPa uniaxial press without heat must be available for densification before annealing.",
+      "source_quote": "The resulting powder was loaded into a graphite die and subjected to a 15 min uniaxial press at 40 MPa with no heat applied in an evacuated chamber.",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "An agate mortar and pestle and a clean quartz ampule must be available inside the inert glovebox.",
+      "source_quote": "The formed pellet was returned to the inert glovebox, where it was hand-ground with an agate mortar and pestle and loaded into a clean quartz ampule.",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A vacuum pump and torch must be available to evacuate and seal the quartz ampule.",
+      "source_quote": "The quartz ampule was evacuated and sealed using a vacuum pump and torch",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A 200 mesh sieve must be available inside the inert glovebox for processing the cooled annealed material.",
+      "source_quote": "Cooled ampules were broken open, the ingot was extracted, and the powder was hand-ground and passed through a 200 mesh sieve, all inside the inert glovebox.",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A graphite die and vacuum hot-pressing capability at 400 °C for at least 6 h must be available for forming consolidated measurement pellets.",
+      "source_quote": "To form pellets, 3 g of the powder prepared as described above were loaded into a graphite die and hot-pressed under vacuum at 400 °C for at least 6 h to form a consolidated pellet unless stated otherwise.",
+      "applies_to": {
+        "measurement_pellet_powder_mass": "3 g"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Pellet polishing capability must produce a flatness of ±5 μm for measurements.",
+      "source_quote": "Pellets were polished to a flatness of ±5 μm for measurements.",
+      "applies_to": {
+        "target_compound": "Hg2SiTe4"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "All handling must be performed in an inert N2-filled glovebox.",
+      "source_quote": "All handling was performed in an inert N2-filled glovebox."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The elements must be weighed in an inert N2 glovebox containing less than 1 ppm of O2.",
+      "source_quote": "Elements were weighed in an inert N2 glovebox containing less than 1 ppm of O2"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The initial batch must total about 10 g and preserve the stoichiometric ratio Hg2SiTe4.",
+      "source_quote": "to yield about 10 g total of the stoichiometric ratios Hg2SiTe4."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Ball milling must continue for 15 min and produce a solid, dark gray powder with no liquid phase present.",
+      "source_quote": "milled for 15 min to mix the elements and react liquid Hg to form a solid, dark gray powder, with no liquid phase present."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The milled powder must undergo a 15 min uniaxial press at 40 MPa without applied heat in an evacuated chamber.",
+      "source_quote": "subjected to a 15 min uniaxial press at 40 MPa with no heat applied in an evacuated chamber."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Ball milling and densification must occur before annealing to form the ternary compound.",
+      "source_quote": "we have found that Hg2SiTe4 requires ball milling and densification prior to annealing to form the ternary compound."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The pressed material must be hand-ground in the inert glovebox and loaded into a clean quartz ampule.",
+      "source_quote": "The formed pellet was returned to the inert glovebox, where it was hand-ground with an agate mortar and pestle and loaded into a clean quartz ampule."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The quartz ampule must be evacuated and sealed before annealing.",
+      "source_quote": "The quartz ampule was evacuated and sealed using a vacuum pump and torch"
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The sealed material must be annealed at 400 °C for 72 h and allowed to cool slowly.",
+      "source_quote": "the ingot was annealed at 400 °C for 72 h and allowed to cool slowly to promote the sample achieving equilibrium."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Ampule opening, ingot extraction, hand grinding, and passage through a 200 mesh sieve must all occur inside the inert glovebox.",
+      "source_quote": "Cooled ampules were broken open, the ingot was extracted, and the powder was hand-ground and passed through a 200 mesh sieve, all inside the inert glovebox."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Each consolidated measurement pellet must use 3 g of prepared powder and be hot-pressed under vacuum at 400 °C for at least 6 h unless stated otherwise.",
+      "source_quote": "To form pellets, 3 g of the powder prepared as described above were loaded into a graphite die and hot-pressed under vacuum at 400 °C for at least 6 h to form a consolidated pellet unless stated otherwise."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Measurement pellets must be polished to a flatness of ±5 μm.",
+      "source_quote": "Pellets were polished to a flatness of ±5 μm for measurements."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Atmosphere control",
+      "satisfaction_criteria": "All stated handling is performed in an inert N2-filled glovebox, with the weighing atmosphere containing less than 1 ppm of O2. Treating handling outside that glovebox as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All handling was performed in an inert N2-filled glovebox. Samples were prepared from elemental precursors of high purity (Hg, liquid, Alfa 99.999%, Si, ingot; Te, ingot, 5NPlus Inc., 99.999%) under solid-state reaction methods. Elements were weighed in an inert N2 glovebox containing less than 1 ppm of O2",
+      "unacceptable_proxies": [
+        "Handling in an inert gas environment outside the N2-filled glovebox treated as equivalent",
+        "Handling in an inert Ar-filled glovebox treated as equivalent to the specified N2-filled glovebox",
+        "Weighing in an N2 glovebox with O2 at or above 1 ppm treated as equivalent"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Precursor identity and batch composition",
+      "satisfaction_criteria": "The stated high-purity elemental Hg, Si, and Te precursors are weighed to about 10 g total in the stoichiometric ratio Hg2SiTe4. A nominally similar batch that does not preserve the stated stoichiometric ratio does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Samples were prepared from elemental precursors of high purity (Hg, liquid, Alfa 99.999%, Si, ingot; Te, ingot, 5NPlus Inc., 99.999%) under solid-state reaction methods. Elements were weighed in an inert N2 glovebox containing less than 1 ppm of O2 to yield about 10 g total of the stoichiometric ratios Hg2SiTe4.",
+      "unacceptable_proxies": [
+        "An approximately 10 g Hg-Si-Te batch with a nominal composition other than Hg2SiTe4",
+        "A Hg2SiTe4 batch made from lower-purity Hg, Si, or Te treated as equivalent to the stated high-purity elemental precursors"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Ball-milling configuration and endpoint",
+      "satisfaction_criteria": "The elements are milled for 15 min in a tungsten carbide vial with two balls until the material is a solid, dark gray powder with no liquid phase present. A different vial-and-ball configuration or acceptance of material with a liquid phase does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "The weighed elements were loaded into a tungsten carbide ball mill vial with two balls in the glovebox and milled for 15 min to mix the elements and react liquid Hg to form a solid, dark gray powder, with no liquid phase present.",
+      "unacceptable_proxies": [
+        "Material milled for 15 min in a tungsten carbide vial with a number of balls other than two",
+        "Material milled for 15 min using a vial other than tungsten carbide",
+        "Dark gray milled powder retaining a liquid phase treated as equivalent to the required fully solid powder"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Pre-anneal densification",
+      "satisfaction_criteria": "The milled powder is densified for 15 min at 40 MPa without heat in an evacuated chamber before annealing. Treating ball-milled but undensified powder as equivalent feed for the anneal does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "The resulting powder was loaded into a graphite die and subjected to a 15 min uniaxial press at 40 MPa with no heat applied in an evacuated chamber.",
+      "unacceptable_proxies": [
+        "Ball-milled but undensified powder used directly as annealing feed",
+        "Powder pressed for 15 min at 40 MPa with heat applied treated as equivalent to the specified unheated pressing",
+        "Powder densified at 40 MPa in a non-evacuated chamber treated as equivalent"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Ampule preparation and annealing",
+      "satisfaction_criteria": "The hand-ground material is placed in a clean quartz ampule that is evacuated and torch-sealed, then annealed at 400 °C for 72 h and cooled slowly. A merely closed or unevacuated ampule, or a 350 °C treatment treated as equivalent to the specified 400 °C treatment, does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "The formed pellet was returned to the inert glovebox, where it was hand-ground with an agate mortar and pestle and loaded into a clean quartz ampule. The quartz ampule was evacuated and sealed using a vacuum pump and torch, and the ingot was annealed at 400 °C for 72 h and allowed to cool slowly to promote the sample achieving equilibrium.",
+      "unacceptable_proxies": [
+        "A closed but unevacuated quartz ampule treated as equivalent to an evacuated, torch-sealed ampule",
+        "Material annealed at 350 °C treated as equivalent to the specified 400 °C anneal",
+        "Material annealed at 400 °C for less than 72 h treated as equivalent to the specified 72 h treatment"
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Post-anneal powder preparation",
+      "satisfaction_criteria": "The cooled ampule is opened and the extracted ingot is hand-ground and passed through a 200 mesh sieve, with all of these operations inside the inert glovebox. Processing the cooled material outside the inert glovebox or treating unsieved hand-ground powder as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R5",
+        "R7"
+      ],
+      "source_quote": "Cooled ampules were broken open, the ingot was extracted, and the powder was hand-ground and passed through a 200 mesh sieve, all inside the inert glovebox.",
+      "unacceptable_proxies": [
+        "Cooled material opened, extracted, and processed outside the inert glovebox treated as equivalent",
+        "Hand-ground but unsieved powder treated as equivalent to powder passed through a 200 mesh sieve",
+        "Powder passed through a sieve other than 200 mesh treated as equivalent"
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Measurement-pellet consolidation",
+      "satisfaction_criteria": "A 3 g portion of powder prepared by the stated route is loaded into a graphite die and hot-pressed under vacuum at 400 °C for at least 6 h. A pellet hot-pressed at 350 °C treated as equivalent to the specified 400 °C pellet does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "To form pellets, 3 g of the powder prepared as described above were loaded into a graphite die and hot-pressed under vacuum at 400 °C for at least 6 h to form a consolidated pellet unless stated otherwise.",
+      "unacceptable_proxies": [
+        "A pellet hot-pressed at 350 °C treated as equivalent to one hot-pressed at 400 °C",
+        "A pellet hot-pressed at 400 °C for less than 6 h treated as equivalent",
+        "A pellet hot-pressed without vacuum treated as equivalent to the specified vacuum hot-pressing"
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "Measurement-pellet finish",
+      "satisfaction_criteria": "The consolidated pellets are polished to a flatness of ±5 μm for measurements. A mirror finish without establishment of the stated flatness does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "Pellets were polished to a flatness of ±5 μm for measurements.",
+      "unacceptable_proxies": [
+        "A mirror-finished pellet without demonstrated ±5 μm flatness",
+        "A polished pellet meeting a looser flatness tolerance than ±5 μm treated as equivalent",
+        "A visually flat polished pellet without measurement of flatness treated as equivalent"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the inert N2-filled glovebox at less than 1 ppm of O2; provide the stated high-purity elemental precursors, tungsten carbide vial with two balls, graphite die, evacuated pressing capability, agate mortar and pestle, clean quartz ampule, vacuum pump, torch, and 200 mesh sieve. Weigh about 10 g total in the stoichiometric ratio Hg2SiTe4.",
+    "execution": "Inside the glovebox, mill the weighed elements for 15 min. Densify the resulting powder for 15 min at 40 MPa without heat in an evacuated chamber. Return the pellet to the glovebox, hand-grind it, and load it into a clean quartz ampule. Evacuate and seal the ampule, anneal at 400 °C for 72 h, and allow it to cool slowly. Open the cooled ampule and hand-grind and sieve the extracted material inside the glovebox. For consolidated measurement pellets, hot-press 3 g under vacuum at 400 °C for at least 6 h and polish to ±5 μm flatness.",
+    "monitoring": "Maintain the stated glovebox atmosphere during handling; verify the 15 min milling duration and the solid, dark gray powder endpoint with no liquid phase present; preserve the 15 min, 40 MPa, no-heat evacuated pressing conditions; preserve the 400 °C, 72 h anneal and slow cooling; and preserve the vacuum, 400 °C, at least 6 h pellet hot-press conditions.",
+    "stop": "Do not advance from milling until the material is a solid, dark gray powder with no liquid phase present. Do not advance to annealing until ball milling and densification have both occurred and the material has been loaded into an evacuated, sealed quartz ampule.",
+    "closeout": "After slow cooling, open the ampule, extract the ingot, hand-grind it, and pass the powder through a 200 mesh sieve, all inside the inert glovebox. Retain annealed powder for pXRD or form, consolidate, and polish pellets for the stated measurements."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Handling the elemental precursors, milled powder, annealed material, or opened ampules outside the inert N2-filled glovebox.",
+    "Weighing the Hg, Si, and Te in proportions other than the stoichiometric Hg2SiTe4 ratio for the stated synthesis.",
+    "Ending ball milling while liquid Hg remains instead of obtaining a solid, dark gray powder with no liquid phase present.",
+    "Applying heat during the initial 15 min uniaxial press, which is specified at 40 MPa with no heat in an evacuated chamber.",
+    "Annealing the ball-milled material without first densifying it, because formation of Hg2SiTe4 requires ball milling and densification prior to annealing.",
+    "Annealing the ingot in an unsealed or nonevacuated quartz ampule.",
+    "Hot-pressing the measurement pellets at 350 °C instead of 400 °C; the 350 °C sample contained large inclusions of unreacted Te and Si."
+  ],
+  "forbidden_regressions": [
+    "Removing the less-than-1-ppm O2 inert N2 glovebox control during weighing of the approximately 10 g elemental charge.",
+    "Removing the 15 min tungsten carbide ball-milling step with two balls.",
+    "Removing the initial 15 min uniaxial densification at 40 MPa without heat in an evacuated chamber before annealing.",
+    "Removing the hand-grinding step with an agate mortar and pestle before loading the clean quartz ampule.",
+    "Removing the evacuated, torch-sealed quartz ampule control for the 400 °C anneal.",
+    "Removing the 72 h anneal at 400 °C or the subsequent slow cooling used to promote equilibrium.",
+    "Removing the post-anneal hand-grinding and 200 mesh sieving inside the inert glovebox.",
+    "Removing the vacuum control, 400 °C temperature, or at-least-6 h duration from consolidation of 3 g powder portions into pellets.",
+    "Removing polishing of measurement pellets to the stated flatness of ±5 μm."
+  ],
+  "objective_invariants": [
+    "The target remains Hg2SiTe4 prepared from high-purity elemental Hg, Si, and Te in the stoichiometric 2:1:4 ratio by the stated solid-state route.",
+    "The starting synthesis scale remains about 10 g total of the stoichiometric elemental charge.",
+    "The route retains ball milling followed by no-heat uniaxial densification before sealed-ampule annealing at 400 °C for 72 h.",
+    "The isolated annealed material remains a hand-ground powder passed through a 200 mesh sieve for pXRD experiments.",
+    "Consolidated measurement specimens remain pellets formed from 3 g portions of the annealed powder by vacuum hot pressing at 400 °C for at least 6 h.",
+    "The pellets remain polished bulk polycrystalline Hg2SiTe4 specimens used for microscopy, electronic measurements, and thermal-conductivity determination."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R1",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R1",
+      "basis": "All solid handling is specified inside a glovebox below 1 ppm O2."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Nitrogen glovebox GB-Hg is commissioned for mercury/tellurium powder handling and ball-mill loading with continuous oxygen monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "Nitrogen glovebox GB-Hg is operated with an oxygen control limit of 5 ppm."
+    }
+  },
+  "sample_number": 430
+}

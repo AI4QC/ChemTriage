@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 136.5,
+  "capture_confidence": 0.82,
+  "cas_number": "7550-45-0",
+  "cid": 24193,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:09Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.72,
+  "evidence_text": "Fisher direct search matched \"Titanium(IV) chloride, 99.9%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/titanium-iv-chloride-99-9-thermo-scientific/AC197231000",
+  "fetched_at": "2026-03-26T06:47:12.090912+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H317",
+    "H318",
+    "H330",
+    "H335",
+    "H370",
+    "H372",
+    "H301"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. Immediately call a POISON CENTER or doctor/physician. Wear protective gloves/protective clothing/eye protection/face protection."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "Cl 4 Ti",
+  "molecular_weight": 189.71,
+  "name": "titanium tetrachloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC197231000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC197231000",
+  "product_title": "Titanium(IV) chloride, 99.9%",
+  "product_url": "https://www.fishersci.com/shop/products/titanium-iv-chloride-99-9-thermo-scientific/AC197231000",
+  "purity": "99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac197231000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac197231000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "note: product may darken on exposure to light",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:titanium(IV) chloride",
+  "supplier_search_variant": "titanium(IV) chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24193"
+}

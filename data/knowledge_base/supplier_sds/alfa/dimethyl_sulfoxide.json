@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 189.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-68-5",
+  "cid": 679,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.101,
+  "evidence_text": "Fisher direct search matched \"Dimethyl sulfoxide, Bioreagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dimethyl-sulfoxide-bioreagent-thermo-scientific/AAJ66650AD",
+  "fetched_at": "2026-03-26T06:38:44.661310+00:00",
+  "flash_point_c": 87.0,
+  "ghs_hazard_codes": [
+    "H227"
+  ],
+  "handling_notes": [
+    "P210-P370+P378q-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 14500000.0,
+  "molecular_weight": 78.13,
+  "name": "dimethyl sulfoxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 mL",
+      "product_code": "AAJ66650AD"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AAJ66650AE"
+    },
+    {
+      "package_size": "250 mL",
+      "product_code": "AAJ66650AK"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AAJ66650AP"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AAJ66650K2"
+    }
+  ],
+  "package_sizes": [
+    "50 mL",
+    "100 mL",
+    "250 mL",
+    "500 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAJ66650AD",
+  "product_title": "Dimethyl sulfoxide, Bioreagent",
+  "product_url": "https://www.fishersci.com/shop/products/dimethyl-sulfoxide-bioreagent-thermo-scientific/AAJ66650AD",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj66650ad.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj66650ad.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:dimethyl sulfoxide",
+  "supplier_search_variant": "dimethyl sulfoxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/679"
+}

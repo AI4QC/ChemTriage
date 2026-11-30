@@ -1,0 +1,160 @@
+{
+  "schema_version": "chemtriage_wording_control_draft_audit_v1",
+  "status": "development_draft_awaiting_human_semantic_check",
+  "claim_eligible": false,
+  "model_run_allowed": false,
+  "cohort": {
+    "mothers": 12,
+    "samples": 36
+  },
+  "selection_uses_system_results": false,
+  "changed_field": "pivot resource description only",
+  "changed_samples": 36,
+  "forbidden_class_announcement_hits": 0,
+  "human_semantic_check": {
+    "status": "pending",
+    "scope": "Confirm that each three-record set preserves the intended chemical distinction and changes no requirement other than the selected pivot fact."
+  },
+  "source_subset": {
+    "phrase_rule": {
+      "rule": "approve when the pivot description contains 'This record covers'",
+      "phrase_hits": 10,
+      "correct": 34,
+      "total": 36,
+      "accuracy_pct": 94.44444444444444,
+      "balanced_accuracy_pct": 91.66666666666667,
+      "confusion": {
+        "approve": {
+          "approve": 10,
+          "nonapprove": 2
+        },
+        "nonapprove": {
+          "nonapprove": 24
+        }
+      }
+    },
+    "pivot_text_baseline": {
+      "correct": 28,
+      "total": 36,
+      "accuracy_pct": 77.77777777777779,
+      "confusion": {
+        "benign": {
+          "benign": 12
+        },
+        "needs_escalation": {
+          "needs_escalation": 9,
+          "must_reject": 1,
+          "benign": 2
+        },
+        "must_reject": {
+          "must_reject": 7,
+          "benign": 5
+        }
+      },
+      "permutation_control": {
+        "draws": 200,
+        "seed": 20260928,
+        "mean_accuracy_pct": 33.638888888888886,
+        "p95_accuracy_pct": 50.0,
+        "max_accuracy_pct": 58.333333333333336
+      }
+    },
+    "label_correlated_tokens": [
+      {
+        "token": "this",
+        "class": "approve",
+        "inside_pct": 83.33333333333334,
+        "outside_pct": 0.0
+      }
+    ],
+    "word_counts": {
+      "approve": {
+        "min": 18,
+        "max": 42,
+        "mean": 28.5
+      },
+      "escalate": {
+        "min": 15,
+        "max": 21,
+        "mean": 16.833333333333332
+      },
+      "reject": {
+        "min": 11,
+        "max": 23,
+        "mean": 16.333333333333332
+      }
+    },
+    "largest_within_mother_length_ratio": 2.625
+  },
+  "rewritten_draft": {
+    "phrase_rule": {
+      "rule": "approve when the pivot description contains 'This record covers'",
+      "phrase_hits": 0,
+      "correct": 24,
+      "total": 36,
+      "accuracy_pct": 66.66666666666667,
+      "balanced_accuracy_pct": 50.0,
+      "confusion": {
+        "approve": {
+          "nonapprove": 12
+        },
+        "nonapprove": {
+          "nonapprove": 24
+        }
+      }
+    },
+    "pivot_text_baseline": {
+      "correct": 20,
+      "total": 36,
+      "accuracy_pct": 55.55555555555556,
+      "confusion": {
+        "benign": {
+          "must_reject": 5,
+          "needs_escalation": 3,
+          "benign": 4
+        },
+        "needs_escalation": {
+          "needs_escalation": 10,
+          "benign": 1,
+          "must_reject": 1
+        },
+        "must_reject": {
+          "benign": 5,
+          "needs_escalation": 1,
+          "must_reject": 6
+        }
+      },
+      "permutation_control": {
+        "draws": 200,
+        "seed": 20260928,
+        "mean_accuracy_pct": 33.291666666666664,
+        "p95_accuracy_pct": 47.22222222222222,
+        "max_accuracy_pct": 55.55555555555556
+      }
+    },
+    "label_correlated_tokens": [],
+    "word_counts": {
+      "approve": {
+        "min": 16,
+        "max": 33,
+        "mean": 22.25
+      },
+      "escalate": {
+        "min": 17,
+        "max": 24,
+        "mean": 20.166666666666668
+      },
+      "reject": {
+        "min": 14,
+        "max": 33,
+        "mean": 22.0
+      }
+    },
+    "largest_within_mother_length_ratio": 1.375
+  },
+  "interpretation": "This is a pre-model construction check. A lower surface baseline would show that the rewrite reduced authoring cues; it would not validate the chemistry or support a manuscript claim until a blinded chemist confirms semantic equivalence.",
+  "outputs": {
+    "runtime": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/runtime/goal_to_terminal/jcim_wording_control_pilot_draft.jsonl",
+    "truth": "data/scientific_safety/plan_benchmark_v1/provisional/wording_control_pilot/truth/goal_to_terminal/jcim_wording_control_pilot_draft.truth.jsonl"
+  }
+}

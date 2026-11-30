@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 126.0,
+  "capture_confidence": 0.82,
+  "cas_number": "110-91-8",
+  "cid": 8083,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:49Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.99,
+  "evidence_text": "Fisher direct search matched \"Morpholine, 99.5%, purified by redistillation, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/morpholine-99-5-purified-by-redistillation-acroseal-thermo-scientific/AC433858000",
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  },
+  "fetched_at": "2026-03-29T09:24:05.682676+00:00",
+  "flash_point_c": 32.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H312",
+    "H314",
+    "H332",
+    "H290",
+    "H318",
+    "H411",
+    "H311",
+    "H331"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present and easy to do. Continue rinsing. IF ON SKIN ("
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 87.12,
+  "name": "morpholine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC433858000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC433851000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL",
+    "100 mL"
+  ],
+  "product_code": "AC433858000",
+  "product_title": "Morpholine, 99.5%, purified by redistillation, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/morpholine-99-5-purified-by-redistillation-acroseal-thermo-scientific/AC433858000",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac433858000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac433858000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:morpholine 110-91-8",
+  "supplier_search_variant": "morpholine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8083"
+}

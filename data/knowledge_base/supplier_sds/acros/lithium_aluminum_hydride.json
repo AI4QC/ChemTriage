@@ -1,0 +1,100 @@
+{
+  "capture_confidence": 0.875,
+  "cas_number": "16853-85-3",
+  "cid": 28112,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:43Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.9,
+  "evidence_text": "Fisher direct search matched \"Lithium aluminum Hydride, 2.4M Solution in THF, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-aluminium-hydride-2-4m-solution-thf-acroseal-thermo-scientific/AC377328000",
+  "fetched_at": "2026-03-26T06:45:29.779646+00:00",
+  "flash_point_c": 17.0,
+  "ghs_hazard_codes": [
+    "H220",
+    "H260",
+    "H314",
+    "H318",
+    "H360",
+    "H371"
+  ],
+  "handling_notes": [
+    "Excerpt from ERG Guide 138 [Substances - Water-Reactive (Emitting Flammable Gases)]:",
+    "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. Do not touch or walk through spilled material. Stop leak if you can do it without risk. Use water spray to reduce vapors or divert vapor cloud drift. Avoid allowing water runoff to contact spilled material. DO NOT GET WATER on spilled substance or inside containers.",
+    "SMALL SPILL: Cover with DRY earth, DRY sand or other non-combustible material followed with plastic sheet to minimize spreading or contact with rain. Dike for later disposal; do not apply water unless directed to do so.",
+    "POWDER SPILL: Cover powder spill with plastic sheet or tarp to minimize spreading and keep powder dry. DO NOT CLEAN-UP OR DISPOSE OF, EXCEPT UNDER SUPERVISION OF A SPECIALIST. (ERG, 2024)",
+    "Store in a cool, dry, well-ventilated location. Separate from ketones, aldehydes, nitrogenous organic compounds.",
+    "Extremely reactive with air, moisture and compounds containing active hydrogen and therefore must be kept under a blanket of inert gas. /Aluminum alkyls/",
+    "In general, materials ... toxic as stored or which can decompose into toxic components ... Should be stored in cool ... ventilated place, out of ... sun, away from ... fire hazard ... be periodically inspected and monitored. Incompatible materials should be isolated ...",
+    "All possibility of contact with water must be avoided. Solution containing not more than 20% of these compounds in non-reactive solvents, however, can be handled without risk of spontaneous ignition. /Aluminum alkyls/",
+    "For more Storage Conditions (Complete) data for LITHIUM ALUMINUM HYDRIDE (6 total), please visit the HSDB record page.",
+    "In case of accidental contact with the skin, wipe off excess with a dry paper towel. Wash the affected area with a large volume of water to prevent localized heating of the skin. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "AlH4Li",
+  "molecular_weight": 37.95,
+  "name": "lithium aluminum hydride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC377328000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC377321000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL",
+    "100 mL"
+  ],
+  "physical_form": "Viscous Liquid",
+  "product_code": "AC377328000",
+  "product_title": "Lithium aluminum Hydride, 2.4M Solution in THF, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-aluminium-hydride-2-4m-solution-thf-acroseal-thermo-scientific/AC377328000",
+  "purity": "10.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac377328000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac377328000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:lithium aluminum hydride",
+  "supplier_search_variant": "lithium aluminum hydride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/28112"
+}

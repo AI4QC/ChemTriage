@@ -1,0 +1,118 @@
+{
+  "boiling_point_c": 56.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-64-1",
+  "cid": 180,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.79,
+  "evidence_text": "Fisher direct search matched \"Acetone (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetone-certified-acs-fisher-chemical-12/A184",
+  "exposure_limits": {
+    "osha_pel": "750 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:55.655105+00:00",
+  "flash_point_c": -20.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H320",
+    "H335",
+    "H361",
+    "H372",
+    "H305",
+    "H373"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May cause irritation of respiratory tract. Vapors may cause drowsiness and dizziness. Repeated exposure may cause skin dryness or cracking. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Wash off immediately with plenty of water for at least 15 minutes. Obtain medical attention. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Get medical attention immediately if symptoms occur. NFPA Health: 1 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 9800000.0,
+  "molecular_weight": 58.08,
+  "name": "acetone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A18-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A18-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Poly Bottle",
+      "product_code": "A18P-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "A18-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Steel Drum",
+      "product_code": "A18-200"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "A18-500"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Aluminum Can",
+      "product_code": "A18S-4"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "20 L",
+    "200 L",
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A18-4",
+  "product_title": "Acetone (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/acetone-certified-acs-fisher-chemical-12/A184",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a18-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a18-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:acetone",
+  "supplier_search_variant": "acetone",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180"
+}

@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 36.0,
+  "capture_confidence": 0.792,
+  "cas_number": "594-19-4, 109-66-0",
+  "cid": 53628101,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:28Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.69,
+  "evidence_text": "Fisher direct search matched \"tert-Butyllithium, 1.9M solution in pentane, AcroSeal™, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tert-butyllithium-1-9m-solution-pentane-acroseal-thermo-scientific/AC396541000",
+  "fetched_at": "2026-03-26T06:46:04.694634+00:00",
+  "flash_point_c": 56.0,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H314"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Wear protective gloves/protective clothing/eye protection/face protection. Keep away from any possible contact with wa"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 CLi",
+  "molecular_weight": 64.04,
+  "name": "tert-butyllithium",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC396541000"
+    },
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC396548000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "800 mL"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AC396541000",
+  "product_title": "tert-Butyllithium, 1.9M solution in pentane, AcroSeal™, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/tert-butyllithium-1-9m-solution-pentane-acroseal-thermo-scientific/AC396541000",
+  "purity": "19%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac396541000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac396541000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:tert-butyllithium",
+  "supplier_search_variant": "tert-butyllithium",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53628101"
+}

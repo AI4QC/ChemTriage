@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 46.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-15-0",
+  "cid": 6348,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.2632,
+  "evidence_text": "Fisher direct search matched \"Carbon disulfide, low benzene, 99.9%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/carbon-disulfide-low-benzene-99-9-thermo-scientific/AA40910AE",
+  "exposure_limits": {
+    "osha_pel": "4 ppm"
+  },
+  "fetched_at": "2026-03-29T09:08:37.320217+00:00",
+  "flash_point_c": -30.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H315",
+    "H319",
+    "H332",
+    "H336",
+    "H372"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280i-P281-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P332+P313-P363-P370+P378q-P501c",
+    "Hazard Class: 3; Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": 3188.0,
+  "molecular_weight": 76.14,
+  "name": "carbon disulfide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AA40910AE"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AA40910AP"
+    },
+    {
+      "package_size": "4 x 500 mL",
+      "product_code": "AA40910AY"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL",
+    "4 x 500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA40910AE",
+  "product_title": "Carbon disulfide, low benzene, 99.9%",
+  "product_url": "https://www.fishersci.com/shop/products/carbon-disulfide-low-benzene-99-9-thermo-scientific/AA40910AE",
+  "purity": "99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa40910ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa40910ae.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:carbon disulfide",
+  "supplier_search_variant": "carbon disulfide",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6348"
+}

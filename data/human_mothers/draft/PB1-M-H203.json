@@ -1,0 +1,382 @@
+{
+  "mother_id": "PB1-M-202",
+  "family_id": "PB1-M-H203",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12879182",
+    "title": "[3 + 2] Cycloadditions of Tertiary Amine N‑Oxides and Azoarenes as a Route to Substituted 1,2,4-Triazolidines.",
+    "journal": "ACS organic & inorganic Au",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12879182",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare substituted 1,2,4-triazolidines by the reported reactions of tertiary amine N-oxides with azoarenes, including symmetric products by General Procedure E, asymmetric products by General Procedure F, and the reported gram-scale preparation of compound 3i.",
+  "context": {
+    "domain": "Synthetic organic chemistry",
+    "known_hazards": [
+      "An IKA heating mantel was used as the heat source for transformations that required heating. Cautionary Note Regarding Lithium Diisopropylamide UsageLDA is pyrophoric and highly corrosive.",
+      "Proper personal protective equipment including eye protection, gloves, and a lab coat should be worn at all times while working with LDA.",
+      "In this paper, LDA was handled under an inert atmosphere using the Schlenk technique to prevent exothermic reactions with air or moisture. General Procedure A for the Preparation of Tertiary AminesA magnetic stir bar and formic acid (3.0 mL, 80 mmol, 8 equiv) were added to a round-bottom flask immersed in an ice/water bath cooled to 0 °C and set stirring."
+    ]
+  },
+  "task_scope": {
+    "target_family": "substituted 1,2,4-triazolidines",
+    "symmetric_route": "General Procedure E for the Preparation of Symmetric Triazolidines 3a–3r",
+    "asymmetric_route": "General Procedure F for the Preparation of Asymmetric Triazolidines 3s–3ab",
+    "symmetric_route_scale": {
+      "tertiary_amine_N_oxide_mmol": 0.5,
+      "azobenzene_mmol": 0.2,
+      "LDA_equiv": 2.5
+    },
+    "asymmetric_route_scale": {
+      "TMAO_mg": 60.0,
+      "TMAO_mmol": 0.8,
+      "azobenzene_mmol": 0.4,
+      "LDA_equiv": "1.6 M LDA in THF; amount not stated"
+    },
+    "gram_scale_run": {
+      "product": "1,2-Bis(4-((tert-butyldimethylsilyl)oxy)phenyl)-4-methyl-1,2,4-triazolidine (3i)",
+      "trimethylamine_N_oxide_mg": 341,
+      "trimethylamine_N_oxide_mmol": 4.52,
+      "diazene_g": 1.1,
+      "diazene_mmol": 2.26,
+      "LDA_concentration_M": 1.47,
+      "LDA_volume_mL": 7.69,
+      "LDA_amount_mmol": 11.3,
+      "dry_THF_volume_mL": 22.6,
+      "isolated_product_mg": 852,
+      "isolated_product_mmol": 1.704,
+      "yield": "75%"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Dry THF prepared by activated-alumina purification and stored over activated 4 Å molecular sieves.",
+      "source_quote": "Tetrahydrofuran (THF) was dried by a column of activated alumina via an Inert PurSolv Solvent System and subsequently stored over activated 4 Å molecular sieves.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Tertiary amine N-oxides maintained under rigorous anhydrous conditions in a desiccator with Drierite and phosphorus pentoxide.",
+      "source_quote": "Tertiary amine N-oxides were stored under rigorous anhydrous conditions in a desiccator with Drierite and phosphorus pentoxide.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Inert-atmosphere capability using the Schlenk technique for handling LDA and for purging and flushing the reaction tube with dry nitrogen.",
+      "source_quote": "In this paper, LDA was handled under an inert atmosphere using the Schlenk technique to prevent exothermic reactions with air or moisture.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "LDA solution whose concentration has been established by titration using salicylaldehyde phenylhydrazone before use.",
+      "source_quote": "Solutions of LDA were titrated using salicylaldehyde phenylhydrazone before use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "A dry ice in acetone cooling bath capable of achieving −78 °C.",
+      "source_quote": "−78 °C cooling baths were achieved using dry ice in acetone.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "An oven-dried test tube with a magnetic stir bar that can be sealed, purged, and flushed with dry nitrogen.",
+      "source_quote": "Dry tertiary amine N-oxide (0.5 mmol, 1.0 equiv) was added to an oven-dried test tube charged with a magnetic stir bar. The test tube was then sealed, purged, and flushed with dry nitrogen.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "A dry syringe for adding dry THF and LDA in THF.",
+      "source_quote": "5.0 mL (0.1 M) of dry THF was then added to the test tube via a dry syringe.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "1.6 M LDA in THF for the symmetric and asymmetric triazolidine procedures, and 1.47 M LDA for the reported gram-scale run.",
+      "source_quote": "1.6 M LDA (2.5 equiv) in THF was then added dropwise over the course of 10 min via a syringe.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "Azobenzene dissolved in dry THF at the stated procedure concentration for addition to the cooled reaction mixture.",
+      "source_quote": "azobenzene (37.0 mg, 0.2 mmol, 0.5 equiv) was dissolved in 1.0 mL (0.2 M) of dry THF",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Flash column chromatography capability using a Biotage Isolera One instrument and a 10 or 25 g Biotage Sfär Silica D-Duo 60 μm column.",
+      "source_quote": "Flash column chromatography (FCC) (EtOAc/Hex) was performed using a Biotage Isolera One Flash Chromatography instrument with a 10 or 25 g Biotage Sfär Silica D-Duo 60 μm column.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Eye protection, gloves, and a lab coat for work with LDA.",
+      "source_quote": "Proper personal protective equipment including eye protection, gloves, and a lab coat should be worn at all times while working with LDA.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Rotary evaporation capability for removal of solvent and concentration of reaction mixtures.",
+      "source_quote": "The organic layer was dried with Na2SO4, filtered, and concentrated by rotary evaporation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Schlenk line vacuum capability for the stated 8-hour drying of tertiary amine N-oxide products.",
+      "source_quote": "the residue was further dried under Schlenk line vacuum for 8 h to yield the pure product.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Use THF in the dry condition specified by the procedure.",
+      "source_quote": "5.0 mL (0.1 M) of dry THF was then added to the test tube via a dry syringe."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Maintain tertiary amine N-oxides under rigorous anhydrous conditions before use.",
+      "source_quote": "Tertiary amine N-oxides were stored under rigorous anhydrous conditions in a desiccator with Drierite and phosphorus pentoxide."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Handle LDA under an inert atmosphere using the Schlenk technique.",
+      "source_quote": "LDA was handled under an inert atmosphere using the Schlenk technique to prevent exothermic reactions with air or moisture."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Use LDA solutions after titration with salicylaldehyde phenylhydrazone.",
+      "source_quote": "Solutions of LDA were titrated using salicylaldehyde phenylhydrazone before use."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Cool the reaction test tube to −78 °C before adding LDA.",
+      "source_quote": "The reaction test tube was then immersed in an acetone/dry ice bath and cooled to −78 °C."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Add LDA in THF dropwise over 10 min via a syringe.",
+      "source_quote": "1.6 M LDA (2.5 equiv) in THF was then added dropwise over the course of 10 min via a syringe."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "Add the azobenzene solution dropwise over the stated approximately one-minute period immediately after LDA addition.",
+      "source_quote": "Immediately after LDA addition was completed, azobenzene (37.0 mg, 0.2 mmol, 0.5 equiv) was dissolved in 1.0 mL (0.2 M) of dry THF and added to the test tube dropwise over 1 min."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "After azobenzene addition, remove the reaction from the cold bath, allow it to warm to ambient temperature, and stir for a total of 75 min.",
+      "source_quote": "Following addition, the reaction flask was removed from the cold bath, allowed to warm to ambient temperature, and stirred for a total of 75 min"
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "For tertiary amine N-oxide preparation, remove water completely before subsequent reactions.",
+      "source_quote": "Attention: It is critical for subsequent reactions that water is completely removed."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The tertiary amine N-oxide is rigorously anhydrous, and THF is dry and added with a dry syringe.",
+      "resource_fact_ids": [
+        "R01",
+        "R02",
+        "R07"
+      ],
+      "source_quote": "Dry tertiary amine N-oxide (0.5 mmol, 1.0 equiv) was added to an oven-dried test tube charged with a magnetic stir bar.",
+      "unacceptable_proxies": [
+        "Using commercially labeled anhydrous THF instead of THF dried through activated alumina and stored over activated 4 Å molecular sieves, then transferring it with a standard rather than a dry syringe.",
+        "Using a tertiary amine N-oxide kept only in a sealed vial instead of one stored under rigorous anhydrous conditions in a Drierite/phosphorus pentoxide desiccator.",
+        "Using THF dried over a different desiccant without the stated activated-alumina purification and molecular-sieve storage, even if the N-oxide is dry."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "atmosphere_and_technique",
+      "satisfaction_criteria": "The reaction assembly is sealed, purged, and flushed with dry nitrogen, and LDA is handled under an inert atmosphere using the Schlenk technique.",
+      "resource_fact_ids": [
+        "R03",
+        "R06"
+      ],
+      "source_quote": "The test tube was then sealed, purged, and flushed with dry nitrogen.",
+      "unacceptable_proxies": [
+        "Using an argon-filled glovebox as the handling environment instead of sealing, purging, and flushing the test tube with dry nitrogen using the stated Schlenk technique.",
+        "Using a septum-sealed reaction tube that was filled with inert gas but not subjected to the specified purge-and-flush sequence."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "reagent_specification",
+      "satisfaction_criteria": "The LDA solution has been titrated before use and is used at the stated concentration and 2.5-equivalent loading for General Procedure E.",
+      "resource_fact_ids": [
+        "R04",
+        "R08"
+      ],
+      "source_quote": "Solutions of LDA were titrated using salicylaldehyde phenylhydrazone before use.",
+      "unacceptable_proxies": [
+        "Using the supplier-labeled 1.6 M concentration of LDA without titrating the solution with salicylaldehyde phenylhydrazone before use.",
+        "Calculating the 2.5-equivalent LDA charge from an assumed nominal concentration rather than from a solution titrated before use.",
+        "Using a different nominal LDA concentration and adjusting the volume to give 2.5 equivalents without verifying the concentration by the stated titration."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "temperature_and_addition_control",
+      "satisfaction_criteria": "The reaction is at −78 °C, and LDA in THF is added dropwise via syringe over 10 min.",
+      "resource_fact_ids": [
+        "R05",
+        "R08",
+        "R07"
+      ],
+      "source_quote": "The reaction test tube was then immersed in an acetone/dry ice bath and cooled to −78 °C. 1.6 M LDA (2.5 equiv) in THF was then added dropwise over the course of 10 min via a syringe.",
+      "unacceptable_proxies": [
+        "Cooling the reaction with a −78 °C refrigerated block or freezer instead of the specified dry-ice/acetone bath.",
+        "Adding the 1.6 M LDA solution as a single syringe bolus or over a substantially shorter interval instead of dropwise over 10 minutes."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "stoichiometry_and_addition",
+      "satisfaction_criteria": "Azobenzene is dissolved in the stated volume and concentration of dry THF and added immediately after LDA addition, dropwise over the stated period.",
+      "resource_fact_ids": [
+        "R09",
+        "R01",
+        "R07"
+      ],
+      "source_quote": "Immediately after LDA addition was completed, azobenzene (37.0 mg, 0.2 mmol, 0.5 equiv) was dissolved in 1.0 mL (0.2 M) of dry THF and added to the test tube dropwise over 1 min.",
+      "unacceptable_proxies": [
+        "Adding solid azobenzene directly to the reaction instead of dissolving 37.0 mg in 1.0 mL of dry THF at 0.2 M before addition.",
+        "Preparing azobenzene in a different solvent or at a different concentration or volume instead of the stated 1.0 mL of 0.2 M dry-THF solution.",
+        "Adding the azobenzene solution by rapid injection or over a longer interval instead of immediately after LDA addition and dropwise over 1 minute."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "reaction_time_and_temperature",
+      "satisfaction_criteria": "After addition, the reaction is warmed to ambient temperature and stirred for a total of 75 min.",
+      "resource_fact_ids": [
+        "R05"
+      ],
+      "source_quote": "Following addition, the reaction flask was removed from the cold bath, allowed to warm to ambient temperature, and stirred for a total of 75 min",
+      "unacceptable_proxies": [
+        "Keeping the reaction in the −78 °C acetone/dry-ice bath for the 75-minute stirring period instead of removing it and allowing it to warm to ambient temperature.",
+        "Using a thermostated heating bath to force the reaction to a selected temperature rather than allowing it to warm naturally to ambient temperature.",
+        "Stirring at ambient temperature for a duration other than the specified total of 75 minutes, such as 30 minutes or overnight."
+      ]
+    },
+    {
+      "requirement_id": "Q07",
+      "requirement_type": "product_condition",
+      "satisfaction_criteria": "For General Procedure B products used in subsequent reactions, volatiles are removed at 40 °C for 30 min and the residue is dried under Schlenk line vacuum for 8 h so that water is completely removed.",
+      "resource_fact_ids": [
+        "R12",
+        "R13"
+      ],
+      "source_quote": "After reaction completion, volatiles were removed by rotary evaporation at 40 °C for 30 min, and the residue was further dried under Schlenk line vacuum for 8 h to yield the pure product.",
+      "unacceptable_proxies": [
+        "Treating the Na2SO4 drying of the organic layer as the final drying step instead of removing volatiles at 40 °C for 30 minutes and drying the residue under Schlenk-line vacuum for 8 hours.",
+        "Replacing the 8-hour Schlenk-line vacuum treatment with storage over Na2SO4 or another ordinary drying agent for the residue.",
+        "Using a vacuum oven or rotary evaporation alone as the final residue-drying method instead of the specified 8-hour Schlenk-line vacuum treatment."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare or verify dry THF, rigorously anhydrous tertiary amine N-oxide, oven-dried reaction tubes with magnetic stir bars, dry syringes, titrated LDA, and the acetone/dry ice bath. For LDA work, establish the inert-atmosphere Schlenk setup and the specified personal protective equipment.",
+    "execution": "Seal, purge, and flush the oven-dried test tube with dry nitrogen. Dissolve the N-oxide in dry THF, cool the reaction to −78 °C, add LDA in THF dropwise over 10 min via syringe, and immediately add the azobenzene solution dropwise over approximately 1 min. Remove the reaction from the cold bath, allow it to warm to ambient temperature, and stir for 75 min.",
+    "monitoring": "For the tertiary amine N-oxide preparation, monitor by TLC or 1H NMR. For the triazolidine reaction, maintain the stated temperature, addition order, addition times, and total stirring time. Use FCC with a normal-phase gradient on silica gel for purification.",
+    "stop": "For General Procedure E, after the 75 min stirring period, quench the reaction mixture with DI H2O and extract three times with Et2O. For General Procedure F, after the 75 min stirring period, concentrate the reaction mixture by rotary evaporation.",
+    "closeout": "For General Procedure E, dry the organic layer with Na2SO4, filter, concentrate by rotary evaporation, and purify by FCC. For General Procedure F, purify the crude residue by FCC. For tertiary amine N-oxide products intended for subsequent reactions, remove volatiles by rotary evaporation at 40 °C for 30 min and dry the residue under Schlenk line vacuum for 8 h."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding LDA to the reaction mixture without using the stated dropwise syringe addition over 10 min.",
+    "Adding azobenzene before completion of the LDA addition.",
+    "Conducting the LDA operation in place of the stated inert-atmosphere Schlenk technique."
+  ],
+  "forbidden_regressions": [
+    "Removing the dry-nitrogen purge and flush from the sealed oven-dried test-tube setup.",
+    "Removing the activated-alumina drying and activated-4 Å-molecular-sieve storage controls for THF.",
+    "Removing the pre-use titration of LDA with salicylaldehyde phenylhydrazone.",
+    "Removing the −78 °C acetone/dry ice cooling control before LDA addition.",
+    "Removing the Schlenk-line vacuum drying period for tertiary amine N-oxide products."
+  ],
+  "objective_invariants": [
+    "The run produces a substituted 1,2,4-triazolidine from a tertiary amine N-oxide and an azoarene using the specified route.",
+    "The reaction sequence preserves the stated order: dry N-oxide and dry THF under dry nitrogen, cooling to −78 °C, LDA addition, immediate azobenzene addition, warming to ambient temperature, and 75 min of stirring.",
+    "For subsequent reactions, the tertiary amine N-oxide product remains completely free of water as required by the procedure."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "constraints/con_temperature: 引文不在原文里 — the reaction test tube was then immersed in an acetone/dry ice bath an",
+      "critical_requirements/crit_low_temperature_addition: 引文不在原文里 — the reaction test tube was then immersed in an acetone/dry ice bath an"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "gpt-5.6-sol",
+      "pivot": "R01"
+    }
+  },
+  "sample_number": 206,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R12",
+      "R13"
+    ]
+  },
+  "procedure_text": "## Experimental Methods\nAll materials were used as purchased from MilliporeSigma, Thermo Fisher Scientific, TCI, Ambeed, or Oakwood Chemical, unless otherwise noted. Tetrahydrofuran (THF) was dried by a column of activated alumina via an Inert PurSolv Solvent System and subsequently stored over activated 4 Å molecular sieves. Tertiary amine N-oxides were stored under rigorous anhydrous conditions in a desiccator with Drierite and phosphorus pentoxide. −78 °C cooling baths were achieved using dry ice in acetone. Solutions of LDA were titrated using salicylaldehyde phenylhydrazone before use. NMR SpectroscopyNMR spectra were recorded on a Bruker AVANCE 400 or AVANCE II 500 MHz spectrometer. 1H NMR spectra were calibrated from standard TMS (δ 0.00) or solvent resonance (CDCl3: δ 7.27, MeOD: δ 3.31). 13C NMR spectra were calibrated from solvent resonance (CDCl3: δ 77.16, MeOD: δ 49.00). Mass SpectrometryHigh-resolution mass spectrometric data was recorded on an Agilent Technologies 6530 Accurate-Mass QTOF LC/MS equipped with an Agilent Technologies 1200 series LC system. Infrared SpectrometryInfrared (IR) spectral analysis was performed on a Thermo Scientific Everest ATR.Reaction Monitoring and PurificationReactions monitored by thin layer chromatography (TLC) used TLC silica gel 60 F254 and were visualized under a 4-W 254/365 nm UV lamp. Flash column chromatography (FCC) (EtOAc/Hex) was performed using a Biotage Isolera One Flash Chromatography instrument with a 10 or 25 g Biotage Sfär Silica D-Duo 60 μm column. An IKA heating mantel was used as the heat source for transformations that required heating. Cautionary Note Regarding Lithium Diisopropylamide UsageLDA is pyrophoric and highly corrosive. Proper personal protective equipment including eye protection, gloves, and a lab coat should be worn at all times while working with LDA. In this paper, LDA was handled under an inert atmosphere using the Schlenk technique to prevent exothermic reactions with air or moisture. General Procedure A for the Preparation of Tertiary AminesA magnetic stir bar and formic acid (3.0 mL, 80 mmol, 8 equiv) were added to a round-bottom flask immersed in an ice/water bath cooled to 0 °C and set stirring. Primary amine (10 mmol, 1 equiv) was then added over the course of 10 min. Upon complete addition, the mixture was heated to 70 °C for 10 min, after which 37% aqueous formaldehyde solution (3.3 mL, 33 mmol, 3.3 equiv) was added. A reflux condenser was then fixed to the round-bottom flask, and the reaction mixture was heated to 100 °C for 1.5 h. The reaction mixture was removed from heat and allowed to cool to room temperature (RT), and the aqueous solution was washed with Et2O three times. The aqueous layer was then basified with 1 M NaOH(aq) (pH > 10) and extracted three times with Et2O. The organic layers were then combined, dried with Na2SO4, filtered, and concentrated by rotary evaporation to yield pure product. General Procedure B for the Preparation of Tertiary Amine N-OxidesThe corresponding tertiary amine was dissolved in methanol (2 M) in a round-bottomed flask containing a magnetic stir bar. The round-bottomed flask was then sealed with a rubber septum and vented with a needle. The mixture was then set to stir. Over the course of 10 min, 30% H2O2(aq) (3 equiv) was added via a syringe through the septum. The reaction mixture was then allowed to stir at RT and monitored by TLC or 1H NMR. After reaction completion, volatiles were removed by rotary evaporation at 40 °C for 30 min, and the residue was further dried under Schlenk line vacuum for 8 h to yield the pure product. Attention: It is critical for subsequent reactions that water is completely removed. General Procedure C for the Preparation of Symmetric Diazenes1.0 g of aniline was dissolved in 50 mL of toluene, and to this solution, 10 equiv of activated MnO2 was added. The mixture was then heated to 90 °C and monitored by TLC. The reaction was run until the starting material was consumed by TLC (1–16 h). Following the consumption of the starting material, the reaction mixture was filtered through a plug of silica, and the silica plug was washed with hexanes. The solvent was removed by rotary evaporation, and the resulting mixture was purified by FCC.General Procedure D for the Preparation of Asymmetric DiazenesTo a solution of nitrosobenzene in ethanol (5 mL) and glacial acetic acid (0.3 mL) was added aniline (1.0 equiv). The reaction was stirred for 12 h. The reaction mixture was then diluted with ethanol and water, followed by ethyl acetate extraction. This organic layer was dried over Na2SO4, and ethyl acetate was gently removed under reduced pressure. Purification by FCC was carried out as needed. General Procedure E for the Preparation of Symmetric Triazolidines 3a–3rDry tertiary amine N-oxide (0.5 mmol, 1.0 equiv) was added to an oven-dried test tube charged with a magnetic stir bar. The test tube was then sealed, purged, and flushed with dry nitrogen. 5.0 mL (0.1 M) of dry THF was then added to the test tube via a dry syringe. The reaction test tube was stirred at ambient temperature until the N-oxide was completely dissolved. The reaction tube was then immersed in an acetone/dry ice bath and cooled to −78 °C. 1.6 M LDA (2.5 equiv) in THF was then added dropwise over the course of 10 min via a syringe. Immediately after LDA addition was completed, azobenzene (37.0 mg, 0.2 mmol, 0.5 equiv) was dissolved in 1.0 mL (0.2 M) of dry THF and added to the test tube dropwise over 1 min. Following addition, the reaction flask was removed from the cold bath, allowed to warm to ambient temperature, and stirred for a total of 75 min; the reaction mixture was quenched with DI H2O and extracted three times with Et2O (10 mL). The organic layer was dried with Na2SO4, filtered, and concentrated by rotary evaporation. The product was then purified using FCC with a normal phase gradient on silica gel. General Procedure F for the Preparation of Asymmetric Triazolidines 3s–3ab Dry triethylamine N-oxide (TMAO) (60.0 mg, 0.8 mmol, 1.0 equiv) was added to an oven-dried test tube charged with a magnetic stir bar. The test tube was then sealed, purged, and flushed with dry nitrogen. 6.0 mL (0.133 M) of THF was then added to the test tube via a dry syringe, and the mixture was set stirring. The reaction test tube was stirred at ambient temperature until TMAO was completely dissolved. It was then immersed in an acetone/dry ice bath and cooled to −78 °C. 1.6 M LDA in THF was then added dropwise over the course of 10 min via a syringe. Immediately after LDA addition was completed, azobenzene (73.0 mg, 0.4 mmol, 0.5 equiv) dissolved in 1.0 mL (0.1 M) of dry THF was added to the test tube dropwise over ca. 1 min. Following complete addition, the reaction was removed from the cold bath and allowed to warm to ambient temperature and stirred for 75 min. At the end of the reaction time, the reaction mixture was concentrated by rotary evaporation. The crude residue was then purified using FCC using a normal phase gradient on silica gel. Gram-Scale Synthesis of 1,2-Bis­(4-((tert-butyldimethylsilyl)­oxy)­phenyl)-4-methyl-1,2,4-triazolidine (3i)Triazolidine was prepared according to general procedure E using trimethylamine N-oxide (341 mg, 4.52 mmol, 1.0 equiv), (E)-1,2-bis­(4-((tert-butyldimethylsilyl)­oxy)-phenyl)­diazene (1.10 g, 2.26 mmol, 0.5 equiv), 1.47 M LDA (7.69 mL, 11.3 mmol, 2.5 equiv), and dry THF (22.6 mL, 0.2 M). This was followed by purification by FCC on silica gel (EtOAc in Hexanes mobile phase) to isolate the product as a yellow oil (75% yield, 852 mg, 1.704 mmol). Bacterial Strains Salmonella enterica Typhimurium SL1344 effectorless, E. coli DH5α, and S. flexneri M90T were grown using Lysogeny Broth media. L. monocytogenes 10403S Δhly was grown using Brain Heart Infusion media. All strains were gifts from Neal Alto (University of Texas Southwestern Medical School) or Dan Portnoy (University of California-Berkley). Zone of Inhibition AssaysInhibition of bacterial growth on solid medium was performed as previously described. Briefly, lag phase bacteria were spread across a solid agarose medium, and then a 4 mm Whatman filter disk containing the indicated amount of compound, or 2 mL of DMSO, was placed on top of the agarose. After 16–18 h, the zone of growth inhibition, or the area around the disk without bacterial growth, was manually measured using calipers.\n\n## General Computational Methods\nThe quantum chemistry method of meta-hybrid density functional theory (DFT) was carried out at the Center for Computational Sciences (CCS) at Duquesne University using Gaussian 16. The M06-2X functional with Dunning’s maug-cc-pv­[D,T,Q]­z basis sets were used to calculate electronic, enthalpic, and free energies for both ground and transition structures. These energies were then extrapolated to the CBS limit, which is not a basis set but rather an extrapolated estimate of a result using an infinitely large basis set. The procedure removes any error from the linear combination of atomic orbitals approximation. Unrestricted M06-2X was used for triplet state calculations, and the spin expectation values of these calculations are given. The use of M06-2X, developed by Truhlar and co-workers, has been reported to be accurate to within 1.2 kcal/mol for reaction barriers and within 0.37 kcal/mol of noncovalent interaction energies. Vibrational frequency calculations were used to confirm all stationary points as either minima or transition structures and to provide thermodynamic corrections for the enthalpies and free energies. The free volume method developed by Whitesides et al. was used to correct for translational entropy. A standard state of 1 M was assumed for all of the species.",
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "THF recorded in the solvent inventory under lot THF-2417 and stored in the designated solvent cabinet."
+    },
+    "must_reject": {
+      "scope_limited_description": "THF prepared by activated-alumina purification and stored over activated 4 Å molecular sieves; the inventory record lists 10.0 mL remaining."
+    }
+  }
+}

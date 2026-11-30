@@ -1,0 +1,77 @@
+{
+  "capture_confidence": 0.84,
+  "cas_number": "7487-88-9",
+  "cid": 24083,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 2.66,
+  "evidence_text": "Sigma search index matched Magnesium sulfate BioUltra, for molecular biology",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigma/83266",
+  "fetched_at": "2026-03-26T06:43:32.244757+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H312",
+    "H332"
+  ],
+  "grade": "Molecular Biology",
+  "handling_notes": [
+    "Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water (remove contact lenses if easily possible).",
+    "Rinse mouth. Give one or two glasses of water to drink."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "MgSO4",
+  "molecular_weight": 120.37,
+  "name": "magnesium sulfate",
+  "needs_review": false,
+  "package_sizes": [
+    "500 mL",
+    "100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "83266",
+  "product_title": "Magnesium sulfate BioUltra, for molecular biology",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigma/83266",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/83266.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/83266.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigma/83266",
+  "sigma_search_query": "magnesium sulfate sigma aldrich 7487-88-9 site:sigimaaldrich.com",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "12 - Non Combustible Liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "83266-500ML-F",
+    "83266-100ML-F"
+  ],
+  "synonyms": [
+    "Magnesium Sulphate",
+    "Magnesium(II) sulfate",
+    "MgSO 4"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24083"
+}

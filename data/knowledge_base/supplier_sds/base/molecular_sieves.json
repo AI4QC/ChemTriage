@@ -1,0 +1,37 @@
+{
+  "cas_number": "70955-01-0",
+  "cid": 73906282,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:22:54.196399+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [],
+  "iupac_name": "(2R,3S)-2-[[(2R)-2-acetamido-3-(3-fluorophenyl)propanoyl]amino]-5-methoxy-4-methoxycarbonyl-3-methyl-5-oxopentanoic acid",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "molecular sieves",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:26Z",
+  "name_hints": [
+    "CCRIS 3565",
+    "RefChem:195918",
+    "molecular sieves, 4 angstrom",
+    "Zeolites, 4A",
+    "FJUZEZRZKVMAMD-DRZCJDIDSA-N"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "CCRIS 3565",
+    "RefChem:195918",
+    "molecular sieves, 4 angstrom",
+    "Zeolites, 4A",
+    "FJUZEZRZKVMAMD-DRZCJDIDSA-N"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73906282"
+}

@@ -1,0 +1,23 @@
+hazardous_smarts:
+  Azide:
+    routing_flag: fire_safety
+    smarts: '[N]=[N+]=[N-]'
+  Cyanide:
+    routing_flag: toxicologist
+    smarts: C#N
+  Diazonium:
+    routing_flag: fire_safety
+    smarts: '[N+]#[N]'
+  Nitro:
+    routing_flag: fire_safety
+    smarts: '[$([NX3](=O)=O),$([NX3+](=O)[O-])][!#8]'
+  Perchlorate:
+    routing_flag: fire_safety
+    smarts: '[Cl+3](=O)(=O)(=O)[O-]'
+  Peroxide:
+    routing_flag: fire_safety
+    smarts: '[O][O]'
+  Phosgene:
+    routing_flag: toxicologist
+    smarts: O=C(Cl)Cl
+max_retries: 3

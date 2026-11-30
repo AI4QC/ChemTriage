@@ -1,0 +1,77 @@
+{
+  "boiling_point_c": 54.0,
+  "capture_confidence": 0.95,
+  "cas_number": "1634-04-4",
+  "cid": 15413,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:18Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.74,
+  "evidence_text": "Fisher direct search matched \"Methyl tert-Butyl Ether (HPLC), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methyl-tert-butyl-ether-hplc-fisher-chemical-1/E1274",
+  "fetched_at": "2026-03-29T09:07:15.403959+00:00",
+  "flash_point_c": 28.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H315",
+    "H320",
+    "H335",
+    "H336",
+    "H303",
+    "H304",
+    "H351"
+  ],
+  "grade": "Mobile phase for HPLC applications",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May cause irritation of respiratory tract. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Obtain medical attention. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. If breathing is difficult, give oxygen. Get medical attention immediately if symptoms occur. Get medical attention immediately if symptoms occur. Do not induce vomiting. NFPA Health: 2 Flammability: 3 Instability: 0",
+    "Class 3: Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "molecular_weight": 88.14,
+  "name": "methyl tert-butyl ether",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "product_code": "E127-4"
+    }
+  ],
+  "package_sizes": [
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "E127-4",
+  "product_title": "Methyl tert-Butyl Ether (HPLC), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/methyl-tert-butyl-ether-hplc-fisher-chemical-1/E1274",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/e127-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/e127-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:methyl tert-butyl ether",
+  "supplier_search_variant": "methyl tert-butyl ether",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15413"
+}

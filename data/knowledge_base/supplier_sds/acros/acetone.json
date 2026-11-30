@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 56.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-64-1",
+  "cid": 180,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:00Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.79,
+  "evidence_text": "Fisher direct search matched \"Acetone, technical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetone-95-technical-thermo-scientific/AC444150050",
+  "exposure_limits": {
+    "osha_pel": "750 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:55.655105+00:00",
+  "flash_point_c": 20.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H320",
+    "H335",
+    "H361",
+    "H372",
+    "H305",
+    "H373"
+  ],
+  "grade": "Technical",
+  "handling_notes": [
+    "Class 3: Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 9800000.0,
+  "molecular_formula": "CH 3 COCH 3",
+  "molecular_weight": 58.08,
+  "name": "acetone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 L",
+      "product_code": "AC444150050"
+    },
+    {
+      "package_size": "25 L",
+      "product_code": "AC444150250"
+    }
+  ],
+  "package_sizes": [
+    "5 L",
+    "25 L"
+  ],
+  "product_code": "AC444150050",
+  "product_title": "Acetone, technical",
+  "product_url": "https://www.fishersci.com/shop/products/acetone-95-technical-thermo-scientific/AC444150050",
+  "purity": ">95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac444150050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac444150050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:acetone",
+  "supplier_search_variant": "acetone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180"
+}

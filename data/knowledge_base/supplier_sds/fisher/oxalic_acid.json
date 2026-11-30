@@ -1,0 +1,103 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "6153-56-6",
+  "cid": 971,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:28Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.9,
+  "evidence_text": "Fisher direct search matched \"Oxalic Acid Dihydrate (Crystalline/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/oxalic-acid-dihydrate-crystalline-certified-acs-fisher-chemical-4/A219500",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:20.132577+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H312",
+    "H318",
+    "H315",
+    "H335",
+    "H361",
+    "H370",
+    "H372",
+    "H402",
+    "H412"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview Causes severe eye burns. Harmful in contact with skin and if swallowed. Irritating to respiratory system. Corrosive to metals. Hygroscopic. Use personal protective equipment. Ensure adequate ventilation. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. Move to fresh air. If breathing is difficult, give oxygen. NFPA Health: 3 Flammability: 1 Instability: 0",
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HO 2 CCO 2 H·2H 2 O",
+  "molecular_weight": 126.07,
+  "name": "oxalic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "A219-500"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Poly Bottle",
+      "product_code": "A219-250"
+    },
+    {
+      "package_size": "3 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "A219-3"
+    },
+    {
+      "package_size": "50 kg",
+      "packaging": "Poly Drum",
+      "product_code": "A219-50"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "250 g",
+    "3 kg",
+    "50 kg"
+  ],
+  "physical_form": "Powder/Solid",
+  "product_code": "A219-500",
+  "product_title": "Oxalic Acid Dihydrate (Crystalline/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/oxalic-acid-dihydrate-crystalline-certified-acs-fisher-chemical-4/A219500",
+  "purity": "102.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a219-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a219-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:oxalic acid",
+  "supplier_search_variant": "oxalic acid",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/971"
+}

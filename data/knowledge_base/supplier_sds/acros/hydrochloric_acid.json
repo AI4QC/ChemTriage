@@ -1,0 +1,126 @@
+{
+  "boiling_point_c": -85.05,
+  "capture_confidence": 0.667,
+  "cas_number": "7647-01-0, 7732-18-5",
+  "cid": 313,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:37Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.18,
+  "evidence_text": "Fisher direct search matched \"Hydrochloric acid, ACS reagent, ca. 37% solution in water\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrochloric-acid-acs-reagent-ca-37-solution-water-thermo-scientific/AC423795000",
+  "exposure_limits": {
+    "osha_pel": "(C) 5",
+    "osha_pel_ceiling": "(C) 7"
+  },
+  "fetched_at": "2026-03-26T06:39:42.930015+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H331",
+    "H280",
+    "H290",
+    "H318",
+    "H335",
+    "H400",
+    "H301",
+    "H330",
+    "H334"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "Cool. Fireproof if in building. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Keep in a well-ventilated room.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "INHALATION: remove person to fresh air; keep him warm and quiet and get medical attention immediately; start artificial respiration if breathing stops.",
+    "INGESTION: have person drink water or milk; do NOT induce vomiting.",
+    "EYES: immediately flush with plenty of water for at least 15 min. and get medical attention; continue flushing for another 15 min. if physician does not arrive promptly.",
+    "SKIN: immediately flush skin while removing contaminated clothing; get medical attention promptly; use soap and wash area for at least 15 min. (USCG, 1999)",
+    "Warning: Hydrogen chloride is extremely corrosive. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to hydrogen chloride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to hydrogen chloride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to hydrogen chloride."
+  ],
+  "ld50_oral_rat_mg_kg": 700.0,
+  "molecular_formula": "HCl",
+  "molecular_weight": 36.45,
+  "name": "hydrochloric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423795000"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423795001"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "EcoSafPak™ Glass Bottle",
+      "product_code": "AC423790025"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423790026"
+    },
+    {
+      "package_size": "25 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC423790251"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2.5 L",
+    "25 L"
+  ],
+  "physical_form": "Solution, Free From Suspended Matter or Sediment",
+  "product_code": "AC423795000",
+  "product_title": "Hydrochloric acid, ACS reagent, ca. 37% solution in water",
+  "product_url": "https://www.fishersci.com/shop/products/hydrochloric-acid-acs-reagent-ca-37-solution-water-thermo-scientific/AC423795000",
+  "purity": "37%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac423795000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac423795000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (37%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:hydrochloric acid",
+  "supplier_search_variant": "hydrochloric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313"
+}

@@ -1,0 +1,75 @@
+{
+  "boiling_point_c": 122.0,
+  "capture_confidence": 0.99,
+  "cas_number": "538-75-0",
+  "cid": 10868,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Sigma search matched \"DCC\"",
+  "evidence_url": "https://www.sigmaaldrich.com/RU/en/product/sigma/d3128",
+  "fetched_at": "2026-03-26T06:52:27.368769+00:00",
+  "flash_point_c": 113.0,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS05"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "molecular_formula": "C13H22N2",
+  "molecular_weight": 206.33,
+  "name": "dcc",
+  "needs_review": false,
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "1 kg",
+    "25 g",
+    "1 g"
+  ],
+  "product_code": "d3128",
+  "product_title": "DCC",
+  "product_url": "https://www.sigmaaldrich.com/RU/en/product/sigma/d3128",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/d3128.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/d3128.html",
+  "sds_url": "https://www.sigmaaldrich.com/RU/en/sds/sigma/d3128",
+  "sigma_search_query": "dcc Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "dcc",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1B - Non-combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "D3128-100G",
+    "D3128-1EA",
+    "D3128-500G",
+    "D3128-1KG",
+    "D3128-25G",
+    "D3128-1G"
+  ],
+  "synonyms": [
+    "N , N ′-Dicyclohexylcarbodiimide"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10868"
+}

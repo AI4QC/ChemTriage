@@ -1,0 +1,82 @@
+{
+  "boiling_point_c": 338.0,
+  "capture_confidence": 0.82,
+  "cas_number": "12125-02-9",
+  "cid": 25517,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.53,
+  "evidence_text": "Fisher direct search matched \"Ammonium chloride, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ammonium-chloride-98-thermo-scientific/AAA150000B",
+  "fetched_at": "2026-03-26T06:43:39.796153+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H319",
+    "H335",
+    "H373"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P271-P280i-P301+P312-P304+P340-P305+P351+P338-P312-P314-P330-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 1650000.0,
+  "molecular_formula": "NH 4 Cl",
+  "molecular_weight": 53.49,
+  "name": "ammonium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA150000B"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1500030"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAA150000I"
+    }
+  ],
+  "package_sizes": [
+    "1000 g",
+    "250 g",
+    "5000 g"
+  ],
+  "product_code": "AAA150000B",
+  "product_title": "Ammonium chloride, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/ammonium-chloride-98-thermo-scientific/AAA150000B",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa150000b.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa150000b.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:ammonium chloride",
+  "supplier_search_variant": "ammonium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25517"
+}

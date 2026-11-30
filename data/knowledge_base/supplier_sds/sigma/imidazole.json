@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 256.0,
+  "capture_confidence": 0.99,
+  "cas_number": "288-32-4",
+  "cid": 795,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.03,
+  "evidence_text": "Sigma search matched \"Imidazole ACS reagent, = 99 titration 288-32-4\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/i2399",
+  "fetched_at": "2026-03-29T09:21:54.881521+00:00",
+  "flash_point_c": 145.0,
+  "ghs_hazard_codes": [
+    "GHS08",
+    "GHS05",
+    "GHS07"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Separated from strong acids and food and feedstuffs.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Rest. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer immediately for medical attention."
+  ],
+  "ld50_oral_rat_mg_kg": 970.0,
+  "molecular_formula": "C3H4N2",
+  "molecular_weight": 68.08,
+  "name": "imidazole",
+  "needs_review": false,
+  "package_sizes": [
+    "2.5 kg",
+    "100 g",
+    "500 g"
+  ],
+  "product_code": "i2399",
+  "product_title": "Imidazole ACS reagent, = 99 titration 288-32-4",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/i2399",
+  "purity": "≥99% (titration)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/i2399.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/i2399.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/i2399",
+  "sigma_search_query": "imidazole Sigma-Aldrich 288-32-4 site:sigmaaldrich.com",
+  "sigma_search_variant": "imidazole",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1C - Combustible acute toxic Cat.3 / toxic compounds or compounds which causing chronic effects",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "I2399-2.5KG",
+    "I2399-100G",
+    "I2399-VAR",
+    "I2399-500G",
+    "000000000002540012"
+  ],
+  "synonyms": [
+    "1,3-Diaza-2,4-cyclopentadiene",
+    "Glyoxaline"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/795"
+}

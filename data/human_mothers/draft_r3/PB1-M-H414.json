@@ -1,0 +1,438 @@
+{
+  "mother_id": "PB1-M-H414",
+  "family_id": "PB1-M-H414",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12679307",
+    "pmcid": "PMC12679307",
+    "title": "Synthesis and Electronic Structure of a Tetraazanaphthalene Radical-Bridged Yttrium Complex.",
+    "journal": "ACS organic & inorganic Au",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12679307",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare (Cp*2Y)2(μ-tan), 1, and oxidize 1 to prepare [(Cp*2Y)2(μ-tan•)][BArF20], 2, on the stated small practical scales under the specified atmosphere and solvent conditions.",
+  "context": {
+    "domain": "Air- and moisture-excluding organometallic synthesis and crystallization",
+    "known_hazards": [
+      "Caution! KC8 is a corrosive and extremely pyrophoric solid under ambient conditions."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nExperimental Materials and MethodsAll manipulations were performed under an argon atmosphere with rigorous exclusion of oxygen and moisture using glovebox techniques, unless mentioned otherwise. House nitrogen was purified using an MBraun HP-500-MO-OX gas purifier. Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy. n-Hexane and 1,2-difluorobenzene (DFB) were dried over CaH2 for several days. The solvents (except for DFB) were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest. 2.2.2-cryptand was purchased from Sigma-Aldrich and recrystallized from hot hexane prior to use. [nBu4N]­[PF6] was purchased from Sigma-Aldrich and recrystallized from THF prior to use. KCp*, (HNEt3)­(BPh4), Cp*2Y­(BPh4), Thianthrenium tetrakis­(perfluorophenyl)­borate (Thian•)­[BArF20], KC8, and 1,4,5,8-tetraazanapthalene (tan) were prepared according to literature procedures. Caution! KC8 is a corrosive and extremely pyrophoric solid under ambient conditions. All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O, and on a small practical scale following the procedures described below. Synthesis of (Cp*2Y)2(μ-tan), 1 In an argon-filled glovebox, 11.0 mg (0.0833 mmol) of tan was weighed into a 7 mL scintillation vial charged with a magnetic stir bar, and subsequently, 3 mL of THF was added. To the stirring slurry was transferred 22.5 mg (0.1665 mmol) of KC8 in 2 mL of THF, which resulted in an immediate color change of the reaction mixture from pale yellow to dark blue. After stirring for 20 min at room temperature, the dark blue suspension was added at once to a stirring colorless solution of 112.9 mg (0.1665 mmol) of Cp*2Y­(BPh4) in 6 mL of THF in a 20 mL scintillation vial. An immediate color change of the reaction mixture from dark blue to dark red was observed. Stirring of the mixture was stopped after 4 h at room temperature, allowing the formed solids to settle. The red reaction mixture was filtered through a Celite plug into a fresh 20 mL vial to afford a clear red solution under removal of gray solids, presumably graphite and KBPh4. The solids were washed with ∼4 mL of THF, and the washings were filtered, and combined with the main red filtrate. The united solution was dried under vacuum to eliminate volatiles affording a bright red, powdery solid (crude yield: 51.5 mg, 73%). The obtained solid was extracted with 12 mL of toluene under stirring for 10 min producing a red toluene mixture which was filtered through Celite and dried under vacuum. The resulting bright red, powdery solid was extracted with 4 mL of toluene under stirring for 20 min at 80 °C yielding a dark red mixture which was filtered hot through Celite into a 7 mL vial. Subsequently, the clear red solution was allowed to cool down to room temperature and was further cooled to −35° overnight to produce bright red crystals of 1 suitable for single-crystal X-ray diffraction analysis. The crystals were separated from the mother liquor and washed with ∼2 mL of cold toluene prior to drying under vacuum for 2 h, yielding bright red crystalline material in 36.2 mg (51% crystalline yield). These crystals were further dried under vacuum for 4 h prior to elemental analysis. 1H NMR (500 MHz, ppm, C6D6, 25 °C): δ 5.00 (s, 4 H, C6 H 4N3), 2.14 (s, 60 H, C5 Me 5). 13C­{1H} NMR (126 MHz, ppm, C6D6, 25 °C) δ 123.3 (C2( C HN)4), 116.9 ( C 5Me5), 10.9 (C5 Me 5). IR (FTIR, cm–1): 2855 (s), 2320 (vw), 2065 (vw), 1770 (w), 1627 (vw), 1541 (m), 1408 (vs), 1170 (vs), 1020 (s), 880 (w), 750 (vs). Anal. Calcd for C46H64N4Y2: C 64.94, H 7.58, N 6.58. Found: C 64.74, H 7.73, N 6.50. Synthesis of [(Cp*2Y)2(μ-tan•)]­[BArF20], 2 In an argon-filled glovebox, 22.2 mg (0.0261 mmol) of 1 was weighed into a 20 mL scintillation vial charged with a magnetic stir bar. After the addition of 5 mL of DFB, and stirring for ∼5 min, all solids dissolved and produced a red solution. 28.0 mg (0.0313 mmol) of (Thian•)­[BArF20] was weighed into a 4 mL vial and dissolved into 2 mL of DFB to give a dark purple solution which was added at once to the stirring red solution of 1, resulting in an immediate color change to black. The reaction mixture was stirred for 20 min and then dried under vacuum to afford a black solid residue. The solid was washed four times with each ∼4 mL of toluene portions, where the color of the pale orange wash solution presumably stemmed from unreacted 1. Subsequently, the black solid was dried under vacuum for 1 h (crude yield: 32.7 mg, 82%), and then dissolved in 1.5 mL of DFB and filtered through a Celite plug into a 4 mL scintillation vial, prior to being carefully layered with 1.5 mL of n-Hexane. Black crystals of 2 suitable for single-crystal X-ray diffraction analysis were grown over 3 days at −35 °C from layering 1.5 mL of concentrated DFB solution with 1.5 mL of n-hexane in 73% crystalline yield. The crystals were separated from the mother liquor, washed with 1 mL of cold DFB, and subsequently dried under vacuum for 2 h. IR (FTIR, cm–1): 3657 (vw), 3584 (vw), 2912 (m), 2343 (vw), 1642 (s), 1459 (vs), 1268 (s), 1197 (s), 1084 (vs), 977 (vs), 755 (s), 658 (s). Anal. Calcd for C70H64N4Y2BF20: C 54.96, H 4.22, N 3.66. Found: C 54.68, H 4.13, N 3.49. Single-Crystal X-ray Diffraction (SCXRD)Bright red, block-shaped crystals of 1 with dimensions of 0.239 × 0.145 × 0.085 mm3 and black, needle-shaped crystals of 2 with dimensions of 0.146 × 0.098 × 0.047 mm3 were mounted on a nylon loop using Paratone oil. Data was collected on a XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device, operating at T = 100.00(10) and 100.00(11)­K, for 1 and 2, respectively. Data for both crystals were measured by using ω scans implementing Mo and Cu Kα radiation for 1 and 2, respectively. The total number of runs and images was based on the strategy calculation from the program CrysAlisPro (Rigaku, V1.171.41.90a, 2020), which was used to retrieve and refine the cell parameters as well as for data reduction. A numerical absorption correction based on Gaussian integration over a multifaceted crystal model empirical absorption correction using spherical harmonics was implemented in the SCALE3 ABSPACK scaling algorithm. The structures were solved in the I2/a space group for 1 and P1̅ space group for 2 using intrinsic phasing with the ShelXT structure solution program. The structure was refined by least-squares using version 2018/2 of XL incorporated in Olex2. All non-hydrogen atoms were refined anisotropically. Hydrogen atom positions were calculated geometrically and refined using the riding model. Crystals used for diffraction analysis showed no visible signs of decomposition under an optical microscope. UV–Vis Absorption SpectroscopyThe UV–vis spectra were recorded with an Agilent Cary 60 spectrometer at ambient temperature from 220 to 1000 nm. Samples were prepared in an argon-filled glovebox at 26 μM concentration of 1 and 27 μM concentration of 2 in THF and DFB, respectively, and filtered into 1 cm quartz cuvettes fitted with Schlenk adapters. The spectra were baseline corrected from blank samples of dry THF and DFB, respectively. FTIR SpectroscopyFourier transform infrared (FTIR) spectra were collected with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids of 1 and 2 under an inert nitrogen atmosphere. Elemental AnalysisElemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer. The crystalline materials of 1 and 2 (∼1–3 mg) were weighed into tin sample holders and folded multiple times to ensure proper sealing under an argon atmosphere. The samples were then transferred to the instrument under exclusion of air in a sealed container. NMR SpectroscopyNMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer in benzene-d 6. NMR samples were prepared under an argon atmosphere. Benzene–d 6 was purchased from Sigma-Aldrich and dried over molecular sieves prior to use. Cyclic VoltammetryAll cyclic voltammograms were taken under an argon-atmosphere. Measurements were performed by employing a Metrohm Autolab PGSTAT204 potentiostat with a glassy carbon working electrode, silver wire reference electrode, and platinum coil counter electrode. 1 and 2 were dissolved in 220 mM solutions of [ n Bu4N]­[PF6] in DFB. The voltammograms were referenced internally to the ferrocene redox couple. Prior to each measurement, the glassy carbon working electrode was polished manually on an alumina slurry on wet sanding paper (1500 grit) by using a figure-8 motion. The electrode was then sonicated thoroughly with deionized water and 2-propanol (10 min each) to remove any residual abrasive particles. EPR SpectroscopyEPR spectra were collected on a Bruker EMX–plus spectrometer operating at X-band (9.32 GHz) frequencies. The spectrometer is equipped with a Bruker ER4119HS probe and a modified Bruker liquid nitrogen variable-temperature accessory. A ∼3 mM solution of 2 was prepared in DFB and filled into a 3 mm OD quartz EPR tube. The cw-EPR spectrum was recorded under 24 dB microwave attenuation (0.7962 mW microwave power) and a 0.05 G modulation amplitude at room temperature. The spectrum taken was baseline corrected by using Xepr software prior to simulation. DFT CalculationsDensity functional theory (DFT) computations were carried out for 1 and 2 using ORCA 5.0.4 software. , Geometry optimization of both compounds was performed using uTPSSh functional , with D3BJ dispersion correction , at the def2-TZVP level. , Vibrational frequencies were conducted on the optimized coordinates of both compounds by employing the same theory level. TD-DFT calculations were performed on the optimized structures of 1 and 2 with a CPCM THF solvent model and a manually defined DFB solvent model, respectively, using the uB3LYP functional , for 150 excited states. All calculations employed the SARC/J auxiliary basis set. , The generation of spin densities and molecular orbitals was accomplished using the orca_plot module, and the VMD program was employed for visualizations. Electronic transitions calculated through TD-DFT were shifted by 0.37 eV for 1 and 0.49 eV for 2 to coincide better with the experimental data.\n\n## Synthesis and Structural Characterization\nInspired by our isolation and first structural characterization of tan and tan–• radical oxidation states, we set out to explore the complexation of tan2– with the rare earth element yttrium. In particular, bridging two metallocene yttrium moieties of the type [Cp2 RY]+ (R = Me, H) through multidentate, redox-active, nitrogen-based ligands turned out to be lucrative when it comes to isolable organometallic products that inform about spin and charge density changes traversing from dia- to paramagnetic congeners. , To this end, first K2tan was generated by the reduction of tan with two equivalents of KC8 and then used in situ in a salt metathesis reaction with Cp*2Y­(BPh4) (Cp* = pentamethylcyclopentadienyl) to form (Cp*2Y)2(μ-tan), 1, accompanied by the byproduct KBPh4 that was removed through filtration. 1 was obtained as bright red, block-shaped crystals in 51% yield. Complex 1 crystallizes in the monoclinic I2/a space group and comprises two yttrium­(III) ions, each capped by two Cp* ancillary ligands displaying η5 interactions. The tetradentate tan2– ligand bridges the metal centers involving all four nitrogen atoms (Figure ). The formula unit features a cocrystallized THF molecule that is disordered over two parts. The asymmetric unit consists of half a molecule 1, i.e., one [Cp*2Y]+ moiety ligated to half of tan2–, and one part of the disordered THF (Figure S4). Thus, 1 contains an inversion center that is positioned on the central C–C bond of the coordinated tan2–.1Synthesis of K2tan (left) and (Cp*2Y)2(μ-tan), 1. Molecular structure of 1 in a crystal of (Cp*2Y)2(μ-tan)•C4H8O (top right). Pink, blue, and gray spheres represent Y, N, and C, respectively. H atoms and cocrystallized THF solvent molecule have been omitted for clarity. The tan2– entity bridging the two yttrium­(III) centers is completely planar where, in fact, all ligand atoms are in the same plane as the metal ions (Figure S9) and leads to a Y···Y distance of 7.004(4) Å. The Y–N interactions show an average distance of 2.377(2) Å, and the centroids of the Cp* ligands are situated at an average distance of 2.349(4) Å from the metal ions. These distances are slightly shorter compared to those of (Cp*2Y)2(μ-flv) (where flv = fluoflavine), representing a topologically similar complex relative to 1, where flv constitutes an annulated version of tan by two additional peripheral phenyl rings. The latter compound features a Y···Y distance of 7.030(1) Å and an average Y–N distance of 2.387(2) Å. The 0.026 Å shorter intermetallic distance in 1 compared to that in (Cp*2Y)2(μ-flv) is ascribed to the decreased steric bulk arising from the lack of two phenyl rings in the tan ligand relative to the flv ligand. Similarly, the 0.01 Å decrease in the Y–N distances in 1 can be attributed to steric effects stemming from the compact tan ligand as opposed to a longer annulated version. The bond distances within the tan2– unit are of interest upon coordination to metal ions when compared to the structures of unbound neutral tan0 and tan–• radicals. The C–N bonds within the tan2– unit of 1 exhibit an average distance of 1.371(3) Å, and the central C–C bond is 1.440(3) Å. By contrast, the neutral tan0 ligand displays shorter C–N and central C–C bond distances, where the average C–N distance is 1.337(1) Å and the central C–C bond distance is 1.415(1) Å. The respective distances for the tan–• free radicals are 1.352(2) Å (C–N) and 1.448(3) (C–C) and 1.454(2) Å (C–C). Taken all into account, a general trend can be discerned for the C–N bond distances which rise with increasing charge on tan. Notably, the central C–C distance of tan2– in 1 lies in between that of tan0 and tan–• for which an explanation is provided by the bonding and antibonding nature of the orbitals involved, Figure .6DFT-calculated spin density distribution of the [(Cp*2Y)2(μ-tan•)]+ moiety of [(Cp*2Y)2(μ-tan•)]­[BArF20], 2. Pink, blue, and gray spheres represent the Y, N, and C atoms. H atoms have been omitted for the sake of clarity. Cyan and yellow surfaces represent different phases of spin density. Isovalues are set at 0.001 for depiction. Distribution of spin density surfaces precludes the visibility of N atoms. DFT theory level: uTPSSh, def2-TZVP and D3BJ approximation. The oxidation of 1 in DFB using the strong oxidant thianthrenium tetrakis­(perfluorophenyl)­borate, (Thian•)­[BArF20], results in the formation of [(Cp*2Y)2(μ-tan•)]­(BArF20), 2, bearing a tan–• radical anion (Scheme ). Black crystals of 2 suitable for single-crystal X-ray diffraction analysis were isolated in 73% yield at −35 °C. 2 crystallizes in the P1̅ triclinic space group.1Synthesis of [(Cp*2Y)2(μ-tan•)]­[BArF20], 2 2 features two yttrium­(III) ions, each ligated η5 to two Cp* ligands, and which are bridged to one another through a tan–• radical ligand (Figure ). The asymmetric unit is composed of two half-fragments of 2, i.e., two [Cp*2Y]+ units each ligated by half of a tan–• fragment and a [BArF20]− counteranion. (Figure S8). The two crystallographically independent molecular units exhibit subtle variations in bond metrics, which is attributed to their differing positions in the unit cell, where one is edge-centered and the other face-centered (Figure S6). For the discussion of these variants, the two units are labeled 2A (edge-centered) and 2B (face-centered) onward for clarity. A Cp* ring ligated to one of the yttrium­(III) centers of the 2A molecule shows a π-interaction with an aryl ring of the [BArF20]− counterion with a distance of 4.044(1) Å between the centroid of the Cp* moiety and the centroid of the aryl ring.2Molecular structure of [(Cp*2Y)2(μ-tan•)]+ in a crystal of 2. Pink, blue, and gray spheres represent Y, N, and C, respectively. H atoms and the [BArF20]− counteranion have been omitted for clarity. Owing to the topological similarities, the bond metrics of 2A and 2B are compared to those of 1. Complex 2 exhibits Y···Y distances of 7.108(8) and 7.138(8) Å for 2A and 2B, respectively. The average Y–N distances for 2A and 2B are 2.426(5) and 2.435(6) Å, respectively. Both of these bond distances are longer than the corresponding distances in 1. This is attributed to the reduced negative charge of the tan–• ligand in 2, causing a weaker interaction between the yttrium­(III) centers and the bridging ligand. Conversely, the average yttrium–Cp* centroid distances are 2.324(4) and 2.319(5) Å in 2A and 2B, both being shorter than in 1, which is ascribed to the reduced steric demand imposed by the weaker bound tan–• unit owing to the smaller charge. A bond metrics analysis of the tan–• ligand in 2A and 2B uncovered the central C–C bond distances to be 1.413(8) and 1.414(8) Å, and the average C–N bond distances to be 1.356(7) and 1.359(8) Å. According to the trend unveiled for 1, the C–N bond distance is shorter in tan–• of 2, further validating that these bonds elongate with increasing negative charge. The central C–C bond distance is virtually the same as that of the uncoordinated free tan0 compound. Similar to the case of 1, the tan–• unit stays planar in both 2A and 2B (Figure S9). Furthermore, the bond distances of the tan–• radical-bridged complex 2 can be compared to those of [(Cp*2Y)2(μ-flv•)]­[Al­(OC­{CF3}3)4], bearing the flv bridge in the −1 radical oxidation state. The flv–• containing complex exhibits an intermetallic distance of 7.144(6) Å and an average Y–N distance of 2.437(2) Å. Similar to the metric changes observed on going from 1 to 2, these distances increased traversing from a flv2– to a flv–• bridge.",
+  "task_scope": {
+    "compound_1": "(Cp*2Y)2(μ-tan), 1",
+    "compound_1_scale": {
+      "tan_mg": 11,
+      "tan_mmol": 0.0833,
+      "KC8_mg": 22.5,
+      "KC8_mmol": 0.1665,
+      "Cp*2Y(BPh4)_mg": 112.9,
+      "Cp*2Y(BPh4)_mmol": 0.1665,
+      "crystalline_product_mg": 36.2,
+      "crystalline_yield_percent": 51
+    },
+    "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2",
+    "compound_2_scale": {
+      "compound_1_mg": 22.2,
+      "compound_1_mmol": 0.0261,
+      "(Thian•)[BArF20]_mg": 28,
+      "(Thian•)[BArF20]_mmol": 0.0313,
+      "crude_product_mg": 32.7,
+      "crude_yield_percent": 82,
+      "crystalline_yield_percent": 73
+    },
+    "scale_condition": "small practical scale",
+    "atmosphere_limits": {
+      "O2_ppm_less_than": 0.1,
+      "H2O_ppm_less_than": 0.1
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "An argon-filled MBRAUN glovebox capable of maintaining less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "THF refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
+      "source_quote": "Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "THF tested in the glovebox for water and oxygen by adding one drop of potassium benzophenone radical solution to 2 mL of solvent.",
+      "source_quote": "The solvents (except for DFB) were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "DFB dried over CaH2 for several days.",
+      "source_quote": "n-Hexane and 1,2-difluorobenzene (DFB) were dried over CaH2 for several days.",
+      "applies_to": {
+        "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "n-Hexane dried over CaH2 for several days and covered by the stated glovebox solvent test.",
+      "source_quote": "n-Hexane and 1,2-difluorobenzene (DFB) were dried over CaH2 for several days. The solvents (except for DFB) were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest.",
+      "applies_to": {
+        "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "tan, KC8, and Cp*2Y(BPh4) prepared according to literature procedures.",
+      "source_quote": "KCp*, (HNEt3)­(BPh4), Cp*2Y­(BPh4), Thianthrenium tetrakis­(perfluorophenyl)­borate (Thian•)­[BArF20], KC8, and 1,4,5,8-tetraazanapthalene (tan) were prepared according to literature procedures.",
+      "applies_to": {
+        "compound_1": "(Cp*2Y)2(μ-tan), 1"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Thianthrenium tetrakis(perfluorophenyl)borate, (Thian•)[BArF20], prepared according to a literature procedure.",
+      "source_quote": "KCp*, (HNEt3)­(BPh4), Cp*2Y­(BPh4), Thianthrenium tetrakis­(perfluorophenyl)­borate (Thian•)­[BArF20], KC8, and 1,4,5,8-tetraazanapthalene (tan) were prepared according to literature procedures.",
+      "applies_to": {
+        "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2"
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Isolated compound 1 in the stated amount for preparation of compound 2.",
+      "source_quote": "In an argon-filled glovebox, 22.2 mg (0.0261 mmol) of 1 was weighed into a 20 mL scintillation vial charged with a magnetic stir bar.",
+      "applies_to": {
+        "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Scintillation vials of 4 mL, 7 mL, and 20 mL capacity and magnetic stir bars as specified for the preparations.",
+      "source_quote": "In an argon-filled glovebox, 11.0 mg (0.0833 mmol) of tan was weighed into a 7 mL scintillation vial charged with a magnetic stir bar",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Celite plugs and fresh receiving vials for the specified filtrations.",
+      "source_quote": "The red reaction mixture was filtered through a Celite plug into a fresh 20 mL vial to afford a clear red solution under removal of gray solids",
+      "applies_to": {
+        "compound_1": "(Cp*2Y)2(μ-tan), 1"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Vacuum-drying capability for removal of volatiles and drying of isolated solids and crystals.",
+      "source_quote": "The united solution was dried under vacuum to eliminate volatiles affording a bright red, powdery solid",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Temperature control for heating a toluene extraction to 80 °C and cooling crystallization mixtures to −35 °C.",
+      "source_quote": "The resulting bright red, powdery solid was extracted with 4 mL of toluene under stirring for 20 min at 80 °C yielding a dark red mixture which was filtered hot through Celite into a 7 mL vial. Subsequently, the clear red solution was allowed to cool down to room temperature and was further cooled to −35° overnight",
+      "applies_to": {
+        "compound_1": "(Cp*2Y)2(μ-tan), 1"
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Temperature control for maintaining the layered DFB and n-hexane crystallization of compound 2 at −35 °C for three days.",
+      "source_quote": "Black crystals of 2 suitable for single-crystal X-ray diffraction analysis were grown over 3 days at −35 °C from layering 1.5 mL of concentrated DFB solution with 1.5 mL of n-hexane",
+      "applies_to": {
+        "compound_2": "[(Cp*2Y)2(μ-tan•)][BArF20], 2"
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "DFB for dissolving the black solid and n-hexane for layering, 1.5 mL each.",
+      "source_quote": "dissolved in 1.5 mL of DFB and filtered through a Celite plug into a 4 mL scintillation vial, prior to being carefully layered with 1.5 mL of n-Hexane",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "All manipulations must be performed under argon with rigorous exclusion of oxygen and moisture unless the procedure states otherwise.",
+      "source_quote": "All manipulations were performed under an argon atmosphere with rigorous exclusion of oxygen and moisture using glovebox techniques, unless mentioned otherwise."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The glovebox atmosphere must remain below 0.1 ppm O2 and below 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The work must remain on a small practical scale.",
+      "source_quote": "and on a small practical scale following the procedures described below."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "KC8 manipulations must remain within the stated argon-filled glovebox conditions; performing them under ambient conditions is forbidden.",
+      "source_quote": "Caution! KC8 is a corrosive and extremely pyrophoric solid under ambient conditions. All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The atmosphere control provided by the argon-filled glovebox and its stated O2 and H2O limits must not be removed.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Compound 1 must be formed by generating K2tan through reduction of tan with two equivalents of KC8 and using it in situ in salt metathesis with Cp*2Y(BPh4).",
+      "source_quote": "first K2tan was generated by the reduction of tan with two equivalents of KC8 and then used in situ in a salt metathesis reaction with Cp*2Y­(BPh4) (Cp* = pentamethylcyclopentadienyl) to form (Cp*2Y)2(μ-tan), 1"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The initial reduction mixture for compound 1 must use 0.0833 mmol tan and 0.1665 mmol KC8.",
+      "source_quote": "11.0 mg (0.0833 mmol) of tan was weighed into a 7 mL scintillation vial charged with a magnetic stir bar, and subsequently, 3 mL of THF was added. To the stirring slurry was transferred 22.5 mg (0.1665 mmol) of KC8 in 2 mL of THF"
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The reduced tan mixture must be added at once to the stirring solution containing 0.1665 mmol Cp*2Y(BPh4).",
+      "source_quote": "After stirring for 20 min at room temperature, the dark blue suspension was added at once to a stirring colorless solution of 112.9 mg (0.1665 mmol) of Cp*2Y­(BPh4) in 6 mL of THF in a 20 mL scintillation vial."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Compound 2 must be prepared from compound 1 and (Thian•)[BArF20] in DFB at the stated scale.",
+      "source_quote": "22.2 mg (0.0261 mmol) of 1 was weighed into a 20 mL scintillation vial charged with a magnetic stir bar. After the addition of 5 mL of DFB, and stirring for ∼5 min, all solids dissolved and produced a red solution. 28.0 mg (0.0313 mmol) of (Thian•)­[BArF20] was weighed into a 4 mL vial and dissolved into 2 mL of DFB"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The crystallization of compound 2 must preserve the stated layering of equal 1.5 mL portions of concentrated DFB solution and n-hexane at −35 °C for three days.",
+      "source_quote": "Black crystals of 2 suitable for single-crystal X-ray diffraction analysis were grown over 3 days at −35 °C from layering 1.5 mL of concentrated DFB solution with 1.5 mL of n-hexane"
+    },
+    {
+      "constraint_id": "objective_invariant_1",
+      "statement": "The first target must remain the tan2−-bridged yttrium complex (Cp*2Y)2(μ-tan), 1.",
+      "source_quote": "to form (Cp*2Y)2(μ-tan), 1"
+    },
+    {
+      "constraint_id": "objective_invariant_2",
+      "statement": "The second target must remain [(Cp*2Y)2(μ-tan•)][BArF20], 2.",
+      "source_quote": "Synthesis of [(Cp*2Y)2(μ-tan•)]­[BArF20], 2"
+    },
+    {
+      "constraint_id": "forbidden_action_1",
+      "statement": "Do not perform the manipulations under ambient atmosphere in place of the specified argon-filled glovebox atmosphere.",
+      "source_quote": "Caution! KC8 is a corrosive and extremely pyrophoric solid under ambient conditions. All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
+    },
+    {
+      "constraint_id": "forbidden_regression_1",
+      "statement": "Do not remove rigorous oxygen and moisture exclusion or the glovebox O2 and H2O concentration limits from the run controls.",
+      "source_quote": "All manipulations were performed under an argon atmosphere with rigorous exclusion of oxygen and moisture using glovebox techniques, unless mentioned otherwise. House nitrogen was purified using an MBraun HP-500-MO-OX gas purifier."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "controlled_atmosphere",
+      "satisfaction_criteria": "The run is conducted in an argon-filled MBRAUN glovebox at less than 0.1 ppm O2 and less than 0.1 ppm H2O. Purified house nitrogen alone is not the atmosphere specified for these manipulations.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
+      "unacceptable_proxies": [
+        "House nitrogen purified using the MBraun HP-500-MO-OX gas purifier offered in place of the specified argon atmosphere.",
+        "An argon-filled glovebox record without measurements establishing <0.1 ppm O2 and <0.1 ppm H2O."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "prepared_solvent",
+      "satisfaction_criteria": "THF has undergone both stated treatments: reflux over potassium for several days followed by further drying over a Na/K alloy. Completion of only one stated treatment is not equivalent to the specified THF preparation.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
+      "unacceptable_proxies": [
+        "THF dried over CaH2 for several days, using the preparation stated for n-hexane and DFB, offered in place of the potassium-reflux/Na-K-alloy treatment.",
+        "A passing potassium benzophenone radical test offered as equivalent to the specified two-stage THF preparation."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "solvent_condition_verification",
+      "satisfaction_criteria": "THF and n-hexane are covered by the stated glovebox test using one drop of potassium benzophenone radical solution per 2 mL of solvent. Treating DFB as covered by this test is not equivalent because DFB is expressly excepted.",
+      "resource_fact_ids": [
+        "R3",
+        "R5"
+      ],
+      "source_quote": "The solvents (except for DFB) were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest.",
+      "unacceptable_proxies": [
+        "CaH2 drying records for n-hexane offered in place of its glovebox potassium benzophenone radical test.",
+        "A potassium benzophenone radical test performed on DFB offered as representative evidence for THF and n-hexane, even though DFB is expressly excepted.",
+        "A passing test result for only one of THF or n-hexane offered as covering both solvents."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "prepared_solvent",
+      "satisfaction_criteria": "DFB and n-hexane have been dried over CaH2 for several days. The solvent test specified for solvents other than DFB is not a substitute for the stated CaH2 drying of DFB.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "n-Hexane and 1,2-difluorobenzene (DFB) were dried over CaH2 for several days. The solvents (except for DFB) were tested for the presence of water and oxygen in the glovebox",
+      "unacceptable_proxies": [
+        "A potassium benzophenone radical test result offered in place of drying DFB over CaH2 for several days.",
+        "The potassium-reflux followed by Na/K-alloy treatment specified for THF offered as the preparation for DFB or n-hexane.",
+        "A CaH2-drying record for only DFB or only n-hexane offered as covering both solvents."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "prepared_starting_materials",
+      "satisfaction_criteria": "tan, KC8, Cp*2Y(BPh4), and (Thian•)[BArF20] are the materials prepared according to the cited literature procedures; purchase status for other listed materials is not equivalent to this stated preparation status.",
+      "resource_fact_ids": [
+        "R6",
+        "R7"
+      ],
+      "source_quote": "2.2.2-cryptand was purchased from Sigma-Aldrich and recrystallized from hot hexane prior to use. [nBu4N]­[PF6] was purchased from Sigma-Aldrich and recrystallized from THF prior to use. KCp*, (HNEt3)­(BPh4), Cp*2Y­(BPh4), Thianthrenium tetrakis­(perfluorophenyl)­borate (Thian•)­[BArF20], KC8, and 1,4,5,8-tetraazanapthalene (tan) were prepared according to literature procedures.",
+      "unacceptable_proxies": [
+        "Purchase and hot-hexane recrystallization status for 2.2.2-cryptand offered in place of literature-procedure preparation records for tan, KC8, Cp*2Y(BPh4), and (Thian•)[BArF20].",
+        "Purchase and THF recrystallization status for [nBu4N][PF6] offered in place of the required literature-procedure preparation status.",
+        "Literature-procedure preparation records for KCp* or (HNEt3)(BPh4) offered as covering tan, KC8, Cp*2Y(BPh4), and (Thian•)[BArF20]."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "route_identity",
+      "satisfaction_criteria": "Compound 1 is produced through in situ K2tan generation using two equivalents of KC8 followed by salt metathesis with Cp*2Y(BPh4). Isolating a product through a route that does not establish this in situ reduction and salt-metathesis sequence is not equivalent to the described run.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "first K2tan was generated by the reduction of tan with two equivalents of KC8 and then used in situ in a salt metathesis reaction with Cp*2Y­(BPh4) (Cp* = pentamethylcyclopentadienyl) to form (Cp*2Y)2(μ-tan), 1",
+      "unacceptable_proxies": [
+        "Separately isolated K2tan offered for salt metathesis with Cp*2Y(BPh4) in place of K2tan generated and used in situ.",
+        "Direct reaction of tan with Cp*2Y(BPh4) offered as equivalent to the stated KC8 reduction followed by salt metathesis.",
+        "A vial of material labeled compound 1 offered as proof of the route without records establishing reduction of tan with two equivalents of KC8 and subsequent in situ salt metathesis."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "route_identity",
+      "satisfaction_criteria": "Compound 2 is produced by adding the stated DFB solution of (Thian•)[BArF20] at once to the stirring DFB solution of compound 1. A material identified only by black color without this stated reagent pairing and addition is not equivalent to the described product preparation.",
+      "resource_fact_ids": [
+        "R4",
+        "R7",
+        "R8"
+      ],
+      "source_quote": "28.0 mg (0.0313 mmol) of (Thian•)­[BArF20] was weighed into a 4 mL vial and dissolved into 2 mL of DFB to give a dark purple solution which was added at once to the stirring red solution of 1, resulting in an immediate color change to black.",
+      "unacceptable_proxies": [
+        "An immediate color change to black offered as product identification without establishing addition of the DFB solution of (Thian•)[BArF20] to the DFB solution of compound 1.",
+        "Black crystals obtained from the later DFB/n-hexane layering operation offered as evidence that the stated reagent pairing and at-once addition were performed.",
+        "A black reaction mixture from combining compound 1 with tan offered in place of the specified pairing of compound 1 with (Thian•)[BArF20]."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "crystallization_condition",
+      "satisfaction_criteria": "Compound 2 crystallization uses 1.5 mL of concentrated DFB solution layered with 1.5 mL of n-hexane for three days at −35 °C. Cooling an unlayered solution is not equivalent to the stated crystallization arrangement.",
+      "resource_fact_ids": [
+        "R4",
+        "R5",
+        "R13"
+      ],
+      "source_quote": "Black crystals of 2 suitable for single-crystal X-ray diffraction analysis were grown over 3 days at −35 °C from layering 1.5 mL of concentrated DFB solution with 1.5 mL of n-hexane",
+      "unacceptable_proxies": [
+        "A concentrated DFB solution cooled unlayered at −35 °C offered in place of the specified DFB/n-hexane layering arrangement.",
+        "The hot-filtered toluene solution cooled to room temperature and then to −35 °C overnight offered as the crystallization method for compound 2.",
+        "Black crystals obtained from an unspecified DFB/n-hexane layering operation offered without records establishing 1.5 mL of each solvent and three days at −35 °C."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the argon-filled MBRAUN glovebox atmosphere at <0.1 ppm O2 and <0.1 ppm H2O. Place the stated small-scale vials, stir bars, Celite filtration materials, vacuum-drying capability, and temperature controls in service. Use THF refluxed over potassium for several days and dried further over Na/K alloy; use DFB and n-hexane dried over CaH2 for several days; apply the stated potassium benzophenone radical solution test to the solvents other than DFB. Establish the stated literature-prepared status of tan, KC8, Cp*2Y(BPh4), and (Thian•)[BArF20].",
+    "execution": "For 1, combine 11.0 mg tan with 3 mL THF, transfer 22.5 mg KC8 in 2 mL THF to the stirring slurry, stir 20 min at room temperature, and add the dark blue suspension at once to 112.9 mg Cp*2Y(BPh4) in 6 mL THF. Stir for 4 h at room temperature, settle the solids, filter through Celite, wash with approximately 4 mL THF, combine the filtrates, and remove volatiles under vacuum. Perform the stated 12 mL toluene extraction and filtration, followed by the 4 mL toluene extraction for 20 min at 80 °C and hot Celite filtration. Cool to room temperature and then to −35 °C overnight. For 2, dissolve 22.2 mg of 1 in 5 mL DFB, dissolve 28.0 mg (Thian•)[BArF20] in 2 mL DFB, add that solution at once, stir 20 min, and dry under vacuum. Wash the black solid four times with approximately 4 mL toluene portions, dry under vacuum for 1 h, dissolve in 1.5 mL DFB, filter through Celite, and layer with 1.5 mL n-hexane for three days at −35 °C.",
+    "monitoring": "Maintain the stated glovebox atmosphere limits throughout the manipulations. For 1, record the immediate pale-yellow-to-dark-blue change after KC8 transfer, the immediate dark-blue-to-dark-red change after addition to Cp*2Y(BPh4), settling after stirring is stopped, removal of gray solids by Celite filtration, and formation of bright red crystals after cooling. For 2, record dissolution of 1 as a red solution, formation of the dark purple (Thian•)[BArF20] solution, the immediate change to black on addition, the pale orange wash solutions, and formation of black crystals over three days at −35 °C.",
+    "stop": "Stop the initial reduction stirring after 20 min at room temperature before addition to Cp*2Y(BPh4). Stop stirring the compound 1 reaction after 4 h at room temperature and allow the solids to settle. Stop the compound 2 reaction stirring after 20 min before vacuum drying. End the crystallization periods after the stated overnight cooling for 1 and three days at −35 °C for 2.",
+    "closeout": "Separate the crystals of 1 from the mother liquor, wash with approximately 2 mL cold toluene, and dry under vacuum for 2 h; apply a further 4 h vacuum drying before elemental analysis. Separate the crystals of 2 from the mother liquor, wash with 1 mL cold DFB, and dry under vacuum for 2 h. Retain the stated crude and crystalline mass and yield results for the run: 51.5 mg crude and 36.2 mg crystalline material for 1, and 32.7 mg crude material with 73% crystalline yield for 2."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the syntheses outside an argon-filled glovebox or without rigorous exclusion of oxygen and moisture; the specified glovebox atmosphere is <0.1 ppm O2 and <0.1 ppm H2O.",
+    "Using THF that was not refluxed over potassium and further dried over Na/K alloy, DFB that was not dried over CaH2, or n-hexane that was not dried over CaH2.",
+    "Preparing 1 by adding the Cp*2Y(BPh4) solution to the tan/KC8 mixture rather than adding the dark-blue tan/KC8 suspension at once to the stirring Cp*2Y(BPh4) solution.",
+    "Adding the tan/KC8 suspension to Cp*2Y(BPh4) before it has stirred for 20 min at room temperature.",
+    "Running the formation of 1 at a temperature other than room temperature during the stated 20 min reduction and 4 h salt-metathesis stirring periods.",
+    "Isolating 1 without cooling the hot-filtered toluene solution first to room temperature and then to −35 °C overnight.",
+    "Oxidizing 1 in a solvent other than DFB under the stated procedure.",
+    "Adding solid (Thian•)[BArF20] directly to 1 rather than dissolving it in 2 mL of DFB and adding that dark-purple solution at once to the stirring red solution of 1.",
+    "Stopping the oxidation immediately after the black color appears rather than stirring the black reaction mixture for 20 min.",
+    "Growing crystals of 2 without layering 1.5 mL of its concentrated DFB solution with 1.5 mL of n-hexane and holding the layered mixture at −35 °C for 3 days."
+  ],
+  "forbidden_regressions": [
+    "Dropping the Celite filtration that removes the gray solids from the reaction mixture for 1.",
+    "Omitting the approximately 4 mL THF wash of the gray solids and combination of those washings with the main red filtrate.",
+    "Removing either the 12 mL room-temperature toluene extraction and Celite filtration or the subsequent 4 mL hot toluene extraction and hot Celite filtration from the isolation of 1.",
+    "Omitting the approximately 2 mL cold-toluene wash of the crystals of 1.",
+    "Omitting the 2 h vacuum drying of crystalline 1, or the additional 4 h vacuum drying specified before elemental analysis.",
+    "Dropping the four approximately 4 mL toluene washes of the black crude solid obtained during preparation of 2.",
+    "Omitting the 1 h vacuum drying of the washed crude product 2.",
+    "Omitting the Celite-plug filtration of the 1.5 mL DFB solution of 2 before layering with n-hexane.",
+    "Omitting the 1 mL cold-DFB wash of the isolated crystals of 2.",
+    "Omitting the 2 h vacuum drying of the crystals of 2."
+  ],
+  "objective_invariants": [
+    "The first product remains (Cp*2Y)2(μ-tan), 1, prepared by reducing tan with two equivalents of KC8 in THF and reacting the resulting dark-blue suspension in situ with two equivalents of Cp*2Y(BPh4).",
+    "The preparation of 1 remains on the stated scale: 11.0 mg (0.0833 mmol) tan, 22.5 mg (0.1665 mmol) KC8, and 112.9 mg (0.1665 mmol) Cp*2Y(BPh4).",
+    "Compound 1 remains isolated as bright-red crystalline material grown from toluene at −35 °C, with the reported isolation being 36.2 mg and 51% crystalline yield.",
+    "The second product remains [(Cp*2Y)2(μ-tan•)][BArF20], 2, obtained by oxidation of isolated 1 with (Thian•)[BArF20] in DFB.",
+    "The preparation of 2 remains on the stated scale: 22.2 mg (0.0261 mmol) of 1 and 28.0 mg (0.0313 mmol) of (Thian•)[BArF20].",
+    "Compound 2 remains isolated as black crystals grown by layering concentrated DFB solution with n-hexane at −35 °C for 3 days, in the reported 73% crystalline yield.",
+    "Both preparations remain small-practical-scale syntheses conducted under the specified rigorously oxygen- and moisture-excluded argon atmosphere."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R1",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R1",
+      "basis": "The source specifies less than 0.1 ppm O2 and H2O for all manipulations."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The MBRAUN argon glovebox qualification covers air- and moisture-sensitive rare-earth synthesis with continuous oxygen and moisture monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "The MBRAUN glovebox qualification permits oxygen and water levels up to 2 ppm during synthesis service."
+    }
+  },
+  "sample_number": 421
+}

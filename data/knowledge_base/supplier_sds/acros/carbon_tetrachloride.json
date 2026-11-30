@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 76.0,
+  "capture_confidence": 0.82,
+  "cas_number": "56-23-5",
+  "cid": 5943,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:15Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.594,
+  "evidence_text": "Fisher direct search matched \"Carbon Tetrachloride, 99%, Thermo Scientific™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/carbon-tetrachloride-99-thermo-scientific/AC148170010",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:36.371282+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H311",
+    "H331",
+    "H351",
+    "H372",
+    "H412",
+    "H420",
+    "H317",
+    "H332",
+    "H350"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "Emergency Overview Toxic by inhalation, in contact with skin and if swallowed. Toxic: danger of serious damage to health by prolonged exposure through inhalation. Suspected human carcinogen. May cause eye, skin, and respiratory tract irritation . May cause central nervous system effects. Toxic to aquatic organisms, may cause long-term adverse effects in the aquatic environment. Harms public health and the environment by destroying ozone in the upper atmosphere. NFPA Health: 3 Flammability: 0 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 2800.0,
+  "molecular_formula": "CCl 4",
+  "molecular_weight": 153.82,
+  "name": "carbon tetrachloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "AC148170010"
+    },
+    {
+      "package_size": "2.5 L",
+      "product_code": "AC148170025"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC148170010",
+  "product_title": "Carbon Tetrachloride, 99%, Thermo Scientific™",
+  "product_url": "https://www.fishersci.com/shop/products/carbon-tetrachloride-99-thermo-scientific/AC148170010",
+  "purity": "≥98.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac148170010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac148170010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:carbon tetrachloride",
+  "supplier_search_variant": "carbon tetrachloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5943"
+}

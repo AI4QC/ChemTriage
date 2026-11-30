@@ -1,0 +1,106 @@
+{
+  "boiling_point_c": 290.0,
+  "capture_confidence": 0.667,
+  "cas_number": "7664-93-9",
+  "cid": 1118,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:26Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.83,
+  "evidence_text": "Fisher direct search matched \"Sulfuric acid, ACS reagent, 95% solution in water\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sulfuric-acid-analysis-acs-95-solution-water-thermo-scientific/AC424525000",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  },
+  "fetched_at": "2026-03-26T06:40:07.977541+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H318",
+    "H330",
+    "H370",
+    "H372",
+    "H402",
+    "H410",
+    "H303"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement: IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 2140000.0,
+  "molecular_formula": "H 2 SO 4",
+  "molecular_weight": 98.08,
+  "name": "sulfuric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "AC424525000"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Plastic bottle",
+      "product_code": "AC424525001"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "HDPE Bottles",
+      "product_code": "AC424520025"
+    },
+    {
+      "package_size": "10 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC424520100"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2.5 L",
+    "10 L"
+  ],
+  "physical_form": "Liquid Free From Suspended or Insoluble Matter",
+  "product_code": "AC424525000",
+  "product_title": "Sulfuric acid, ACS reagent, 95% solution in water",
+  "product_url": "https://www.fishersci.com/shop/products/sulfuric-acid-analysis-acs-95-solution-water-thermo-scientific/AC424525000",
+  "purity": "95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac424525000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac424525000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (95%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sulfuric acid",
+  "supplier_search_variant": "sulfuric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118"
+}

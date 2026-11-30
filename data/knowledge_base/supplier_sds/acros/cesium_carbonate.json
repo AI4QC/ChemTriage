@@ -1,0 +1,100 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "534-17-8",
+  "cid": 10796,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:16Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 4.072,
+  "evidence_text": "Fisher direct search matched \"Cesium carbonate, 99.5%, for analysis\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cesium-carbonate-99-5-analysis-thermo-scientific/AC192045000",
+  "fetched_at": "2026-03-26T06:53:37.040218+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H318",
+    "H319",
+    "H335",
+    "H361",
+    "H373"
+  ],
+  "grade": "Analytical",
+  "handling_notes": [
+    "GHS P Statement IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician. Wear protective gloves/protective"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "Cs 2 CO 3",
+  "molecular_weight": 325.82,
+  "name": "cesium carbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC192045000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC192040050"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC192040250"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC192041000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC192040025"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "5 g",
+    "25 g",
+    "100 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystalline Powder",
+  "product_code": "AC192045000",
+  "product_title": "Cesium carbonate, 99.5%, for analysis",
+  "product_url": "https://www.fishersci.com/shop/products/cesium-carbonate-99-5-analysis-thermo-scientific/AC192045000",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac192045000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac192045000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:cesium carbonate",
+  "supplier_search_variant": "cesium carbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10796"
+}

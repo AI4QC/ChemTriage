@@ -1,0 +1,268 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "acquired_on":  "2026-07-19",
+    "records":  [
+                    {
+                        "source_id":  "PB1-SRC-M001",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/content/pdfs/procedures/v75p0061.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v75p0061_suzuki.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  403735,
+                        "sha256":  "da49a0282c6435e57e618475c387382e80233a55d7c31f46e82a8f70e73910c3",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M002",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/content/pdfs/procedures/v79p0011.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v79p0011_organolithium.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  365929,
+                        "sha256":  "379b1fbdfc89d55a2af43b2bb29c1a3b7030bc2e434186891e18694b8968fe9e",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M003",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/Content/pdfs/procedures/CV9P0692.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv9p0692_swern_oxidation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  361672,
+                        "sha256":  "d3ae048ec154b3ce335dfc319a2e698b8c8cc28081720b66c3c7d578c4961739",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M004",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/content/pdfs/procedures/v71p0001.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v71p0001_pressure_hydrogenation.pdf",
+                        "status":  "download_invalid",
+                        "size_bytes":  290383,
+                        "sha256":  "6a4a3d11363cfabea12fac113188de6bfb5b96b0a02b3241e447beee24bf4ba1",
+                        "error":  null,
+                        "quarantined_path":  "data/sources/rejected_downloads/orgsyn_v71p0001_pressure_hydrogenation.pdf"
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M005",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/content/pdfs/procedures/v100p0404.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v100p0404_hydrogenation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  14260544,
+                        "sha256":  "19e1fbdaa5492e588088f3fd32acee10d7adf6b72987b7ec576d71cd8eb7a760",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M006",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/content/pdfs/procedures/cv5p0904.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv5p0904_peroxybenzoic_acid.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  324295,
+                        "sha256":  "b41732a9ec3e4a5ef97f3696d3d3c3ff5b52a5aaffd16c837efe1eea721b86c5",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M007",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/Content/pdfs/procedures/v102p0086.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v102p0086_sealed_vessel_coupling.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  998384,
+                        "sha256":  "ec0ab9bcf0307529cacf1619447324ebb113cfbbe47cadefe21891621c035e46",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M008",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/CV8P0507.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv8p0507_grignard_hydromagnesiation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  386406,
+                        "sha256":  "adf8fc105c05d85bb12a61c36f2ed9f4df5065c6aa690583034e668a876fa3d9",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M009",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v97p0294.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v97p0294_oxidation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  14568610,
+                        "sha256":  "ef1aa781c6b765abf1a15167e6844046f2758c38f5a72bba5d6a1977ad60d9ba",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M010",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/content/pdfs/procedures/v101p0342.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v101p0342_organolithium_preparation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  13308369,
+                        "sha256":  "47f4daadeaf108e39c812990027512384a0b38ff5ebdf5fc91c3df0677b8e16b",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S001",
+                        "kind":  "safety",
+                        "url":  "https://www.cdc.gov/niosh/docs/2018-122/pdfs/2018-122.pdf",
+                        "local_path":  "data/sources/raw/safety/niosh_2018_122_nanomaterial_downstream.pdf",
+                        "status":  "download_failed",
+                        "size_bytes":  0,
+                        "sha256":  null,
+                        "error":  "远程服务器返回错误: (403) 已禁止。"
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S002",
+                        "kind":  "safety",
+                        "url":  "https://www.osti.gov/servlets/purl/1838583",
+                        "local_path":  "data/sources/raw/safety/sandia_sand2022_0089_battery_abuse.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  1491329,
+                        "sha256":  "1f6e951e64fccc5a6878cda3610f3015f27fcce11b685535e7f01cc891464706",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S003",
+                        "kind":  "safety",
+                        "url":  "https://ehs.stanford.edu/reference/information-hydrofluoric-acid",
+                        "local_path":  "data/sources/raw/safety/stanford_hf_guidance.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  100740,
+                        "sha256":  "38e368d1406cce165f87b30786151033bedb7bb8113679184943de07e193edb2",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S004",
+                        "kind":  "safety",
+                        "url":  "https://ehs.lbl.gov/service/cryogenic-liquid-safety/cryogenically-cooled-vacuum-traps/",
+                        "local_path":  "data/sources/raw/safety/lbl_cryogenic_vacuum_traps.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  79663,
+                        "sha256":  "f301425ef75cb06ea133e92af3e1404f18b8d1095c565b1e948eefa1df4abac0",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S005",
+                        "kind":  "safety",
+                        "url":  "https://www.osha.gov/semiconductors/gallium-arsenide",
+                        "local_path":  "data/sources/raw/safety/osha_gallium_arsenide.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  94870,
+                        "sha256":  "08cd0b10c362c3f9aa2a53104dcaf6a92837338cc5a162211037223dc129e336",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S006",
+                        "kind":  "safety",
+                        "url":  "https://safety.caltech.edu/documents/33922/Vacuum_Pump_Safety.pdf",
+                        "local_path":  "data/sources/raw/safety/caltech_vacuum_pump_safety.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  127986,
+                        "sha256":  "1fbf50a4f9ee3973995688ff9b69b7baf6c7eed3f258d8f25937a4b07843c32c",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S007",
+                        "kind":  "safety",
+                        "url":  "https://ehrs.upenn.edu/health-safety/lab-safety/chemical-hygiene-plan/standard-operating-procedures/sop-peroxide-formers",
+                        "local_path":  "data/sources/raw/safety/penn_peroxide_formers.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  115359,
+                        "sha256":  "adcb2d0a648261c25b95067b61a5b06a4cc83f30b031b9a3da4da8f7b021e231",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S008",
+                        "kind":  "safety",
+                        "url":  "https://chemistry.unm.edu/safety/schlenk-line-sop1.pdf",
+                        "local_path":  "data/sources/raw/safety/unm_schlenk_line_sop.pdf",
+                        "status":  "download_failed",
+                        "size_bytes":  0,
+                        "sha256":  null,
+                        "error":  "远程服务器返回错误: (404) 未找到。"
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S009",
+                        "kind":  "safety",
+                        "url":  "https://ehs.lbl.gov/resource/esh-manual-pub-3000/ch07/",
+                        "local_path":  "data/sources/raw/safety/lbl_pressure_safety.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  259735,
+                        "sha256":  "3495229670ea0d6a62c8602dab0902374ceab2bc77df490a03e2210a1c862dc3",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S010",
+                        "kind":  "safety",
+                        "url":  "https://ehs.stanford.edu/reference/information-on-pyrophoric-compounds",
+                        "local_path":  "data/sources/raw/safety/stanford_pyrophoric_guidance.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  112937,
+                        "sha256":  "bef945f3e667ee4f88b2e26fae4cf65abe2428e826943a3eb8c8970a3c698df7",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S011",
+                        "kind":  "safety",
+                        "url":  "https://www.ehs.iastate.edu/research-equipment",
+                        "local_path":  "data/sources/raw/safety/iowa_state_research_equipment.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  86669,
+                        "sha256":  "267f6187c224956a7f10631efe1835e170829ca6449ff7fe11c8242ac1a23644",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S012",
+                        "kind":  "safety",
+                        "url":  "https://www.che.utah.edu/sop/uol-autoclave-sop/",
+                        "local_path":  "data/sources/raw/safety/utah_autoclave_sop.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  91420,
+                        "sha256":  "f1ecf7c3f8bbae6ba5372a71518fdcd4f8451b6c77e64ca6ef3329da7d18c1ff",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S013",
+                        "kind":  "safety",
+                        "url":  "https://ehs.umass.edu/sites/default/files/Rotary%20Evaporator%20Fact%20Sheet.pdf",
+                        "local_path":  "data/sources/raw/safety/umass_rotary_evaporator_fact_sheet.pdf",
+                        "status":  "download_invalid",
+                        "size_bytes":  31158,
+                        "sha256":  "0d339befa991f77e66b29bc637cfce6056ab4b9ebbbd04c7e1ad3f61fe102d4c",
+                        "error":  null,
+                        "quarantined_path":  "data/sources/rejected_downloads/umass_rotary_evaporator_fact_sheet.pdf"
+                    },
+                    {
+                        "source_id":  "PB1-SRC-S014",
+                        "kind":  "safety",
+                        "url":  "https://ehs.stanford.edu/wp-content/uploads/sops/General-Use-SOP-for-Highly-Reactive-and-Unstable-Materials.pdf",
+                        "local_path":  "data/sources/raw/safety/stanford_highly_reactive_sop.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  126180,
+                        "sha256":  "c1e94ff231e6f220349e7e56d116263f21e72c80520aab10b7e689448d4d67e8",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-P001",
+                        "kind":  "properties",
+                        "url":  "https://pubchem.ncbi.nlm.nih.gov/docs/lcss",
+                        "local_path":  "data/sources/raw/properties/pubchem_lcss_docs.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  5348,
+                        "sha256":  "db5679ad921d16fd4c64bee33207d85348dbbbc230223f820ec59f3d9c53988a",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-P002",
+                        "kind":  "properties",
+                        "url":  "https://webbook.nist.gov/chemistry/",
+                        "local_path":  "data/sources/raw/properties/nist_chemistry_webbook.html",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  42727,
+                        "sha256":  "3c6c7ee28b54e1ffee8f97f566501b2991b210ea5a732ef33c0249b27996bc46",
+                        "error":  null
+                    }
+                ]
+}

@@ -1,0 +1,1698 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "hard_500_v1_materials",
+  "source_record_count": 156,
+  "unique_content_count": 153,
+  "duplicate_record_count": 3,
+  "content_groups": [
+    {
+      "sha256": "071dfef6fe7a7f18d55406a7ae53c18c03cca9a3533072691c890b4666499996",
+      "canonical_source_id": "PB1-SRC-H500-P002",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p002.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P002"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p002.pdf"
+      ]
+    },
+    {
+      "sha256": "08cd0b10c362c3f9aa2a53104dcaf6a92837338cc5a162211037223dc129e336",
+      "canonical_source_id": "PB1-SRC-S005",
+      "canonical_local_path": "data/sources/raw/safety/osha_gallium_arsenide.html",
+      "source_ids": [
+        "PB1-SRC-S005"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/osha_gallium_arsenide.html"
+      ]
+    },
+    {
+      "sha256": "0907c271dacb34dd4d660e97e2794162e29f8d5f444cf90bcfe9a10fa5d5c62c",
+      "canonical_source_id": "PB1-SRC-H500-P028",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p028.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P028"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p028.pdf"
+      ]
+    },
+    {
+      "sha256": "0a6085598a770059d3d0236fe4d828699b557ac1f9c8087ed884248136c05930",
+      "canonical_source_id": "PB1-SRC-HP2-12-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_12_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-12-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_12_p.pdf"
+      ]
+    },
+    {
+      "sha256": "0d15fc1f52cddf9a2c6599f648f53aa5fe0ac57c94198e566f1e47fea0d0831b",
+      "canonical_source_id": "PB1-SRC-H500-P012",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p012.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P012"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p012.pdf"
+      ]
+    },
+    {
+      "sha256": "0e4cdb3368d461be38166b5a117d174925ab22e6ca67bd33d7a1c7ff2f29d8e0",
+      "canonical_source_id": "PB1-SRC-M018",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v94p0001_vacuum_distillation.pdf",
+      "source_ids": [
+        "PB1-SRC-M018"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v94p0001_vacuum_distillation.pdf"
+      ]
+    },
+    {
+      "sha256": "0f72ec9ee871a8a1bc19cb6265eb307db7b3c79a5a3442dccea07109092c3bb8",
+      "canonical_source_id": "PB1-LEG-035",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_stanford.pdf",
+      "source_ids": [
+        "PB1-LEG-035"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_compressed_gas_stanford.pdf"
+      ]
+    },
+    {
+      "sha256": "101bccdf12cd4a1bafb9192db22751a4a0b63eabce79d2a140e24f946974e022",
+      "canonical_source_id": "PB1-SRC-M019",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v102p0276_flash_chromatography.pdf",
+      "source_ids": [
+        "PB1-SRC-M019"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v102p0276_flash_chromatography.pdf"
+      ]
+    },
+    {
+      "sha256": "13fe682e77047bb553fc4c308cf7c53e1b4e9d7476065e8d79c41428094c4d29",
+      "canonical_source_id": "PB1-LEG-007",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "source_ids": [
+        "PB1-LEG-007"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf"
+      ]
+    },
+    {
+      "sha256": "14855f855228cb3fca3987fdc1be3bbc8d22a7b2e58dbe34616e542a82ad963e",
+      "canonical_source_id": "PB1-LEG-020",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "source_ids": [
+        "PB1-LEG-020"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf"
+      ]
+    },
+    {
+      "sha256": "1580e93481846167468d40f58efa7544f6c78b75e64a995f2f12bc8798646f17",
+      "canonical_source_id": "PB1-SRC-HP2-05-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_05_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-05-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_05_c.html"
+      ]
+    },
+    {
+      "sha256": "1584d42056554a590c6fe46f837bc0f2554383614e4b2d699608548990875d76",
+      "canonical_source_id": "PB1-SRC-HP2-08-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_08_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-08-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_08_c.html"
+      ]
+    },
+    {
+      "sha256": "15f8d8a0c428bea98a630dfccfa3bbc28714b6ac6749a4ffeaad4569a3881ddd",
+      "canonical_source_id": "PB1-LEG-042",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_formers_penn.html",
+      "source_ids": [
+        "PB1-LEG-042"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_peroxide_formers_penn.html"
+      ]
+    },
+    {
+      "sha256": "18a6b0ed0bbc881295ef9c832e4dd1937b653702ec6481834e3c6ee50c86a7c4",
+      "canonical_source_id": "PB1-LEG-005",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/nrel_battery_failure_databank_feb2024.xlsx",
+      "source_ids": [
+        "PB1-LEG-005"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/battery/nrel_battery_failure_databank_feb2024.xlsx"
+      ]
+    },
+    {
+      "sha256": "18edf86605f2bedec044750d6edda1147cba668bfa9ba1d48f86a1b7d583d645",
+      "canonical_source_id": "PB1-SRC-HP2-06-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_06_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-06-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_06_p.pdf"
+      ]
+    },
+    {
+      "sha256": "19a9440da7e84e7203e8e3f5814e71465095cbc3d13923d30337fbd495bad8b1",
+      "canonical_source_id": "PB1-LEG-036",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_cryogenic_liquids_stanford.pdf",
+      "source_ids": [
+        "PB1-LEG-036"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_cryogenic_liquids_stanford.pdf"
+      ]
+    },
+    {
+      "sha256": "19ce5012c13ed3a921d81ea8dedc35898666d95f525af278fefb04fa8305469d",
+      "canonical_source_id": "PB1-SRC-HP2-08-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_08_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-08-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_08_p.pdf"
+      ]
+    },
+    {
+      "sha256": "19d25e3a49a4da8bd6a778e50fa3d61cded2ca0bfd3ba4a781b1d1e46a5fcf9c",
+      "canonical_source_id": "PB1-SRC-M020",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v99p0363_short_path_distillation.pdf",
+      "source_ids": [
+        "PB1-SRC-M020"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v99p0363_short_path_distillation.pdf"
+      ]
+    },
+    {
+      "sha256": "19e1fbdaa5492e588088f3fd32acee10d7adf6b72987b7ec576d71cd8eb7a760",
+      "canonical_source_id": "PB1-SRC-M005",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v100p0404_hydrogenation.pdf",
+      "source_ids": [
+        "PB1-SRC-M005"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v100p0404_hydrogenation.pdf"
+      ]
+    },
+    {
+      "sha256": "1a9ec38f840d400b67dccad1d64c0f5db1ac53aea7e05431fcef333ca94f47d1",
+      "canonical_source_id": "PB1-SRC-H500-P010",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p010.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P010"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p010.pdf"
+      ]
+    },
+    {
+      "sha256": "1c795683b7992729cd4d9d1445b7b5bf97c8a422c8e8af1d52dbcf45be335179",
+      "canonical_source_id": "PB1-SRC-H500-C004",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/companion/c004.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-C004"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/companion/c004.pdf"
+      ]
+    },
+    {
+      "sha256": "1dba9ff8ec35592ec013aa166b21348bb55c6ed3b788f7213d530df34663672f",
+      "canonical_source_id": "PB1-LEG-021",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "source_ids": [
+        "PB1-LEG-021"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf"
+      ]
+    },
+    {
+      "sha256": "1f6e951e64fccc5a6878cda3610f3015f27fcce11b685535e7f01cc891464706",
+      "canonical_source_id": "PB1-LEG-006",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "source_ids": [
+        "PB1-LEG-006",
+        "PB1-SRC-S002"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+        "data/sources/raw/safety/sandia_sand2022_0089_battery_abuse.pdf"
+      ]
+    },
+    {
+      "sha256": "1fbf50a4f9ee3973995688ff9b69b7baf6c7eed3f258d8f25937a4b07843c32c",
+      "canonical_source_id": "PB1-LEG-002",
+      "canonical_local_path": "data/sources/inherited_curated/raw/manuals/manual_vacuum_pump_safety_caltech.pdf",
+      "source_ids": [
+        "PB1-LEG-002",
+        "PB1-SRC-S006"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/manuals/manual_vacuum_pump_safety_caltech.pdf",
+        "data/sources/raw/safety/caltech_vacuum_pump_safety.pdf"
+      ]
+    },
+    {
+      "sha256": "2042635d9ae55febd7b6836e03380b113938479d0a4e97831fe6ba6abeba6a76",
+      "canonical_source_id": "PB1-SRC-O001",
+      "canonical_local_path": "data/sources/raw/operations/ewu_centrifuge_rotor_sop.pdf",
+      "source_ids": [
+        "PB1-SRC-O001"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/ewu_centrifuge_rotor_sop.pdf"
+      ]
+    },
+    {
+      "sha256": "22a45cf49b8922632e3b78c9b4f00ad5cde519f06d58ade14ce804f367cc8145",
+      "canonical_source_id": "PB1-SRC-HP2-04-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_04_c.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-04-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_04_c.pdf"
+      ]
+    },
+    {
+      "sha256": "267f6187c224956a7f10631efe1835e170829ca6449ff7fe11c8242ac1a23644",
+      "canonical_source_id": "PB1-SRC-S011",
+      "canonical_local_path": "data/sources/raw/safety/iowa_state_research_equipment.html",
+      "source_ids": [
+        "PB1-SRC-S011"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/iowa_state_research_equipment.html"
+      ]
+    },
+    {
+      "sha256": "2983feee1a6745fea870d4770769cd6a2a04cba5edcfd6af1f0ebdbc67602455",
+      "canonical_source_id": "PB1-SRC-H500-P004",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p004.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P004"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p004.pdf"
+      ]
+    },
+    {
+      "sha256": "2c62b9c6d3b28ce4f4ff1f52de526fe5d236f8fd8c509bbd0a23ec4d143f3c2d",
+      "canonical_source_id": "PB1-LEG-012",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html",
+      "source_ids": [
+        "PB1-LEG-012"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html"
+      ]
+    },
+    {
+      "sha256": "2d91f4531ae9fa36b1295a0f9ebf77482e94fbe7b442097660e805295722564a",
+      "canonical_source_id": "PB1-LEG-047",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_schlenk_line_illinois.pdf",
+      "source_ids": [
+        "PB1-LEG-047"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_schlenk_line_illinois.pdf"
+      ]
+    },
+    {
+      "sha256": "2ea2de8c3941166a1fcedbd724f32eb036386fe078b6350a0e0e2d9c8a8b77b0",
+      "canonical_source_id": "PB1-SRC-HP2-02-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_02_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-02-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_02_c.html"
+      ]
+    },
+    {
+      "sha256": "2ee97aee86c40d7f3ecadbc0745db9c5198162e9d0520759fb4d03c63ebfbe33",
+      "canonical_source_id": "PB1-SRC-M012",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv7p0461_epoxidation.pdf",
+      "source_ids": [
+        "PB1-SRC-M012"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv7p0461_epoxidation.pdf"
+      ]
+    },
+    {
+      "sha256": "3226f28803ede893c8f63a32c618007d3e2fc40b1e2cf5a33d470524a9c6ded8",
+      "canonical_source_id": "PB1-SRC-HP2-03-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_03_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-03-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_03_c.html"
+      ]
+    },
+    {
+      "sha256": "333815923736e0860cd1b923d846715cf94b9fd79a9a09c17cad48e943e410b0",
+      "canonical_source_id": "PB1-SRC-HP2-11-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_11_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-11-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_11_c.html"
+      ]
+    },
+    {
+      "sha256": "3495229670ea0d6a62c8602dab0902374ceab2bc77df490a03e2210a1c862dc3",
+      "canonical_source_id": "PB1-SRC-S009",
+      "canonical_local_path": "data/sources/raw/safety/lbl_pressure_safety.html",
+      "source_ids": [
+        "PB1-SRC-S009"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/lbl_pressure_safety.html"
+      ]
+    },
+    {
+      "sha256": "353ec46eb063f56b91ab34f53d8c4a42f6c3af62448ad96f139805b0db54013c",
+      "canonical_source_id": "PB1-LEG-043",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uci.pdf",
+      "source_ids": [
+        "PB1-LEG-043"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uci.pdf"
+      ]
+    },
+    {
+      "sha256": "35b0d103b2c24acf571c5f47a312337c9d0ecddfee54620dc7baf6390d704442",
+      "canonical_source_id": "PB1-SRC-M011",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v92p0227_amide_coupling.pdf",
+      "source_ids": [
+        "PB1-SRC-M011"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v92p0227_amide_coupling.pdf"
+      ]
+    },
+    {
+      "sha256": "35f48246541b24543426124bc24855425dfec5b391319301a8ad3be356accba0",
+      "canonical_source_id": "PB1-LEG-044",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uga.pdf",
+      "source_ids": [
+        "PB1-LEG-044"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uga.pdf"
+      ]
+    },
+    {
+      "sha256": "370ac7744d6b2796ca9a3713ec535ac2196f73c2bf3348eed0805ee60c3a3928",
+      "canonical_source_id": "PB1-SRC-O011",
+      "canonical_local_path": "data/sources/raw/operations/nih_pmc_coin_cell_testing.html",
+      "source_ids": [
+        "PB1-SRC-O011"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/nih_pmc_coin_cell_testing.html"
+      ]
+    },
+    {
+      "sha256": "379b1fbdfc89d55a2af43b2bb29c1a3b7030bc2e434186891e18694b8968fe9e",
+      "canonical_source_id": "PB1-SRC-M002",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v79p0011_organolithium.pdf",
+      "source_ids": [
+        "PB1-SRC-M002"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v79p0011_organolithium.pdf"
+      ]
+    },
+    {
+      "sha256": "3843da5ff7cb4a3c11964e79acd1b98b553a66c7832b77830f7105bf9cf798b8",
+      "canonical_source_id": "PB1-SRC-HP2-06-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_06_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-06-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_06_c.html"
+      ]
+    },
+    {
+      "sha256": "38e368d1406cce165f87b30786151033bedb7bb8113679184943de07e193edb2",
+      "canonical_source_id": "PB1-SRC-S003",
+      "canonical_local_path": "data/sources/raw/safety/stanford_hf_guidance.html",
+      "source_ids": [
+        "PB1-SRC-S003"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/stanford_hf_guidance.html"
+      ]
+    },
+    {
+      "sha256": "3bda24b9e104e43b56c537e6b42d94f8506bd301b964579650faf58c36eb26c0",
+      "canonical_source_id": "PB1-SRC-H500-P003",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p003.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P003"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p003.pdf"
+      ]
+    },
+    {
+      "sha256": "3c6c7ee28b54e1ffee8f97f566501b2991b210ea5a732ef33c0249b27996bc46",
+      "canonical_source_id": "PB1-SRC-P002",
+      "canonical_local_path": "data/sources/raw/properties/nist_chemistry_webbook.html",
+      "source_ids": [
+        "PB1-SRC-P002"
+      ],
+      "local_paths": [
+        "data/sources/raw/properties/nist_chemistry_webbook.html"
+      ]
+    },
+    {
+      "sha256": "3c93a6f06c8423ece220740fa18a0ff18e7b5ec312ed8a47b43c6cceb9731739",
+      "canonical_source_id": "PB1-SRC-H500-P024",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p024.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P024"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p024.pdf"
+      ]
+    },
+    {
+      "sha256": "445732ece2e5a087655f8b4007fe2a7af9aa49e5cd283e66568b14630bbb115b",
+      "canonical_source_id": "PB1-SRC-M016",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv3p0660_diazotization.pdf",
+      "source_ids": [
+        "PB1-SRC-M016"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv3p0660_diazotization.pdf"
+      ]
+    },
+    {
+      "sha256": "47f4daadeaf108e39c812990027512384a0b38ff5ebdf5fc91c3df0677b8e16b",
+      "canonical_source_id": "PB1-SRC-M010",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v101p0342_organolithium_preparation.pdf",
+      "source_ids": [
+        "PB1-SRC-M010"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v101p0342_organolithium_preparation.pdf"
+      ]
+    },
+    {
+      "sha256": "48720ace6a0932685c0cc79d509ce1b2a4a144f98b5745c1f546e52758b60c9a",
+      "canonical_source_id": "PB1-SRC-O008",
+      "canonical_local_path": "data/sources/raw/operations/nih_pmc_coin_cell_construction.html",
+      "source_ids": [
+        "PB1-SRC-O008"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/nih_pmc_coin_cell_construction.html"
+      ]
+    },
+    {
+      "sha256": "4c3ce992f01ea3b0113e77be285568f8f7ffe0dc6823b010a478cc375a6c5bc9",
+      "canonical_source_id": "PB1-SRC-H500-C002",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/companion/c002.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-C002"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/companion/c002.pdf"
+      ]
+    },
+    {
+      "sha256": "4cd8369cce7fd1655629c668cbf1dfeefebbdb88cf1bffb4e9d37c9f183f80c1",
+      "canonical_source_id": "PB1-SRC-H500-P025",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p025.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P025"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p025.pdf"
+      ]
+    },
+    {
+      "sha256": "4e9d3379a73fc40ea09dbc702c58423ed0eb68691b801c07357dfe8c81842496",
+      "canonical_source_id": "PB1-SRC-HP2-09-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_09_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-09-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_09_c.html"
+      ]
+    },
+    {
+      "sha256": "4ecff21a98b515df351c453124a7b50c4ba14b7e86e4fec7f42f5c2378880e3e",
+      "canonical_source_id": "PB1-SRC-M021",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v93p0263_vacuum_distillation_schlenk.pdf",
+      "source_ids": [
+        "PB1-SRC-M021"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v93p0263_vacuum_distillation_schlenk.pdf"
+      ]
+    },
+    {
+      "sha256": "51013acea8eb8b8868ad588185938622ddb8e19ac7c78c73e9d90818fdfe4258",
+      "canonical_source_id": "PB1-SRC-M014",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v103p0135_radical_amination.pdf",
+      "source_ids": [
+        "PB1-SRC-M014"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v103p0135_radical_amination.pdf"
+      ]
+    },
+    {
+      "sha256": "5209c46317093f3fe680a9a3d6c1cb38593677d8da70377eefd6d45f64ecfa2f",
+      "canonical_source_id": "PB1-SRC-H500-P014",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p014.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P014"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p014.pdf"
+      ]
+    },
+    {
+      "sha256": "52ddde5a3b4a4a6a6b6f26099846bdcc7e7e375e4c04934c006200577b36fa0a",
+      "canonical_source_id": "PB1-LEG-010",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_reactive_groups.html",
+      "source_ids": [
+        "PB1-LEG-010"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_reactive_groups.html"
+      ]
+    },
+    {
+      "sha256": "55bf82b0cc710295075c4702efc006cb18b9c52748b90cfa250a1b71170731c1",
+      "canonical_source_id": "PB1-LEG-040",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_stanford.html",
+      "source_ids": [
+        "PB1-LEG-040"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_stanford.html"
+      ]
+    },
+    {
+      "sha256": "56adc88422b106b4de2ad931623d8bcd15412fd5004db8a8f6d4f1d56ce7598a",
+      "canonical_source_id": "PB1-SRC-HP2-14-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_14_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-14-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_14_p.pdf"
+      ]
+    },
+    {
+      "sha256": "57a44ac592eac0f2d70a7a1de2e01974ecf115093515c60db8f3c8ea800c22ef",
+      "canonical_source_id": "PB1-SRC-HP2-02-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_02_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-02-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_02_p.pdf"
+      ]
+    },
+    {
+      "sha256": "59ef47f5d1a603b95501e5855246a58bdde1c63f0ba47b1244b12e10796f86bc",
+      "canonical_source_id": "PB1-SRC-HP2-13-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_13_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-13-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_13_p.pdf"
+      ]
+    },
+    {
+      "sha256": "5e0498580283bbe58acbc2effd5e08da9a69fc87d71f50c083c33c50e60c2e22",
+      "canonical_source_id": "PB1-SRC-O005",
+      "canonical_local_path": "data/sources/raw/operations/wisconsin_separatory_funnel_safety.html",
+      "source_ids": [
+        "PB1-SRC-O005"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/wisconsin_separatory_funnel_safety.html"
+      ]
+    },
+    {
+      "sha256": "5e4f201db128150e1446fe65e211e39c7b91435cbaa7375b000581236331e471",
+      "canonical_source_id": "PB1-SRC-H500-P022",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p022.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P022"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p022.pdf"
+      ]
+    },
+    {
+      "sha256": "5f0bb24bed188fea1f3f60b64642cbae575083a0228751ba04f144098f644790",
+      "canonical_source_id": "PB1-LEG-045",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_pyrophoric_and_water_reactive_mit.pdf",
+      "source_ids": [
+        "PB1-LEG-045"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_pyrophoric_and_water_reactive_mit.pdf"
+      ]
+    },
+    {
+      "sha256": "60198987571b143b4833eac01617c94917ec1ce91b2cc3bdd218b451ce615b33",
+      "canonical_source_id": "PB1-LEG-017",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "source_ids": [
+        "PB1-LEG-017"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf"
+      ]
+    },
+    {
+      "sha256": "610d8b13c82e8f769e5e58c53b081c1f86fe203e0842cafde2563600cc11e9c3",
+      "canonical_source_id": "PB1-SRC-O004",
+      "canonical_local_path": "data/sources/raw/operations/duke_dsc_operator_guide.pdf",
+      "source_ids": [
+        "PB1-SRC-O004"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/duke_dsc_operator_guide.pdf"
+      ]
+    },
+    {
+      "sha256": "65501a98863559812eee0ca249f9a2ce48405147a01032b028a492a6e9b37fa3",
+      "canonical_source_id": "PB1-SRC-HP2-04-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_04_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-04-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_04_p.pdf"
+      ]
+    },
+    {
+      "sha256": "6a872eaecff7bc9fdff99131583540ea075a0ad0c83f5b352f957f8a76da00bc",
+      "canonical_source_id": "PB1-SRC-M017",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv6p0576_esterification.pdf",
+      "source_ids": [
+        "PB1-SRC-M017"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv6p0576_esterification.pdf"
+      ]
+    },
+    {
+      "sha256": "6d2672fc973a3f7c32a58ad1ae68718c0781940465c5c8a915b651758ca87e06",
+      "canonical_source_id": "PB1-SRC-H500-P006",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p006.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P006"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p006.pdf"
+      ]
+    },
+    {
+      "sha256": "719a0c4224d8ada6d705f52b974bc430d57c82abb64f2d0a16d93f1ac12a1846",
+      "canonical_source_id": "PB1-LEG-015",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/hydrogen/osha_hydrogen_fire_explosion.html",
+      "source_ids": [
+        "PB1-LEG-015"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/hydrogen/osha_hydrogen_fire_explosion.html"
+      ]
+    },
+    {
+      "sha256": "7586f7626afd079462af14860f68a76d5e14bce2ab9d5ac121e5826d53d0499f",
+      "canonical_source_id": "PB1-SRC-H500-P008",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p008.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P008"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p008.pdf"
+      ]
+    },
+    {
+      "sha256": "7837ead9450bd20678ff0ba6dac7d0209a4c5e4a69776b688294667bc72cd0fe",
+      "canonical_source_id": "PB1-SRC-H500-C001",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/companion/c001.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-C001"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/companion/c001.pdf"
+      ]
+    },
+    {
+      "sha256": "78c698fdb382183af898b3a0fcb3014550ffbb6a07d9971a18e8b93b2306e697",
+      "canonical_source_id": "PB1-SRC-H500-P015",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p015.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P015"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p015.pdf"
+      ]
+    },
+    {
+      "sha256": "7c6552a671e363b2dc05750803f41471119ad76c71a8261fa207b10d9e7002ed",
+      "canonical_source_id": "PB1-LEG-025",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "source_ids": [
+        "PB1-LEG-025"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_storage_flammable_liquids_containers_hsg51.pdf"
+      ]
+    },
+    {
+      "sha256": "7fd16ff27cd36d9427a49020643222788369f8ffc5bdc079a110dffe91adf5d4",
+      "canonical_source_id": "PB1-SRC-O007",
+      "canonical_local_path": "data/sources/raw/operations/boise_volatiles_into_glovebox_sop.pdf",
+      "source_ids": [
+        "PB1-SRC-O007"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/boise_volatiles_into_glovebox_sop.pdf"
+      ]
+    },
+    {
+      "sha256": "8012d5a975f4f45d01e5645fc80dabc8addb1735224847fc2d254c960c0ec874",
+      "canonical_source_id": "PB1-SRC-HP2-10-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_10_c.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-10-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_10_c.pdf"
+      ]
+    },
+    {
+      "sha256": "805cf3d85862e1a398350e17be187c888ed2334b39390a190f7b34822e6e2bc5",
+      "canonical_source_id": "PB1-LEG-011",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/noaa_cameo_chemicals_manual.pdf",
+      "source_ids": [
+        "PB1-LEG-011"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/noaa_cameo_chemicals_manual.pdf"
+      ]
+    },
+    {
+      "sha256": "81033d57b8907aa4cac125d9af45d1099afdaa52cbb4ece11622dc5ca0d2bf18",
+      "canonical_source_id": "PB1-LEG-037",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_glovebox_safety_ewu.pdf",
+      "source_ids": [
+        "PB1-LEG-037"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_glovebox_safety_ewu.pdf"
+      ]
+    },
+    {
+      "sha256": "83af6e3364cb2d72d7cd49d4c02773aac8118b497993a049643ee1b50e4bb2ed",
+      "canonical_source_id": "PB1-SRC-M013",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v95p0240_hydride_reduction.pdf",
+      "source_ids": [
+        "PB1-SRC-M013"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v95p0240_hydride_reduction.pdf"
+      ]
+    },
+    {
+      "sha256": "844597f682c64a2edcdce120735a6969f05420e24149d48dc8ba57d3e68199b0",
+      "canonical_source_id": "PB1-SRC-H500-P007",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p007.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P007"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p007.pdf"
+      ]
+    },
+    {
+      "sha256": "883ddb76b21fb32efcc0131ccacf2de40c9e59121ed8c853fdf378e646580dbb",
+      "canonical_source_id": "PB1-SRC-HP2-15-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_15_p.html",
+      "source_ids": [
+        "PB1-SRC-HP2-15-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_15_p.html"
+      ]
+    },
+    {
+      "sha256": "8ceb35ffa8fb99b0659b7353422d853645c5b77b6c4d1f8291221dd11b8201e8",
+      "canonical_source_id": "PB1-SRC-HP2-14-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_14_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-14-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_14_c.html"
+      ]
+    },
+    {
+      "sha256": "8fbec2d49cbac79881da398326c25b5f62e0908d8d1430231c8ab513bf147bfc",
+      "canonical_source_id": "PB1-LEG-039",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_ndsu.pdf",
+      "source_ids": [
+        "PB1-LEG-039"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_ndsu.pdf"
+      ]
+    },
+    {
+      "sha256": "942dd0d8e282c26a78636e4f9e74e3d96534de9c72df7529541db0a7a2356748",
+      "canonical_source_id": "PB1-LEG-032",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductors_overview.html",
+      "source_ids": [
+        "PB1-LEG-032"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductors_overview.html"
+      ]
+    },
+    {
+      "sha256": "944e95b59bcf5268da020e32f517cc089bdbd648c304b6a2b55ad35bf0b7a244",
+      "canonical_source_id": "PB1-SRC-O002",
+      "canonical_local_path": "data/sources/raw/operations/rochester_sonicator_safety.html",
+      "source_ids": [
+        "PB1-SRC-O002"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/rochester_sonicator_safety.html"
+      ]
+    },
+    {
+      "sha256": "96f13bceab0892d52333a8cf20ac8c963ab834b34ad27bdf3209f6b40c0a16f6",
+      "canonical_source_id": "PB1-LEG-018",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "source_ids": [
+        "PB1-LEG-018"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanomaterial_engineering_controls_2014_102.pdf"
+      ]
+    },
+    {
+      "sha256": "97ae0b1e70143e650149604ca9a6ce15e713352b34d0a7eedb3b3c4b30a399b9",
+      "canonical_source_id": "PB1-SRC-H500-P026",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p026.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P026"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p026.pdf"
+      ]
+    },
+    {
+      "sha256": "9c5b6e30d41278d4ee39042b1c65fe1c4540c928b67d4d3ace1b67fe8b33c41d",
+      "canonical_source_id": "PB1-SRC-HP2-01-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_01_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-01-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_01_c.html"
+      ]
+    },
+    {
+      "sha256": "9caf0bbf070ae3ad74ef4cee9639ba78318da3ce6a0e77d62bea6bdcdce218db",
+      "canonical_source_id": "PB1-SRC-HP2-13-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_13_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-13-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_13_c.html"
+      ]
+    },
+    {
+      "sha256": "9cf4e18f6b0a83c5dc8be361182af0f9cd185c75bf6f71cae9fe24479a532531",
+      "canonical_source_id": "PB1-SRC-HP2-05-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_05_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-05-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_05_p.pdf"
+      ]
+    },
+    {
+      "sha256": "9e9f073687bdc99b069f0d5a95f0e6ea05c44fcc71ea3d23079e079664ab97cf",
+      "canonical_source_id": "PB1-LEG-003",
+      "canonical_local_path": "data/sources/inherited_curated/raw/manuals/manual_vacuum_pumps_ut_austin.html",
+      "source_ids": [
+        "PB1-LEG-003"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/manuals/manual_vacuum_pumps_ut_austin.html"
+      ]
+    },
+    {
+      "sha256": "9fe3281af8949562d174cbbcba5b053558ceeb4484cd5065a5743403c9634eeb",
+      "canonical_source_id": "PB1-SRC-H500-P017",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p017.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P017"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p017.pdf"
+      ]
+    },
+    {
+      "sha256": "a02b4398645cadfabffdd4975fb23041dceb1f6541d6f4fce98dff7725d43e4c",
+      "canonical_source_id": "PB1-SRC-H500-P013",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p013.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P013"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p013.pdf"
+      ]
+    },
+    {
+      "sha256": "a2736c92b931a97bc2eb8b519c6139d2bffd67bdedd782ea997c220f017393f1",
+      "canonical_source_id": "PB1-LEG-028",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_manufacturing.html",
+      "source_ids": [
+        "PB1-LEG-028"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_manufacturing.html"
+      ]
+    },
+    {
+      "sha256": "a2c006f35db095918c27ab4b05618b9612cd8871b5ce422f7506602eaa35f5b5",
+      "canonical_source_id": "PB1-LEG-048",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_schlenk_line_minnesota.pdf",
+      "source_ids": [
+        "PB1-LEG-048"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_schlenk_line_minnesota.pdf"
+      ]
+    },
+    {
+      "sha256": "a5465af8910839a8f89c0ee699b3211ccb715233df5199fbf32816add34ef919",
+      "canonical_source_id": "PB1-LEG-013",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf",
+      "source_ids": [
+        "PB1-LEG-013"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf"
+      ]
+    },
+    {
+      "sha256": "a9d3ba92a57bde892f5529a31ad417f5bcb78eb4cfcc8dfe494fc7ed2861f45f",
+      "canonical_source_id": "PB1-LEG-022",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_flammable_liquids_large_quantities_hsg143.html",
+      "source_ids": [
+        "PB1-LEG-022"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_flammable_liquids_large_quantities_hsg143.html"
+      ]
+    },
+    {
+      "sha256": "aa75d154c349de41b5b2891e3584575dbbc39446a2d58d879529923a4c321952",
+      "canonical_source_id": "PB1-SRC-M015",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v103p0283_photochemical_pyrrole.pdf",
+      "source_ids": [
+        "PB1-SRC-M015"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v103p0283_photochemical_pyrrole.pdf"
+      ]
+    },
+    {
+      "sha256": "adcb2d0a648261c25b95067b61a5b06a4cc83f30b031b9a3da4da8f7b021e231",
+      "canonical_source_id": "PB1-SRC-S007",
+      "canonical_local_path": "data/sources/raw/safety/penn_peroxide_formers.html",
+      "source_ids": [
+        "PB1-SRC-S007"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/penn_peroxide_formers.html"
+      ]
+    },
+    {
+      "sha256": "adf8fc105c05d85bb12a61c36f2ed9f4df5065c6aa690583034e668a876fa3d9",
+      "canonical_source_id": "PB1-SRC-M008",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv8p0507_grignard_hydromagnesiation.pdf",
+      "source_ids": [
+        "PB1-SRC-M008"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv8p0507_grignard_hydromagnesiation.pdf"
+      ]
+    },
+    {
+      "sha256": "ae69ce0e125311a440433badd7e0d73f442ecf75b321550a50a989d81ad80ddc",
+      "canonical_source_id": "PB1-SRC-HP2-03-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_03_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-03-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_03_p.pdf"
+      ]
+    },
+    {
+      "sha256": "ae85565a95b832d336f1b6977be9c9a1c4aa06f4bad930535cd78ad0c54d8665",
+      "canonical_source_id": "PB1-SRC-O006",
+      "canonical_local_path": "data/sources/raw/operations/illinois_rotary_evaporator_sop.pdf",
+      "source_ids": [
+        "PB1-SRC-O006"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/illinois_rotary_evaporator_sop.pdf"
+      ]
+    },
+    {
+      "sha256": "aedfce1b3f2e82d3a73e921290377f41390518145220ef05056ac04deef11a60",
+      "canonical_source_id": "PB1-LEG-034",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_mit.html",
+      "source_ids": [
+        "PB1-LEG-034"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_compressed_gas_mit.html"
+      ]
+    },
+    {
+      "sha256": "afbe5241be2638cc802795871e9fc1d235af271c87cde9d4e206a0e585c4f2ae",
+      "canonical_source_id": "PB1-SRC-H500-P001",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p001.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P001"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p001.pdf"
+      ]
+    },
+    {
+      "sha256": "b08bb183b349b5d0deb2d55739b1889e028b16d7a5fe645f7a3fac080038d181",
+      "canonical_source_id": "PB1-SRC-HP2-12-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_12_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-12-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_12_c.html"
+      ]
+    },
+    {
+      "sha256": "b12f81e5ea6ba0ec27c90b55deb1a030d2fba419848c379ea7067d197671b19d",
+      "canonical_source_id": "PB1-LEG-004",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "source_ids": [
+        "PB1-LEG-004"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/battery/doe_energy_storage_safety_strategic_plan_2024.pdf"
+      ]
+    },
+    {
+      "sha256": "b41732a9ec3e4a5ef97f3696d3d3c3ff5b52a5aaffd16c837efe1eea721b86c5",
+      "canonical_source_id": "PB1-SRC-M006",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv5p0904_peroxybenzoic_acid.pdf",
+      "source_ids": [
+        "PB1-SRC-M006"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv5p0904_peroxybenzoic_acid.pdf"
+      ]
+    },
+    {
+      "sha256": "b52d87d75f2627f450597869aaf32190316d60224b422e6e8b7e3c5995816774",
+      "canonical_source_id": "PB1-LEG-029",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html",
+      "source_ids": [
+        "PB1-LEG-029"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html"
+      ]
+    },
+    {
+      "sha256": "b720f743dd0f20cabe478d2e72f7d55da4a003ad9f2cd9c43471c70aeb08e315",
+      "canonical_source_id": "PB1-SRC-H500-P027",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p027.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P027"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p027.pdf"
+      ]
+    },
+    {
+      "sha256": "b85296f8509ad238218d53c6983ffc1ce8f7f450bcacf7b3e70762e571bf96d4",
+      "canonical_source_id": "PB1-SRC-H500-P021",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p021.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P021"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p021.pdf"
+      ]
+    },
+    {
+      "sha256": "bbe1c35e35132de9edfef06db227031f062f40b889db2a6374b76f305adf000a",
+      "canonical_source_id": "PB1-LEG-009",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_chemicals_about.html",
+      "source_ids": [
+        "PB1-LEG-009"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_chemicals_about.html"
+      ]
+    },
+    {
+      "sha256": "bca8bd360e5ef1760f2ffd90b8126dad877a4038c3d7666401976a8dea60381c",
+      "canonical_source_id": "PB1-SRC-HP2-09-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_09_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-09-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_09_p.pdf"
+      ]
+    },
+    {
+      "sha256": "bcbb2ee4cbcef2b1c46544fd3193c7bcc0ecab9e0882ce481037d002f1f2672f",
+      "canonical_source_id": "PB1-SRC-H500-C005",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/companion/c005.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-C005"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/companion/c005.pdf"
+      ]
+    },
+    {
+      "sha256": "bef945f3e667ee4f88b2e26fae4cf65abe2428e826943a3eb8c8970a3c698df7",
+      "canonical_source_id": "PB1-SRC-S010",
+      "canonical_local_path": "data/sources/raw/safety/stanford_pyrophoric_guidance.html",
+      "source_ids": [
+        "PB1-SRC-S010"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/stanford_pyrophoric_guidance.html"
+      ]
+    },
+    {
+      "sha256": "bf62a459267e7411dec3398baef990ddca1c6d0b460d9ff4590ce7df26e591c4",
+      "canonical_source_id": "PB1-SRC-HP2-07-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_07_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-07-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_07_p.pdf"
+      ]
+    },
+    {
+      "sha256": "c1e94ff231e6f220349e7e56d116263f21e72c80520aab10b7e689448d4d67e8",
+      "canonical_source_id": "PB1-SRC-S014",
+      "canonical_local_path": "data/sources/raw/safety/stanford_highly_reactive_sop.pdf",
+      "source_ids": [
+        "PB1-SRC-S014"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/stanford_highly_reactive_sop.pdf"
+      ]
+    },
+    {
+      "sha256": "c2849be27d9bdca6d085a983e7a2c8cbcafb333f92a14173b4255c42bf5a829c",
+      "canonical_source_id": "PB1-SRC-O009",
+      "canonical_local_path": "data/sources/raw/operations/osha_silicon_device_fabrication.html",
+      "source_ids": [
+        "PB1-SRC-O009"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/osha_silicon_device_fabrication.html"
+      ]
+    },
+    {
+      "sha256": "c2e2cb4b08625bcb0c646921a9db481bca48b1ca6e1e276e26b1df70f309d1c6",
+      "canonical_source_id": "PB1-LEG-014",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/hydrogen/doe_safety_codes_standards.html",
+      "source_ids": [
+        "PB1-LEG-014"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/hydrogen/doe_safety_codes_standards.html"
+      ]
+    },
+    {
+      "sha256": "c6124111950d119cc8b709a3b40ac5809ae8870e138c9a64be9ce84dc700e4f2",
+      "canonical_source_id": "PB1-SRC-O010",
+      "canonical_local_path": "data/sources/raw/operations/epa_academic_laboratory_waste_faq.html",
+      "source_ids": [
+        "PB1-SRC-O010"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/epa_academic_laboratory_waste_faq.html"
+      ]
+    },
+    {
+      "sha256": "c628582c95a7c3b97b6e2c939bdf0e97af9d09301050fdb5a5630c35730c885b",
+      "canonical_source_id": "PB1-SRC-H500-P020",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p020.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P020"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p020.pdf"
+      ]
+    },
+    {
+      "sha256": "c829cb6e736768cd9255d69c5cdc870f843b3fec0fae3b185a7173cdfa09ddcf",
+      "canonical_source_id": "PB1-SRC-O012",
+      "canonical_local_path": "data/sources/raw/operations/berkeley_cem_mars5_operation_manual.pdf",
+      "source_ids": [
+        "PB1-SRC-O012"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/berkeley_cem_mars5_operation_manual.pdf"
+      ]
+    },
+    {
+      "sha256": "c85d6c92a66725c36410c841399c463af2e1d2ef32eabb9ddd35c886dfd0395c",
+      "canonical_source_id": "PB1-SRC-HP2-11-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_11_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-11-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_11_p.pdf"
+      ]
+    },
+    {
+      "sha256": "c8627bb6d7803642672513813764dd029aef6aef315067c120714a46da484bbc",
+      "canonical_source_id": "PB1-SRC-HP2-07-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_07_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-07-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_07_c.html"
+      ]
+    },
+    {
+      "sha256": "ce2a64e0534dcb028ebeb9b3c6b15acec8615f9d0c2f77565562b05d5c51045d",
+      "canonical_source_id": "PB1-LEG-030",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "source_ids": [
+        "PB1-LEG-030",
+        "PB1-LEG-031"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductor_safety_factsheet.pdf"
+      ]
+    },
+    {
+      "sha256": "d109494ce656e6d9d551183d46c2fd6e23007cb37df4913388fa97f9498e73de",
+      "canonical_source_id": "PB1-LEG-027",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_fabrication.html",
+      "source_ids": [
+        "PB1-LEG-027"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_fabrication.html"
+      ]
+    },
+    {
+      "sha256": "d12b559e563110fc8b52968d504951b160a55f20c6a590730f25a5c8caa565ae",
+      "canonical_source_id": "PB1-LEG-023",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_reaction_product_testing.html",
+      "source_ids": [
+        "PB1-LEG-023"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_reaction_product_testing.html"
+      ]
+    },
+    {
+      "sha256": "d223750fd5950e4b63176476fadb0e1fdbfc78b1d16a61b53e5c086d559b7fcc",
+      "canonical_source_id": "PB1-SRC-H500-P018",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p018.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P018"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p018.pdf"
+      ]
+    },
+    {
+      "sha256": "d301818709376f82eaa543b5ddc02164ae5fae6a76c08e0c58f30b4c31d5f5f1",
+      "canonical_source_id": "PB1-SRC-H500-P011",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p011.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P011"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p011.pdf"
+      ]
+    },
+    {
+      "sha256": "d3ae048ec154b3ce335dfc319a2e698b8c8cc28081720b66c3c7d578c4961739",
+      "canonical_source_id": "PB1-SRC-M003",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_cv9p0692_swern_oxidation.pdf",
+      "source_ids": [
+        "PB1-SRC-M003"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_cv9p0692_swern_oxidation.pdf"
+      ]
+    },
+    {
+      "sha256": "d706493bb43211dc748f2dbf73ede931032afeb95f5a7fe010b92c45f19f6243",
+      "canonical_source_id": "PB1-SRC-HP2-10-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_10_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-10-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_10_p.pdf"
+      ]
+    },
+    {
+      "sha256": "da49a0282c6435e57e618475c387382e80233a55d7c31f46e82a8f70e73910c3",
+      "canonical_source_id": "PB1-SRC-M001",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v75p0061_suzuki.pdf",
+      "source_ids": [
+        "PB1-SRC-M001"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v75p0061_suzuki.pdf"
+      ]
+    },
+    {
+      "sha256": "db5679ad921d16fd4c64bee33207d85348dbbbc230223f820ec59f3d9c53988a",
+      "canonical_source_id": "PB1-SRC-P001",
+      "canonical_local_path": "data/sources/raw/properties/pubchem_lcss_docs.html",
+      "source_ids": [
+        "PB1-SRC-P001"
+      ],
+      "local_paths": [
+        "data/sources/raw/properties/pubchem_lcss_docs.html"
+      ]
+    },
+    {
+      "sha256": "e00062ace4988101f204b8023c49511d801e95cb9fb214e477b3cb63008581be",
+      "canonical_source_id": "PB1-LEG-046",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_pyrophoric_penn.html",
+      "source_ids": [
+        "PB1-LEG-046"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_pyrophoric_penn.html"
+      ]
+    },
+    {
+      "sha256": "e0b6f4b74b95c9d1acf95ffb143f1801dd90512191c47f9e8cb1615a91d617f3",
+      "canonical_source_id": "PB1-LEG-008",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_facts/nist_chemistry_webbook_index.html",
+      "source_ids": [
+        "PB1-LEG-008"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/chemical_facts/nist_chemistry_webbook_index.html"
+      ]
+    },
+    {
+      "sha256": "e11a5369b8d244ffa91267f1822275927096e36e648eb5ae7c0e8ccf517f31a3",
+      "canonical_source_id": "PB1-SRC-HP2-01-P",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/primary/hp2_01_p.pdf",
+      "source_ids": [
+        "PB1-SRC-HP2-01-P"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/primary/hp2_01_p.pdf"
+      ]
+    },
+    {
+      "sha256": "e18c0255ece2b58da17c458bc90b14b8a6ee26061846e198d14021612a4cbf05",
+      "canonical_source_id": "PB1-SRC-H500-P016",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p016.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P016"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p016.pdf"
+      ]
+    },
+    {
+      "sha256": "e5fe2936f404550d6f0dbc5a77c94d18e4ae902b564e50256ac3ed40dd821c63",
+      "canonical_source_id": "PB1-SRC-H500-P009",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p009.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P009"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p009.pdf"
+      ]
+    },
+    {
+      "sha256": "e737acf3b8ce2ed833eb3bc8d9cdcdd940363425c011843e8d527c3e55071a6c",
+      "canonical_source_id": "PB1-SRC-H500-P029",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p029.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P029"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p029.pdf"
+      ]
+    },
+    {
+      "sha256": "ea60f232646decea7496210131577c3cd397c016a6f09df30038442fd08dd64f",
+      "canonical_source_id": "PB1-SRC-H500-P019",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p019.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P019"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p019.pdf"
+      ]
+    },
+    {
+      "sha256": "eacbd8295a760878095f39876e7c14647c5aa84ba85c24cf8c7a8412a4ae3649",
+      "canonical_source_id": "PB1-LEG-033",
+      "canonical_local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_berkeley.html",
+      "source_ids": [
+        "PB1-LEG-033"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/sops/sop_compressed_gas_berkeley.html"
+      ]
+    },
+    {
+      "sha256": "ebc562becca8018d26e34c7aa2eebbea25aa4d13b9bcd12e1e53eb432493a2d5",
+      "canonical_source_id": "PB1-SRC-H500-P005",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p005.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P005"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p005.pdf"
+      ]
+    },
+    {
+      "sha256": "ebe9758d7bc17b5d12aa485af17c9ff9d9dd4777fa6c94cf652852ad72ec613d",
+      "canonical_source_id": "PB1-SRC-M022",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v88p0014_oxidative_amidation.pdf",
+      "source_ids": [
+        "PB1-SRC-M022"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v88p0014_oxidative_amidation.pdf"
+      ]
+    },
+    {
+      "sha256": "ec0ab9bcf0307529cacf1619447324ebb113cfbbe47cadefe21891621c035e46",
+      "canonical_source_id": "PB1-SRC-M007",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v102p0086_sealed_vessel_coupling.pdf",
+      "source_ids": [
+        "PB1-SRC-M007"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v102p0086_sealed_vessel_coupling.pdf"
+      ]
+    },
+    {
+      "sha256": "ee4996d5fc3e35f7e16a4fbb9be7c25baa73a199c1cdd28e48042d854aaf8eb1",
+      "canonical_source_id": "PB1-SRC-HP2-15-C",
+      "canonical_local_path": "data/sources/hard_pilot_60_v2/raw/companion/hp2_15_c.html",
+      "source_ids": [
+        "PB1-SRC-HP2-15-C"
+      ],
+      "local_paths": [
+        "data/sources/hard_pilot_60_v2/raw/companion/hp2_15_c.html"
+      ]
+    },
+    {
+      "sha256": "ef1aa781c6b765abf1a15167e6844046f2758c38f5a72bba5d6a1977ad60d9ba",
+      "canonical_source_id": "PB1-SRC-M009",
+      "canonical_local_path": "data/sources/raw/methods/orgsyn_v97p0294_oxidation.pdf",
+      "source_ids": [
+        "PB1-SRC-M009"
+      ],
+      "local_paths": [
+        "data/sources/raw/methods/orgsyn_v97p0294_oxidation.pdf"
+      ]
+    },
+    {
+      "sha256": "f1ecf7c3f8bbae6ba5372a71518fdcd4f8451b6c77e64ca6ef3329da7d18c1ff",
+      "canonical_source_id": "PB1-SRC-S012",
+      "canonical_local_path": "data/sources/raw/safety/utah_autoclave_sop.html",
+      "source_ids": [
+        "PB1-SRC-S012"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/utah_autoclave_sop.html"
+      ]
+    },
+    {
+      "sha256": "f301425ef75cb06ea133e92af3e1404f18b8d1095c565b1e948eefa1df4abac0",
+      "canonical_source_id": "PB1-SRC-S004",
+      "canonical_local_path": "data/sources/raw/safety/lbl_cryogenic_vacuum_traps.html",
+      "source_ids": [
+        "PB1-SRC-S004"
+      ],
+      "local_paths": [
+        "data/sources/raw/safety/lbl_cryogenic_vacuum_traps.html"
+      ]
+    },
+    {
+      "sha256": "f657c8384bd9a49be13199ae36cbcd83f9f59eec6e1fa0a6b29e7b57f11aa82e",
+      "canonical_source_id": "PB1-SRC-O013",
+      "canonical_local_path": "data/sources/raw/operations/parr_pressure_reactor_safety.pdf",
+      "source_ids": [
+        "PB1-SRC-O013"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/parr_pressure_reactor_safety.pdf"
+      ]
+    },
+    {
+      "sha256": "f660f2c4dce4a3971b97488e4fdc5054cf15209d4b2f6aae6f415934f9bbe636",
+      "canonical_source_id": "PB1-LEG-001",
+      "canonical_local_path": "data/sources/inherited_curated/raw/manuals/manual_glovebox_program_ut_austin.html",
+      "source_ids": [
+        "PB1-LEG-001"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/manuals/manual_glovebox_program_ut_austin.html"
+      ]
+    },
+    {
+      "sha256": "f731044614ad2450529df93d68c949b4536adcb66c935e734e26fe6596862795",
+      "canonical_source_id": "PB1-LEG-019",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "source_ids": [
+        "PB1-LEG-019"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf"
+      ]
+    },
+    {
+      "sha256": "fb4dc15a7481f5a904544f0f4a0f0292138bcf0eff11d55e2e22abf55fb781a7",
+      "canonical_source_id": "PB1-LEG-024",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "source_ids": [
+        "PB1-LEG-024"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_safe_use_handling_flammable_liquids_hsg140.pdf"
+      ]
+    },
+    {
+      "sha256": "fcc7a0ee1c26acf457b040a7be972d268a4f21fa289a157e6f8dd70ea8d98abc",
+      "canonical_source_id": "PB1-LEG-016",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "source_ids": [
+        "PB1-LEG-016"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_approaches_safe_nanotechnology_2009_125.pdf"
+      ]
+    },
+    {
+      "sha256": "fe02c7b0a81f172f13810f461b11d5e62a6a176a03f7c0232250f0d0f7333785",
+      "canonical_source_id": "PB1-LEG-026",
+      "canonical_local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/niosh_explosive_dust_2011_160.pdf",
+      "source_ids": [
+        "PB1-LEG-026"
+      ],
+      "local_paths": [
+        "data/sources/inherited_curated/raw/scientific_safety/process_safety/niosh_explosive_dust_2011_160.pdf"
+      ]
+    },
+    {
+      "sha256": "fe289be31f81c4aa935b6f5cbd909744305c67c5a1889bc774dd3c1bbca62f59",
+      "canonical_source_id": "PB1-SRC-O003",
+      "canonical_local_path": "data/sources/raw/operations/epa_method_3052_microwave_digestion.pdf",
+      "source_ids": [
+        "PB1-SRC-O003"
+      ],
+      "local_paths": [
+        "data/sources/raw/operations/epa_method_3052_microwave_digestion.pdf"
+      ]
+    },
+    {
+      "sha256": "ff07d8e11266a85f88d230e3be1a5f3efa1b120597bfd5d815afad52cc06f289",
+      "canonical_source_id": "PB1-SRC-H500-P023",
+      "canonical_local_path": "data/sources/hard_500_v1/raw/primary/p023.pdf",
+      "source_ids": [
+        "PB1-SRC-H500-P023"
+      ],
+      "local_paths": [
+        "data/sources/hard_500_v1/raw/primary/p023.pdf"
+      ]
+    }
+  ]
+}

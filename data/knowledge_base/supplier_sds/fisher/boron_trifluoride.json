@@ -1,0 +1,114 @@
+{
+  "boiling_point_c": 65.0,
+  "capture_confidence": 0.667,
+  "cas_number": "7637-07-2",
+  "cid": 6356,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 3.076,
+  "evidence_text": "Fisher direct search matched \"Boron trifluoride, 12% (1.5M) in methanol\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/boron-trifluoride-12-1-5m-methanol-thermo-scientific/AC402765000",
+  "exposure_limits": {
+    "osha_pel": "(C) 1",
+    "osha_pel_ceiling": "(C) 3"
+  },
+  "fetched_at": "2026-03-26T06:47:03.687384+00:00",
+  "flash_point_c": 4.0,
+  "ghs_hazard_codes": [
+    "H314",
+    "H330",
+    "H280",
+    "H318",
+    "H335",
+    "H373",
+    "H371",
+    "H372",
+    "H336"
+  ],
+  "handling_notes": [
+    "Separated from alkali metals, alkaline earth metals, alkyl nitrates and lime. Cool.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Warning: Boron trifluoride is extremely corrosive. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to boron trifluoride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to boron trifluoride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to boron trifluoride.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas THOROUGHLY with soap and water.",
+    "6. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "BF3",
+  "molecular_weight": 67.81,
+  "name": "boron trifluoride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC402765000"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC402761000"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC402760010"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g",
+    "1 kg"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AC402765000",
+  "product_title": "Boron trifluoride, 12% (1.5M) in methanol",
+  "product_url": "https://www.fishersci.com/shop/products/boron-trifluoride-12-1-5m-methanol-thermo-scientific/AC402765000",
+  "purity": "15%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac402765000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac402765000.html",
+  "review_reasons": [
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is dilute (12%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:boron trifluoride",
+  "supplier_search_variant": "boron trifluoride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6356"
+}

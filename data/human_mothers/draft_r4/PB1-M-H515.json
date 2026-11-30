@@ -1,0 +1,351 @@
+{
+  "mother_id": "PB1-M-H515",
+  "family_id": "PB1-M-H515",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13054212",
+    "pmcid": "PMC13054212",
+    "title": "A Liquid Ge(IV) Precursor for Low Temperature Plasma Enhanced Atomic Layer Deposition of Germanium Oxide Thin Films.",
+    "journal": "Small (Weinheim an der Bergstrasse, Germany)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13054212",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Synthesize and isolate tetrakis-[3-(N,N-dimethylamino)-propyl]germanium(IV), [Ge(DMP)4], by salt metathesis of GeCl4 with freshly prepared [(DMP)MgCl].",
+  "context": {
+    "domain": "Air- and moisture-sensitive organogermanium synthesis using conventional Schlenk techniques.",
+    "known_hazards": [
+      "As captured by a series of images (Figure S4), there was no visible change to the naked eye, and notably, no pyrophoric reaction occurred.",
+      "This highlights that [Ge(DMP)4 is non‐pyrophoric and can be handled safely, which is crucial for scaling up toward industrial applications."
+    ]
+  },
+  "procedure_text": "## Experimental Section\n4Experimental Section4.1General Synthesis ProcedureHandling of air‐ and moisture‐sensitive compounds was carried out in a glovebox (MBraun). All syntheses were conducted in dried and degassed glassware under an argon atmosphere (AirLiquide, 99.995 %) using conventional Schlenk techniques. Solvents were purified and dried using an MBraun‐SPS‐800 purification system. GeCl4 (99.9999 %, metal basis) was purchased from Fisher Scientific and used as received without further purification.4.2Synthesis of Tetrakis‐[3‐(N,N‐dimethylamino)‐propyl] Germanium(IV) [Ge(DMP)4][Ge(DMP)4] was synthesized in multigram batches by dissolving GeCl4 (25.03 g, 60 mmol) in toluene in an ice bath and slowly adding it to a solution of the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66] at −78°C under rigorous stirring. The resulting slurry was allowed to warm up to room temperature inside the cooling bath under continuous stirring for 12 h. After removal of the solvents, the crude product was extracted with hexane, and insoluble by‐products were filtered off using a cannula fitted with a glass fiber filter. The solvent from the filtrate was removed under reduced pressure, and the crude product was purified by distillation at 100°C and 5 × 10−3 mbar, yielding a clear, colorless liquid (16.2 g, 62%). 1H NMR (400 MHz, benzene‐d 6, 25°C): δ (ppm) = 2.24 (t, J = 7.1 Hz, 8H, N─CH2), 2.15 (s, 24H, N─(CH3)2), 1.63 (m, 8H, Ge─CH2CH2) −0.06 (m, 8H, Ge─CH2). 13C NMR (75 MHz, benzene‐d6 , 25°C): δ (ppm) = 63.53 (4C, N–CH2), 45.69 (8C, N─(CH3)2), 23.98 (4C, Ge─CH2CH2), 10.66 (4C, Ge─CH2). EA Calc. (%): C 57.57, H 11.60, N 13.43, Ge 17.41; Found (%): C 57.42, H 11.64, N 13.44, Ge 17.32. LIFDI‐MS (m/z): [Ge(DMP)3]+: calc. 332.21, found 332.15.4.3Precursor CharacterizationStorage and sample preparation of [Ge(DMP)4] were carried out in an argon‐filled glove box (MBraun LM 100). Deuterated benzene‐d6 purchased from Millipore for NMR experiments was degassed before use and stored over 4 Å molecular sieve. All NMR spectra were recorded on a Bruker Avance III 400 HD instrument and referenced to the internal solvent signal (C6D5H) and analyzed with the software MestReNova v14.2.1‐27684 from Mestrelab Research S.L. EA of C, H, N, and Ge was conducted by MikroLab Kolbe (Oberhausen, Germany) with a double determination of each element under inert conditions using combustion additives. LIFDI‐MS measurements were performed using a Jeol AccuTOF GCv spectrometer (Freising, Germany), equipped with a LIFDI source from Linden CMS (Weyhe, Germany). TGA and stepped isothermal TGA were conducted on a Hitachi NEXTA STA200 in the temperature range 30°C–550°C. The TG experiments were conducted under a nitrogen atmosphere with standard sample sizes of ∼10–20 mg, a heating rate of 5 K min−1 or 20 K min−1, and a nitrogen flow rate (AirLiquide, 99.999 %) of 200 mL min−1. For the stepped isothermal TG experiment, the temperature was increased stepwise by 10°C, with the heating rate set to 40°C min−1 and held constant for 10 min at each step. A linear fit of mass loss determined the respective evaporation rates of each step under consideration of the surface area of the crucible. Single crystals of [Ge(DMP)4] were obtained by diluting 0.5 mL of the liquid compound with 1 mL of Et2O in a Schlenk flask and storing the mixture in dry ice for several days until colorless crystals formed. Throughout the operation, continuous cooling of the crystals was crucial to prevent melting, which occurred rapidly upon warming above the temperature of dry ice. Under constant dry ice cooling, the solvent was removed using a syringe, and the crystals were covered with X‐Temp oil inside the Schlenk flask. Using an X‐Temp 2 cryostat with a nitrogen stream set to −65°C to ensure cooling, a suitable crystal was selected under a microscope and mounted on an XtaLAB Synergy, Dualflex, HyPix diffractometer. To transfer the crystal from the microscope to the diffractometer, it was submerged in liquid nitrogen, and during data collection, the crystal was maintained in a nitrogen stream at −170°C. Using Olex2 [93], the structure was solved with SHELXT [94] using Intrinsic Phasing and refined with SHELXL [95] using Least‐Squares minimization.4.4Thin Film DepositionPEALD depositions were performed in a custom‐built stainless‐steel reactor (modular flow). The reactor chamber consists of a square chamber (20 cm × 20 cm × 20 cm) with a viewport and perpendicular top‐flow (shower‐head) geometry for precursor and gas delivery, and a single‐wafer (2‐inch) grounded substrate holder located between the antennas. A direct electron cyclotron wave resonance (ECWR) O2 plasma was generated by a radio frequency generator (13.56 MHz) and an active magnetic flux density of 2.8 mT using a matching network with a plasma power of 100 – 300 W in the pressure range of 10−2–10−3 mbar [96]. [Ge(DMP)4] was filled into stainless‐steel cartridges and heated to 120°C. The plasma power was adjusted to 200 W, whereas oxygen (Air Liquide, 99.995 %) and argon (Air Liquide, 99.995 %) gas flows were adjusted to 15 sccm for all depositions. CZ‐Si(100) p‐type wafers (MicroChemicals) with native oxide (SiO2 ∼2 nm) served as substrates for PEALD depositions and process optimization. The wafers were cleaned of dust using pressurized argon. Prior to QCM measurements and depositions on Au/mica substrates, the substrates were exposed to ten 150 ms O2 plasma pulses, separated by 850 ms of vacuum at the desired deposition temperature. Afterward, the PEALD process was performed with the optimized pulse/purge scheme and plasma durations of 500 ms or 50 ms (Figure 5, top).4.5Thin Film CharacterizationIn situ QCM experiments were conducted using Au‐coated AT‐cut quartz crystals (fres = 6 MHz). The crystal holder was custom‐built and connected to an SO‐100 Oscillator and an SQM‐160 thin film deposition monitor (JCM, Inficon). The thickness and density of GeOx films were determined by X‐ray reflectometry (XRR; Bruker D8 Discover XRD) with Cu‐Kα radiation (λ = 1.5418 Å) in Θ–2Θ locked coupled mode. 2Θ was increased from 0.1° to 3° with a step size of 0.01° and a scan speed of 1 s. The composition of selected thin films on Si(100) substrates was determined using two ion‐beam analytical methods at the 4 MV tandem accelerator facility RUBION at Ruhr University Bochum, with an incident tilt angle of 7°. RBS measurements were performed with a 4He+ ion beam of 2.0 MeV (intensity 40 – 50 nA), allowing a good quantification of the higher Z elements (here Ge). For the determination of O content and with high sensitivity to C, and N contaminations, nuclear reaction analysis (NRA) was performed using an ion beam of 1.0 MeV deuterons. For RBS measurements, a silicon detector was used for the backscattered He‐nuclei at an angle of 160°, while for NRA, the detection angle for the emitted protons was 135°. The SIMNRA program [97] was employed for RBS and NRA raw data processing and analysis. XPS studies were carried out on a PHI 5600 instrument for the sample deposited with 500 ms plasma exposure at 150°C and on a PHI 5000 VersaProbe II instrument for all other samples, utilizing Al‐Kα photon radiation (1486.6 eV). GeOx thin‐film samples were analyzed using a combination of survey and core‐level scans to identify peaks of interest. Step widths were adjusted to 0.5 eV for each survey scan and 0.05 eV for the core level scans. Hereby, the pass energies were adjusted to 187.5 and 23.5 eV (29.5 eV for the PHI 5600 instrument), respectively. All binding energies of Ge 3d and O 1s were referenced to the signal of adventitious carbon species (284.8 eV) [90]. The analysis chamber pressure was maintained at <10−7 mbar. Recordings were taken of the as‐introduced surface followed by scans after an Ar+‐sputter step (2 min, 3 kV, 2 × 2). The sputter step significantly altered the Ge oxidation states; therefore, chemical species analysis was limited to the as‐introduced surfaces. The deconvolution analysis was performed using Shirley background subtraction and Gaussian functions in Casa XPS [98]. The refractive index of GeOx films was measured by spectroscopic ellipsometry using an M‐2000 V ellipsometer from J.A. Woollam, Inc. (370–1000 nm). Total reflectance UV/vis spectra of GeOx thin films were measured using a Shimadzu UV‐3600i Plus spectrophotometer with a bare Si(100) substrate with native oxide as a reference. AFM measurements of selected samples were conducted using a Dimension Icon (Bruker) in tapping mode, with a TESPA‐V2 cantilever, inside an antivibration box. A line‐scan rate of 1 Hz with a 1024 × 1024 pixel resolution was used for measurements, with a scan range of 1 µm × 1 µm. Recorded images were processed with Nanoscope Analysis 1.8 (Bruker) software, applying line centering by tilt and bow correction where necessary before calculating the roughness parameters. TEM was performed on a Tecnai F30 (FEI) operated at 300 kV, equipped with a high‐angle annular dark‐field (HAADF) detector for scanning imaging and an energy‐dispersive X‐ray spectrometer (EDXS) (TEAM Octane T Optima EDS windowless, Edax/Ametek). Cross‐sectional specimens were prepared for TEM using a dual‐beam focused ion beam (FIB) microscope (Helios 5 CX, TFS) operated at 30 kV. As a final specimen preparation step 5 kV ion beam cleaning was applied to the TEM sample to reduce damage by the FIB process. Cross‐sectional images of the specimens were obtained using bright‐field, high‐resolution TEM.4.6Density Functional Theory CalculationsNon‐periodic DFT calculations were performed using the TURBOMOLE software suite [99, 100]. The hybrid functional PBE0 was used as the exchange‐correlation functional, mixing the 0.25 exact Hartree‐Fock exchange with 0.75 PBE exchange and full PBE correlation, with the m3 integration grid [101, 102]. The polarized triple zeta valence basis set def2‐TZVP was used for all atoms [103, 104]. Geometry optimizations were performed using internal redundant coordinates. The convergence criteria for the electronic SCF cycles were set to 10−6 Ha and the convergence criteria for the geometry optimization were set to the energy gradient less than 10−3. [Ge(DMP)4] was in a closed‐shell singlet configuration, while [Ge(DMP)3] and the isolated DMP ligand were in doublet states. The ligand elimination energy was calculated using Equation (2). (2) ΔelimE=EGeDMP3+EDMP−EGeDMP4 The Vienna Ab initio Simulation Package (VASP) was used for periodic DFT calculations [105, 106, 107]. The generalized gradient approximation exchange‐correlation functional form Perdew, Burke, and Ernzerhof (PBE), was used together with Grimme's D3 dispersion correction [101, 108]. Projector augmented wave potentials were used to treat core electrons, and plane waves with a cutoff energy of 550 eV were used for valence electrons [109]. The valence electron configurations used were 2s22p2 for C, 3d104s24p2 for Ge, 1s1 for H, 2s22p3 for N, 3s23p2 for Si, and 2s22p4 for N. All calculations had a Gaussian smearing with a width of 0.1. Oxygen vacancies were calculated using spin‐polarized calculations with an unrestricted spin, while adsorption assumed non‐spin polarization. The convergence criteria were 10−4 eV for the electronic cycles and 0.02 eV Å−1 for the ionic relaxation. A 2 × 2 × 2 supercell of rutile GeO2, with composition Ge16O32 and the DFT relaxed cell parameters a = b = 9.03 Å, c = 5.82 Å, and α = β = γ = 90°. For the oxygen vacancy, one oxygen atom was removed from the cell structure. A 3 × 3 × 4 Monkhorst‐Pack k‐point grid was used for bulk calculations [110]. For the adsorption calculations, a surface slab of Si was cut along the (100) direction of diamond‐structured bulk Si, yielding 8 Si layers. The slab was padded with 15 Å of vacuum and a 5 × 5 × 2 supercell for the precursor adsorption calculations. The top and bottom of the slab were passivated by one H atom per surface Si atom and relaxed into a (2 × 1) surface reconstruction.\n\n## Synthesis and Characterization of [Ge(DMP)4]\n2.1Synthesis and Characterization of [Ge(DMP)4]Germanium alkyl complexes are readily prepared via Grignard reactions [69, 70], and we adopted this straightforward approach to synthesize [Ge(DMP)4] in multigram quantities. For this, we used the freshly prepared Grignard reagent [(DMP)MgCl], synthesized according to literature‐reported procedures [66], and employed it in a salt metathesis reaction with GeCl4, as shown in Scheme 1. Following the same method, Zickgraf and co‐workers previously could only obtain the hydrochloride salt of [Ge(DMP)4] [71]. In our case, small but distinct changes in the workup led to the formation of the desired [Ge(DMP)4] as confirmed by analysis of the compound. The target compound is a colorless, clear liquid and was isolated by distillation at 100°C, yielding 16.2 g (62 %) of high quality and purity. [Ge(DMP)4] remains a liquid even at temperatures well below room temperature, which is highly beneficial for its application as a precursor in chemical gas phase deposition methods and suggests reduced intermolecular interactions between the individual molecules. SCHEME 1Synthesis of [Ge(DMP)4] via a salt metathesis reaction. The spectroscopic purity of the obtained compound was confirmed by 1H and 13C NMR spectroscopy, which showed the expected signals. This is shown in Figure 1 with an assignment of the detected signals to the respective atoms in [Ge(DMP)4]. A more detailed description of the NMR spectra is provided in the Supporting Information, alongside 2D NMR spectra (Figures S2 and S3), which further confirmed the proposed assignments. Interestingly, the 1H NMR shows an unusual splitting of the protons from the two CH2 groups adjacent to the metal center (a magnified view of these regions is shown in Figure S1), which cannot be solely explained by JHH coupling. FIGURE 1(a) 1H and (b) 13C NMR spectra of [Ge(DMP)4] with peak assignments. A similar splitting was previously observed for [Sn(DMP)4] [64], indicating that the Ge and Sn compounds possess comparable atomic structures. Since a non‐coordinating bonding motif of the DMP ligand to the Sn center was proposed, resulting in only Sn─C bonds being present, it is likely that analogously, [Ge(DMP)4] features only Ge─C bonds, as well. To further verify this assumption, complementary analyses were conducted as discussed below. Nonetheless, the absence of any impurity signals in the NMR spectra, alongside well‐matching elemental analysis (EA) values for C, H, N, and Ge (presented in Table S1), proves the successful synthesis of the target compound [Ge(DMP)4] with exceptional spectroscopic purity. To assess the behavior of [Ge(DMP)4] when exposed to air, the pure compound was placed in open air and monitored over an extended period. As captured by a series of images (Figure S4), there was no visible change to the naked eye, and notably, no pyrophoric reaction occurred. This highlights that [Ge(DMP)4 is non‐pyrophoric and can be handled safely, which is crucial for scaling up toward industrial applications. For direct structure determination, single‐crystal X‐ray diffraction (SC‐XRD) is essential. However, [Ge(DMP)4], being a liquid with a melting point of approximately −50°C (as observed during crystallization experiments), made it difficult to obtain suitable crystals, requiring storage of the compound in dry ice. After several attempts, we succeeded by using specific crystallization conditions described in the Experimental Section. Once successfully crystallized, SC‐XRD revealed a monomeric structure of [Ge(DMP)4] in the solid state with a monoclinic crystal system, as shown in Figure 2a. Notably, this differs from previously obtained structures of precursors such as [Al(N i Pr2)2(DMP)] [63, 72], [Zn(DMP)2] [65, 73] or [Mg(DMP)2] [66] where the DMP ligand forms a five‐membered ring through coordination of the amine group to the metal center. Instead, with four ligands surrounding the metal, each DMP ligand is forced to bind only to the Ge center via its terminal carbon atom, similar to the structure proposed for [Sn(DMP)4] [64]. This further highlight the structural relationship between the Ge and Sn compounds, as was inferred from their similar 1H NMR spectra. Conversely, this implies that [Sn(DMP)4] likely adopts a structure very similar to that of [Ge(DMP)4], where four DMP ligands coordinate to the metal center, resulting in a saturated electronic configuration that prevents the formation of dative bonds and the characteristic chelating bonding motif. Additionally, the steric hindrance from multiple DMP ligands appears to effectively suppress intermolecular interactions, thereby promoting the formation of monomeric complexes. FIGURE 2(a) SC‐XRD and (b) DFT structures of [Ge(DMP)4]. In the SC‐XRD structure, atoms are shown as ellipsoids with 50% probability, and hydrogen atoms are omitted for clarity. Color scheme: turquoise indicates Ge, grey C, blue N, and white H.Consequently, the Ge center in [Ge(DMP)4] is coordinated by four atoms, forming a saturated eight‐electron complex with a highly symmetric structure (Figure 2a) where the bond angles vary only between 107.48 and 110.66 , closely matching the ideal tetrahedral angle of 109.5 . This is indicated by τ4 [74] as well as τ4’ [75] values of 0.98, representing an almost ideal tetrahedral coordination geometry around the Ge. Such high symmetry is beneficial in reducing intermolecular interactions, explaining the low melting point of the Ge compound. The structure is further visualized in Figure S6, which presents an alternative perspective, showing the coordination tetrahedron around the Ge center. Similarly, the four Ge─C bonds are almost identical with bond lengths of 1.966 and 1.970 Å. An overview of the bond lengths and angles around the Ge center is provided in Table S2, and crystallographic details are summarized in Table S3. Interestingly, the bond lengths and angles are comparable to homoleptic Ge aryl complexes such as [Ge(Ph)4] or [Ge(o‐tolyl)4] [76], despite the different inductive effect of the aryl versus alkyl ligands on the Ge─C bond. Similarly, average Ge─C bond lengths of 1.995 and 2.011 Å were recently reported for Ge(CF3)4 and Ge(C2F5)4, respectively, using in situ crystallization [77]. Yet, these fluorinated complexes adopt a more distorted tetrahedral arrangement, which may be explained by electrostatic repulsion between the fluorine atoms and the altered polarization of the fluorinated alkyl chains. To the best of our knowledge, no crystal structures of homoleptic Ge(IV) complexes with non‐fluorinated alkyl ligands have been reported in the literature so far. This can likely be attributed to the low melting points around −90°C of Ge(IV) alkyls such as GeMe4 [70, 78, 79, 80]. The structure of [Ge(DMP)4]–which could be studied here using advanced crystallization techniques and careful handling at low temperatures–thus represents the first reported SC‐XRD structure of a non‐fluorinated homoleptic Ge(IV) alkyl species. Similarly, the SC‐XRD structure of the liquid [Sn(DMP)4] has not yet been determined, so it is not possible to compare the crystal structure of [Ge(DMP)4] with the directly related alkyl complexes. The molecular structure of [Ge(DMP)4] was therefore investigated using DFT (Figure 2b). The Ge center is in an almost perfect tetrahedral arrangement, with bond angles of 109.47 ° and equal Ge─C bonds with a length of 1.971 Å, which agrees very well with the SC‐XRD structure. To evaluate whether a heteroleptic Ge complex, where the DMP ligands are partially replaced with less sterically demanding ligands, can facilitate the formation of the chelating bonding motif of DMP, DFT calculations of [Ge(DMP)2(NMe2)2] and [Ge(DMP)2Cl2] were performed. The heteroleptic complexes exhibit two possible bonding modes: monodentate binding of DMP to Ge through the carbon atom or chelation via an additional dative bond from the nitrogen. The geometry relaxations indicate that both forms are stable (Figure S7). In the chelated structure, the Ge atom adopts an octagonal geometry with four covalent bonds to the carbon of DMP and to Cl or the amide group, and two coordinating bonds to the nitrogen of DMP. The covalent Ge─C bonds are nearly the same length in both complexes, 2.011 Å for [Ge(DMP)2(NMe2)2] and 1.988 Å for [Ge(DMP)2Cl2], while the dative Ge─N bonds are longer for [Ge(DMP)2(NMe2)2] (2.42 Å) compared to [Ge(DMP)2Cl2] (2.31 Å). In the non‐chelated form, the Ge centers adopt slightly distorted tetrahedral geometries. The non‐chelated Ge─C distances are consistent for both complexes, measuring 1.964 Å for [Ge(DMP)2(NMe2)2] and 1.955 Å for [Ge(DMP)2Cl2]. The non‐chelated form is more energetically favorable for the bulkier [Ge(DMP)2(NMe2)2] complex, with a stabilization of −183 kJ mol−1 compared to the chelated form. For [Ge(DMP)2Cl2], the chelated form is slightly more stable by −14 kJ mol−1. These findings support the idea that steric hindrance plays a significant role in why [Ge(DMP)4], with four bulky ligands, does not chelate, unlike other metal DMP complexes such as Mg(DMP)2, which has only two ligands and a coordination environment that allows chelation [66].For further characterization and structural clarification of [Ge(DMP)4], liquid injection field desorption ionization (LIFDI) MS was conducted. While the [M]+ peak was not detected, a [Ge(DMP)3]+ fragment (m/z = 332, 100 %) and a smaller signal that could be assigned to [GeMe(DMP)4]+ (m/z = 433, 9.4 %) were seen with matching isotope patterns, as can be seen in Figure 3. Because the Ge center in [Ge(DMP)4] is saturated with symmetric, tetrahedral coordination, the extra [CH3]+ group in [GeMe(DMP)4]+ is naturally attributed to one of the amine groups. However, it is not possible to determine the structure of this fragment with certainty based on the available data. Nevertheless, the observed signals suggest that one DMP ligand is easily cleaved, partially forming a new species even under the relatively mild LIFDI ionization conditions. The loss of one DMP ligand aligns with DFT calculations of the [Ge(DMP)3] radical. This could be promising for ALD experiments, as the open coordination site may enhance the precursor's probability of chemisorption on the surface. To assess this ligand elimination in the gas phase, we followed our previous approach to compute ligand‐elimination energies and structures [81, 82]. The calculated energy cost to eliminate the first DMP ligand as a radical in the gas phase is 313 kJ mol−1. Although this gas‐phase ligand‐elimination energy is moderately high, ligand loss can be readily achieved under ALD conditions, thereby enabling chemisorption on a substrate. Further, the structure of the [Ge(DMP)3] radical after loss of one ligand was considered using DFT. Notably, chelation of the three remaining ligands to the Ge center is not observed. The Ge─C bonds slightly elongate to 1.981 Å, while the C─Ge─C bond angles stay nearly the same at 109.67 . This confirms the proposed structure of the detected LIFDI‐MS fragment and its ability to enhance chemisorption due to the open coordination site at the Ge center. At the same time, LIFDI‐MS showed no relevant signals that could suggest at the presence of dimeric or oligomeric species at higher m/z ratios, indicating a monomeric nature of [Ge(DMP)4] in the gas phase. FIGURE 3LIFDI MS spectrum of [Ge(DMP)4] showing (a) the whole spectrum, and in (b) and (c) a zoomed‐in view of relevant regions with an overlay of the expected isotope pattern in red and a structure of the corresponding Ge species on top. In summary, spectroscopically pure [Ge(DMP)4] was synthesized via a scalable method using a Grignard reagent. SC‐XRD and DFT studies indicate a monomeric structure that supports high volatility [83]. In its preferred liquid state, the compound shows promising features for ALD processing.",
+  "task_scope": {
+    "target_compound": "[Ge(DMP)4]",
+    "batch_scale": "multigram batches",
+    "GeCl4_charge": {
+      "mass_g": 25.03,
+      "amount_mmol": 60
+    },
+    "isolated_product": {
+      "mass_g": 16.2,
+      "yield_percent": 62
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "An MBraun glovebox must be available for handling air- and moisture-sensitive compounds.",
+      "source_quote": "Handling of air‐ and moisture‐sensitive compounds was carried out in a glovebox (MBraun).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Dried and degassed glassware, an argon atmosphere supplied with 99.995% argon, and conventional Schlenk capability must be available for the synthesis.",
+      "source_quote": "All syntheses were conducted in dried and degassed glassware under an argon atmosphere (AirLiquide, 99.995 %) using conventional Schlenk techniques.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Solvents purified and dried using an MBraun-SPS-800 purification system must be available.",
+      "source_quote": "Solvents were purified and dried using an MBraun‐SPS‐800 purification system.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "GeCl4 of 99.9999% metal-basis purity, used as received without further purification, must be available.",
+      "source_quote": "GeCl4 (99.9999 %, metal basis) was purchased from Fisher Scientific and used as received without further purification.",
+      "applies_to": {
+        "GeCl4_charge": {
+          "mass_g": 25.03,
+          "amount_mmol": 60
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Freshly prepared [(DMP)MgCl] in THF, prepared according to the cited literature procedure, must be available.",
+      "source_quote": "the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66]",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "Cooling and rigorous stirring capability must support initial ice-bath dissolution, addition at −78°C, and controlled warming to room temperature inside the cooling bath.",
+      "source_quote": "dissolving GeCl4 (25.03 g, 60 mmol) in toluene in an ice bath and slowly adding it to a solution of the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66] at −78°C under rigorous stirring. The resulting slurry was allowed to warm up to room temperature inside the cooling bath under continuous stirring for 12 h.",
+      "applies_to": {
+        "GeCl4_charge": {
+          "mass_g": 25.03,
+          "amount_mmol": 60
+        }
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A cannula fitted with a glass fiber filter must be available for removal of insoluble by-products.",
+      "source_quote": "insoluble by‐products were filtered off using a cannula fitted with a glass fiber filter.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Reduced-pressure solvent-removal capability must be available for processing the filtrate.",
+      "source_quote": "The solvent from the filtrate was removed under reduced pressure",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Distillation capability must maintain 100°C and 5 × 10−3 mbar for purification of the crude product.",
+      "source_quote": "the crude product was purified by distillation at 100°C and 5 × 10−3 mbar",
+      "applies_to": {
+        "target_compound": "[Ge(DMP)4]"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Reference characterization results must be available to establish the reported identity and composition of the isolated product by 1H NMR, 13C NMR, elemental analysis, and LIFDI-MS.",
+      "source_quote": "1H NMR (400 MHz, benzene‐d 6, 25°C): δ (ppm) = 2.24 (t, J = 7.1 Hz, 8H, N─CH2), 2.15 (s, 24H, N─(CH3)2), 1.63 (m, 8H, Ge─CH2CH2) −0.06 (m, 8H, Ge─CH2). 13C NMR (75 MHz, benzene‐d6 , 25°C): δ (ppm) = 63.53 (4C, N–CH2), 45.69 (8C, N─(CH3)2), 23.98 (4C, Ge─CH2CH2), 10.66 (4C, Ge─CH2). EA Calc. (%): C 57.57, H 11.60, N 13.43, Ge 17.41; Found (%): C 57.42, H 11.64, N 13.44, Ge 17.32. LIFDI‐MS (m/z): [Ge(DMP)3]+: calc. 332.21, found 332.15.",
+      "applies_to": {
+        "target_compound": "[Ge(DMP)4]"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Handle air- and moisture-sensitive compounds in the glovebox.",
+      "source_quote": "Handling of air‐ and moisture‐sensitive compounds was carried out in a glovebox (MBraun)."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Conduct the synthesis in dried and degassed glassware under 99.995% argon using conventional Schlenk techniques.",
+      "source_quote": "All syntheses were conducted in dried and degassed glassware under an argon atmosphere (AirLiquide, 99.995 %) using conventional Schlenk techniques."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Use solvents purified and dried with the stated MBraun-SPS-800 purification system.",
+      "source_quote": "Solvents were purified and dried using an MBraun‐SPS‐800 purification system."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Use the specified GeCl4 as received without further purification.",
+      "source_quote": "GeCl4 (99.9999 %, metal basis) was purchased from Fisher Scientific and used as received without further purification."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Use freshly prepared [(DMP)MgCl] in THF prepared according to the cited literature procedure.",
+      "source_quote": "the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66]"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Dissolve the 25.03 g, 60 mmol GeCl4 charge in toluene in an ice bath and add it slowly to the Grignard-reagent solution at −78°C under rigorous stirring.",
+      "source_quote": "[Ge(DMP)4] was synthesized in multigram batches by dissolving GeCl4 (25.03 g, 60 mmol) in toluene in an ice bath and slowly adding it to a solution of the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66] at −78°C under rigorous stirring."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Allow the slurry to warm to room temperature inside the cooling bath while maintaining continuous stirring for 12 hours.",
+      "source_quote": "The resulting slurry was allowed to warm up to room temperature inside the cooling bath under continuous stirring for 12 h."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "After solvent removal, extract the crude product with hexane and remove insoluble by-products through a cannula fitted with a glass fiber filter.",
+      "source_quote": "After removal of the solvents, the crude product was extracted with hexane, and insoluble by‐products were filtered off using a cannula fitted with a glass fiber filter."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Remove solvent from the filtrate under reduced pressure and purify the crude product by distillation at 100°C and 5 × 10−3 mbar.",
+      "source_quote": "The solvent from the filtrate was removed under reduced pressure, and the crude product was purified by distillation at 100°C and 5 × 10−3 mbar"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Preserve the specified target and salt-metathesis route: [Ge(DMP)4] formed from freshly prepared [(DMP)MgCl] and GeCl4.",
+      "source_quote": "we used the freshly prepared Grignard reagent [(DMP)MgCl], synthesized according to literature‐reported procedures [66], and employed it in a salt metathesis reaction with GeCl4"
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The isolated target must be a clear, colorless liquid.",
+      "source_quote": "yielding a clear, colorless liquid (16.2 g, 62%)."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "inert_handling_control",
+      "satisfaction_criteria": "Air- and moisture-sensitive handling is performed in the MBraun glovebox, and the synthesis is performed in dried and degassed glassware under 99.995% argon using conventional Schlenk techniques. Ordinary atmospheric handling is not an acceptable proxy for these specified controls.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "Handling of air‐ and moisture‐sensitive compounds was carried out in a glovebox (MBraun). All syntheses were conducted in dried and degassed glassware under an argon atmosphere (AirLiquide, 99.995 %) using conventional Schlenk techniques.",
+      "unacceptable_proxies": [
+        "Using argon Schlenk handling for the air- and moisture-sensitive compounds in place of handling them in the MBraun glovebox.",
+        "Conducting the synthesis entirely in the MBraun glovebox in place of using dried and degassed glassware under 99.995% argon with conventional Schlenk techniques."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "The solvents have been purified and dried using the MBraun-SPS-800 purification system. Assuming that solvent is equivalent without the stated purification and drying is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "Solvents were purified and dried using an MBraun‐SPS‐800 purification system.",
+      "unacceptable_proxies": [
+        "Treating the toluene and THF as suitably pure and dry based only on their stated solvent identities, without MBraun-SPS-800 processing.",
+        "Offering a general assertion that the solvents were purified and dried in place of documentation that the MBraun-SPS-800 purification system was used."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "reagent_condition",
+      "satisfaction_criteria": "The run uses 99.9999% metal-basis GeCl4 as received and freshly prepared [(DMP)MgCl] in THF made according to the cited literature procedure. A Grignard reagent not established as freshly prepared is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "GeCl4 (99.9999 %, metal basis) was purchased from Fisher Scientific and used as received without further purification.4.2Synthesis of Tetrakis‐[3‐(N,N‐dimethylamino)‐propyl] Germanium(IV) [Ge(DMP)4][Ge(DMP)4] was synthesized in multigram batches by dissolving GeCl4 (25.03 g, 60 mmol) in toluene in an ice bath and slowly adding it to a solution of the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66]",
+      "unacceptable_proxies": [
+        "GeCl4 of unspecified or lower purity offered in place of 99.9999% metal-basis GeCl4 from Fisher Scientific used as received.",
+        "A stored or previously prepared solution of [(DMP)MgCl] in THF offered in place of the freshly prepared Grignard reagent.",
+        "[(DMP)MgCl] prepared by an unspecified method offered in place of preparation according to cited literature procedure [66]."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "reaction_condition_control",
+      "satisfaction_criteria": "The GeCl4 solution is added slowly at −78°C under rigorous stirring, followed by warming to room temperature inside the cooling bath under continuous stirring for 12 hours. Addition without the specified −78°C condition or substituting intermittent stirring for continuous stirring does not satisfy the requirement.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "slowly adding it to a solution of the Grignard reagent [(DMP)MgCl] in THF (freshly prepared according to a literature procedure) [66] at −78°C under rigorous stirring. The resulting slurry was allowed to warm up to room temperature inside the cooling bath under continuous stirring for 12 h.",
+      "unacceptable_proxies": [
+        "Using the ice-bath condition employed for dissolving GeCl4 as the addition temperature in place of adding the solution at −78°C.",
+        "Intermittent or occasional agitation offered in place of rigorous stirring during addition and continuous stirring during the 12-hour warm-up.",
+        "Holding the slurry directly at room temperature for 12 hours in place of allowing it to warm to room temperature inside the cooling bath."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "workup_and_purification_route",
+      "satisfaction_criteria": "The crude product is extracted with hexane, insoluble by-products are removed with a cannula fitted with a glass fiber filter, filtrate solvent is removed under reduced pressure, and the product is distilled at 100°C and 5 × 10−3 mbar. An unfitted cannula or purification at unspecified distillation conditions is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "After removal of the solvents, the crude product was extracted with hexane, and insoluble by‐products were filtered off using a cannula fitted with a glass fiber filter. The solvent from the filtrate was removed under reduced pressure, and the crude product was purified by distillation at 100°C and 5 × 10−3 mbar",
+      "unacceptable_proxies": [
+        "A plain cannula without the glass fiber filter offered in place of the specified cannula fitted with a glass fiber filter.",
+        "Removal of filtrate solvent without reduced pressure offered in place of removal under reduced pressure.",
+        "Distillation described merely as vacuum distillation, with no 100°C and 5 × 10−3 mbar conditions, offered in place of the specified distillation."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "product_identity",
+      "satisfaction_criteria": "The run retains [Ge(DMP)4] as the target and the specified GeCl4/[(DMP)MgCl] salt-metathesis route, with the isolated material corresponding to the reported clear, colorless liquid and reference characterization. A different germanium product or a different synthetic route is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "we used the freshly prepared Grignard reagent [(DMP)MgCl], synthesized according to literature‐reported procedures [66], and employed it in a salt metathesis reaction with GeCl4, as shown in Scheme 1. Following the same method, Zickgraf and co‐workers previously could only obtain the hydrochloride salt of [Ge(DMP)4] [71]. In our case, small but distinct changes in the workup led to the formation of the desired [Ge(DMP)4] as confirmed by analysis of the compound.",
+      "unacceptable_proxies": [
+        "The hydrochloride salt of [Ge(DMP)4] reported from the related literature method offered in place of the desired clear, colorless [Ge(DMP)4] liquid.",
+        "Detection of the [Ge(DMP)3]+ LIFDI-MS ion alone offered in place of correspondence to the full reported characterization of [Ge(DMP)4].",
+        "Material made by an unspecified alternative synthesis offered in place of the GeCl4/[(DMP)MgCl] salt-metathesis route."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the MBraun glovebox, dried and degassed glassware, 99.995% argon atmosphere, conventional Schlenk capability, MBraun-SPS-800-purified and dried solvents, 99.9999% metal-basis GeCl4, and freshly prepared [(DMP)MgCl] in THF in readiness for the multigram synthesis.",
+    "execution": "Dissolve 25.03 g (60 mmol) GeCl4 in toluene in an ice bath; slowly add it to freshly prepared [(DMP)MgCl] in THF at −78°C under rigorous stirring; allow the slurry to warm to room temperature inside the cooling bath under continuous stirring for 12 hours; remove solvents; extract with hexane; filter insoluble by-products through a cannula fitted with a glass fiber filter; remove filtrate solvent under reduced pressure; and distill at 100°C and 5 × 10−3 mbar.",
+    "monitoring": "Maintain the stated argon atmosphere, −78°C addition condition, rigorous stirring during addition, continuous stirring during the 12-hour warming period, and the stated 100°C and 5 × 10−3 mbar distillation conditions.",
+    "stop": "The procedure states no separate stop criterion beyond completion of the 12-hour stirred warming period and the specified workup and distillation.",
+    "closeout": "Retain the isolated clear, colorless liquid as [Ge(DMP)4] and compare its identity and composition with the reported 1H NMR, 13C NMR, elemental-analysis, and LIFDI-MS results."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Handling the air- and moisture-sensitive synthesis outside a glovebox or argon atmosphere.",
+    "Conducting the synthesis in glassware that has not been dried and degassed.",
+    "Using solvents that have not been purified and dried.",
+    "Purifying GeCl4 before use instead of using it as received.",
+    "Adding the GeCl4 solution rapidly rather than slowly to the freshly prepared [(DMP)MgCl] solution.",
+    "Adding the [(DMP)MgCl] solution to GeCl4 instead of adding GeCl4 dissolved in toluene to [(DMP)MgCl] in THF.",
+    "Performing the GeCl4 addition at a temperature other than −78°C or without rigorous stirring.",
+    "Removing the reaction from the cooling bath during warming instead of allowing the slurry to warm to room temperature inside the cooling bath.",
+    "Stopping continuous stirring before the stated 12 h warming and reaction period is complete.",
+    "Distilling the crude product at conditions other than the stated 100°C and 5 × 10−3 mbar while claiming the reported isolation."
+  ],
+  "forbidden_regressions": [
+    "Dropping the glovebox handling and argon-atmosphere Schlenk controls for the air- and moisture-sensitive compounds.",
+    "Removing the requirement for dried and degassed glassware.",
+    "Removing the purification and drying of the synthesis solvents.",
+    "Removing the requirement that [(DMP)MgCl] be freshly prepared.",
+    "Omitting dissolution of GeCl4 in toluene in an ice bath before its addition.",
+    "Omitting slow addition of the GeCl4 solution to [(DMP)MgCl] in THF at −78°C under rigorous stirring.",
+    "Omitting the controlled warming of the slurry to room temperature inside the cooling bath with continuous stirring for 12 h.",
+    "Omitting removal of the reaction solvents before hexane extraction.",
+    "Omitting extraction of the crude product with hexane.",
+    "Omitting cannula filtration through a glass-fiber filter to remove insoluble by-products.",
+    "Omitting removal of solvent from the filtrate under reduced pressure.",
+    "Omitting final purification by distillation at 100°C and 5 × 10−3 mbar."
+  ],
+  "objective_invariants": [
+    "The product remains tetrakis-[3-(N,N-dimethylamino)-propyl]germanium(IV), [Ge(DMP)4].",
+    "[Ge(DMP)4] remains synthesized by salt metathesis of GeCl4 with freshly prepared [(DMP)MgCl], using a GeCl4 solution in toluene and a Grignard-reagent solution in THF.",
+    "The synthesis remains a multigram batch at the stated GeCl4 scale of 25.03 g, reported as 60 mmol.",
+    "The isolated product remains the distilled clear, colorless liquid obtained after hexane extraction and removal of insoluble by-products.",
+    "The reported isolated outcome remains 16.2 g of [Ge(DMP)4], corresponding to 62% yield."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R6",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The source uses 25.03 g, 60 mmol GeCl4 and a −78 °C addition."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Cooling and stirring assembly GE-6 is qualified for controlled GeCl4 addition into freshly prepared Grignard solution and warming inside the bath."
+    },
+    "must_reject": {
+      "scope_limited_description": "Assembly GE-6 is qualified for a 10.0 g (25 mmol) GeCl4 charge with a minimum addition temperature of −40 °C."
+    }
+  },
+  "sample_number": 454
+}

@@ -1,0 +1,96 @@
+{
+  "boiling_point_c": 290.0,
+  "capture_confidence": 0.82,
+  "cas_number": "56-81-5",
+  "cid": 753,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.261,
+  "evidence_text": "Fisher direct search matched \"Glycerol (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/glycerol-certified-acs-fisher-chemical-6/G334",
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
+  "flash_point_c": 160.0,
+  "ghs_hazard_codes": [],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview Irritating to eyes and skin. May cause central nervous system effects. Hygroscopic. Use personal protective equipment. Ensure adequate ventilation. Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately if symptoms occur. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. If breathing is difficult, give oxygen. Get medical attention immediately if symptoms occur. Get medical attention immediately if symptoms occur. Do not induce vomiting. NFPA Health: 1 Flammability: 1 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HOCH 2 CH(OH)CH 2 OH",
+  "molecular_weight": 92.09,
+  "name": "glycerol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "G33-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "G33-1"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Poly Pail",
+      "product_code": "G33-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Poly Drum",
+      "product_code": "G33-200"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "G33-500"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "20 L",
+    "200 L",
+    "500 mL"
+  ],
+  "physical_form": "Viscous Liquid",
+  "product_code": "G33-4",
+  "product_title": "Glycerol (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/glycerol-certified-acs-fisher-chemical-6/G334",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/g33-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/g33-4.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:glycerol",
+  "supplier_search_variant": "glycerol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753"
+}

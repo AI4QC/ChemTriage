@@ -1,0 +1,74 @@
+{
+  "active_metal": "rhodium",
+  "capture_confidence": 0.82,
+  "cas_number": "15956-28-2",
+  "cid": 168478,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:50Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Fisher direct search matched \"Rhodium(II) acetate, dimer, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/rhodium-ii-acetate-dimer-98-thermo-scientific/AAL15152ME",
+  "fetched_at": "2026-03-29T09:17:51.472737+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319"
+  ],
+  "handling_notes": [
+    "P264b-P280-P302+P352-P305+P351+P338-P332+P313-P362"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "[Rh(CO 2 CH 3 ) 2 ] 2",
+  "molecular_weight": 441.99,
+  "name": "rhodium acetate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mg",
+      "product_code": "AAL15152ME"
+    },
+    {
+      "package_size": "100 mg",
+      "product_code": "AAL15152MC"
+    }
+  ],
+  "package_sizes": [
+    "500 mg",
+    "100 mg"
+  ],
+  "product_code": "AAL15152ME",
+  "product_title": "Rhodium(II) acetate, dimer, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/rhodium-ii-acetate-dimer-98-thermo-scientific/AAL15152ME",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aal15152me.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aal15152me.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:rhodium acetate",
+  "supplier_search_variant": "rhodium acetate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/168478"
+}

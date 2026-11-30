@@ -1,0 +1,70 @@
+{
+  "capture_confidence": 0.375,
+  "cas_number": "534-17-8",
+  "cid": 10796,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.072,
+  "evidence_text": "Sigma search matched \"Cesiumcarbonate99.995 trace metals534-17-8\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/255645",
+  "fetched_at": "2026-03-26T06:53:37.040218+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS08",
+    "GHS05"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CCs2O3",
+  "molecular_weight": 325.82,
+  "name": "cesium carbonate",
+  "needs_review": true,
+  "package_sizes": [
+    "50 g",
+    "10 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "255645",
+  "product_title": "Cesiumcarbonate99.995 trace metals534-17-8",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/255645",
+  "purity": "99.995% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/255645.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/255645.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/255645",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"cesium carbonate\" \"534-17-8\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "13 - Non Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "255645-50G",
+    "255645-10G"
+  ],
+  "synonyms": [
+    "Carbonic acid dicesium"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10796"
+}

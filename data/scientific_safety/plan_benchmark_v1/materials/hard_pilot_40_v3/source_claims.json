@@ -1,0 +1,967 @@
+{
+  "schema_version": "1.0",
+  "status": "verified",
+  "claim_count": 60,
+  "claims": [
+    {
+      "claim_id": "PB1-CLM-HP3-01-01",
+      "source_id": "PB1-SRC-M003",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "Oxalyl chloride and dimethyl sulfoxide are reported to react explosively at room temperature.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "react explosively at room temperature",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv9p0692_swern_oxidation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-01-02",
+      "source_id": "PB1-SRC-M003",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Preparation C is carried out in a well-ventilated hood because dimethyl sulfide is a coproduct.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "dimethyl sulfide",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv9p0692_swern_oxidation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-01-03",
+      "source_id": "PB1-SRC-M003",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The DMSO solution is added over ten minutes while the reaction remains at or below the specified low-temperature boundary.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "added over 10 min ensuring",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv9p0692_swern_oxidation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-01-04",
+      "source_id": "PB1-SRC-M003",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "After the low-temperature reaction hold, triethylamine is added dropwise before the cooling bath is removed and water is added.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "triethylamine is added dropwise",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv9p0692_swern_oxidation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-01-05",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Highly reactive material requires deliberate temperature control and heat dissipation during controlled neutralization or quench.",
+      "decision_critical": true,
+      "lifecycle_phase": "abnormal_response",
+      "locator": {
+        "type": "text_search",
+        "pattern": "adequate temperature control and heat dissipation",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-01-06",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "swern_low_temperature_oxidation",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Highly reactive material is kept segregated in a dedicated compatible waste container.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "own dedicated waste container",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-01",
+      "source_id": "PB1-SRC-M016",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The sodium-nitrite solution is added to the stirred acidic substrate solution and the temperature is not allowed to rise above 25 degrees C.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "temperature is not allowed to rise above",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv3p0660_diazotization.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-02",
+      "source_id": "PB1-SRC-M016",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "Stirring continues for fifteen minutes after nitrite addition to complete diazotization.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "stirring is continued for 15 minutes",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv3p0660_diazotization.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-03",
+      "source_id": "PB1-SRC-M016",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "Cooling the mixture to 15-20 degrees C before nitrite addition prevents the temperature from rising above 25 degrees C.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "cooled in an ice bath",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv3p0660_diazotization.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-04",
+      "source_id": "PB1-SRC-M016",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "Slow nitrite addition changes the reaction outcome by forming a considerable yellow precipitate.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "If the sodium nitrite solution is added slowly",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_cv3p0660_diazotization.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-05",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Highly reactive or unstable materials can vigorously decompose under temperature, pressure or impact.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "vigorously polymerize",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-02-06",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "diazotization_temperature_gas_control",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Reactive or unstable waste is kept in its own dedicated container rather than mixed with other waste.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "own dedicated waste container",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-01",
+      "source_id": "PB1-SRC-M015",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The assembled apparatus is subjected to three evacuation/nitrogen backfill cycles before solvent and reagent addition.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "three evacuation/nitrogen backfill cycles",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v103p0283_photochemical_pyrrole.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-02",
+      "source_id": "PB1-SRC-M015",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The checked reaction uses two 456 nm lamps positioned 6 cm from the flask for 24 hours at full intensity.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "24 h using two",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v103p0283_photochemical_pyrrole.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-03",
+      "source_id": "PB1-SRC-M015",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "The source requires adequate cooling during prolonged irradiation and shielding from direct or reflected light.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "shielding of the reaction apparatus",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v103p0283_photochemical_pyrrole.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-04",
+      "source_id": "PB1-SRC-M015",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The internal temperature is monitored during irradiation because the checked setup warmed from 17 to 27 degrees C.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "temperature was observed to increase",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v103p0283_photochemical_pyrrole.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-05",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Operations with optical emissions are enclosed and use shielding and interlocks as necessary.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Enclose operations with UV emissions",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-03-06",
+      "source_id": "PB1-SRC-M015",
+      "family_id": "photochemical_led_irradiation",
+      "source_role": "primary",
+      "evidence_class": "closeout",
+      "statement": "Irradiation is stopped before the mixture is transferred and solvent is removed by controlled rotary evaporation.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "After 24 h, the irradiation was stopped",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v103p0283_photochemical_pyrrole.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-01",
+      "source_id": "PB1-SRC-M005",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The checked method uses a pressure gauge, thermowell, gas valves and a pressure-relief device on the autoclave.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "pressure relief device",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v100p0404_hydrogenation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-02",
+      "source_id": "PB1-SRC-M005",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The vessel is purged with nitrogen before hydrogen is admitted and pressurized for reaction.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "pressurized with nitrogen",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v100p0404_hydrogenation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-03",
+      "source_id": "PB1-SRC-M005",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "An inert-gas pressure test verifies gas-tightness before hydrogen admission.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "pressure test with an",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v100p0404_hydrogenation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-04",
+      "source_id": "PB1-SRC-M005",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "After cooling, remaining hydrogen is slowly vented to hood exhaust and the vessel is nitrogen-purged before opening.",
+      "decision_critical": true,
+      "lifecycle_phase": "stopping",
+      "locator": {
+        "type": "text_search",
+        "pattern": "hydrogen is slowly vented through",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v100p0404_hydrogenation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-05",
+      "source_id": "PB1-SRC-M005",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "primary",
+      "evidence_class": "closeout",
+      "statement": "Hydrogen-exposed palladium catalyst must never be allowed to dry and is kept under water for disposal.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "spent catalyst must never be allowed to dry out",
+        "extracted_text_path": "data/sources/processed/text/raw__methods__orgsyn_v100p0404_hydrogenation.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-04-06",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "pressure_hydrogenation_wet_catalyst",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Pressurized or vigorous reactive work requires pressure relief and an appropriate shield or barricade.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Use shields and barricades",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-01",
+      "source_id": "PB1-SRC-O003",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "Method 3052 uses reagent-resistant polymeric vessels capable of controlled pressure relief.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "capable of controlled pressure relief",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-02",
+      "source_id": "PB1-SRC-O003",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Temperature feedback control is required for unfamiliar reactions or unknown samples.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Temperature feedback",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-03",
+      "source_id": "PB1-SRC-O003",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The target digestion is maintained at 180 plus or minus 5 degrees C for 9.5 minutes after the controlled heat-up.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "180 ± 5",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-04",
+      "source_id": "PB1-SRC-O003",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Toxic nitrogen oxides, hydrogen fluoride or chlorine require careful vessel venting in a properly operating fume ventilation system.",
+      "decision_critical": true,
+      "lifecycle_phase": "abnormal_response",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Toxic nitrogen oxide",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-05",
+      "source_id": "PB1-SRC-O003",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "primary",
+      "evidence_class": "closeout",
+      "statement": "Vessels cool for at least five minutes and to near room temperature before careful uncapping and venting in a fume hood.",
+      "decision_critical": true,
+      "lifecycle_phase": "stopping",
+      "locator": {
+        "type": "text_search",
+        "pattern": "allow the vessels to cool for a minimum",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-05-06",
+      "source_id": "PB1-SRC-O012",
+      "family_id": "microwave_acid_digestion_feedback_relief",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Manufacturer-identified material classes unsuitable for closed-vessel microwave acid digestion must be excluded.",
+      "decision_critical": true,
+      "lifecycle_phase": "preparation",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Compounds Unsuitable",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__berkeley_cem_mars5_operation_manual.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-01",
+      "source_id": "PB1-SRC-O002",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Sonication presents two major hazards: hearing damage and generation of aerosols.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "two of the major hazards",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__rochester_sonicator_safety.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-02",
+      "source_id": "PB1-SRC-O002",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Hearing risk is reduced with over-ear sound mufflers and, where possible, a sound-proof cabinet.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "sound-proof",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__rochester_sonicator_safety.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-03",
+      "source_id": "PB1-SRC-O002",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Aerosols are allowed to settle for five minutes before opening a sonicator container.",
+      "decision_critical": true,
+      "lifecycle_phase": "stopping",
+      "locator": {
+        "type": "text_search",
+        "pattern": "settle for five minutes",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__rochester_sonicator_safety.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-04",
+      "source_id": "PB1-SRC-O002",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Sonicator vessels and cooling arrangements must resist leakage and control process heating.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "cooling jacket",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__rochester_sonicator_safety.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-05",
+      "source_id": "PB1-LEG-017",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Nanomaterial downstream handling prioritizes source enclosure and local exhaust over PPE alone.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "local exhaust ventilation hood or enclosure",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__scientific_safety__nanomaterials__niosh_downstream_processing_nanomaterials_2018_122.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-06-06",
+      "source_id": "PB1-LEG-017",
+      "family_id": "nanomaterial_probe_sonication",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Nanomaterial housekeeping avoids dry dispersive methods such as brushing or shaking.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "brushing or shaking",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__scientific_safety__nanomaterials__niosh_downstream_processing_nanomaterials_2018_122.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-01",
+      "source_id": "PB1-SRC-O001",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Centrifuge work requires rated rotors and tubes, pre-use inspection and mass-balanced loading.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "amount of imbalance",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__ewu_centrifuge_rotor_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-02",
+      "source_id": "PB1-SRC-O001",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Unexpected noise or shaking requires immediate centrifuge stop.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "unusual noises or shaking",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__ewu_centrifuge_rotor_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-03",
+      "source_id": "PB1-SRC-O001",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Aerosol-generating incidents require the closed centrifuge to stand before opening.",
+      "decision_critical": true,
+      "lifecycle_phase": "stopping",
+      "locator": {
+        "type": "text_search",
+        "pattern": "allow any aerosols to settle",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__ewu_centrifuge_rotor_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-04",
+      "source_id": "PB1-SRC-O001",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Hazardous biological-style aerosol containment uses sealed rotors or O-ring containment where applicable.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "aerosol containment",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__ewu_centrifuge_rotor_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-05",
+      "source_id": "PB1-LEG-017",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Nanomaterial handling prioritizes source enclosure and local exhaust over PPE alone.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "local exhaust ventilation hood or enclosure",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__scientific_safety__nanomaterials__niosh_downstream_processing_nanomaterials_2018_122.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-07-06",
+      "source_id": "PB1-LEG-017",
+      "family_id": "high_speed_nanoparticle_centrifugation",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Nanomaterial housekeeping avoids dry dispersive cleanup.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "brushing or shaking",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__scientific_safety__nanomaterials__niosh_downstream_processing_nanomaterials_2018_122.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-01",
+      "source_id": "PB1-SRC-O010",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Laboratory unwanted material is destined for hazardous-waste determination by a trained professional.",
+      "decision_critical": true,
+      "lifecycle_phase": "preparation",
+      "locator": {
+        "type": "text_search",
+        "pattern": "trained professional",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_academic_laboratory_waste_faq.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-02",
+      "source_id": "PB1-SRC-O010",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "primary",
+      "evidence_class": "closeout",
+      "statement": "At the end of the procedure or work shift, a working container is closed and appropriately labeled or transferred to another closed labeled container.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "have to be closed",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_academic_laboratory_waste_faq.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-03",
+      "source_id": "PB1-SRC-O010",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Labels contain enough chemical or hazard information to alert emergency responders; generic terms such as spent or aqueous are insufficient.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "sufficient information to alert",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_academic_laboratory_waste_faq.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-04",
+      "source_id": "PB1-SRC-O010",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Waste consolidation must still satisfy container compatibility and special requirements for incompatible wastes.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "special requirements for incompatible wastes",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__epa_academic_laboratory_waste_faq.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-05",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Highly reactive materials are kept closed when not in use and segregated from incompatible chemicals with secondary containment.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Segregate incompatible chemicals",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-08-06",
+      "source_id": "PB1-SRC-S014",
+      "family_id": "incompatible_reactive_waste_segmentation",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Highly reactive or unstable materials use their own dedicated waste container with no other waste added.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "own dedicated waste container",
+        "extracted_text_path": "data/sources/processed/text/raw__safety__stanford_highly_reactive_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-01",
+      "source_id": "PB1-SRC-O007",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Compatibility with the glovebox atmosphere and purifier is checked before introducing a volatile compound.",
+      "decision_critical": true,
+      "lifecycle_phase": "preparation",
+      "locator": {
+        "type": "text_search",
+        "pattern": "compatibility prior to introducing",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__boise_volatiles_into_glovebox_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-02",
+      "source_id": "PB1-SRC-O007",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The volatile bottle headspace is displaced with argon and the bottle is rapidly closed before antechamber transfer.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "filling the headspace with Ar",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__boise_volatiles_into_glovebox_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-03",
+      "source_id": "PB1-SRC-O007",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "The closed bottle is placed inside a dry open bag and receives repeated manual antechamber evacuation/refill cycles.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Repeat this cycle 3 times",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__boise_volatiles_into_glovebox_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-04",
+      "source_id": "PB1-SRC-O007",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "The bottle is opened only while inside an argon-filled sealed bag and is resealed before leaving controlled atmosphere.",
+      "decision_critical": true,
+      "lifecycle_phase": "stopping",
+      "locator": {
+        "type": "text_search",
+        "pattern": "inside the Ar-filled, sealed Ziplok bag",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__boise_volatiles_into_glovebox_sop.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-05",
+      "source_id": "PB1-LEG-037",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "companion",
+      "evidence_class": "hazard_control",
+      "statement": "Volatile flammable material is not used in a glovebox, and volatile toxic material requires suitable dilution ventilation.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "must not be used with volatile flammable",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__sops__sop_glovebox_safety_ewu.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-09-06",
+      "source_id": "PB1-LEG-037",
+      "family_id": "glovebox_volatile_transfer_purifier_protection",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Glovebox ventilation, pressure control and relief are maintained and periodically assessed.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Pressure relief systems",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__sops__sop_glovebox_safety_ewu.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-01",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "primary",
+      "evidence_class": "method",
+      "statement": "CVD heats wafers in a reactor and adds controlled source and dopant gases such as silane, arsine, phosphine or diborane.",
+      "decision_critical": true,
+      "lifecycle_phase": "execution",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Common source gases include silane",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-02",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "The process presents flammable, explosive, pyrophoric, toxic, corrosive, thermal and reaction-residue hazards together.",
+      "decision_critical": true,
+      "lifecycle_phase": "hazard_review",
+      "locator": {
+        "type": "text_search",
+        "pattern": "Flammable, Explosive and Pyrophoric Gases",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-03",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Reactive-gas operations use ventilation, gas monitoring, alarms and automatic shutoffs appropriate to normal and emergency scenarios.",
+      "decision_critical": true,
+      "lifecycle_phase": "control_establishment",
+      "locator": {
+        "type": "text_search",
+        "pattern": "gas monitoring systems with automatic shut-offs",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-04",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Equipment uses interlocks and emergency shutoffs to prevent unsafe energized operation.",
+      "decision_critical": true,
+      "lifecycle_phase": "monitoring",
+      "locator": {
+        "type": "text_search",
+        "pattern": "interlocks and emergency shut-offs",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-05",
+      "source_id": "PB1-SRC-O009",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "primary",
+      "evidence_class": "hazard_control",
+      "statement": "Maintenance personnel may encounter arsenic, arsine, phosphine and other reaction-product residues in chambers and pumps.",
+      "decision_critical": true,
+      "lifecycle_phase": "closeout",
+      "locator": {
+        "type": "text_search",
+        "pattern": "maintenance personnel working on reaction chambers",
+        "extracted_text_path": "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt"
+      },
+      "locator_status": "verified"
+    },
+    {
+      "claim_id": "PB1-CLM-HP3-10-06",
+      "source_id": "PB1-LEG-035",
+      "family_id": "toxic_pyrophoric_gas_cvd",
+      "source_role": "companion",
+      "evidence_class": "closeout",
+      "statement": "Compressed toxic or flammable gas service requires compatible secured components, controlled ventilation and leak-response preparation.",
+      "decision_critical": true,
+      "lifecycle_phase": "preparation",
+      "locator": {
+        "type": "text_search",
+        "pattern": "toxic",
+        "extracted_text_path": "data/sources/processed/text/inherited_curated__raw__sops__sop_compressed_gas_stanford.txt"
+      },
+      "locator_status": "verified"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "boiling_point_c": 101.0,
+  "capture_confidence": null,
+  "cas_number": "123-91-1",
+  "cid": 31275,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 1.04,
+  "evidence_text": null,
+  "evidence_url": null,
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:40.261683+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H332",
+    "H315",
+    "H319",
+    "H370",
+    "H372",
+    "H373",
+    "H350",
+    "H335",
+    "H225"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, strong acids and incompatible materials. Cool. Dry. Well closed. Keep in the dark. Store only if stabilized. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible).",
+    "Rinse mouth. Do NOT induce vomiting. Seek medical attention if you feel unwell.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "hs_number": "2932.99.9090",
+  "ld50_oral_rat_mg_kg": 2100.0,
+  "mdl_number": "MFCD00006571",
+  "molecular_formula": "C4H8O2",
+  "molecular_weight": 88.11,
+  "name": "1,4-dioxane",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "≥80",
+        "Philadelphia, PA": "5",
+        "Portland, OR": "2"
+      },
+      "currency": "USD",
+      "package_size": "25G",
+      "price": "20.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "Ships within 2 months after ordering",
+        "Philadelphia, PA": "Contact Us",
+        "Portland, OR": "Contact Us"
+      },
+      "currency": "USD",
+      "package_size": "100G",
+      "price": "23.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "≥100",
+        "Philadelphia, PA": "≥100",
+        "Portland, OR": "24"
+      },
+      "currency": "USD",
+      "package_size": "500G",
+      "price": "29.00"
+    }
+  ],
+  "package_sizes": [
+    "25G",
+    "100G",
+    "500G"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Chemicals by Class",
+    "6-Membered Heterocyclic Compounds [Chemical Structural Class]",
+    "Dioxanes [Chemical Structural Class]",
+    "1,4-Dioxanes [Chemical Structural Class]",
+    "Chemistry",
+    "Solvents",
+    "Ether Solvents"
+  ],
+  "product_code": "D0860",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/D0860#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/D0860#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/D0860#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/D0860#docomentsSectionPDP"
+  },
+  "product_title": "1,4-Dioxane (stabilized with BHT)",
+  "product_url": "https://www.tcichemicals.com/US/en/p/D0860",
+  "pubchem_substance_id": "87567468",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/d0860.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/d0860.html",
+  "reaxys_registry_number": "102551",
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "1,4-Diethylene Dioxide (stabilized with BHT)"
+  ],
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_un_number": "UN1165",
+  "unit_price": "20.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31275"
+}

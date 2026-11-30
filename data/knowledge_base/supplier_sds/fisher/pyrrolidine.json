@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 86.0,
+  "capture_confidence": 0.82,
+  "cas_number": "123-75-1",
+  "cid": 31268,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:49Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.866,
+  "evidence_text": "Fisher direct search matched \"Pyrrolidine, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/pyrrolidine-99-thermo-scientific/AC132082500",
+  "fetched_at": "2026-03-29T09:24:54.738266+00:00",
+  "flash_point_c": 3.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H314",
+    "H318",
+    "H332",
+    "H301",
+    "H330",
+    "H370"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present and easy to do. Continue rinsi"
+  ],
+  "ld50_oral_rat_mg_kg": 300.0,
+  "molecular_weight": 71.11,
+  "name": "pyrrolidine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC132082500"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC132081000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC132080010"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC132080025"
+    }
+  ],
+  "package_sizes": [
+    "250 mL",
+    "100 mL",
+    "1 L",
+    "2.5 L"
+  ],
+  "product_code": "AC132082500",
+  "product_title": "Pyrrolidine, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/pyrrolidine-99-thermo-scientific/AC132082500",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac132082500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac132082500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:pyrrolidine",
+  "supplier_search_variant": "pyrrolidine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31268"
+}

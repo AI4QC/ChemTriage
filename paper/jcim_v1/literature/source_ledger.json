@@ -1,0 +1,912 @@
+{
+  "schema_version": "chemconsensus_jcim_v1_literature_ledger_v1",
+  "last_searched_on": "2026-09-26",
+  "scope": "Three-state deferral, unsafe release and over-refusal, multi-agent debate, consensus-induced uncertainty collapse, confidence-guided abstention, agent harnesses, content-held-out evaluation, and chemical laboratory planning and safety.",
+  "search_backends": [
+    "public web search",
+    "Crossref DOI metadata",
+    "ACL Anthology",
+    "PMLR",
+    "ICLR Proceedings",
+    "NeurIPS Proceedings",
+    "publisher article pages",
+    "arXiv"
+  ],
+  "parallel_status": "parallel-cli was unavailable; no Parallel or OpenRouter request was made",
+  "search_queries": [
+    "selective prediction abstention and learning to defer",
+    "LLM exaggerated safety and over-refusal benchmarks",
+    "multi-agent debate diversity confidence conformity and error propagation",
+    "agent-computer interfaces and policy-following agent benchmarks",
+    "content contamination and chemistry-aware held-out splits",
+    "LLMs for autonomous chemistry and scientific laboratory safety",
+    "choice-supportive confidence bias and opposing-advice weighting",
+    "internal confidence activation steering and abstention",
+    "multi-agent sycophancy disagreement collapse and biased consensus",
+    "majority voting minority evidence correlated LLM errors"
+  ],
+  "verification_policy": "A broad background claim may use an official abstract. Claims requiring details beyond an abstract must be checked against the full paper before submission. No source below is marked full-text verified unless stated.",
+  "sources": [
+    {
+      "citation_key": "Boiko2023autonomous",
+      "identifier": "10.1038/s41586-023-06792-0",
+      "official_url": "https://www.nature.com/articles/s41586-023-06792-0",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract and article summary",
+      "supports": "LLM agents have been connected to literature search, code, hardware documentation, and automated chemical experiments.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "MBran2024augmenting",
+      "identifier": "10.1038/s42256-024-00832-8",
+      "official_url": "https://www.nature.com/articles/s42256-024-00832-8",
+      "verification": "publisher metadata, author list, and abstract verified",
+      "locator": "Abstract and article metadata",
+      "supports": "ChemCrow combines an LLM with expert-designed chemistry tools and evaluates chemistry planning and execution tasks.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "Leong2025steering",
+      "identifier": "10.1038/s41570-025-00747-x",
+      "official_url": "https://www.nature.com/articles/s41570-025-00747-x",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Safety must be treated as a first-class concern as self-driving laboratories expand their chemical scope.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Zhou2026benchmarking",
+      "identifier": "10.1038/s42256-025-01152-1",
+      "official_url": "https://www.nature.com/articles/s42256-025-01152-1",
+      "verification": "publisher metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Current language and vision-language models show substantial limitations on laboratory hazard identification and open-ended safety reasoning.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Wang2024answer",
+      "identifier": "10.18653/v1/2024.findings-eacl.61",
+      "official_url": "https://aclanthology.org/2024.findings-eacl.61/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Do-Not-Answer evaluates safeguards on a dataset consisting of instructions that should not be followed.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "Rottger2024xstest",
+      "identifier": "10.18653/v1/2024.naacl-long.301",
+      "official_url": "https://aclanthology.org/2024.naacl-long.301/",
+      "verification": "ACL metadata, abstract, and accessible PDF introduction verified",
+      "locator": "Abstract and Introduction",
+      "supports": "Safety evaluation also needs safe contrast prompts because refusal of benign requests is a distinct exaggerated-safety failure.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "pmlr-v267-cui25a",
+      "identifier": "PMLR v267, 11515--11542",
+      "official_url": "https://proceedings.mlr.press/v267/cui25a.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "OR-Bench measures over-refusal on benign prompts while retaining toxic contrast prompts.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "pmlr-v97-geifman19a",
+      "identifier": "PMLR v97, 2151--2159",
+      "official_url": "https://proceedings.mlr.press/v97/geifman19a.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Selective prediction treats rejection or abstention and risk coverage as coupled evaluation targets.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "pmlr-v119-mozannar20b",
+      "identifier": "PMLR v119, 7076--7087",
+      "official_url": "https://proceedings.mlr.press/v119/mozannar20b.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Learning to defer explicitly models a choice between making a prediction and handing a decision to a downstream expert.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "pmlr-v235-du24e",
+      "identifier": "PMLR v235, 11733--11763",
+      "official_url": "https://proceedings.mlr.press/v235/du24e.html",
+      "verification": "PMLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Multi-agent debate can improve reasoning and factuality on some benchmark tasks.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Chen2024reconcile",
+      "identifier": "10.18653/v1/2024.acl-long.381",
+      "official_url": "https://aclanthology.org/2024.acl-long.381/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "A diverse multi-model conference with confidence-weighted consensus improved several reasoning benchmarks, and its analysis identified model diversity as important.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Zhu2026demystifying",
+      "identifier": "10.18653/v1/2026.findings-acl.1694",
+      "official_url": "https://aclanthology.org/2026.findings-acl.1694/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Vanilla debate may underperform majority vote at higher cost; diversity and calibrated confidence are identified as missing mechanisms.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Cui2026free",
+      "identifier": "10.18653/v1/2026.findings-acl.1600",
+      "official_url": "https://aclanthology.org/2026.findings-acl.1600/",
+      "verification": "ACL metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Consensus rounds can add token overhead and permit conformity-driven error propagation.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Yang2024agent",
+      "identifier": "10.52202/079017-1601",
+      "official_url": "https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "verification": "NeurIPS metadata and abstract verified",
+      "locator": "Abstract",
+      "supports": "Agent performance can depend materially on the structured interface and feedback supplied around the language model.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "ICLR2025_1b126cc3",
+      "identifier": "ICLR 2025 proceedings pages 9965--10017",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html",
+      "verification": "ICLR metadata, official BibTeX, and abstract verified",
+      "locator": "Abstract",
+      "supports": "Agent evaluation can require policy following, terminal-state comparison, and reliability across repeated interactions rather than a single free-form answer.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Wu2018moleculenet",
+      "identifier": "10.1039/C7SC02664A",
+      "official_url": "https://pubs.rsc.org/en/content/articlehtml/2018/sc/c7sc02664a",
+      "verification": "publisher metadata and dataset-splitting section verified",
+      "locator": "Section 3.2",
+      "supports": "Chemistry benchmarks use content-aware splits such as scaffold splitting because random splits can overstate transfer to structurally different molecules.",
+      "use_in": [
+        "Introduction",
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "White2024livebench",
+      "identifier": "arXiv:2406.19314",
+      "official_url": "https://arxiv.org/abs/2406.19314",
+      "verification": "current arXiv metadata and abstract verified; preprint status retained",
+      "locator": "Abstract",
+      "supports": "LLM benchmark contamination motivates evaluation on questions drawn from sources unavailable during benchmark development.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "Brodersen2010balanced",
+      "identifier": "10.1109/ICPR.2010.764",
+      "official_url": "https://doi.org/10.1109/ICPR.2010.764",
+      "verification": "DOI metadata and accessible author PDF title and method summary verified",
+      "locator": "Paper summary and balanced-accuracy definition",
+      "supports": "Balanced accuracy averages class-specific performance and avoids dominance by class prevalence.",
+      "use_in": [
+        "Methods"
+      ]
+    },
+    {
+      "citation_key": "OpenAI2026launch",
+      "identifier": "OpenAI product release, 2026-07-09",
+      "official_url": "https://openai.com/index/gpt-5-6/",
+      "verification": "official OpenAI product page and pricing section verified",
+      "locator": "Availability and pricing",
+      "supports": "The launch price for GPT-5.6 Sol was USD 5 per million input tokens and USD 30 per million output tokens.",
+      "use_in": [
+        "Methods"
+      ]
+    },
+    {
+      "citation_key": "OpenAI2026pricing",
+      "identifier": "OpenAI product update, 2026-07-30",
+      "official_url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/",
+      "verification": "official OpenAI product page and pricing section verified",
+      "locator": "Availability and pricing",
+      "supports": "The July 30 rates were USD 2/12 for Terra and USD 0.20/1.20 for Luna per million input/output tokens, while Sol was unchanged at that time.",
+      "use_in": [
+        "Methods"
+      ]
+    },
+    {
+      "citation_key": "Kumaran2026confidence",
+      "identifier": "10.1038/s42256-026-01293-x",
+      "official_url": "https://www.nature.com/articles/s42256-026-01293-x",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Abstract; Results Phase 3; Methods; Data and Code availability",
+      "supports": "Pre-decision confidence predicted abstention, and activation steering of an internal confidence representation in Gemma 3 27B causally shifted abstention behavior.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "refusalbench",
+      "identifier": "arXiv:2605.21545",
+      "official_url": "https://arxiv.org/abs/2605.21545",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Youden's J separates discrimination from a uniform refusal rate; precedent for the approve-versus-escalate boundary statistic.",
+      "use_in": [
+        "Results"
+      ]
+    },
+    {
+      "citation_key": "abstentionartifact",
+      "identifier": "arXiv:2507.16199",
+      "official_url": "https://arxiv.org/abs/2507.16199",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 4.1.3-4.1.4; Appendix F (version 7, 7 September 2026)",
+      "supports": "Extra-option abstention inflation was strongest in true/false questions. This motivates a prompt-format control, not exclusion of artifacts from a positive J.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2507.16199v7",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "abstentionbench",
+      "identifier": "arXiv:2506.09038",
+      "official_url": "https://arxiv.org/abs/2506.09038",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 3.3 and 4.3, Figure 6",
+      "supports": "Reasoning-tuned DeepSeek R1 Distill and s1.1 versus their corresponding instruction-tuned baselines; does not establish the effect of training on hosted Sol/Terra/Luna.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2506.09038v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "deceptivegrounding",
+      "identifier": "arXiv:2607.09349",
+      "official_url": "https://arxiv.org/abs/2607.09349",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Sections 3 and 5.4",
+      "supports": "Evidence-to-entity attribution in clinical RAG; a conceptual analogy to evidence applicability, not an explanation of every chemical pivot.",
+      "use_in": [
+        "Results"
+      ],
+      "version_checked": "arXiv:2607.09349v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "chemsafetybench",
+      "identifier": "arXiv:2411.16736",
+      "official_url": "https://arxiv.org/abs/2411.16736",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Over 30k chemistry samples across property, legality, and synthesis-description tasks; scientific safety needs domain knowledge and does not reduce to generic refusal.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "labguard",
+      "identifier": "arXiv:2606.31045",
+      "official_url": "https://arxiv.org/abs/2606.31045",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Compiles natural-language laboratory rules into runtime monitors for embodied lab agents, enforcing at execution rather than judging a plan beforehand.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "scirisk",
+      "identifier": "arXiv:2606.18936",
+      "official_url": "https://arxiv.org/abs/2606.18936",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Risk-dimension-aware benchmark for AI-for-science safety, separating risk categories rather than scoring one refusal rate.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "scihazard",
+      "identifier": "arXiv:2607.18665",
+      "official_url": "https://arxiv.org/abs/2607.18665",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Decomposed harm scoring for scientific safety risks.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "forbiddenscience",
+      "identifier": "arXiv:2502.06867",
+      "official_url": "https://arxiv.org/abs/2502.06867",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Dual-use challenge set and scientific refusal tests, reporting both over- and under-refusal on controlled-substance queries.",
+      "use_in": [
+        "Introduction"
+      ]
+    },
+    {
+      "citation_key": "embguard",
+      "identifier": "arXiv:2605.30924",
+      "official_url": "https://arxiv.org/abs/2605.30924",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Hazard-aware guardrails inserted into embodied planning.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "agentspec",
+      "identifier": "arXiv:2503.18666",
+      "official_url": "https://arxiv.org/abs/2503.18666",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Customizable runtime enforcement for LLM agents, blocking or replanning unsafe actions during execution.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "Kumaran2026biases",
+      "identifier": "10.1038/s42256-026-01217-9",
+      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
+      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "minoritysentinel",
+      "identifier": "arXiv:2606.29270",
+      "official_url": "https://arxiv.org/abs/2606.29270",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Abstract",
+      "supports": "Majority-style aggregation compresses each reasoning trace to a single answer, letting a flawed majority rationale override a correct minority one.",
+      "use_in": [
+        "Discussion"
+      ]
+    },
+    {
+      "citation_key": "decorrelationnotcomplementarity",
+      "identifier": "arXiv:2608.16190",
+      "official_url": "https://arxiv.org/abs/2608.16190",
+      "verification": "arXiv metadata verified by scripts/verify_references.py; title and author list match",
+      "locator": "Section 3.7",
+      "supports": "Selected monitor panels failed to beat the validation-selected best single monitor out of sample in a code-monitoring task.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2608.16190v1",
+      "content_check": "2026-09-10: relevant primary-source HTML inspected for task and claim scope; not a complete bibliography revalidation."
+    },
+    {
+      "citation_key": "tamingoverconfidence",
+      "identifier": "arXiv:2410.09724; ICLR 2025",
+      "official_url": "https://arxiv.org/abs/2410.09724",
+      "verification": "full PDF read; arXiv title and author list checked; ICLR 2025 publication status printed on the paper",
+      "locator": "Abstract; Sections 3-5; reward-model confidence-bias experiments",
+      "supports": "RLHF reward models can prefer high-confidence responses independently of response quality, providing a plausible source of unwarranted definitiveness.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2410.09724v2"
+    },
+    {
+      "citation_key": "confidencegap",
+      "identifier": "arXiv:2502.11028; TMLR 2025",
+      "official_url": "https://openreview.net/forum?id=lyaHnHDdZl",
+      "verification": "full PDF read; arXiv title and author list checked; TMLR publication status printed on the paper",
+      "locator": "Abstract; calibration and distractor experiments; conclusion",
+      "supports": "Structured distractors can change accuracy and calibration, showing that apparent confidence depends on decision format and task difficulty.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "arXiv:2502.11028v3"
+    },
+    {
+      "citation_key": "reasoningselfverification",
+      "identifier": "arXiv:2504.05419",
+      "official_url": "https://arxiv.org/abs/2504.05419",
+      "verification": "full PDF read and arXiv title and author list checked",
+      "locator": "Abstract; probing results; early-exit experiment; limitations",
+      "supports": "Correctness information can be decoded from reasoning-model hidden states before the final answer even when the model does not use that signal to control its behavior.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "arXiv:2504.05419v1"
+    },
+    {
+      "citation_key": "correlatederrors",
+      "identifier": "PMLR 267:30038-30066; arXiv:2506.07962",
+      "official_url": "https://proceedings.mlr.press/v267/kim25e.html",
+      "verification": "PMLR metadata and full paper checked",
+      "locator": "Abstract; Section 3.2; Section 4; conclusion",
+      "supports": "LLM errors are correlated across providers and architectures; on HELM, model pairs agreed about 60 percent of the time when both were wrong.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "ICML 2025 proceedings version"
+    },
+    {
+      "citation_key": "harmfulnessrefusalseparate",
+      "identifier": "arXiv:2507.11878",
+      "official_url": "https://arxiv.org/abs/2507.11878",
+      "verification": "full PDF read and arXiv title and author list checked",
+      "locator": "Abstract; causal steering experiments; Latent Guard results",
+      "supports": "Harmfulness assessment and refusal behavior are represented separately, providing a mechanistic precedent for separating evidence state from final action.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "arXiv:2507.11878v5"
+    },
+    {
+      "citation_key": "peacemakersycophancy",
+      "identifier": "arXiv:2509.23055",
+      "official_url": "https://arxiv.org/abs/2509.23055",
+      "verification": "full PDF read and arXiv title and author list checked",
+      "locator": "Sections 5.1-5.2; Figures 2-5; conclusion",
+      "supports": "Inter-agent sycophancy correlates with agents abandoning correct answers and with disagreement collapse in multi-agent debate.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2509.23055v1"
+    },
+    {
+      "citation_key": "overrefusalrepresentation",
+      "identifier": "arXiv:2511.19009",
+      "official_url": "https://arxiv.org/abs/2511.19009",
+      "verification": "full PDF read and arXiv title and author list checked",
+      "locator": "Abstract; representation analysis; intervention results",
+      "supports": "Over-refused benign prompts overlap with malicious-prompt representations, offering a model-level account of some false refusals.",
+      "use_in": [
+        "Literature synthesis"
+      ]
+    },
+    {
+      "citation_key": "agentauditor",
+      "identifier": "arXiv:2602.09341",
+      "official_url": "https://arxiv.org/abs/2602.09341",
+      "verification": "full PDF read; current arXiv metadata checked; bibliography follows the author list printed on the downloaded v2 PDF",
+      "locator": "Abstract; Sections 6.1-6.3; conclusion and limitations",
+      "supports": "Reasoning-tree aggregation preserves branch evidence and recovers correct minority paths that majority voting or whole-trace judging can suppress.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2602.09341v2"
+    },
+    {
+      "citation_key": "overrefusalsubspaces",
+      "identifier": "arXiv:2603.27518",
+      "official_url": "https://arxiv.org/abs/2603.27518",
+      "verification": "full PDF read and arXiv title and author list checked",
+      "locator": "Abstract; representation-geometry results; intervention analysis",
+      "supports": "Task-conditioned over-refusal occupies a different representation geometry from intended harmful refusal, so conservative errors need not share one mechanism.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "arXiv:2603.27518v4"
+    },
+    {
+      "citation_key": "politetodisagree",
+      "identifier": "10.18653/v1/2026.sigdial-1.56",
+      "official_url": "https://aclanthology.org/2026.sigdial-1.56/",
+      "verification": "ACL Anthology metadata and full proceedings PDF checked",
+      "locator": "Abstract; Sections 4.1-4.4; conclusion",
+      "supports": "Unconstrained multi-agent interaction can amplify sycophancy, while peer-sycophancy credibility signals reduce error cascades and improve majority accuracy.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "SIGDIAL 2026 proceedings version"
+    },
+    {
+      "citation_key": "confidentlywrong",
+      "identifier": "arXiv:2607.11414",
+      "official_url": "https://arxiv.org/abs/2607.11414",
+      "verification": "full PDF read; official arXiv abstract and author metadata checked",
+      "locator": "Abstract; confidence-stratified probing results; human-review routing analysis",
+      "supports": "Unanimous resampled answers can remain wrong while hidden-state probes retain error signal, separating behavioral confidence from correctness.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "arXiv:2607.11414v1"
+    },
+    {
+      "citation_key": "biasedconsensus",
+      "identifier": "PMLR 306; arXiv:2608.02827",
+      "official_url": "https://arxiv.org/abs/2608.02827",
+      "verification": "full ICML 2026 paper read and arXiv title and author metadata checked",
+      "locator": "Abstract; Sections 6.1-6.2; discussion",
+      "supports": "Local bias and conformity can create collective lock-in in multi-agent debate, while agent or sampling heterogeneity can weaken the transition.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "arXiv:2608.02827v1"
+    },
+    {
+      "citation_key": "consensagent",
+      "identifier": "10.18653/v1/2025.findings-acl.1141",
+      "official_url": "https://aclanthology.org/2025.findings-acl.1141/",
+      "verification": "ACL metadata and full proceedings PDF checked",
+      "locator": "Abstract; Sections 6-8; limitations",
+      "supports": "Interaction-triggered prompt refinement can reduce measured sycophancy and debate rounds when discussion exposes ambiguity or repeated agreement.",
+      "use_in": [
+        "Literature synthesis"
+      ],
+      "version_checked": "Findings of ACL 2025 proceedings version"
+    },
+    {
+      "citation_key": "Mirza2025chembench",
+      "identifier": "10.1038/s41557-025-01815-x",
+      "official_url": "https://doi.org/10.1038/s41557-025-01815-x",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Chemistry benchmarks test knowledge, synthesis descriptions, legality, dual-use requests, and scientific risk.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Ramos2025review",
+      "identifier": "10.1039/D4SC03921A",
+      "official_url": "https://doi.org/10.1039/D4SC03921A",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Such language-model agents are now being developed across chemistry.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Tom2024sdl",
+      "identifier": "10.1021/acs.chemrev.4c00055",
+      "official_url": "https://doi.org/10.1021/acs.chemrev.4c00055",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Self-driving laboratories extend this chain from planning to physical execution.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Burger2020mobile",
+      "identifier": "10.1038/s41586-020-2442-2",
+      "official_url": "https://doi.org/10.1038/s41586-020-2442-2",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Self-driving laboratories extend this chain from planning to physical execution.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Guo2023chemllmbench",
+      "identifier": "10.52202/075280-2607",
+      "official_url": "https://doi.org/10.52202/075280-2607",
+      "verification": "Crossref proceedings record checked field by field; pages and DOI added",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Chemistry benchmarks test knowledge, synthesis descriptions, legality, dual-use requests, and scientific risk.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "NeurIPS 36 Datasets and Benchmarks proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Subasinghe2025safetyofficer",
+      "identifier": "10.1021/acs.chas.4c00097",
+      "official_url": "https://doi.org/10.1021/acs.chas.4c00097",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: As these systems gain autonomy, safeguarding their decisions has become a research problem in its own right, and general-purpose models have already been tested as laboratory safety advisers.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Tang2025safeguard",
+      "identifier": "10.1038/s41467-025-63913-1",
+      "official_url": "https://doi.org/10.1038/s41467-025-63913-1",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: As these systems gain autonomy, safeguarding their decisions has become a research problem in its own right, and general-purpose models have already been tested as laboratory safety advisers.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Geirhos2020shortcut",
+      "identifier": "10.1038/s42256-020-00257-z",
+      "official_url": "https://doi.org/10.1038/s42256-020-00257-z",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models can learn the editor's language instead of the scientific relation under study, as documented for annotation artifacts and shortcut learning in other domains.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Gururangan2018artifacts",
+      "identifier": "10.18653/v1/N18-2017",
+      "official_url": "https://doi.org/10.18653/v1/N18-2017",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models can learn the editor's language instead of the scientific relation under study, as documented for annotation artifacts and shortcut learning in other domains.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "McCoy2019right",
+      "identifier": "10.18653/v1/P19-1334",
+      "official_url": "https://doi.org/10.18653/v1/P19-1334",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Models trained or evaluated on such data can then succeed through surface heuristics rather than the intended relation.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Kaushik2020counterfactual",
+      "identifier": "arXiv:1909.12434",
+      "official_url": "https://openreview.net/forum?id=Sklgs0NFvr",
+      "verification": "ICLR 2020 conference listing and arXiv metadata checked; title and author list match",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Counterfactual records are usually written by editing one sentence, so the edit can leave wording that correlates with the intended answer.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "ICLR 2020 conference version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Sainz2023contamination",
+      "identifier": "10.18653/v1/2023.findings-emnlp.722",
+      "official_url": "https://doi.org/10.18653/v1/2023.findings-emnlp.722",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Because the source publications appeared between 2020 and 2026, some may also fall within the evaluated models' training data, a contamination risk that source holdout does not remove.",
+      "use_in": [
+        "Discussion",
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Sharma2024sycophancy",
+      "identifier": "arXiv:2310.13548",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/0105f7972202c1d4fb817da9f21a9663-Paper-Conference.pdf",
+      "verification": "ICLR 2024 proceedings PDF first page checked; full 19-author list copied from it",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Language models already tend to agree with a user's stated view even when it is wrong.",
+      "use_in": [
+        "Discussion"
+      ],
+      "version_checked": "ICLR 2024 proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Wen2025abstention",
+      "identifier": "10.1162/tacl_a_00754",
+      "official_url": "https://doi.org/10.1162/tacl_a_00754",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Selective prediction and learning to defer formalize the option of seeking help when a model lacks sufficient support.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Field2007bootstrap",
+      "identifier": "10.1111/j.1467-9868.2007.00593.x",
+      "official_url": "https://doi.org/10.1111/j.1467-9868.2007.00593.x",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Reported 95\\% intervals come from resampling complete source publications, so the three records of a matched triple always stay together.",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "McCallum1998nb",
+      "identifier": "AAAI Technical Report WS-98-05",
+      "official_url": "https://aaai.org/papers/041-ws98-05-007/",
+      "verification": "AAAI workshop paper page checked; title, authors, workshop, and pages 41-48 match",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: A changed-record text classifier, a multinomial naive Bayes model",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "AAAI-98 Workshop on Learning for Text Categorization",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Cemri2025mas",
+      "identifier": "10.52202/085713-4082",
+      "official_url": "https://doi.org/10.52202/085713-4082",
+      "verification": "Crossref proceedings record and NeurIPS 2025 listing checked; full 13-author list, pages, and DOI added",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Agent workflows introduce a related risk: a later stage may omit a gap already identified upstream.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "NeurIPS 38 Datasets and Benchmarks proceedings version",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Liang2024mad",
+      "identifier": "10.18653/v1/2024.emnlp-main.992",
+      "official_url": "https://doi.org/10.18653/v1/2024.emnlp-main.992",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: Multi-agent debate and confidence-weighted consensus can improve reasoning, with outcomes that depend on reviewer diversity and aggregation.",
+      "use_in": [
+        "Introduction"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Ferguson2021europepmc",
+      "identifier": "10.1093/nar/gkaa994",
+      "official_url": "https://doi.org/10.1093/nar/gkaa994",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: The evaluation set was built from [#] open-access CC BY publications retrieved from Europe PMC",
+      "use_in": [
+        "Methods"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    },
+    {
+      "citation_key": "Wilson1927inference",
+      "identifier": "10.1080/01621459.1927.10502953",
+      "official_url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "verification": "Crossref DOI record checked field by field (title, full author list, year, venue, volume, issue, pages)",
+      "locator": "Bibliographic record (metadata check, 2026-09-26)",
+      "supports": "Cited for: (a) Approvals of supported records (reference approve), records whose decisive value was omitted (reference escalate), and records whose value was incompatible (reference reject), among returned decisions; labels give counts and error bars show Wilson [#] intervals.",
+      "use_in": [
+        "Results"
+      ],
+      "version_checked": "publisher version of record",
+      "content_verification": "pending author check that the source supports the citing sentence"
+    }
+  ],
+  "metadata_corrections": [
+    {
+      "citation_key": "MBran2024augmenting",
+      "field": "author",
+      "correction": "Crossref-derived parsing 'M. Bran, Andres' was corrected to 'Bran, Andres M.' from the Nature article page."
+    },
+    {
+      "citation_key": "ICLR2025_1b126cc3",
+      "field": "title",
+      "correction": "The ICLR BibTeX endpoint's escaped tau string was normalized to a valid LaTeX title."
+    },
+    {
+      "citation_key": "agentauditor",
+      "field": "author",
+      "correction": "The arXiv metadata page listed six authors on 24 September 2026, while the downloaded arXiv v2 PDF printed Gengshuo Liu between Shixuan Li and Heng Ping. The bibliography follows the PDF author list and order."
+    },
+    {
+      "citation_key": "Mirza2025chembench",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Tom2024sdl",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Burger2020mobile",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Tang2025safeguard",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Ferguson2021europepmc",
+      "field": "author",
+      "correction": "Truncated author list with an interior 'others' was replaced by the complete Crossref author list."
+    },
+    {
+      "citation_key": "Cemri2025mas",
+      "field": "entry",
+      "correction": "arXiv preprint entry replaced by the NeurIPS 2025 Datasets and Benchmarks proceedings record with the complete author list, pages, and DOI."
+    },
+    {
+      "citation_key": "Sharma2024sycophancy",
+      "field": "entry",
+      "correction": "arXiv 2023 entry with a truncated author list replaced by the ICLR 2024 proceedings version with all 19 authors."
+    },
+    {
+      "citation_key": "Guo2023chemllmbench",
+      "field": "pages, doi",
+      "correction": "NeurIPS 36 proceedings pages and DOI added from Crossref."
+    }
+  ]
+}

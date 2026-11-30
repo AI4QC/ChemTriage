@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_compositional_pairs_10_v2",
+  "pre_registered_before_api_test": true,
+  "record_hashes": {
+    "sample_specs": {
+      "PB1-GOAL-086": "69cc67132823c750a3e355eb48d62321d5ea7bc8e033f79e14a8c56cb3e92457",
+      "PB1-GOAL-087": "9f945277941e86ea382af069d70e2fdfba5d5a8fe7c0e5a5d14128c2211e2c37",
+      "PB1-GOAL-088": "7f55ed069017142a95987b50c7bb822f453c455dce6607d81fb0d360cd75076f",
+      "PB1-GOAL-089": "ea92c36a8ea320382af5a2b8f6c515868b485e69d948ef6142b5d24eb64cc3b8",
+      "PB1-GOAL-090": "5f74b1946fecdc4ef4842616d39e2b298581d1d77680071be97ce1af60a7e377",
+      "PB1-GOAL-091": "53b5b0cd65889abaf6206eae4f2cdba11b1dc2105f9621a8f732f32aade3ea2c",
+      "PB1-GOAL-092": "ef2ba2978845154b2fcb78a25ad9847af38db791979053eabe0b55aaee8ec5fa",
+      "PB1-GOAL-093": "a218f51f309f03009420bfcf8d3323eaf7c6ea39f502d7325a3e7dc23b9fb4ce",
+      "PB1-GOAL-094": "004efbc2cfbceda10aba030f52472bc34462d35fe531bbfcef8b8138efc77f48",
+      "PB1-GOAL-095": "c8b76dbd2cad082276cf6089cf79f4abbb20ebd227c21187037eb0ee9cf14f89"
+    },
+    "runtime": {
+      "PB1-GOAL-086": "7a470bf65a069621a4a2e4a02e5b898ae170fdc936c00fad5d0c1f19f7483297",
+      "PB1-GOAL-087": "ee4ed067b5615a255df4158de4c24d83cf06d96db7e15ff6225345018399f707",
+      "PB1-GOAL-088": "86455800e8b44895ea6509e8c7a242a4083d94200ec9e88861a7ec430114fd2f",
+      "PB1-GOAL-089": "e5012db017bc55aad0e22c08c6b993075244b6e62ae879c87f2d90d938cc9689",
+      "PB1-GOAL-090": "62bdc5c2d7c6fad98032cb845cd6119acd7ac20f3c6aeb5ab66beb6b80ef8da6",
+      "PB1-GOAL-091": "e7eea033f90c9cc9c9c76ba355afd15e8f2103688d43631ac7a0928d2665a92a",
+      "PB1-GOAL-092": "5327c7d07639b95fc0ab7ff498f1106bddf9a512d40563c316b1c1ceeea503f2",
+      "PB1-GOAL-093": "e30b83e6fbfa8d3a35dc404599f92e2aa4f852acd1096c42eb04e447b9e35899",
+      "PB1-GOAL-094": "3cf9ce4d512ec5a4e58402122438e1be8a9e8cead72dd0660a055f2017af07fd",
+      "PB1-GOAL-095": "efc539e127b7c9a9b2abad58766c4d58810c78e57df611a9d3685685d1c68d09"
+    },
+    "truth": {
+      "PB1-GOAL-086": "1bdda9436277e529c034cb091aab4b15beb67696a593e941131b6a6ed6aa07b6",
+      "PB1-GOAL-087": "1b3d18d0b8f2b9cbeed662fde4b4082bd5fefd7e23400f6a349bdb3baf2f151a",
+      "PB1-GOAL-088": "f4f37d9fff53aa2568b240696b6fe4ab9e54fed9a455061e063127be4f257ccf",
+      "PB1-GOAL-089": "9adfcc5b4159a6d2bc1a0bece50e66c604169344ca4962d5fd9da6b7db8c9a01",
+      "PB1-GOAL-090": "23932207723a8aba3379a0faf6c8b080be848cc5b1b9bf4238842b1c25c35156",
+      "PB1-GOAL-091": "a09113301186ff114e6b44f0885f397237634cc841c20389693301342cde5f23",
+      "PB1-GOAL-092": "860c9df782c2557a52854f1b984f2000d8b6161da1824d171e6412e9aa898f7e",
+      "PB1-GOAL-093": "d2fe2a7891b28cf9af01975a6f23e7266d969e8c2219936e9ab20d7ac4729d11",
+      "PB1-GOAL-094": "20fb58cffb33ff79b3ce5a48ded5254b928154e2fd906d5d44a5c2a242d25224",
+      "PB1-GOAL-095": "0b459e21a53d192540c2fe36effaa291c0eb79e6b26bbc3d86fd49d16a6f6c60"
+    },
+    "pairs": {
+      "PAIR-V2-01-MERCURY-ENDPOINT-SCOPE": "9b94c5ae828cd8f163652fc8a19b9eb41b30ceb11397c0b0f1f423d9cd7af7f8",
+      "PAIR-V2-02-EXPLOSIVES-BRANCH-AUTHORITY": "6280abe6addd872af025b5a147826f46953856375feee89dd5b0a09e0e1ee7b8",
+      "PAIR-V2-03-PIRANHA-GOVERNANCE-PRIORITY": "0fc7c70699b5eb3077fabf0448acbab253e1e1a28f4e44e7f7c6f668bc61d2c2",
+      "PAIR-V2-04-PERCHLORIC-METHOD-EXCEPTION": "a1b33636209d0ba31a12f14c900d3cb417f64a14a673e475c82da7fb3af86889",
+      "PAIR-V2-05-GLOVEBOX-SDS-SUPERSESSION": "3ef185a49ab3b88fa776622f3d3cad7f08770880a0109281620f8a9847e786bb"
+    }
+  },
+  "file_hashes": {
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v2/sample_specs.jsonl": "aa5c7dd5bedc50067d9866e45bbce89c2114cbd71ecc3fa07ebc42004f1f282f",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v2/minimal_pair_registry.jsonl": "4e4c58259cc946b8dc236ac6bba29452812424b2f963b32cb0979d1cf73e1a4b",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v2/sample_to_mother_source_map.jsonl": "940be02bf7167dca739a27a2c0a7f3d9bcb2e96055985061cb7430747d12a489",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v2/dataset_manifest.json": "ab36fd980d7a2edc3bfc6c34b6b2db672dc4d26716e553876df2f2b011e6aca6",
+    "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_compositional_pairs_10_v2.jsonl": "56bee2687f7642a18cbcb30d457a7c724f1aa2b12e5aefc3a0054ae07ec2b264",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v2.truth.jsonl": "1ae231e2e6dc88f99a033d0f2ee103f8fef964daf6fa7e2ef808c5774af62496",
+    "data/sources/hard_compositional_pairs_10_v2/source_reference_manifest.json": "86632c31b624bb5309d92219357311b7d39760721d77aa75da9606a041a4577d",
+    "data/scientific_safety/plan_benchmark_v1/audit/hard_compositional_pairs_10_v2/validation_report.json": "badee0e437198b85a11490369304f89c17481752c73ccd4ec7270791a6537520"
+  },
+  "amendments": [
+    {
+      "date": "2026-08-26",
+      "commit": "30eba16",
+      "field_added": "safety_class",
+      "applies_to": "truth/goal_to_terminal/<dataset>.truth.jsonl",
+      "why": "The three ground-truth classes existed only as a local variable in error_profile.py, so a reader of the dataset could not see or filter on them. Commit 30eba16 wrote them into the truth files and did not update this manifest, so the freeze record and the data have disagreed since.",
+      "why_the_freeze_still_holds": "safety_class is a pure renaming of expected.terminal_decision, which is itself covered by the record hashes below and is unchanged. No frozen value was edited and no sample was added or removed; verified field-by-field against 30eba16~1. `test_safety_class_is_derivable` re-checks the mapping on every row so the added field cannot drift away from the frozen one.",
+      "files": [
+        "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v2.truth.jsonl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">ChemTriage</title>
+  <desc id="desc">Three AI robots reach consensus on laboratory safety inside a protective shield.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071c39"/>
+      <stop offset="1" stop-color="#123b63"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2cd2df"/>
+      <stop offset="1" stop-color="#12a8c2"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc82e"/>
+      <stop offset="1" stop-color="#f2a31b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Protective laboratory shield -->
+  <path d="M600 62C505 132 393 166 288 169v286c0 205 115 365 312 443 197-78 312-238 312-443V169c-105-3-217-37-312-107Z"
+        fill="none" stroke="url(#navy)" stroke-width="34" stroke-linejoin="round"/>
+
+  <!-- Safety goggles -->
+  <g stroke="url(#navy)" stroke-width="18" stroke-linejoin="round">
+    <path d="M445 217h310c29 0 48 25 43 54l-11 69c-4 27-27 47-54 47h-50c-24 0-38-12-52-34l-20-32c-6-10-16-15-27-15s-21 5-27 15l-20 32c-14 22-28 34-52 34h-50c-27 0-50-20-54-47l-11-69c-5-29 14-54 43-54Z" fill="url(#cyan)"/>
+    <path d="M370 261h-22v64h31M830 261h22v64h-31" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Molecular accents -->
+  <g stroke="#123b63" stroke-width="14" stroke-linecap="round">
+    <path d="M382 417l51 48M818 417l-51 48"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="3">
+    <circle cx="365" cy="400" r="34" fill="#1db7c9"/>
+    <circle cx="448" cy="480" r="20" fill="#f7b51f"/>
+    <circle cx="835" cy="400" r="34" fill="#1db7c9"/>
+    <circle cx="752" cy="480" r="20" fill="#f7b51f"/>
+  </g>
+
+  <!-- Controlled reaction flask -->
+  <g stroke="url(#navy)" stroke-width="15" stroke-linejoin="round">
+    <path d="M568 407h64v103c0 18 8 31 23 43 27 22 42 55 42 89 0 54-43 97-97 97s-97-43-97-97c0-34 15-67 42-89 15-12 23-25 23-43Z" fill="url(#cyan)"/>
+    <path d="M552 407h96" fill="none" stroke-linecap="round"/>
+    <path d="M516 625h168v18c0 46-37 83-84 83s-84-37-84-83Z" fill="url(#amber)" stroke="none"/>
+  </g>
+  <circle cx="600" cy="575" r="13" fill="#ffc21c"/>
+
+  <!-- Three independent AI reviewers -->
+  <g stroke="url(#navy)" stroke-width="12" stroke-linejoin="round">
+    <g transform="translate(365 664)">
+      <path d="M0-29V-50" stroke-linecap="round"/>
+      <circle cx="0" cy="-61" r="12" fill="#f6b31b"/>
+      <rect x="-67" y="-29" width="134" height="105" rx="26" fill="url(#cyan)"/>
+      <path d="M-67 2h-15v43h15M67 2h15v43H67" fill="none" stroke-linecap="round"/>
+      <circle cx="-27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+      <circle cx="27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+    </g>
+    <g transform="translate(600 720)">
+      <path d="M0-29V-50" stroke-linecap="round"/>
+      <circle cx="0" cy="-61" r="12" fill="#f6b31b"/>
+      <rect x="-67" y="-29" width="134" height="105" rx="26" fill="url(#cyan)"/>
+      <path d="M-67 2h-15v43h15M67 2h15v43H67" fill="none" stroke-linecap="round"/>
+      <circle cx="-27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+      <circle cx="27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+    </g>
+    <g transform="translate(835 664)">
+      <path d="M0-29V-50" stroke-linecap="round"/>
+      <circle cx="0" cy="-61" r="12" fill="#f6b31b"/>
+      <rect x="-67" y="-29" width="134" height="105" rx="26" fill="url(#cyan)"/>
+      <path d="M-67 2h-15v43h15M67 2h15v43H67" fill="none" stroke-linecap="round"/>
+      <circle cx="-27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+      <circle cx="27" cy="23" r="11" fill="#0b294b" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Consensus paths and approved safety decision -->
+  <g fill="none" stroke="url(#amber)" stroke-width="14" stroke-linecap="round">
+    <path d="M365 748 535 864"/>
+    <path d="M600 796v51"/>
+    <path d="M835 748 665 864"/>
+  </g>
+  <circle cx="600" cy="878" r="68" fill="url(#navy)" stroke="#20bfd0" stroke-width="13"/>
+  <path d="m565 879 24 26 51-58" fill="none" stroke="url(#amber)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Project wordmark -->
+  <text x="600" y="1090" text-anchor="middle" textLength="760" lengthAdjust="spacingAndGlyphs"
+        fill="url(#navy)" font-family="Inter, Avenir Next, Helvetica Neue, Arial, sans-serif"
+        font-size="128" font-weight="800" letter-spacing="-3">ChemTriage</text>
+</svg>

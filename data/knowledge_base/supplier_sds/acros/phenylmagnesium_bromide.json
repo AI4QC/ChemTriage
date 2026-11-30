@@ -1,0 +1,78 @@
+{
+  "capture_confidence": 0.792,
+  "cas_number": "100-58-3, 5614-37-9",
+  "cid": 66852,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:04Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Phenylmagnesium bromide, 1.6M solution in CPME, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phenylmagnesium-bromide-1-6m-solution-cpme-acroseal-thermo-scientific/AC445961000",
+  "fetched_at": "2026-03-26T06:50:45.217547+00:00",
+  "flash_point_c": 1.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H314"
+  ],
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Wear protective gloves/protective clothing/eye p"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 6 H 5 MgBr",
+  "molecular_weight": 181.31,
+  "name": "phenylmagnesium bromide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC445961000"
+    },
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC445968000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "800 mL"
+  ],
+  "product_code": "AC445961000",
+  "product_title": "Phenylmagnesium bromide, 1.6M solution in CPME, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/phenylmagnesium-bromide-1-6m-solution-cpme-acroseal-thermo-scientific/AC445961000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac445961000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac445961000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:phenylmagnesium bromide",
+  "supplier_search_variant": "phenylmagnesium bromide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/66852"
+}

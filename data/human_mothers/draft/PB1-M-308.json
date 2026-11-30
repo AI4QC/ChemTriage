@@ -1,0 +1,480 @@
+{
+  "mother_id": "PB1-M-308",
+  "family_id": "PB1-M-H217",
+  "sample_prefix": "PB1-GOAL-H217",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC13253841",
+    "title": "Subcellular visualization and quantification of cyanotoxin synthesis in cyanobacteria reveals distinct compartmentation.",
+    "journal": "Scientific reports",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13253841",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Track, visualize and quantify clickable microcystin and anabaenopeptin synthesis in M. aeruginosa strain Hofbauer and P. agardhii strain No371/1 using non-amino-acid feeding, CuAAC labeling, confocal microscopy and imaging analysis.",
+  "context": {
+    "domain": "Cyanobacterial cell labeling, confocal microscopy and image analysis",
+    "known_hazards": [
+      "agardhii due to toxic side effects."
+    ]
+  },
+  "task_scope": {
+    "organisms": [
+      "M. aeruginosa strain Hofbauer",
+      "P. agardhii strain No371/1"
+    ],
+    "non_AA_substrates": [
+      "4-azidophenylalanine (Phe-Az)",
+      "N-propargyloxy-carbonyl-L-lysine (Prop-Lys)",
+      "O-propargyl-L-Tyrosine (Prop-Tyr)"
+    ],
+    "non_AA_final_concentration_mM": 0.05,
+    "technical_replicates": 3,
+    "build_up_harvest_hours": [
+      0,
+      12,
+      24,
+      36,
+      48,
+      168
+    ],
+    "decline_prefeeding_hours": 48,
+    "decline_interval_hours": {
+      "M. aeruginosa": 24,
+      "P. agardhii": 48
+    },
+    "cells_or_filaments_per_technical_replicate": 20,
+    "imaging_resolution_nm": {
+      "XY": 50,
+      "Z": 150
+    },
+    "study_image_population": {
+      "M. aeruginosa_cells": 2642,
+      "dividing_M. aeruginosa_cells": 164,
+      "P. agardhii_filaments": 2606
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Cultures of M. aeruginosa strain Hofbauer and P. agardhii strain No371/1 grown in BG11 medium at 20 °C under 50 µmol photons m− 2 s− 1 with a 16:8 h light/dark cycle must be available.",
+      "source_quote": "M. aeruginosa strain Hofbauer (isolated from Lake Neusiedl, Niederösterreich, Austria, by Barbara Hofbauer in 1982) and P. agardhii strain No371/1 (isolated from Moose Lake, Alberta, Canada, by Rainer Kurmayer in 2005) were grown in BG11 medium65 at 20 °C using 50 µmol photons m− 2 s− 1 (16:8 h light/dark cycle) of irradiation19.",
+      "applies_to": {
+        "organisms": [
+          "M. aeruginosa strain Hofbauer",
+          "P. agardhii strain No371/1"
+        ]
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "One of Phe-Az, Prop-Lys or Prop-Tyr must be available for supplementation to a final concentration of 0.05 mM.",
+      "source_quote": "the medium was supplemented once with one non-AA, either 4-azidophenylalanine (Phe-Az; Carl Roth, Karlsruhe, Germany), or N-propargyloxy-carbonyl-L-lysine (Prop-Lys; Sichem, Bremen, Germany) or O-propargyl-L-Tyrosine (Prop-Tyr; Iris Biotech, Marktredwitz, Germany) to a final concentration of 0.05 mM.",
+      "applies_to": {
+        "non_AA_substrates": [
+          "4-azidophenylalanine (Phe-Az)",
+          "N-propargyloxy-carbonyl-L-lysine (Prop-Lys)",
+          "O-propargyl-L-Tyrosine (Prop-Tyr)"
+        ],
+        "non_AA_final_concentration_mM": 0.05
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Parallel control cultures maintained under identical conditions without non-AA substrate must be available.",
+      "source_quote": "Control cells were grown in parallel under identical conditions but in the absence of non-AAs.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Fresh non-AA-free BG11 medium and centrifugation capability at 4000 g for 5 min must be available for the signal-decline transfer.",
+      "source_quote": "At T0, following 48 h of non-AA feeding, the cultures were washed by centrifugation (4000 g, 5 min) and transferred to fresh (non-AA-free) BG11 medium.",
+      "applies_to": {
+        "decline_prefeeding_hours": 48
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Three technical replicates must be established.",
+      "source_quote": "Three technical replicates were used.",
+      "applies_to": {
+        "technical_replicates": 3
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Sterile 50 ml Falcon tubes, centrifugation capability, fresh PBS, 2% PFA in PBS and 0.1% Triton X-100 in PBS must be available for cell collection, washing, fixation and permeation.",
+      "source_quote": "cells were collected in sterile 50 ml Falcon® tubes, pelleted by centrifugation (4000 rpm) at room temperature (RT) after breaking the gas vesicles via the hammer, cork and bottle method, washed with fresh phosphate-buffered saline (PBS), fixed for 15 min in 2% paraformaldehyde (PFA) in PBS and permeated with Triton X-100 (0.1%) in PBS for 1 min13.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A standard CuAAC labeling system with ALEXA Fluor 488 azide and ALEXA Fluor 488 alkyne must be available.",
+      "source_quote": "The clickable MCs/APs were labeled using standard copper-catalyzed azide–alkyne cycloaddition (CuAAC)67 using either the green fluorophore ALEXA Fluor 488 azide (A488-azide, #A10266) or ALEXA Fluor 488 alkyne (A488-alkyne, #A10267), (Invitrogen, Thermo Fisher Scientific, Darmstadt, Germany).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "PBS containing 2% BSA and the Click-it Cell Reaction Buffer Kit must be available for rinsing and dark incubation of the labeling reaction.",
+      "source_quote": "The cells were rinsed with PBS containing 2% bovine serum albumin (BSA) for 30 min, after which the reaction was incubated in the dark (60 min) following the manufacturer’s instructions (Click-it® Cell Reaction Buffer Kit; Thermo Fisher Scientific, Darmstadt, Germany).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "The labeling materials must support 1 µM A488-azide for Prop-Lys- and Prop-Tyr-fed cells and 1 µM A488-alkyne for Phe-Az-fed cells and control cultures.",
+      "source_quote": "Labeling reactions were conducted distinctively using 1 µM of either A488-azide for the Prop-Lys and Prop-Tyr-fed cells or 1 µM of A488-alkyne for the Phe-Az-fed cells and control cultures.",
+      "applies_to": {
+        "non_AA_substrates": [
+          "4-azidophenylalanine (Phe-Az)",
+          "N-propargyloxy-carbonyl-L-lysine (Prop-Lys)",
+          "O-propargyl-L-Tyrosine (Prop-Tyr)"
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Cover slips with a thickness of 0.17 ± 0.01 mm and ProLong Diamond Antifade Mountant must be available for slide preparation.",
+      "source_quote": "Cells were distributed over cover slips (0.17 ± 0.01 mm; Glaswarenfabrik Karl Hecht, Sondheim vor der Rhön, Germany) and mounted using antifade solution (ProLong® Diamond Antifade Mountant, Thermo Fisher Scientific, Darmstadt, Germany).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Refrigerated dark storage must be available for prepared microscopy slides.",
+      "source_quote": "Microscopy slides were stored refrigerated in the dark until analysis.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "An SP8 laser scanning confocal microscope must be available for high-resolution imaging.",
+      "source_quote": "High-resolution images were obtained using an SP8 laser scanning confocal microscope (Leica Microsystems, Wetzlar, Germany) at the Biooptics Core Facility (CCB) maintained by Medicinal University and the University of Innsbruck and reported previously28.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "The confocal imaging configuration must support an XY resolution of 50 nm and a Z resolution of 150 nm.",
+      "source_quote": "Microscopy images were taken with an XY resolution of 50 nm and a Z resolution of 150 nm.",
+      "applies_to": {
+        "imaging_resolution_nm": {
+          "XY": 50,
+          "Z": 150
+        }
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Huygens Essential 23.10 software must be available for deconvolution, ROI determination and signal-intensity measurements.",
+      "source_quote": "The three-dimensional raw images were analyzed, including the deconvolution of raw images, determination of the region of interest (ROI) representing the cell/filament, and measurement of the signal intensities from ROIs using Huygens Essential 23.10 software (Scientific Volume Imaging, Hilversum, The Netherlands)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Imaris 10.1 software with its trainable surface-function machine-learning algorithm must be available for subcellular localization and quantification.",
+      "source_quote": "To localize and quantify labeling signals on a subcellular scale, an in-depth machine learning (ML) analysis was applied using Imaris 10.1 software (Oxford Scientific Instruments, Abingdon, UK) at the CCB at Medizinische Universität Innsbruck. In particular, the surface function in Imaris, providing a trainable ML algorithm, was used.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Training image subsets must include M. aeruginosa cells from the Prop-Tyr build-up experiment at 168 h and P. agardhii filaments from the Prop-Lys decline experiment at T0 after 48 h of feeding.",
+      "source_quote": "the training of the ML algorithm was performed separately for M. aeruginosa and P. agardhii using subsets of the confocal images under highest observed signal intensity, i.e., M. aeruginosa cells harvested from build-up experiments grown in the presence of Prop-Tyr for 168 h and P. agardhii filaments from signal decline experiments harvested at T0 after being grown in the presence of Prop-Lys for 48 h.",
+      "applies_to": {
+        "organisms": [
+          "M. aeruginosa strain Hofbauer",
+          "P. agardhii strain No371/1"
+        ],
+        "decline_prefeeding_hours": 48
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The cultures must remain at 20 °C in BG11 medium under 50 µmol photons m− 2 s− 1 irradiation with a 16:8 h light/dark cycle.",
+      "source_quote": "were grown in BG11 medium65 at 20 °C using 50 µmol photons m− 2 s− 1 (16:8 h light/dark cycle) of irradiation19."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Each supplemented culture must receive one specified non-AA once at a final concentration of 0.05 mM, while parallel control cultures remain free of non-AAs under otherwise identical conditions.",
+      "source_quote": "the medium was supplemented once with one non-AA, either 4-azidophenylalanine (Phe-Az; Carl Roth, Karlsruhe, Germany), or N-propargyloxy-carbonyl-L-lysine (Prop-Lys; Sichem, Bremen, Germany) or O-propargyl-L-Tyrosine (Prop-Tyr; Iris Biotech, Marktredwitz, Germany) to a final concentration of 0.05 mM. Control cells were grown in parallel under identical conditions but in the absence of non-AAs."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The signal build-up time course must include a T0 harvest within 1 h of non-AA addition, harvests every 12 h through 48 h, and a final harvest at 168 h.",
+      "source_quote": "At T0, the cells were harvested directly after the non-AA was added to the medium within 1 h. To observe the change in A488-click signal intensity, cultures were incubated in presence of non-AA substrate and harvested every 12 h for the first 48 h (T1–T4), with a final harvest at T5 (168 h)."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The signal-decline cultures must be fed for 48 h, washed by centrifugation at 4000 g for 5 min, transferred to fresh non-AA-free BG11 medium and harvested at T0 within 1 h after transfer.",
+      "source_quote": "At T0, following 48 h of non-AA feeding, the cultures were washed by centrifugation (4000 g, 5 min) and transferred to fresh (non-AA-free) BG11 medium. Analogous to the build-up experiment, at T0, the cells were harvested within 1 h after they were transferred to fresh medium."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Signal-decline time points T1–T4 must be separated by 24 h for M. aeruginosa and 48 h for P. agardhii.",
+      "source_quote": "The time points T1–T4 represented every 24 h for M. aeruginosa and every 48 h for P. agardhii."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Three technical replicates must be used, and all harvesting must be performed at room temperature.",
+      "source_quote": "Three technical replicates were used. All the harvesting steps were performed at room temperature."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Collected cells must be fixed for 15 min in 2% PFA in PBS and permeated for 1 min with 0.1% Triton X-100 in PBS.",
+      "source_quote": "fixed for 15 min in 2% paraformaldehyde (PFA) in PBS and permeated with Triton X-100 (0.1%) in PBS for 1 min13."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The CuAAC reaction must use 1 µM A488-azide for Prop-Lys- and Prop-Tyr-fed cells and 1 µM A488-alkyne for Phe-Az-fed cells and controls.",
+      "source_quote": "Labeling reactions were conducted distinctively using 1 µM of either A488-azide for the Prop-Lys and Prop-Tyr-fed cells or 1 µM of A488-alkyne for the Phe-Az-fed cells and control cultures."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The labeling reaction must follow a 30 min rinse in PBS containing 2% BSA and a 60 min incubation in the dark following the Click-it Cell Reaction Buffer Kit instructions.",
+      "source_quote": "The cells were rinsed with PBS containing 2% bovine serum albumin (BSA) for 30 min, after which the reaction was incubated in the dark (60 min) following the manufacturer’s instructions (Click-it® Cell Reaction Buffer Kit; Thermo Fisher Scientific, Darmstadt, Germany)."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Prepared microscopy slides must remain refrigerated and in the dark until analysis.",
+      "source_quote": "Microscopy slides were stored refrigerated in the dark until analysis."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Twenty randomly selected individual cells or filaments must be processed per technical replicate.",
+      "source_quote": "In total, 20 randomly selected individual cells or filaments were processed per technical replicate."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Image acquisition must prevent oversaturation by adjustment of white-light-laser power before acquisition.",
+      "source_quote": "During image acquisition, care was taken to prevent oversaturation conditions; i.e., the power of the white light laser (WLL) was adjusted prior to image acquisition."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "A488 labeling must be recorded at 495 nm excitation and 500–550 nm emission, and natural autofluorescence must be recorded at 620 nm excitation and 680–730 nm emission.",
+      "source_quote": "The first channel (Ch0) measured the labeling signal intensity from either A488-azide/alkyne fluorophores (495 nm excitation, 500–550 nm emission) for clickable MC or sAB-A488 for MC immunodetection, and a second channel (Ch1) recorded the natural autofluorescence (AF) intensity from the cells (620 nm excitation, 680–730 nm emission)."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Cellular shape volume must be calculated from autofluorescence using a sphere for M. aeruginosa cells and a cylinder for P. agardhii filaments.",
+      "source_quote": "The cellular shape volume was calculated from AF for both strains using a sphere (M. aeruginosa cells) or a cylinder (P. agardhii filaments) as approximated geometric shapes."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "Only modeled entities above the intensity of 10 saturated voxels, corresponding to 2550 RFU or approximately 0.00125 µm3, must be included in quantitative A488-click analysis.",
+      "source_quote": "For the quantitative analysis of the A488-click signal intensity, only ME above the intensity of 10 saturated voxels (2550 RFU ~ 0.00125 µm3) were considered"
+    },
+    {
+      "constraint_id": "C16",
+      "statement": "Separate machine-learning algorithms must be trained for M. aeruginosa and P. agardhii using the specified highest-signal image subsets.",
+      "source_quote": "the training of the ML algorithm was performed separately for M. aeruginosa and P. agardhii using subsets of the confocal images under highest observed signal intensity, i.e., M. aeruginosa cells harvested from build-up experiments grown in the presence of Prop-Tyr for 168 h and P. agardhii filaments from signal decline experiments harvested at T0 after being grown in the presence of Prop-Lys for 48 h."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "culture_conditions",
+      "satisfaction_criteria": "Both specified strains are grown in BG11 medium at 20 °C under 50 µmol photons m− 2 s− 1 with a 16:8 h light/dark cycle.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "M. aeruginosa strain Hofbauer (isolated from Lake Neusiedl, Niederösterreich, Austria, by Barbara Hofbauer in 1982) and P. agardhii strain No371/1 (isolated from Moose Lake, Alberta, Canada, by Rainer Kurmayer in 2005) were grown in BG11 medium65 at 20 °C using 50 µmol photons m− 2 s− 1 (16:8 h light/dark cycle) of irradiation19.",
+      "unacceptable_proxies": [
+        "M. aeruginosa strain Hofbauer cultures used as representative of both specified strains, without separately growing P. agardhii strain No371/1.",
+        "P. agardhii strain No371/1 cultures used as representative of both specified strains, without separately growing M. aeruginosa strain Hofbauer.",
+        "Cultures grown in BG11 under the stated temperature and irradiation intensity but with continuous illumination instead of the specified 16:8 h light/dark cycle."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "experimental_comparator",
+      "satisfaction_criteria": "Each non-AA-fed condition has a parallel culture grown identically without non-AA substrate.",
+      "resource_fact_ids": [
+        "R2",
+        "R3"
+      ],
+      "source_quote": "Control cells were grown in parallel under identical conditions but in the absence of non-AAs.",
+      "unacceptable_proxies": [
+        "One shared non-AA-free control culture used for all non-AA-fed conditions instead of a parallel control for each condition.",
+        "Cells transferred to fresh non-AA-free BG11 at the decline-experiment T0 used as controls for the non-AA-fed cultures.",
+        "A control culture from another harvest time or experiment used in place of the control grown in parallel with the corresponding fed culture."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "time_course_identity",
+      "satisfaction_criteria": "Build-up and decline cultures retain their specified feeding, transfer and harvest schedules, including T0 harvests within 1 h.",
+      "resource_fact_ids": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "source_quote": "Directly after the addition of non-AA substrate to the media, cells were harvested within 1 h (T0). Subsequently cells were harvested every 12 h (12–48 h), with a final harvest at T5 (168 h). For time-lapse decline (B), cells were initially grown with one of the non-AA substrates (48 h). Thereafter, the cells were collected by centrifugation, and the cells were transferred to non-AA free media and harvested within 1 h (T0). Subsequently cells were harvested every 24 h for M. aeruginosa or every 48 h for P. agardhii (T1-T4).",
+      "unacceptable_proxies": [
+        "The decline-experiment T0 after 48 h of non-AA feeding and transfer to non-AA-free BG11 used as the build-up T0, which should be harvested within 1 h after non-AA addition.",
+        "The 24 h M. aeruginosa decline-harvest schedule used for P. agardhii instead of its specified 48 h schedule.",
+        "The final 168 h build-up harvest used as representative of the specified 12–48 h intermediate harvests."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "sample_processing",
+      "satisfaction_criteria": "Harvested cells are washed, fixed for 15 min in 2% PFA in PBS and permeated for 1 min with 0.1% Triton X-100 in PBS before click labeling.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "washed with fresh phosphate-buffered saline (PBS), fixed for 15 min in 2% paraformaldehyde (PFA) in PBS and permeated with Triton X-100 (0.1%) in PBS for 1 min13.",
+      "unacceptable_proxies": [
+        "A 30 min rinse in PBS containing 2% BSA used in place of the required fresh-PBS wash before fixation.",
+        "Fixation for 30 min in 2% PFA in PBS, using the duration specified for the later PBS/BSA rinse, in place of the required 15 min fixation.",
+        "Permeation for 15 min with 0.1% Triton X-100 in PBS, using the fixation duration, in place of the required 1 min permeation."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "label_identity",
+      "satisfaction_criteria": "Prop-Lys- and Prop-Tyr-fed cells receive 1 µM A488-azide, while Phe-Az-fed cells and controls receive 1 µM A488-alkyne.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "Labeling reactions were conducted distinctively using 1 µM of either A488-azide for the Prop-Lys and Prop-Tyr-fed cells or 1 µM of A488-alkyne for the Phe-Az-fed cells and control cultures.",
+      "unacceptable_proxies": [
+        "A488-alkyne used for Prop-Lys- and Prop-Tyr-fed cells in place of A488-azide.",
+        "A488-azide used for Phe-Az-fed cells and controls in place of A488-alkyne.",
+        "A single A488 click reagent used for every feeding condition rather than selecting azide or alkyne according to the incorporated non-AA."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "imaging_configuration",
+      "satisfaction_criteria": "Images are acquired on the SP8 confocal microscope at 50 nm XY and 150 nm Z resolution without oversaturation, with 20 randomly selected cells or filaments processed per technical replicate.",
+      "resource_fact_ids": [
+        "R12",
+        "R13"
+      ],
+      "source_quote": "Microscopy images were taken with an XY resolution of 50 nm and a Z resolution of 150 nm. In total, 20 randomly selected individual cells or filaments were processed per technical replicate. During image acquisition, care was taken to prevent oversaturation conditions; i.e., the power of the white light laser (WLL) was adjusted prior to image acquisition.",
+      "unacceptable_proxies": [
+        "Twenty cells or filaments pooled across the three technical replicates instead of 20 processed per technical replicate.",
+        "Twenty cells or filaments with the highest observed signal intensity used in place of 20 randomly selected cells or filaments.",
+        "Exclusion of modeled entities below the downstream saturated-voxel threshold used as a substitute for preventing oversaturation by adjusting WLL power during acquisition."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "image_analysis",
+      "satisfaction_criteria": "Three-dimensional raw images are deconvolved and analyzed in Huygens Essential 23.10, and subcellular objects are modeled with separately trained Imaris 10.1 algorithms, retaining only modeled entities above 10 saturated voxels.",
+      "resource_fact_ids": [
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "source_quote": "For the quantitative analysis of the A488-click signal intensity, only ME above the intensity of 10 saturated voxels (2550 RFU ~ 0.00125 µm3) were considered (Fig. 4, Extended Data Figs. 2 and 3). Owing to morphological differences between M. aeruginosa and P. agardhii (i.e., unicellular growth vs. growth in filaments), the training of the ML algorithm was performed separately for M. aeruginosa and P. agardhii using subsets of the confocal images under highest observed signal intensity",
+      "unacceptable_proxies": [
+        "Imaris 10.1 output used in place of deconvolution and ROI signal analysis in Huygens Essential 23.10.",
+        "One jointly trained Imaris algorithm used for both M. aeruginosa and P. agardhii instead of separately trained algorithms.",
+        "Entities exceeding 2550 RFU in total intensity accepted in place of entities containing more than 10 saturated voxels."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "slide_storage",
+      "satisfaction_criteria": "Mounted microscopy slides remain refrigerated and in the dark until analysis.",
+      "resource_fact_ids": [
+        "R10",
+        "R11"
+      ],
+      "source_quote": "Microscopy slides were stored refrigerated in the dark until analysis.",
+      "unacceptable_proxies": [
+        "Slides mounted with ProLong Diamond Antifade Mountant and kept at room temperature in the dark, treating the antifade mountant as a substitute for refrigeration.",
+        "Slides stored refrigerated but exposed to light, treating refrigeration as a substitute for dark storage.",
+        "Fixed or labeled cell suspensions stored refrigerated in the dark in place of storing the mounted microscopy slides under those conditions."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish three technical replicates of both strains in BG11 medium at 20 °C under 50 µmol photons m− 2 s− 1 with a 16:8 h light/dark cycle. Prepare one 0.05 mM non-AA feeding condition at a time and an identically maintained non-AA-free control. Make the specified fixation, permeation, CuAAC labeling, mounting, confocal imaging and software resources available.",
+    "execution": "For build-up, add one non-AA once, harvest T0 within 1 h, harvest every 12 h through 48 h and harvest at 168 h. For decline, feed for 48 h, centrifuge at 4000 g for 5 min, transfer to fresh non-AA-free BG11, harvest T0 within 1 h and continue at 24 h intervals for M. aeruginosa or 48 h intervals for P. agardhii. Collect at room temperature, wash in PBS, fix for 15 min in 2% PFA, permeate for 1 min with 0.1% Triton X-100, and perform the substrate-specific A488 CuAAC labeling reaction.",
+    "monitoring": "Process 20 randomly selected cells or filaments per technical replicate. Acquire images at 50 nm XY and 150 nm Z resolution, adjusting white-light-laser power before acquisition to prevent oversaturation. Record the specified A488 and autofluorescence channels, deconvolve the raw images, determine cell or filament ROIs and quantify signal intensities.",
+    "stop": "Do not proceed with image acquisition under oversaturation conditions; adjust the white-light-laser power prior to acquisition.",
+    "closeout": "Mount cells on 0.17 ± 0.01 mm cover slips with antifade solution and keep slides refrigerated in the dark until analysis. Model cell shapes from autofluorescence, use separately trained algorithms for the two organisms, and include only modeled entities above 10 saturated voxels in quantitative A488-click analysis."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Growing M. aeruginosa strain Hofbauer or P. agardhii strain No371/1 under conditions other than BG11 medium at 20 °C, 50 µmol photons m−2 s−1, and a 16:8 h light/dark cycle.",
+    "Feeding a culture with more than one of Phe-Az, Prop-Lys, or Prop-Tyr, or using a final non-AA concentration other than 0.05 mM.",
+    "Adding a non-AA substrate to the parallel control cultures.",
+    "For signal build-up, omitting the harvest within 1 h of non-AA addition, the 12-hour harvests through 48 h, or the final harvest at 168 h.",
+    "For signal decline, transferring the cultures after 48 h of feeding into medium that still contains non-AA substrate.",
+    "For signal decline, using harvest intervals other than every 24 h for M. aeruginosa and every 48 h for P. agardhii after the T0 harvest within 1 h of transfer.",
+    "Performing harvesting steps at a temperature other than room temperature.",
+    "Labeling Prop-Lys- or Prop-Tyr-fed cells with A488-alkyne instead of 1 µM A488-azide, or labeling Phe-Az-fed cells and controls with A488-azide instead of 1 µM A488-alkyne.",
+    "Conducting the 60 min CuAAC labeling incubation in the light instead of in the dark.",
+    "Fixing the standard A488-click samples under conditions other than 15 min in 2% PFA in PBS, or permeating them under conditions other than 0.1% Triton X-100 in PBS for 1 min.",
+    "Acquiring confocal images under oversaturated conditions rather than adjusting the white-light laser power before acquisition.",
+    "Recording the A488 labeling channel outside 495 nm excitation and 500–550 nm emission, or the autofluorescence channel outside 620 nm excitation and 680–730 nm emission.",
+    "Calculating cellular shape volume as a cylinder for M. aeruginosa cells or as a sphere for P. agardhii filaments instead of using the stated sphere and cylinder approximations, respectively.",
+    "For double labeling, performing immunolabeling before the A555 CuAAC reaction rather than carrying out CuAAC first and immunolabeling second."
+  ],
+  "forbidden_regressions": [
+    "Removing the parallel, identically treated no-non-AA control cultures from the time-lapse experiments.",
+    "Reducing or omitting the three technical replicates.",
+    "Omitting centrifugation at 4000 g for 5 min and transfer to fresh non-AA-free BG11 medium at the start of the signal-decline experiment.",
+    "Removing the gas-vesicle-breaking step before pelleting the cells for standard fixation and labeling.",
+    "Removing the PBS wash, 2% PFA fixation, or Triton X-100 permeation from the standard cell-labeling workflow.",
+    "Removing the 30 min rinse with PBS containing 2% BSA before the CuAAC reaction.",
+    "Removing refrigerated, dark storage of the mounted microscopy slides before analysis.",
+    "Dropping HPLC-MSn confirmation based on predicted [M + H]+ masses and characteristic MSn fragmentation patterns when determining production of clickable MCs or APs.",
+    "Dropping random selection or processing fewer than the stated 20 individual cells or filaments per technical replicate during microscopy analysis.",
+    "Removing deconvolution, cell-or-filament ROI determination, or ROI signal-intensity measurement from the three-dimensional image analysis.",
+    "Removing the autofluorescence channel used to define cellular shape volume for both strains.",
+    "Removing the Rubisco large-subunit immunolabeling control from the MC immunolabeling comparison.",
+    "For immunolabeling analysis, removing Costes-method background estimation or the stated Object Pearson’s and Object Spearman’s colocalization coefficients."
+  ],
+  "objective_invariants": [
+    "The organisms remain M. aeruginosa strain Hofbauer and P. agardhii strain No371/1.",
+    "The measured products remain clickable microcystins in M. aeruginosa and clickable anabaenopeptins in P. agardhii produced by feeding one of Phe-Az, Prop-Lys, or Prop-Tyr.",
+    "Clickable peptide identity remains supported by the predicted protonated molecular masses and characteristic MSn fragmentation patterns measured by HPLC-MSn.",
+    "The experiment continues to distinguish time-lapse signal build-up during non-AA exposure from signal decline after 48 h of feeding followed by transfer to non-AA-free BG11 medium.",
+    "The clickable MCs or APs remain fluorescently labeled by CuAAC with the complementary Alexa Fluor azide or alkyne reagent appropriate to the fed non-AA.",
+    "Visualization remains high-resolution laser-scanning confocal microscopy with three-dimensional images acquired at 50 nm XY resolution and 150 nm Z resolution.",
+    "Quantification remains based on labeling-signal intensity from cell-or-filament ROIs together with natural autofluorescence and modeled cellular shape volume.",
+    "The experimental scale remains three technical replicates with 20 randomly selected individual cells or filaments processed per technical replicate."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H217"
+  },
+  "procedure_text": "## Materials and methods\nIn this study, the application of click-chemistry reactions allowed us to track and investigate clickable MC/AP synthesis under reduced invasive conditions through confocal microscopy and advanced microscopy imaging analysis. Recent developments in machine learning (ML) algorithms have enabled the automated annotation of subcellular structures and hence the processing and analysis of previously unattainable large numbers of images. In total, 2642 individual M. aeruginosa cells, from which 164 (6.2%) were undergoing cellular division and 2606 P. agardhii filaments were investigated. Study organismsM. aeruginosa strain Hofbauer (isolated from Lake Neusiedl, Niederösterreich, Austria, by Barbara Hofbauer in 1982) and P. agardhii strain No371/1 (isolated from Moose Lake, Alberta, Canada, by Rainer Kurmayer in 2005) were grown in BG11 medium65 at 20 °C using 50 µmol photons m− 2 s− 1 (16:8 h light/dark cycle) of irradiation19. Both strains have been shown to carry a promiscuous A-domain of specific NRPS of either MC or AP synthesis, resulting in co-occurring MC or AP structural variants, i.e., MCs with the exchange of Tyr vs. Leu in pos. 211 or APs with the exchange of Arg vs. Tyr vs. Phe in pos. 116. With respect to AP biosynthesis, the first A-domain, ApnAA1, was previously heterologously expressed and crystallized, elucidating the structural basis of this promiscuous activity12. This promiscuous amino acid incorporation has been successfully exploited to produce clickable APs and conduct subsequent labeling via CuAAC reactions13,14. Analysis of peptide extracts using LC-MS revealed no other peptide modifications13,27. Time-lapse experiments under maximum growth rate conditionsThe following experiments have been described in detail previously27,28 and the experimental design is shown in Fig. 8. In brief, for time-lapse signal build-up, at T0, the medium was supplemented once with one non-AA, either 4-azidophenylalanine (Phe-Az; Carl Roth, Karlsruhe, Germany), or N-propargyloxy-carbonyl-L-lysine (Prop-Lys; Sichem, Bremen, Germany) or O-propargyl-L-Tyrosine (Prop-Tyr; Iris Biotech, Marktredwitz, Germany) to a final concentration of 0.05 mM. Control cells were grown in parallel under identical conditions but in the absence of non-AAs. At T0, the cells were harvested directly after the non-AA was added to the medium within 1 h. To observe the change in A488-click signal intensity, cultures were incubated in presence of non-AA substrate and harvested every 12 h for the first 48 h (T1–T4), with a final harvest at T5 (168 h). For time-lapse signal decline, cultures were grown for 48 h in the presence of one of the three non-AAs. At T0, following 48 h of non-AA feeding, the cultures were washed by centrifugation (4000 g, 5 min) and transferred to fresh (non-AA-free) BG11 medium. Analogous to the build-up experiment, at T0, the cells were harvested within 1 h after they were transferred to fresh medium. The time points T1–T4 represented every 24 h for M. aeruginosa and every 48 h for P. agardhii. Three technical replicates were used. All the harvesting steps were performed at room temperature. Fig. 8Workflow representing the experimental design for the time-lapse experiments. For time-lapse build-up (A), one specific non-AA (Phe-Az, Prop-Lys or Prop-Tyr) was supplemented into the cultures. Control cultures were grown without non-AA substrate and treated identically. Directly after the addition of non-AA substrate to the media, cells were harvested within 1 h (T0). Subsequently cells were harvested every 12 h (12–48 h), with a final harvest at T5 (168 h). For time-lapse decline (B), cells were initially grown with one of the non-AA substrates (48 h). Thereafter, the cells were collected by centrifugation, and the cells were transferred to non-AA free media and harvested within 1 h (T0). Subsequently cells were harvested every 24 h for M. aeruginosa or every 48 h for P. agardhii (T1-T4). (C) After harvesting all cells were processed identically, i.e., fixed with PFA and labeled with A488-azide (Prop-Lys and Prop-Tyr) or A488-alkyne (control and Phe-Az) and microscopic slides were prepared. Confocal microscopy imaging was performed to record A488-click signal intensity and AF. Using advanced imaging analysis signals were quantified by calculating modeled entities in relation to cellular shape volume. The addition of Phe-Az reduced the growth rate significantly in M. aeruginosa and P. agardhii due to toxic side effects. Possibly the intracellular decomposition of Phe-Az resulted in the formation of reactive nitrenes66. Since AF decreased with Phe-Az as well28, it was assumed that reactive decomposition products counteracted fluorescence generation in general. Interestingly, M. aeruginosa was less sensitive to Phe-Az than P. agardhii despite showing clickable MC-Az and high intracellular Phe-Az content28. Incorporation efficiency of non-AAs into clickable peptides as determined by chemical analytical toolsThe production of clickable MCs/APs was analyzed by HPLC-MSn, quantifying clickable peptides showing the predicted molecular masses [M + H]+ for MCs or APs, e.g., resulting in MC-Az, MC-Lys/Tyr-alkyne or AP-Az, AP-Lys/Tyr-alkyne13,14,27, and characteristic MSn fragmentation patterns. To characterize incorporation or turnover efficiency of non-AAs into clickable MCs their percentages (based on total MC) were determined using liquid chromatography-mass spectrometry (LC-MS) from aliquot samples. For M. aeruginosa percentages for clickable MC increased from 2.4% to 21.3%, 0 to 3.5% and 3.6% to 89.5% of total MC during signal build-up in Phe-Az-fed, Prop-Lys-fed and Prop-Tyr-fed cells, respectively. Vice versa clickable MC declined in proportion from 16.0% to 6.6%, 2.1% to 0.6%, 43.2% to 6.6% for Phe-Az, Prop-Lys and Prop-Tyr during signal decline27. Similarly for P. agardhii, during signal build-up the incorporation efficiencies of non-AAs into clickable APs (based on total AP) increased from 0 to 21.1%, 3.0% to 84.2%, and 0 to 5.6% for Phe-Az-fed, Prop-Lys-fed and Prop-Tyr-fed cells, respectively. Whereas clickable AP decreased from 17.6% to 1.7%, 58.2% to 47.3% and 4.3% to 0 for Phe-Az, Prop-Lys and Prop-Tyr during signal decline27. Cell fixation and labelingThis protocol has been described in detail previously28. In brief, cells were collected in sterile 50 ml Falcon® tubes, pelleted by centrifugation (4000 rpm) at room temperature (RT) after breaking the gas vesicles via the hammer, cork and bottle method, washed with fresh phosphate-buffered saline (PBS), fixed for 15 min in 2% paraformaldehyde (PFA) in PBS and permeated with Triton X-100 (0.1%) in PBS for 1 min13. The clickable MCs/APs were labeled using standard copper-catalyzed azide–alkyne cycloaddition (CuAAC)67 using either the green fluorophore ALEXA Fluor 488 azide (A488-azide, #A10266) or ALEXA Fluor 488 alkyne (A488-alkyne, #A10267), (Invitrogen, Thermo Fisher Scientific, Darmstadt, Germany). The cells were rinsed with PBS containing 2% bovine serum albumin (BSA) for 30 min, after which the reaction was incubated in the dark (60 min) following the manufacturer’s instructions (Click-it® Cell Reaction Buffer Kit; Thermo Fisher Scientific, Darmstadt, Germany). Labeling reactions were conducted distinctively using 1 µM of either A488-azide for the Prop-Lys and Prop-Tyr-fed cells or 1 µM of A488-alkyne for the Phe-Az-fed cells and control cultures. Cells were distributed over cover slips (0.17 ± 0.01 mm; Glaswarenfabrik Karl Hecht, Sondheim vor der Rhön, Germany) and mounted using antifade solution (ProLong® Diamond Antifade Mountant, Thermo Fisher Scientific, Darmstadt, Germany). Microscopy slides were stored refrigerated in the dark until analysis. Combination of click-chemistry labeling with immunolabeling of microcystinsTo compare with the chemoselective labeling of clickable MCs in M. aeruginosa the widely used monoclonal primary antibody for MCs (monoclonal antibody against microcystin-LR (#MC10E7), Enzo Life Sciences, Switzerland68 coupled to goat anti-mouse IgG (H + L) superclonal™ secondary antibody Alexa Fluor 488 (#A28175) was used. Additionally, a polyclonal antibody (Agrisera AB, Vännä, Sweden) against Rubisco large subunit form I and form II (#AS03 037) linked to goat anti-rabbit IgG (H + L) superclonal secondary antibody Alexa Fluor 488 (#A27034) was used as a control for the performance of the immunolabeling reaction. For this purpose, a double-labeling protocol including firstly, the chemoselective labeling of clickable MCs via ALEXA Fluor 555 alkyne (A555-alkyne, #CLK-092-1, Jena Bioscience, Jena, Germany) or ALEXA Fluor 555 azide (A555-azide, #CLK-090-1) and secondly, immunolabeling of MC-LR or Rubisco was established13: M. aeruginosa cultures were harvested by centrifugation and washed in PBS as described above. In this protocol, the cells were fixed by incubation in 96% EtOH (-20 °C) for 15 min, subsequently washed with PBS and stored at 4°C13,69. The cells were first used for the CuAAC reaction using A555-azide/alkyne and subsequently for the immunolabeling reaction (sAB-A488). Subsequently, the cells were immobilized on cover slips, air-dried, blocked for 30 min with PBS (2% BSA) at RT, and incubated for 60 min at RT with the corresponding primary antibody (1:250 dilution in PBS 2% BSA). Following incubation, the cells were washed with fresh PBS, air-dried and incubated for 60 min at RT in the dark with secondary anti-mouse (MC) or anti-rabbit (RbcL) monoclonal antibodies carrying A488 fluorophores (sAB-A488; 1:100 in PBS supplemented with 2% BSA). Finally, the cells were washed (3×) with PBS and (1×) Millipore water, air-dried, mounted on microscopy slides and stored at 4 °C.Microscopy analysisHigh-resolution images were obtained using an SP8 laser scanning confocal microscope (Leica Microsystems, Wetzlar, Germany) at the Biooptics Core Facility (CCB) maintained by Medicinal University and the University of Innsbruck and reported previously28. Microscopy images were taken with an XY resolution of 50 nm and a Z resolution of 150 nm. In total, 20 randomly selected individual cells or filaments were processed per technical replicate. During image acquisition, care was taken to prevent oversaturation conditions; i.e., the power of the white light laser (WLL) was adjusted prior to image acquisition. The three-dimensional raw images were analyzed, including the deconvolution of raw images, determination of the region of interest (ROI) representing the cell/filament, and measurement of the signal intensities from ROIs using Huygens Essential 23.10 software (Scientific Volume Imaging, Hilversum, The Netherlands), as follows: The first channel (Ch0) measured the labeling signal intensity from either A488-azide/alkyne fluorophores (495 nm excitation, 500–550 nm emission) for clickable MC or sAB-A488 for MC immunodetection, and a second channel (Ch1) recorded the natural autofluorescence (AF) intensity from the cells (620 nm excitation, 680–730 nm emission). For immunolabeled cells, a third channel (Ch2) was used to measure signal intensity from A555 fluorophores (555 nm excitation, 560–610 nm emission) for clickable MCs. The cellular shape volume was calculated from AF for both strains using a sphere (M. aeruginosa cells) or a cylinder (P. agardhii filaments) as approximated geometric shapes. For immunolabeling in M. aeruginosa, colocalization coefficients between the immunolabeled MC signal (sAB-A488) and the AF, between the click MC labeling signal (A555-click) and the AF, and between clicked MCs (A555-click) and immunolabeled MCs (sAB-A488) were calculated using Huygens Essential 23.10 built in Colocalization Analyzer Advanced, using the integrated Costes method for background estimation70,71. As correlation metrics, the Object Pearson’s colocalization coefficient (range 0–1) and Object Spearman’s colocalization coefficient (range 0–1) were used because of their independence from background noise71,72. Modeling of cell shape and signal heterogeneity using advanced imaging analysisTo localize and quantify labeling signals on a subcellular scale, an in-depth machine learning (ML) analysis was applied using Imaris 10.1 software (Oxford Scientific Instruments, Abingdon, UK) at the CCB at Medizinische Universität Innsbruck. In particular, the surface function in Imaris, providing a trainable ML algorithm, was used. The ML algorithm was trained following the manufacturer’s instructions to detect and classify structures from the deconvolved confocal microscopy images to obtain object-to-object statistics (default setting). In the first step, cellular shape volumes were determined from AF signals by training using examples of regions with cellular AF signals (foreground) as well as from regions lacking cellular AF (background) under strong supervision73. Subsequent runs of the ML algorithm were performed until consistent detection and modeling of the cell shapes were achieved. In the second step, an additional algorithm was used analogously to model the heterogeneous A488-click labeling signals into so-called modeled entities (ME). For the quantitative analysis of the A488-click signal intensity, only ME above the intensity of 10 saturated voxels (2550 RFU ~ 0.00125 µm3) were considered (Fig. 4, Extended Data Figs. 2 and 3). Owing to morphological differences between M. aeruginosa and P. agardhii (i.e., unicellular growth vs. growth in filaments), the training of the ML algorithm was performed separately for M. aeruginosa and P. agardhii using subsets of the confocal images under highest observed signal intensity, i.e., M. aeruginosa cells harvested from build-up experiments grown in the presence of Prop-Tyr for 168 h and P. agardhii filaments from signal decline experiments harvested at T0 after being grown in the presence of Prop-Lys for 48 h. Each of the algorithms was validated using previously unseen images under the same experimental conditions (same time-point and non-AA treatment) and cross-validated with new images under different experimental conditions. Model parameters were applied independently for M. aeruginosa and P. agardhii. Images from each non-AA treatment and time point were analyzed in batches. The quantitative results were subsequently extracted from Imaris using surface function (1) for the modeled cell shapes andsurface function (2) for ME.The following Imaris statistical parameters were obtained for the ME: ME signal intensity (MEi), ME volume (MEv, in µm3), number of ME (MEn), ME surface area (µm2), minimum distance of ME to the modeled cell shape (mDtC, µm), overlapping volume of ME with the modeled cell shape (OV), center of mass position (ME center of mass X, Y, Z position), sphericity (Φ), and Euclidean distance to the image origin for the ME. The following parameters were obtained for modeled cell shapes: AF signal intensity, modeled shape volume (µm3), modeled cell shape center of mass position (X, Y, Z position) and sphericity (Φ). Calculating relative ME positions from imaging analysis parameters and classification into subcellular compartmentsIn a first step, the MEi and MEv percentages of the total cellular signal intensities were calculated (Extended Data Figs. 4 and 5) as well as the relationships between the cellular A488-click labeling intensity and the MEi were calculated (Extended Data Figs. 6 and 7). To obtain the relative ME positions in the cell, the distances between the centroids of individual ME and modeled cell shape surfaces (CtC) were calculated. For this purpose, the cell shape diameter for M. aeruginosa or cell shape height for P. agardhii were calculated from the cell shape volumes adjusted for sphericity (Φ). All ME with an OV ≥ 0.5 were considered to present a centroid located within the modeled cell shape for both M. aeruginosa (Extended Data Fig. 15) and P. agardhii (Extended Data Fig. 16). For those ME, the CtC distances were calculated by subtracting mDtC and the ME radius (MEr) from the modeled cell shape radius (Cr). In contrast, for ME with a lower OV (OV < 0.5), CtC distances were calculated under the assumption that the ME centroid was located outside of the modeled cell shape. Thus, the CtC distance was calculated as mDtC plus MEr plus Cr. Subsequently, the relative ME position was calculated by dividing the CtC distances of individual ME by the respective cell radius (M. aeruginosa) or height (P. agardhii), and either assigned to the cell membrane region (rel. pos. > 1) or to the cytoplasm (rel. pos. ≤ 1). Statistical analysisStatistical analysis of all the quantitative data was performed by two-way repeated-measures ANOVA (1st factor: time; 2nd factor: non-AA treatment) for each cyanobacterium and time-lapse experiment separately. Statistical significance was inferred from p-values less than 0.05. For post hoc pairwise comparisons, p-values were adjusted using Bonferroni correction. All the statistical analyses were performed using R Studio 4.5.1. Regression lines (Figs. 2, 3, 5 and 6, and Extended Data Figs. 4, 5 and 8–14) were fitted from three technical replicates following the LOESS method. To quantify the ME intracellular distances independent of the cell shape, a clustering analysis was performed from the ME 3D coordinates using the Mclust R package74 with the default settings. Individual ME were associated with a specific cluster according to their posterior probability within a Gaussian finite mixture model. Only ME assigned to abundant clusters, representing at least 1% of the total number of ME, were considered in the analysis. For each individual cluster distances between individual ME assigned to the cluster in one cell were obtained from the three-dimensional coordinates in the image (X, Y, Z), thus obtaining the Euclidean distances between the ME assigned to that cluster. For M. aeruginosa a few dividing cells were manually selected to investigate if relative ME positions vary during cell division. For the statistical analysis, dividing cells were selected from the build-up (n = 92) and decline (n = 72) time-lapse experiments, and compared to an equal number of randomly selected unicellular M. aeruginosa cells, after excluding cells that may be in the initial stage of division. To reduce the effect of randomness in the statistical analysis, 1000 iterations of this selection were performed. A list of cell IDs undergoing division as well as those with unclear assignment is available in Bioimages Archive reference S-BSST2549.\n\n## Differentiating the intracellular origin of cyanotoxin biosynthesis\nHypotheses explaining the observed heterogeneity in signal intensity include facilitating intracellular accumulation, ongoing molecular interactions, and places of cyanotoxin biosynthesis. It has been argued that intracellular MC/AP contents may exceed solubility thresholds, with concentrations in the femtogram to picogram range, closely related to chlorophyll a contents19,31. Thus, abundant MCs and bioactive peptides may participate in metabolic processes such as carbon/nitrogen metabolism, antioxidation, colony formation, and intercellular communication7. To date, various mutually nonexclusive hypotheses have been proposed, such as MC-assisted carbon acquisition32 and/or the protection of cells and metabolic processes from photooxidation and oxidative stress33,34. On the one hand, MCs themselves and other bioactive peptides35 can serve as antioxidants under oxidative stress conditions36. On the other hand, MCs have been shown to interact with specific proteins, such as Rubisco, even more so under high light conditions or under H2O2 addition or iron-limited conditions7,29. In this study, MEi increased significantly (6.46 ± 0.89 to 12.52 ± 1.01-fold), while MEv (1.18 ± 0.12 to 2.85 ± 0.19-fold) and MEn (1.41 ± 0.04 to 2.72 ± 0.10-fold) exhibited more moderate increases in M. aeruginosa over 168 h. These findings suggest that ME were characterized by average intracellular stability, potentially indicating the origins of MC/AP biosynthesis within the cell. Although the biosynthetic pathways for MCs and APs are known9,10, their subcellular localization remains unclear. Analogously numerous natural compounds (bioactive peptides) are produced by NRPS-PKS complexes across various prokaryotic phyla and Ascomycota fungi37. Studies, such as from Ishikawa et al.38, have used a chemical probe directed to the active sites of NRPS domains to measure the activity of surfactin-producing NRPS in Bacillus subtilis. Additionally, the immune localization in transmission electron microscopy (TEM) of PKS multienzymes synthesizing bacillaene in B. subtilis revealed a heterologous subcellular distribution39. For Pseudomonas aeruginosa, the pyoverdine NRPS is associated with membranes40, and recent work highlights the assembly of pyoverdine NRPS transmitting from cytoplasm to periplasm41. Since pyoverdine has been reported to act as a siderophore in iron uptake the potential membrane-bound organization of pyoverdine NRPS has been postulated under the name “siderosomes”42. Hence, a similar compartmentation of NRPS complexes may occur in cyanobacteria that might be related to biological function (see below) or the efficiency of biosynthesis43.\n\n## Implications of cyanotoxin biosynthesis compartmentation\nIn general MC or AP chemoselective signals suggest the existence of distinct cyanotoxin biosynthesis centers in cells, differing in their localization between unicellular and multicellular cyanobacteria. Perhaps the strongest independent support for the working hypothesis investigated during this study comes from alternative approaches aiming to probe MC synthesis using well known catalyzed reporter deposition fluorescent in situ hybridization (CARD-FISH) via the MCYA probe57,58. Alike the chemoselective labeling, the strength of CARD-FISH is to visualize and quantify the heterogeneity of physiological processes in the individual cell59. The authors describe MC synthesis via mRNA of the mcyA gene resulting in non-uniform labeling dots spread within the cytoplasm and densely packed cytoplasmic labeling58,60. Correspondingly Zeller et al.57 observed under variable light exposure that the fluorescence intensity increased more than the number of spots implying locally increased transcription of the mcyA gene. Thus, combining CARD-FISH based visualization of mcyA gene expression with chemoselective labeling of MC would allow to quantify regulative effects on NRPS synthesis including transcription till the peptide product at the single cell level. In the future, by using chemoselective labeling it will become possible to quantify intracellular and extracellular fluxes of clickable peptides by comparing signal intensities in MEs under experimental conditions. For example, for MCs functional roles such as participating in carbon/nitrogen metabolism, antioxidative processes, morphological characteristics (colony formation), etc. have been postulated7. Using chemoselective labeling, the flux of clickable MC or AP can be quantified under physiological stress conditions. For example, under high light exposure clickable MC is expected to bind to Rubisco and other abundant proteins because of intracellularly increased pH resulting from photosynthesis29,61,62. Remarkably MC structural variants in M. aeruginosa typically contain an alpha, beta-unsaturated carbonyl group in position 7 of the MC molecule which is reactive towards thiols under increased pH63,64. Thus, comparing the variation in signal intensity from MEs and other intracellular structures will inform about chemical interactions and allow to discriminate between mutually non-exclusive physiological roles."
+}

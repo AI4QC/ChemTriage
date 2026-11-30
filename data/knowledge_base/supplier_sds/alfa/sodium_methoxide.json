@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 92.0,
+  "capture_confidence": 0.667,
+  "cas_number": "124-41-4",
+  "cid": 10942334,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:48Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.45,
+  "evidence_text": "Fisher direct search matched \"Sodium methoxide, ca 25% w/w in methanol\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-methoxide-ca-25-w-w-methanol-thermo-scientific/AA46585AP",
+  "fetched_at": "2026-03-29T09:10:47.277152+00:00",
+  "flash_point_c": 29.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H301+H311",
+    "H331",
+    "H314",
+    "H335",
+    "H370",
+    "H311"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: III; Proper Shipping Name: SODIUM METHYLATE SOLUTIONS"
+  ],
+  "ld50_oral_rat_mg_kg": 800.0,
+  "molecular_formula": "NaOCH 3",
+  "molecular_weight": 54.02,
+  "name": "sodium methoxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA46585AP"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AA465850F"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA46585AP",
+  "product_title": "Sodium methoxide, ca 25% w/w in methanol",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-methoxide-ca-25-w-w-methanol-thermo-scientific/AA46585AP",
+  "purity": "25%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa46585ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa46585ap.html",
+  "review_reasons": [
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (25%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium methoxide",
+  "supplier_search_variant": "sodium methoxide",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "SODIUM METHYLATE SOLUTIONS",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334"
+}

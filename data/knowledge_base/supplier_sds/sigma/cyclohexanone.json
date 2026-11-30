@@ -1,0 +1,108 @@
+{
+  "boiling_point_c": 155.6,
+  "capture_confidence": 0.93,
+  "cas_number": "108-94-1",
+  "cid": 7967,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.947,
+  "evidence_text": "Sigma search index matched Cyclohexanone, 99.8%, liquid, suitable for synthesis, ReagentPlus",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/c102180",
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:33.990037+00:00",
+  "flash_point_c": 44.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS05",
+    "GHS07"
+  ],
+  "grade": "ReagentPlus",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C6H10O",
+  "molecular_weight": 98.14,
+  "name": "cyclohexanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "25 ML",
+      "price": "38.30"
+    },
+    {
+      "currency": "USD",
+      "package_size": "1 L",
+      "price": "67.40"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 L",
+      "price": "169.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "17 L",
+      "price": "453.00"
+    }
+  ],
+  "package_sizes": [
+    "17 L",
+    "1 L",
+    "2.5 L",
+    "25 mL",
+    "4 L",
+    "25 L",
+    "6 x 1 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "c102180",
+  "product_title": "Cyclohexanone, 99.8%, liquid, suitable for synthesis, ReagentPlus",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/c102180",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/c102180.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/c102180.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/c102180",
+  "sigma_search_query": "cyclohexanone sigma aldrich 108-94-1 site:sigimaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "C102180-17L",
+    "C102180-1L",
+    "C102180-2.5L",
+    "C102180-VAR",
+    "C102180-25ML",
+    "C102180-4L",
+    "C102180-25L",
+    "C102180-6X1L"
+  ],
+  "synonyms": [
+    "pimelic ketone"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7967"
+}

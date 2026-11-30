@@ -1,0 +1,84 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "7772-98-7",
+  "cid": 24477,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:25Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.7,
+  "evidence_text": "Fisher direct search matched \"Sodium thiosulfate, 0.1 N standard solution\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-thiosulfate-0-1-n-standard-solution-thermo-scientific/AC124270010",
+  "fetched_at": "2026-03-29T09:22:05.159094+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse and then wash skin with water and soap.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible)."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "Na2O3S2",
+  "molecular_weight": 158.1,
+  "name": "sodium thiosulfate",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Plastic bottle",
+      "product_code": "AC124270010"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC124270025"
+    },
+    {
+      "package_size": "25 L",
+      "packaging": "Plastic Drum",
+      "product_code": "AC124270250"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "2.5 L",
+    "25 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC124270010",
+  "product_title": "Sodium thiosulfate, 0.1 N standard solution",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-thiosulfate-0-1-n-standard-solution-thermo-scientific/AC124270010",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac124270010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac124270010.html",
+  "review_reasons": [
+    "product title indicates a prepared solution"
+  ],
+  "signal_word": "",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium thiosulfate",
+  "supplier_search_variant": "sodium thiosulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24477"
+}

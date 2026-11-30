@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 105.0,
+  "capture_confidence": null,
+  "cas_number": "7664-39-3, 7732-18-5",
+  "cid": 14917,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:38Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.29,
+  "evidence_text": null,
+  "evidence_url": null,
+  "exposure_limits": {
+    "osha_pel": "3 ppm"
+  },
+  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H300",
+    "H310",
+    "H314",
+    "H330",
+    "H318",
+    "H280",
+    "H370",
+    "H372",
+    "H290",
+    "H311"
+  ],
+  "grade": "Analytical",
+  "handling_notes": [
+    "GHS P Statement: Wear face protection. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. IF SWALLOWED: Immediately call a POISON CENTER or doctor/physician. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HF",
+  "molecular_weight": 20.0,
+  "name": "hydrofluoric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Plastic bottle",
+      "product_code": "AC223335000"
+    },
+    {
+      "package_size": "25 mL",
+      "packaging": "Plastic bottle",
+      "product_code": "AC223330250"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "25 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC223335000",
+  "product_title": "Hydrofluoric acid, for analysis, 48 to 51% solution in water, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/hydrofluoric-acid-analysis-48-51-solution-water-thermo-scientific/AC223335000",
+  "purity": "51%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac223335000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac223335000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (51%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917"
+}

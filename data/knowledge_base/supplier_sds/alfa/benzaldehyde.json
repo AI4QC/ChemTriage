@@ -1,0 +1,79 @@
+{
+  "boiling_point_c": 196.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1125-88-8",
+  "cid": 240,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.014,
+  "evidence_text": "Fisher direct search matched \"Benzaldehyde dimethyl acetal, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/benzaldehyde-dimethyl-acetal-99-thermo-scientific/AAA1100936",
+  "fetched_at": "2026-03-26T06:40:24.214844+00:00",
+  "flash_point_c": 69.0,
+  "ghs_hazard_codes": [
+    "H227",
+    "H302"
+  ],
+  "handling_notes": [
+    "P210-P264b-P270-P280-P301+P312-P330-P370+P378q-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 1300000.0,
+  "molecular_weight": 152.2,
+  "name": "benzaldehyde",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1100936"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1100922"
+    },
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA110090E"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g",
+    "2500 g"
+  ],
+  "product_code": "AAA1100936",
+  "product_title": "Benzaldehyde dimethyl acetal, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/benzaldehyde-dimethyl-acetal-99-thermo-scientific/AAA1100936",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1100936.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1100936.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:benzaldehyde",
+  "supplier_search_variant": "benzaldehyde",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/240"
+}

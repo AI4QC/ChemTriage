@@ -1,0 +1,51 @@
+{
+  "cas_number": "32248-43-4",
+  "cid": 141689,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:16:03.239981+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H224",
+    "H225",
+    "H260",
+    "H314",
+    "H319",
+    "H335",
+    "H351"
+  ],
+  "handling_notes": [],
+  "iupac_name": "diiodosamarium",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "samarium diiodide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "diiodosamarium",
+    "Samarium iodide (SmI2)",
+    "RefChem:884521",
+    "SmI(2)",
+    "SaMariuM(II) iodide, 0.1M in THF",
+    "Samarium(II) Iodide (0.1M in THF)",
+    "samarium(2+) diiodide",
+    "UNII-L15T8U41LC",
+    "Q421504",
+    "Samarium(II) iodide, anhydrous, powder, >=99.9% trace metals basis"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Samarium iodide (SmI2)",
+    "RefChem:884521",
+    "SmI(2)",
+    "Diiodosamarium",
+    "SaMariuM(II) iodide, 0.1M in THF",
+    "Samarium(II) Iodide (0.1M in THF)",
+    "samarium(2+) diiodide",
+    "UNII-L15T8U41LC",
+    "Q421504",
+    "Samarium(II) iodide, anhydrous, powder, >=99.9% trace metals basis"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/141689"
+}

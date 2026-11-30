@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 83.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-65-0",
+  "cid": 6386,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.786,
+  "evidence_text": "Fisher direct search matched \"tert-Butyl alcohol, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tert-butyl-alcohol-99-thermo-scientific/AAL123380F",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:47.235213+00:00",
+  "flash_point_c": 11.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H332",
+    "H335",
+    "H336"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P312-P314-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: BUTANOLS"
+  ],
+  "ld50_oral_rat_mg_kg": 3500.0,
+  "ld50_source": "oral_rat",
+  "molecular_weight": 74.12,
+  "name": "tert-butanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAL123380F"
+    },
+    {
+      "package_size": "250 mL",
+      "product_code": "AAL12338AK"
+    },
+    {
+      "package_size": "1000 mL",
+      "product_code": "AAL12338AU"
+    }
+  ],
+  "package_sizes": [
+    "2500 mL",
+    "250 mL",
+    "1000 mL"
+  ],
+  "product_code": "AAL123380F",
+  "product_title": "tert-Butyl alcohol, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/tert-butyl-alcohol-99-thermo-scientific/AAL123380F",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aal123380f.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aal123380f.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:tert-butyl alcohol",
+  "supplier_search_variant": "tert-butyl alcohol",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "BUTANOLS",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6386"
+}

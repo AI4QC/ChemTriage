@@ -1,0 +1,10 @@
+# Evidence assets and benchmark artifacts are byte-addressed by SHA-256.
+# Preserve repository bytes exactly across Windows and Unix worktrees.
+data/sources/** -text
+data/scientific_safety/plan_benchmark_v1/** -text
+data/historical_datasets/legacy_pre_plan_benchmark_20260719/** -text
+
+# These frozen review tables were hashed with CSV-standard CRLF line endings.
+# Keep their repository bytes unchanged so a fresh checkout verifies the lock.
+ideas/meor_h3_development_source_bound_postbuild_20260830.csv -text whitespace=cr-at-eol
+ideas/meor_h3_publication_source_bound_postbuild_review_20260830.csv -text whitespace=cr-at-eol

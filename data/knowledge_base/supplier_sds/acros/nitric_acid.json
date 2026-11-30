@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 122.0,
+  "capture_confidence": 0.792,
+  "cas_number": "7697-37-2, 7732-18-5",
+  "cid": 944,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:54Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.4,
+  "evidence_text": "Fisher direct search matched \"Nitric acid, 70%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/nitric-acid-70-thermo-scientific/AC124650025",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:40:12.613519+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H314",
+    "H330",
+    "H331",
+    "H290",
+    "H318",
+    "H302",
+    "H370",
+    "H372",
+    "H402"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Keep/Store away from clothing/ combustible materials."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HNO 3",
+  "molecular_weight": 63.01,
+  "name": "nitric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "product_code": "AC124650025"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AC124650010"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "1 L"
+  ],
+  "product_code": "AC124650025",
+  "product_title": "Nitric acid, 70%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/nitric-acid-70-thermo-scientific/AC124650025",
+  "purity": "70%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac124650025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac124650025.html",
+  "review_reasons": [
+    "listed concentration is a concentration-specific formulation (70%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:nitric acid",
+  "supplier_search_variant": "nitric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944"
+}

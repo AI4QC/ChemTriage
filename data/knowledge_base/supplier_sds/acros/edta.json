@@ -1,0 +1,92 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "60-00-4",
+  "cid": 6049,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:29Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Thermo Scientific Chemicals Ethylenediaminetetraacetic acid, 99%, pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethylenediaminetetraacetic-acid-99-pure/AC118432500",
+  "fetched_at": "2026-03-29T09:21:59.204412+00:00",
+  "flash_point_c": 100.0,
+  "ghs_hazard_codes": [
+    "H319",
+    "H302",
+    "H315",
+    "H332",
+    "H335",
+    "H373",
+    "H312",
+    "H412",
+    "H320",
+    "H361"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing. IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. Call a POISON CENTER or doctor/physician if you feel unwell. IF IN EYES: Rinse cau"
+  ],
+  "ld50_oral_rat_mg_kg": 30.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "(HO 2 CCH 2 ) 2 NCH 2 CH 2 N(CH 2 CO 2 H) 2",
+  "molecular_weight": 292.23,
+  "name": "edta",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC118432500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC118430010"
+    },
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic drum",
+      "product_code": "AC118430050"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "1 kg",
+    "5 kg"
+  ],
+  "physical_form": "Fine Crystalline Powder",
+  "product_code": "AC118432500",
+  "product_title": "Thermo Scientific Chemicals Ethylenediaminetetraacetic acid, 99%, pure",
+  "product_url": "https://www.fishersci.com/shop/products/ethylenediaminetetraacetic-acid-99-pure/AC118432500",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac118432500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac118432500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:ethylenediaminetetraacetic acid",
+  "supplier_search_variant": "ethylenediaminetetraacetic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6049"
+}

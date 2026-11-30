@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 101.0,
+  "capture_confidence": 0.875,
+  "cas_number": "123-91-1",
+  "cid": 31275,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:57:56Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.034,
+  "evidence_text": "Fisher direct search matched \"1,4-Dioxane, 99%, Extra Dry, anhydrous, AcroSeal™, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-4-dioxane-99-extra-dry-anhydrous-acroseal-thermo-scientific/AC615121000",
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:40.261683+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H335",
+    "H350",
+    "H351",
+    "H332",
+    "H336",
+    "H372",
+    "H315",
+    "H370"
+  ],
+  "grade": "Extra Dry",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May form explosive peroxides. Possible cancer hazard. May cause cancer based on animal data. Irritating to eyes, respiratory system and skin. Inhalation may cause central nervous system effects. Repeated exposure may cause skin dryness or cracking. Hygroscopic. NFPA Health: 2 Flammability: 3 Instability: 1"
+  ],
+  "ld50_oral_rat_mg_kg": 2100.0,
+  "molecular_weight": 88.11,
+  "name": "1,4-dioxane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle in Tin Can",
+      "product_code": "AC615121000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "AcroSeal™ Glass Bottle in Tin Can",
+      "product_code": "AC615120010"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L"
+  ],
+  "product_code": "AC615121000",
+  "product_title": "1,4-Dioxane, 99%, Extra Dry, anhydrous, AcroSeal™, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/1-4-dioxane-99-extra-dry-anhydrous-acroseal-thermo-scientific/AC615121000",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac615121000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac615121000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:1,4-dioxane",
+  "supplier_search_variant": "1,4-dioxane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31275"
+}

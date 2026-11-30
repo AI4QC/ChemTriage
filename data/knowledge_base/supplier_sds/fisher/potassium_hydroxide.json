@@ -1,0 +1,108 @@
+{
+  "boiling_point_c": 1320.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1310-58-3",
+  "cid": 14797,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.04,
+  "evidence_text": "Fisher direct search matched \"Potassium Hydroxide (Pellets/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-hydroxide-pellets-certified-acs-fisher-chemical-5/P2503",
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:40:41.534410+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H290",
+    "H318",
+    "H301",
+    "H304",
+    "H370",
+    "H372",
+    "H402"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview Causes severe burns by all exposure routes. Water reactive. Use personal protective equipment. Do not allow contact with water. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Immediate medical attention is required. NFPA Health: 3 Flammability: 0 Instability: 1",
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 235.0,
+  "molecular_weight": 56.11,
+  "name": "potassium hydroxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "3 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "P250-3"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "P250-500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "P250-1"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Poly Pail",
+      "product_code": "P250-10"
+    },
+    {
+      "package_size": "50 kg",
+      "packaging": "Fiber Drum",
+      "product_code": "P250-50"
+    }
+  ],
+  "package_sizes": [
+    "3 kg",
+    "500 g",
+    "1 kg",
+    "10 kg",
+    "50 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "P250-3",
+  "product_title": "Potassium Hydroxide (Pellets/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-hydroxide-pellets-certified-acs-fisher-chemical-5/P2503",
+  "purity": "≥85.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/p250-3.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/p250-3.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:potassium hydroxide",
+  "supplier_search_variant": "potassium hydroxide",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797"
+}

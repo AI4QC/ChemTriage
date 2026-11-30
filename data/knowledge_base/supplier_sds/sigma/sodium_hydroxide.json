@@ -1,0 +1,125 @@
+{
+  "boiling_point_c": 1388.0,
+  "capture_confidence": 0.98,
+  "captured_at": "2026-03-29T12:52:29Z",
+  "cas_number": "1310-73-2",
+  "cid": 14798,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:02Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 2.1,
+  "evidence_text": "Verified against the live Sigma product page for S5881 including sizes, prices, and safety data.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/s5881",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "2"
+  },
+  "fetched_at": "2026-03-26T06:40:16.342398+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS05"
+  ],
+  "grade": "reagent grade",
+  "handling_notes": [
+    "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower for at least 15 minutes. Refer immediately for medical attention.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. If within a few minutes after ingestion, one small glass of water may be given to drink. Refer immediately for medical attention.",
+    "EYES: flush with water at once for at least 15 min.",
+    "SKIN: flush with water, then rinse with dilute vinegar (acetic acid).",
+    "INGESTION: give water and milk. Do NOT induce vomiting. Call physician at once, even when injury seems to be slight. (USCG, 1999)",
+    "Excerpt from NIOSH Pocket Guide for Sodium hydroxide:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: WATER FLUSH IMMEDIATELY - If this chemical contacts the skin, immediately flush the contaminated skin with water. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water. Get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination."
+  ],
+  "ld50_oral_rat_mg_kg": 340.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "HNaO",
+  "molecular_weight": 40.0,
+  "name": "sodium hydroxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "500 g",
+      "price": "85.70"
+    },
+    {
+      "currency": "USD",
+      "package_size": "1 kg",
+      "price": "134.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "5 kg",
+      "price": "406.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "6 x 1 kg",
+      "price": "688.00"
+    }
+  ],
+  "package_sizes": [
+    "1 kg",
+    "500 g",
+    "6 x 1 kg",
+    "5 kg"
+  ],
+  "physical_form": "pellets (anhydrous)",
+  "product_code": "S5881",
+  "product_title": "Sodium hydroxide, reagent grade, >=98%, pellets (anhydrous)",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/s5881",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/s5881.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/s5881.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/s5881",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "8B - Non-combustible corrosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "000000000002550010",
+    "S5881-1KG",
+    "S5881-500G-C",
+    "S5881-6X1KG",
+    "S5881-5KG",
+    "S5881-500G",
+    "S5881-EW",
+    "S5881-5KG-C",
+    "S5881-5SA",
+    "S5881-1KG-C"
+  ],
+  "synonyms": [
+    "Caustic soda"
+  ],
+  "unit_price": "85.70",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798"
+}

@@ -1,0 +1,89 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "16940-66-2",
+  "cid": 4311764,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:18Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.07,
+  "evidence_text": "Fisher direct search matched \"Sodium Borohydride, 99%, powder\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-borohydride-99-powder-thermo-scientific/AC200050250",
+  "fetched_at": "2026-03-26T06:45:23.810483+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H260",
+    "H301",
+    "H311",
+    "H314",
+    "H318",
+    "H332",
+    "H360",
+    "H335"
+  ],
+  "handling_notes": [
+    "GHS P Statement Immediately call a POISON CENTER or doctor/physician. Keep away from any possible contact with water,because of violent reaction and possible flash fire. IF INHALED: Remove to fresh air and keep at rest in a position comf"
+  ],
+  "ld50_oral_rat_mg_kg": 160000.0,
+  "molecular_formula": "NaBH 4",
+  "molecular_weight": 37.83,
+  "name": "sodium borohydride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC200050250"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC200051000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC200055000"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "100 g",
+    "500 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC200050250",
+  "product_title": "Sodium Borohydride, 99%, powder",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-borohydride-99-powder-thermo-scientific/AC200050250",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac200050250.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac200050250.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium borohydride",
+  "supplier_search_variant": "sodium borohydride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4311764"
+}

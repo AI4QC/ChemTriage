@@ -1,0 +1,68 @@
+{
+  "capture_confidence": 0.9,
+  "cas_number": "65272-70-0",
+  "cid": 117063819,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.298,
+  "evidence_text": "Manual seed from Sigma product listing for Jones reagent 758035.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/758035",
+  "fetched_at": "2026-03-29T09:13:53.409732+00:00",
+  "ghs_hazard_codes": [
+    "GHS03",
+    "GHS06",
+    "GHS08",
+    "GHS05",
+    "GHS09"
+  ],
+  "name": "jones reagent",
+  "needs_review": false,
+  "package_sizes": [
+    "25 mL",
+    "100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "758035",
+  "product_title": "Jones reagent",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/758035",
+  "query_name": "jones reagent",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/758035.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/758035.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/758035",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "758035-25ML",
+    "758035-100ML"
+  ],
+  "synonyms": [
+    "Jone′s reagent",
+    "Chromium trioxide solution in sulfuric acid",
+    "Sulfuric acid-chromium trioxide mixture"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/117063819"
+}

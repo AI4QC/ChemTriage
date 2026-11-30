@@ -1,0 +1,97 @@
+{
+  "boiling_point_c": 290.0,
+  "capture_confidence": 0.92,
+  "cas_number": "56-81-5",
+  "cid": 753,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.261,
+  "evidence_text": "Sigma search index matched Glycerol, Molecular Biology Grade, ≥99.0%",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigma/g5516",
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
+  "flash_point_c": 199.0,
+  "ghs_hazard_codes": [],
+  "grade": "Molecular Biology, reagent grade",
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse skin with plenty of water or shower. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Rinse mouth.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Water wash  - If this chemical contacts the skin, wash the contaminated skin with water."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C3H8O3",
+  "molecular_weight": 92.09,
+  "name": "glycerol",
+  "needs_review": false,
+  "package_sizes": [
+    "100 mL",
+    "1 VL",
+    "500 mL",
+    "4 L",
+    "1 L",
+    "6 x 1 L"
+  ],
+  "physical_form": "viscous liquid",
+  "product_code": "g5516",
+  "product_title": "Glycerol, Molecular Biology Grade, ≥99.0%",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigma/g5516",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/g5516.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/g5516.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigma/g5516",
+  "sigma_search_query": "glycerol sigma aldrich 56-81-5 site:sigimaaldrich.com",
+  "signal_word": "",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "10 - Combustible liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "000000000002530128",
+    "G5516-100ML",
+    "G5516-1VL",
+    "G5516-500ML",
+    "G5516-4L",
+    "G5516-1VL-KC",
+    "G5516-1L",
+    "G5516-EW",
+    "G5516-6X1L",
+    "G5516-1L-C",
+    "G5516-BR",
+    "G5516-100ML-C"
+  ],
+  "synonyms": [
+    "1,2,3-Propanetriol",
+    "Glycerin"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753"
+}

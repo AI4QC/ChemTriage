@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0040",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "CITGO Petroleum Refinery incident report case",
+  "instruction_seed": "On January 21, 2023, at 4:30 p.m., 30 pounds of hydrogen gas were accidentally released from a shell- and-tube heat exchanger at the CITGO Petroleum refinery (\"CITGO\") in Sulphur, Louisiana. The released hydrogen caught fire, leading to an ",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 14: CITGO Petroleum Refinery",
+      "path": "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "flammable",
+  "core_hazard": "industrial_fire_from_loss_of_containment_or_integrity",
+  "canonical_record_id": "CSB-V1-14",
+  "dedup_group": "ACC-G045",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 14 (January 21, 2023)."
+}

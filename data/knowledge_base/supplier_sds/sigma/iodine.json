@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 184.0,
+  "capture_confidence": 0.9,
+  "cas_number": "7553-56-2",
+  "cid": 807,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.93,
+  "evidence_text": "Sigma search index matched Iodine 99.99+% trace metals 7553-56-2",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/326143",
+  "exposure_limits": {
+    "osha_pel": "(C) 0.1",
+    "osha_pel_ceiling": "(C) 1"
+  },
+  "fetched_at": "2026-03-26T06:44:37.753271+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS08",
+    "GHS07",
+    "GHS09"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers. Well closed. Ventilation along the floor.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Refer for medical attention .",
+    "Excerpt from NIOSH Pocket Guide for Iodine:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: SOAP WASH IMMEDIATELY - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "ld50_oral_rat_mg_kg": 14000.0,
+  "molecular_formula": "I2",
+  "molecular_weight": 253.81,
+  "name": "iodine",
+  "needs_review": false,
+  "package_sizes": [
+    "10 g",
+    "100 g"
+  ],
+  "physical_form": "beads",
+  "product_code": "326143",
+  "product_title": "Iodine, 99.99+% trace metals basis",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/326143",
+  "purity": "≥99.99% trace metals basis",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/326143.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/326143.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/326143",
+  "sigma_search_query": "iodine sigma aldrich 7553-56-2 site:sigimaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1C - Combustible acute toxic Cat.3 / toxic compounds or compounds which causing chronic effects",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "326143-10G",
+    "326143-100G"
+  ],
+  "synonyms": [
+    "Molecular iodine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/807"
+}

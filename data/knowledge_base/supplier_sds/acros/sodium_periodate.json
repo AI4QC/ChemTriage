@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 300.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7790-28-5",
+  "cid": 23667635,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:23Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Sodium periodate, 99%, for analysis\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-periodate-99-analysis-thermo-scientific/AC198381000",
+  "fetched_at": "2026-03-29T09:12:40.362911+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H271",
+    "H272",
+    "H301",
+    "H302",
+    "H314",
+    "H315",
+    "H318",
+    "H319",
+    "H335",
+    "H372"
+  ],
+  "grade": "Analytical",
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Take any precaution to avoid mixing with combustibles. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "NaIO 4",
+  "molecular_weight": 213.89,
+  "name": "sodium periodate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC198381000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC198385000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC198380025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Fine Crystals",
+  "product_code": "AC198381000",
+  "product_title": "Sodium periodate, 99%, for analysis",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-periodate-99-analysis-thermo-scientific/AC198381000",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac198381000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac198381000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium periodate",
+  "supplier_search_variant": "sodium periodate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23667635"
+}

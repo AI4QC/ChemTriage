@@ -1,0 +1,60 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: chemtriage
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+  chemtriage:
+    build: .
+    env_file: .env
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+    entrypoint: ["python", "-m", "chemtriage.main"]
+    command: ["--help"]
+
+  evaluate-demo:
+    build: .
+    volumes:
+      - ./results:/app/results
+    entrypoint: ["python", "-m", "chemtriage.evaluate"]
+    command: ["--demo", "--baseline", "--output-json", "/app/results/demo_eval.json"]
+
+  evaluate-live:
+    build: .
+    env_file: .env
+    volumes:
+      - ./results:/app/results
+    entrypoint: ["python", "-m", "chemtriage.evaluate"]
+    command: ["--live", "--baseline", "--output-json", "/app/results/live_eval.json"]
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    env_file: .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+
+  test:
+    build: .
+    entrypoint: ["pytest"]
+    command: ["tests/", "-v"]
+
+volumes:
+  redis_data:
+  pgdata:

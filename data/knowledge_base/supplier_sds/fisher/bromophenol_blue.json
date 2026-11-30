@@ -1,0 +1,70 @@
+{
+  "capture_confidence": 0.792,
+  "cas_number": "115-39-9",
+  "cid": 8272,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.0,
+  "evidence_text": "Fisher direct search matched \"Bromophenol Blue Solution, 0.04%/Certified, Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/bromophenol-blue-solution-0-04-certified-fisher-chemical/SI12500",
+  "fetched_at": "2026-03-29T09:23:51.785404+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "Certified",
+  "handling_notes": [
+    "Keep container tightly closed in a dry and well-ventilated place. Keep in dry place.."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "bromophenol blue",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "SI12-500"
+    }
+  ],
+  "package_sizes": [
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "SI12-500",
+  "product_title": "Bromophenol Blue Solution, 0.04%/Certified, Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/bromophenol-blue-solution-0-04-certified-fisher-chemical/SI12500",
+  "purity": "0.04%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/si12-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/si12-500.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "listed concentration is dilute (0.04%)"
+  ],
+  "signal_word": "",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:bromophenol blue",
+  "supplier_search_variant": "bromophenol blue",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8272"
+}

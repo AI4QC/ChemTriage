@@ -1,0 +1,52 @@
+2.1.1 Heating Perchloric Acid | Environment, Health and Safety
+Skip to main content
+Laboratory Safety Manual
+TABLE OF CONTENTS
+Chapter 1 - Introduction
+Chapter 2 - Engineering Controls
+2.1 Chemical Fume Hoods
+2.1.1 Heating Perchloric Acid
+2.1.2 Fume Hood Inspection and Testing Program
+2.1.3 Installation of New Fume Hoods
+2.1.4 Removal of Existing Fume Hoods
+2.1.5 Maintenance Procedures For Fume Hoods
+2.2 Other Capture Devices
+2.3 Glove Boxes
+2.4 Water Protection in Labs
+Chapter 3 - Personal Protective Equipment
+Chapter 4 - Administrative Controls
+Chapter 5 - Emergency Preparation
+Chapter 6 - Info and Training
+Chapter 7 - Safe Chemical Use
+Chapter 8 - Chemical Hazards
+Chapter 9 - Particularly Hazardous Substances
+Chapter 10 - Hazardous Chemical Waste Disposal
+Chapter 11 - Hazardous Material Shipping
+Chapter 12 - Pesticides
+Chapter 13 - Biohazards
+Chapter 14 - Radiation Hazards
+Chapter 15 - Laser Hazards
+Chapter 16 - Physical Hazards
+Appendix B - Contact List
+Appendix C - Compiled Lab Safety Responsibilities
+Appendix D - Standard Operating Procedure Examples
+Appendix E - Lab Decommissioning Process
+Appendix F - Glove Selection Guidance
+Appendix G - EHS Video Library
+Appendix H - How To Understand SDSs
+Appendix I - Hazards Of Functional Groups
+Appendix J - Peroxide Forming Chemicals
+Appendix K - Incompatible Chemicals
+Appendix L - EHS Segregation Scheme
+Appendix M - Sample Prior Approval Form
+Appendix O - EHS Reference Library
+Appendix P - Phenol First Aid Guide and PPE
+2.1.1 Heating Perchloric Acid
+Print Page
+DO NOT use heated Perchloric acid in a regular fume hood. If heated Perchloric acid is used in a regular fume hood (without a wash down function), shock sensitive metallic perchlorate crystals can form inside the duct work, and could result in causing an explosion during maintenance work on the ventilation system. Use of heated
+Perchloric acid
+requires a special perchloric acid fume hood with a wash down function. If you suspect your fume hood has perchlorate contamination or would like more information on perchloric acid fume hoods, then contact
+askEHS
+.
+Laboratory groups who use these hoods shall document standard procedures for the frequency and length of running the washdown system. In some cases, this may be with every use. This procedure shall also include how often a complete cleaning of the hood surfaces is required in order to ensure that dust and splatter on the inside of the hood, that may contain perchlorate salts, do not build up.
+Page

@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 337.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7664-93-9",
+  "cid": 1118,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:52Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.84,
+  "evidence_text": "Fisher direct search matched \"Sulfuric acid, ACS, 95.0-98.0%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sulfuric-acid-acs-95-0-98-0-thermo-scientific/AA33273D6",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  },
+  "fetched_at": "2026-03-26T06:40:07.977541+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H330",
+    "H350"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P260-P264b-P271-P280-P285-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P310-P363-P501c",
+    "DOT Class: 8; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 2140000.0,
+  "molecular_weight": 98.08,
+  "name": "sulfuric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 x 1 kg",
+      "product_code": "AA33273D6"
+    },
+    {
+      "package_size": "1 kg",
+      "product_code": "AA33273A1"
+    }
+  ],
+  "package_sizes": [
+    "4 x 1 kg",
+    "1 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA33273D6",
+  "product_title": "Sulfuric acid, ACS, 95.0-98.0%",
+  "product_url": "https://www.fishersci.com/shop/products/sulfuric-acid-acs-95-0-98-0-thermo-scientific/AA33273D6",
+  "purity": "95.0-98.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa33273d6.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa33273d6.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sulfuric acid",
+  "supplier_search_variant": "sulfuric acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118"
+}

@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "7646-69-7",
+  "cid": 24758,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.92,
+  "evidence_text": "Fisher direct search matched \"Sodium hydride, 57-63% oil dispersion\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-hydride-57-63-oil-dispersion-thermo-scientific/AA1343118",
+  "fetched_at": "2026-03-26T06:53:06.125182+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H260",
+    "H350"
+  ],
+  "handling_notes": [
+    "P201-P202-P223-P231+P232-P281-P308+P313-P335+P334-P370+P378q-P501c",
+    "Hazard Class: 4.3, Packing Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 24.0,
+  "name": "sodium hydride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AA1343118"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1343136"
+    },
+    {
+      "package_size": "2 x 1 kg",
+      "product_code": "AA13431D3"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "500 g",
+    "2 x 1 kg"
+  ],
+  "physical_form": "Moist Powder",
+  "product_code": "AA1343118",
+  "product_title": "Sodium hydride, 57-63% oil dispersion",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-hydride-57-63-oil-dispersion-thermo-scientific/AA1343118",
+  "purity": "57-63%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa1343118.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa1343118.html",
+  "review_reasons": [
+    "product title indicates a prepared dispersion",
+    "listed concentration is a concentration-specific formulation (57%)"
+  ],
+  "signal_word": "",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sodium hydride",
+  "supplier_search_variant": "sodium hydride",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24758"
+}

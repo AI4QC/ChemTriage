@@ -1,0 +1,76 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "115-39-9",
+  "cid": 8272,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:12Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.0,
+  "evidence_text": "Fisher direct search matched \"Bromophenol Blue, pure, 0.1% in water\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/bromophenol-blue-pure-0-1-water-thermo-scientific/AC403151000",
+  "fetched_at": "2026-03-29T09:23:51.785404+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "Pure",
+  "handling_notes": [
+    "Keep container tightly closed in a dry and well-ventilated place. Keep in dry place.."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C19H10Br4O5S",
+  "molecular_weight": 669.96,
+  "name": "bromophenol blue",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AC403151000"
+    },
+    {
+      "package_size": "25 mL",
+      "product_code": "AC403150250"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "25 mL"
+  ],
+  "product_code": "AC403151000",
+  "product_title": "Bromophenol Blue, pure, 0.1% in water",
+  "product_url": "https://www.fishersci.com/shop/products/bromophenol-blue-pure-0-1-water-thermo-scientific/AC403151000",
+  "purity": "0.1%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac403151000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac403151000.html",
+  "review_reasons": [
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is dilute (0.1%)"
+  ],
+  "signal_word": "",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:bromophenol blue",
+  "supplier_search_variant": "bromophenol blue",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8272"
+}

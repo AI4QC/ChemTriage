@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 89.0,
+  "capture_confidence": 0.82,
+  "cas_number": "121-44-8",
+  "cid": 8471,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.726,
+  "evidence_text": "Fisher direct search matched \"Triethylamine, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/triethylamine-99-thermo-scientific/AAA12646AK",
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:47.266105+00:00",
+  "flash_point_c": 11.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H311+H331",
+    "H314",
+    "H335",
+    "H336",
+    "H312",
+    "H332"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: TRIETHYLAMINE"
+  ],
+  "ld50_oral_rat_mg_kg": 460000.0,
+  "molecular_formula": "(CH 3 CH 2 ) 3 N",
+  "molecular_weight": 101.19,
+  "name": "triethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 mL",
+      "product_code": "AAA12646AK"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA12646AP"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA126460F"
+    }
+  ],
+  "package_sizes": [
+    "250 mL",
+    "500 mL",
+    "2500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA12646AK",
+  "product_title": "Triethylamine, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/triethylamine-99-thermo-scientific/AAA12646AK",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa12646ak.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa12646ak.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:triethylamine",
+  "supplier_search_variant": "triethylamine",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "TRIETHYLAMINE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8471"
+}

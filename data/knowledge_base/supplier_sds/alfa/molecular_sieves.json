@@ -1,0 +1,76 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "308080-99-1",
+  "cid": 73906282,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [
+    "safety",
+    "physchem"
+  ],
+  "density_g_ml": 2.1,
+  "evidence_text": "Fisher direct search matched \"Molecular sieves, 3A, 1-2mm (0.04-0.08in) beads\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/molecular-sieves-3a-1-2mm-0-04-0-08in-beads-thermo-scientific/AAL053350B",
+  "fetched_at": "2026-03-29T09:22:54.196399+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "molecular sieves",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1000 g",
+      "product_code": "AAL053350B"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAL0533530"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAL053350I"
+    }
+  ],
+  "package_sizes": [
+    "1000 g",
+    "250 g",
+    "5000 g"
+  ],
+  "product_code": "AAL053350B",
+  "product_title": "Molecular sieves, 3A, 1-2mm (0.04-0.08in) beads",
+  "product_url": "https://www.fishersci.com/shop/products/molecular-sieves-3a-1-2mm-0-04-0-08in-beads-thermo-scientific/AAL053350B",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aal053350b.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aal053350b.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:molecular sieves",
+  "supplier_search_variant": "molecular sieves",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73906282"
+}

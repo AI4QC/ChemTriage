@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 261.0,
+  "capture_confidence": 0.95,
+  "cas_number": "6674-22-2",
+  "cid": 81184,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:21Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.019,
+  "evidence_text": "Fisher direct search matched \"1,8-Diazabicyclo[5.4.0]undec-7-ene, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-8-diazabicyclo-5-4-0-undec-7-ene-98-thermo-scientific/AC160611000",
+  "fetched_at": "2026-03-29T09:11:48.582923+00:00",
+  "flash_point_c": 116.0,
+  "ghs_hazard_codes": [
+    "H290",
+    "H301",
+    "H302",
+    "H312",
+    "H314",
+    "H318",
+    "H412"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with wat"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 9 H 16 N 2",
+  "molecular_weight": 152.24,
+  "name": "dbu",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC160611000"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC160610250"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC160610025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "25 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC160611000",
+  "product_title": "1,8-Diazabicyclo[5.4.0]undec-7-ene, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/1-8-diazabicyclo-5-4-0-undec-7-ene-98-thermo-scientific/AC160611000",
+  "purity": ">98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac160611000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac160611000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:1,8-diazabicyclo[5.4.0]undec-7-ene",
+  "supplier_search_variant": "1,8-diazabicyclo[5.4.0]undec-7-ene",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/81184"
+}

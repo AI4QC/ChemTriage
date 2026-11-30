@@ -1,0 +1,102 @@
+{
+  "boiling_point_c": 130.0,
+  "capture_confidence": 0.469,
+  "cas_number": "20816-12-0",
+  "cid": 30318,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:01Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Sigma search matched \"Osmiumtetroxide Reagent Plus , 99.820816-12-0\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/201030",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "0.002"
+  },
+  "fetched_at": "2026-03-29T09:13:58.587142+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS05"
+  ],
+  "grade": "ReagentPlus",
+  "handling_notes": [
+    "Separated from combustible substances, reducing agents and food and feedstuffs. Ventilation along the floor.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give nothing to drink. Rest. Refer for medical attention .",
+    "Excerpt from NIOSH Pocket Guide for Osmium tetroxide:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: SOAP WASH IMMEDIATELY - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "ld50_oral_rat_mg_kg": 162.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "O4Os",
+  "molecular_weight": 254.23,
+  "name": "osmium tetroxide",
+  "needs_review": true,
+  "package_sizes": [
+    "100 mg",
+    "1 g",
+    "500 mg",
+    "250 mg"
+  ],
+  "physical_form": "crystalline",
+  "product_code": "201030",
+  "product_title": "Osmiumtetroxide Reagent Plus , 99.820816-12-0",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/201030",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/201030.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/201030.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/201030",
+  "sigma_search_query": "osmium tetroxide Sigma-Aldrich 20816-12-0",
+  "sigma_search_variant": "osmium tetroxide",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1A - Combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "201030-100MG",
+    "201030-100MG-PW",
+    "201030-1G",
+    "201030-500MG-PW",
+    "201030-250MG",
+    "201030-250MG-PW",
+    "201030-500MG",
+    "201030-1G-PW"
+  ],
+  "synonyms": [
+    "Osmium(VIII)-oxide",
+    "Osmic acid"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/30318"
+}

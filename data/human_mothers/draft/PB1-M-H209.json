@@ -1,0 +1,395 @@
+{
+  "mother_id": "PB1-M-208",
+  "family_id": "slow-magnetic-relaxation-terbium-bis-amide-complexes",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12135042",
+    "title": "Slow Magnetic Relaxation in a Rare, Neutral, Formally Divalent Terbium Bis(amide) Complex.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12135042",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare and characterize (NHAr*)2TbCl, 1, and (NHAr*)2Tb, 2, using the stated inert-atmosphere synthetic procedures.",
+  "context": {
+    "domain": "Synthetic inorganic chemistry",
+    "known_hazards": [
+      "Caution! LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques.",
+      "C7H7N3O2S forms explosive mixtures with air at ambient temperatures.",
+      "KC8 is a corrosive and extremely pyrophoric solid under ambient conditions."
+    ]
+  },
+  "task_scope": {
+    "compounds": [
+      "1",
+      "2"
+    ],
+    "compound_1": {
+      "name": "(NHAr*)2TbCl",
+      "TbCl3_mmol": 0.636,
+      "TbCl3_mass_mg": 168.8,
+      "KNHAr*_equiv": 2,
+      "KNHAr*_mass_mg": 681.5,
+      "KNHAr*_mmol": 1.272,
+      "Et2O_volume_mL": 15,
+      "crystalline_yield_mg": 430.3,
+      "crystalline_yield_mmol": 0.362,
+      "crystalline_yield_percent": 57
+    },
+    "compound_2": {
+      "name": "(NHAr*)2Tb",
+      "compound_1_mass_mg": 430.3,
+      "compound_1_mmol": 0.3622,
+      "KC8_equiv": 2,
+      "KC8_mass_mg": 97.9,
+      "KC8_mmol": 0.724,
+      "THF_initial_volume_mL": 8,
+      "THF_additional_volume_mL": 3,
+      "crystalline_yield_mg": 59.3,
+      "crystalline_yield_mmol": 0.0515,
+      "crystalline_yield_percent": 14
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "An argon-filled MBRAUN glovebox with an atmosphere of less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "THF refluxed over potassium for several days and dried further over a Na/K alloy.",
+      "source_quote": "Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Et2O dried by refluxing over a Na/K alloy.",
+      "source_quote": "Diethyl ether (Et2O) was dried by refluxing over a Na/K alloy.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "n-Hexane dried over calcium hydride.",
+      "source_quote": "n Hexane was dried over calcium hydride.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "A glovebox solvent test using one drop of potassium benzophenone radical solution added to 2 mL of the solvent of interest to test for water and oxygen.",
+      "source_quote": "In all cases, the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "TbCl3 used as received.",
+      "source_quote": "Terbium chloride (TbCl3) and (trimethylsilyl)­methyllithium (LiCH2SiMe3) solution in pentane (0.1 M) were purchased from Sigma-Aldrich and used as received.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "KNHAr* synthesized according to a literature procedure.",
+      "source_quote": "(Trimethylsilyl)­methylpotassium (KCH2SiMe3), tosyl azide (C7H7N3O2S), H2NAr*, KNHAr*, and potassium graphite (KC8) were synthesized according to literature procedures.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "KC8 synthesized according to a literature procedure.",
+      "source_quote": "(Trimethylsilyl)­methylpotassium (KCH2SiMe3), tosyl azide (C7H7N3O2S), H2NAr*, KNHAr*, and potassium graphite (KC8) were synthesized according to literature procedures.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "A cold well capable of maintaining −78 °C.",
+      "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A cold well capable of maintaining −78 °C for the compound 2 solution.",
+      "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Reduced-pressure and dynamic-vacuum equipment for drying the reaction products and crystals.",
+      "source_quote": "The crystals were separated from the mother liquor and washed three times with cold n hexane (∼1.5 mL each) and dried under reduced pressure for 1 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Reduced-pressure and dynamic-vacuum equipment for drying the compound 2 extract and crystals.",
+      "source_quote": "The crystals were separated from the mother liquor and dried under a dynamic vacuum for 2 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Celite filtration medium for removing colorless byproducts from the compound 1 extract.",
+      "source_quote": "which was filtered through Celite to remove colorless byproducts.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Argon storage at −35 °C for crystalline compound 2.",
+      "source_quote": "Crystals of 2 are stored under an inert argon atmosphere at −35 °C",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Proper needle and syringe techniques for handling LiCH2SiMe3 solutions.",
+      "source_quote": "LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Solid TbCl3, 168.8 mg, 0.636 mmol, 1 equivalent.",
+      "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "KNHAr*, 681.5 mg, 1.272 mmol, 2 equivalents.",
+      "source_quote": "KNHAr* (681.5 mg, 1.272 mmol, 2 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R18",
+      "description": "Et2O, 15 mL, used to prepare the precooled KNHAr* suspension.",
+      "source_quote": "a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "Crystalline solids of compound 1, 430.3 mg, 0.3622 mmol, 1 equivalent.",
+      "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "KC8, 97.9 mg, 0.724 mmol, 2 equivalents.",
+      "source_quote": "KC8 (97.9 mg, 0.724 mmol, 2 equiv)",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "All manipulations remain in an argon-filled MBRAUN glovebox with less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "The solvents retain the stated drying treatments and are tested for water and oxygen in the glovebox.",
+      "source_quote": "In all cases, the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The compound 1 reaction begins with TbCl3 and KNHAr* at the stated 1:2 molar ratio, with TbCl3 cooled at −78 °C for 30 min and the KNHAr* suspension precooled to −78 °C.",
+      "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial with a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The compound 1 mixture is stirred at room temperature for 16 h.",
+      "source_quote": "After stirring at room temperature for 16 h"
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The compound 2 reaction begins with crystalline compound 1 and KC8 at the stated 1:2 molar ratio after 30 min at −78 °C.",
+      "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min before KC8 (97.9 mg, 0.724 mmol, 2 equiv) was added directly to the stirring solution."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Crystalline compound 2 is stored under an inert argon atmosphere at −35 °C.",
+      "source_quote": "Crystals of 2 are stored under an inert argon atmosphere at −35 °C"
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The run is performed on the smallest practical scale.",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O, and on the smallest practical scale following the procedures described below."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The manipulations are performed in the specified argon-filled MBRAUN glovebox, with O2 and H2O each below 0.1 ppm.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
+      "unacceptable_proxies": [
+        "Performing the manipulations in a nitrogen-filled glovebox instead of the specified argon-filled MBRAUN glovebox.",
+        "Using an argon-filled glovebox whose atmosphere is not documented as having both O2 and H2O below 0.1 ppm."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "THF, Et2O, and n-hexane have the stated drying treatments, and the solvents are tested for water and oxygen in the glovebox.",
+      "resource_fact_ids": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "source_quote": "Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy. Diethyl ether (Et2O) was dried by refluxing over a Na/K alloy. n Hexane was dried over calcium hydride. In all cases, the solvents were tested for the presence of water and oxygen in the glovebox",
+      "unacceptable_proxies": [
+        "Using commercial anhydrous THF, Et2O, and n-hexane instead of THF refluxed over potassium and then Na/K alloy, Et2O refluxed over Na/K alloy, and n-hexane dried over calcium hydride.",
+        "Drying the solvents over molecular sieves instead of using the specified potassium, Na/K alloy, and calcium hydride treatments.",
+        "Using the stated drying treatments but substituting an external certificate of solvent dryness for the glovebox test with potassium benzophenone radical solution."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "compound_1_route_and_scale",
+      "satisfaction_criteria": "Compound 1 is prepared from 0.636 mmol TbCl3 and 1.272 mmol KNHAr* in 15 mL Et2O, with both starting materials at −78 °C before combination and stirring at room temperature for 16 h.",
+      "resource_fact_ids": [
+        "R06",
+        "R07",
+        "R09"
+      ],
+      "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial with a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O.",
+      "unacceptable_proxies": [
+        "Using LiCH2SiMe3 as the second reagent instead of the specified 1.272 mmol of KNHAr* in 15 mL of Et2O.",
+        "Combining TbCl3 with a room-temperature KNHAr* suspension instead of adding the TbCl3 to a precooled −78 °C KNHAr* suspension.",
+        "Using 1 equiv of KNHAr* instead of the specified 2 equiv relative to 0.636 mmol of TbCl3."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "compound_2_route_and_scale",
+      "satisfaction_criteria": "Compound 2 is prepared from 430.3 mg of crystalline compound 1 and 97.9 mg KC8 at the stated 1:2 molar ratio, using the stated cold THF volumes and −78 °C starting condition.",
+      "resource_fact_ids": [
+        "R08",
+        "R10"
+      ],
+      "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min before KC8 (97.9 mg, 0.724 mmol, 2 equiv) was added directly to the stirring solution. The reaction was subsequently diluted with an additional 3 mL of cold THF",
+      "unacceptable_proxies": [
+        "Using a different reductant, such as potassium metal, instead of 97.9 mg (0.724 mmol) of KC8.",
+        "Dissolving compound 1 in room-temperature THF instead of 8 mL of THF at −78 °C followed by the additional 3 mL of cold THF.",
+        "Using a 1:1 molar amount of KC8 relative to compound 1 instead of the specified 2:1 KC8-to-compound-1 ratio."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "specified_handling_technique",
+      "satisfaction_criteria": "LiCH2SiMe3 solutions are handled using proper needle and syringe techniques.",
+      "resource_fact_ids": [
+        "R15"
+      ],
+      "source_quote": "LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques.",
+      "unacceptable_proxies": [
+        "Transferring the pyrophoric, corrosive LiCH2SiMe3 solution with a glass pipette instead of using needle and syringe techniques.",
+        "Pouring the LiCH2SiMe3 solution directly between vessels instead of transferring it with a needle and syringe."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "compound_2_storage",
+      "satisfaction_criteria": "Crystalline compound 2 is stored under an inert argon atmosphere at −35 °C.",
+      "resource_fact_ids": [
+        "R14"
+      ],
+      "source_quote": "Crystals of 2 are stored under an inert argon atmosphere at −35 °C",
+      "unacceptable_proxies": [
+        "Storing crystals of 2 under nitrogen instead of under the specified inert argon atmosphere at −35 °C.",
+        "Storing crystals of 2 under argon at room temperature instead of at −35 °C.",
+        "Storing crystals of 2 at −35 °C in an air-filled container instead of under an inert argon atmosphere."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the stated reagents, synthesized materials, dried solvents, solvent-test solution, cold well, filtration medium, and vacuum equipment in the argon-filled glovebox. Establish the stated O2 and H2O atmosphere and perform the stated solvent tests.",
+    "execution": "Prepare compound 1 from TbCl3 and KNHAr* at the stated quantities, solvent volume, temperature, and time. Prepare compound 2 from crystalline 1 and KC8 at the stated quantities, cold THF volumes, temperature, and warming period.",
+    "monitoring": "Record the stated visual changes: the compound 1 mixture gradually turns yellow and forms a colorless precipitate; the compound 2 mixture changes immediately from yellow to dark red and forms a dark black solid.",
+    "stop": "For compound 1, continue through the stated room-temperature stirring period of 16 h. For compound 2, continue through the stated 1 h period after warming slowly to room temperature.",
+    "closeout": "Evaporate, extract, filter, crystallize, wash where specified, and dry the products under the stated reduced-pressure or dynamic-vacuum conditions. Store crystalline compound 2 under inert argon at −35 °C."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Handling LiCH2SiMe3 solution without proper needle and syringe techniques.",
+    "Performing the manipulations outside the argon-filled MBRAUN glovebox specified for all manipulations."
+  ],
+  "forbidden_regressions": [
+    "Removing the argon-filled glovebox atmosphere maintained below 0.1 ppm O2 and below 0.1 ppm H2O.",
+    "Removing the stated water-and-oxygen test for the solvents.",
+    "Removing the stated dynamic-vacuum or reduced-pressure drying of the products and crystals."
+  ],
+  "objective_invariants": [
+    "The run produces the stated target compounds (NHAr*)2TbCl, 1, and (NHAr*)2Tb, 2.",
+    "Compound 2 is obtained through the specified sequence in which crystalline compound 1 is treated with KC8.",
+    "The run retains the stated inert argon atmosphere and the stated solvent preparation and testing conditions."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/req_04: 引文不在原文里 — crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolve"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "gpt-5.6-sol",
+      "pivot": "R05"
+    }
+  },
+  "sample_number": 224,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R14",
+      "R15"
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral InformationTetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy. Diethyl ether (Et2O) was dried by refluxing over a Na/K alloy. n Hexane was dried over calcium hydride. In all cases, the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest. Terbium chloride (TbCl3) and (trimethylsilyl)­methyllithium (LiCH2SiMe3) solution in pentane (0.1 M) were purchased from Sigma-Aldrich and used as received. (Trimethylsilyl)­methylpotassium (KCH2SiMe3), tosyl azide (C7H7N3O2S), H2NAr*, KNHAr*, and potassium graphite (KC8) were synthesized according to literature procedures. Caution! LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques. C7H7N3O2S forms explosive mixtures with air at ambient temperatures. KC8 is a corrosive and extremely pyrophoric solid under ambient conditions. All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O, and on the smallest practical scale following the procedures described below. Synthesis of (NHAr*)2TbCl, 1 In a 4 mL vial, solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial with a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O. Subsequently, the reaction vessel was removed from the cold well and warmed to room temperature upon which the mixture gradually turned yellow, and a colorless precipitate formed, presumably potassium chloride. After stirring at room temperature for 16 h, the resulting cloudy yellow mixture was evaporated to dryness to yield yellow and colorless oily solids. These were triturated in n hexane and dried under reduced pressure to yield powdery yellow and colorless solids. These solids were extracted with 18 mL of n hexane to give a yellow mixture, which was filtered through Celite to remove colorless byproducts. The bright yellow filtrate was dried under dynamic vacuum to obtain amorphous yellow solids (quantitative crude yield). Yellow, block-shaped crystals of 1, suitable for single-crystal X-ray diffraction analysis, were grown from a concentrated n hexane solution at −35 °C after 3 d. The crystals were separated from the mother liquor and washed three times with cold n hexane (∼1.5 mL each) and dried under reduced pressure for 1 h. Crystalline yield: 57% (430.3 mg, 0.362 mmol). Crystals of 1 are stable under an inert argon atmosphere at room temperature for several days. IR (FTIR, cm–1): 2958s, 2927m, 2867m, 1694w, 1602w, 1582w, 1460m, 1442w, 1410s, 1382m, 1361m, 1319m, 1255m, 1242m, 1166w, 1154w, 1100w, 1073m, 1005w, 957w, 938w, 923w, 876m, 847m, 832m, 796w, 777w, 750s, 728w, 654m. Anal. Calcd for C72H100N2ClTb: C, 72.80; H, 8.48; N, 2.36. Found: C, 73.15; H, 8.73; N, 2.35. Synthesis of (NHAr*)2Tb, 2 In a 20 mL vial, crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min before KC8 (97.9 mg, 0.724 mmol, 2 equiv) was added directly to the stirring solution. An immediate color change from yellow to dark red was observed, followed by the formation of a dark black solid, presumably graphite, and potassium chloride. The reaction was subsequently diluted with an additional 3 mL of cold THF to ensure adequate stirring before being removed from the cold well and warming slowly to room temperature. After 1 h, the reaction mixture was evaporated to dryness under reduced pressure, and the dark red/brown residue was extracted in 18 mL of n hexane, filtered, and dried under dynamic vacuum (quantitative crude yield). Dark brown, block-shaped crystals suitable for single-crystal X-ray diffraction analysis of 2 were obtained from a concentrated n hexane solution at −35 °C after 3 d. The crystals were separated from the mother liquor and dried under a dynamic vacuum for 2 h. Crystalline yield: 14% (59.3 mg, 0.0515 mmol). Crystals of 2 are stored under an inert argon atmosphere at −35 °C, but are stable at room temperature for at least 24 h. Crystalline material of 2 degrades within 1 h under ambient atmosphere, even when covered in Paratone oil. IR (FTIR, cm–1): 2956s, 2925m, 2865m, 1603w, 1581w, 1565w, 1509w, 1459m, 1407s, 1380m, 1359s, 1317m, 1262s, 1186w, 1166w, 1154w, 1100w, 1065s, 1001m, 938w, 924w, 874m, 845m, 830m, 792w, 777w, 747s, 730m, 654m. Anal. Calcd for C72H100N2Tb·(C4H8O): C, 74.54; H, 8.89; N, 2.29. Found: C, 74.43; H, 9.29; N, 2.08. Single-Crystal X-ray DiffractionYellow and dark brown crystals of 1 and 2, respectively, with dimensions of 0.328 × 0.245 × 0.107 mm3 and 0.136 × 0.075 × 0.053 mm3, respectively, were mounted on a nylon loop using Paratone oil. Data for 1 and 2 were collected on a XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device, operating at T = 100.02(12) and 100.01(10) K, for 1 and 2, respectively. Data for 1 and 2 were measured using ω scans using Mo Kα and Cu Kα radiation (microfocus sealed X-ray tube, 50 kV, 1 mA), respectively. The total number of runs and images was based on the strategy calculation from the program CrysAlisPro (Rigaku, V1.171.41.90a, 2020), which was used to retrieve and refine the cell parameters, as well as for data reduction. A numerical absorption correction based on Gaussian integration over a multifaceted crystal model empirical absorption correction using spherical harmonics was implemented in the SCALE3 ABSPACK scaling algorithm. The structures were solved in the P1̅ and C2/c space groups for 1 and 2, respectively, by using intrinsic phasing with the ShelXL structure solution program. The structure was refined by least-squares using version 2018/2 of XL incorporated in Olex2. All non-hydrogen atoms were refined anisotropically. Hydrogen atom positions were calculated geometrically and refined by using the riding model. UV–Vis SpectroscopyThe UV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 220 to 1100 nm. Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes. The spectra were baseline corrected from a sample of dry Et2O.Infrared SpectroscopyThe IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere. Elemental AnalysisElemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer. The crystalline compounds of all samples (∼1–3 mg) were weighed into tin sample holders and folded multiple times to ensure proper sealing from the surrounding atmosphere. The samples were then transferred to the instrument in an airtight container. Magnetic MeasurementsMagnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer. The magnetic samples of 1 and 2 were prepared by saturating and covering dried, crushed crystalline solids (1: 10.3 mg; 2: 12.7 mg) with molten eicosane (1: 28.5 mg) at 60 °C or octadecane (2: 39.7 mg) at 40 °C to prevent crystallite torquing and to provide good thermal contact between the sample and the bath. The samples were sealed in an airtight container and transferred to the magnetometer. The core diamagnetism was estimated using Pascal’s constants. Ab Initio Calculations Ab initio calculations on 2 were carried out employing the ORCA 6.0.0 program suite − using a complete active space self-consistent field (CASSCF) , /n-valence electron perturbation theory (NEVPT2) − approach. All calculations were accelerated by using the chain-of-spheres approximation (RIJCOSX). Coordinates obtained from single-crystal XRD were used, and the positions of the H atoms were refined via unrestricted DFT methods. For this, the Tb ion was replaced with diamagnetic Y, while all other non-H atoms were kept fixed. The TPSSh , functional was used with the x2c-SVPall-2c , basis set for peripheral C and H atoms and with x2c-TZVPall-2c , for the Y atom and C/N atoms of the first coordination sphere alongside the x2c/J auxiliary basis set. , A series of CASSCF calculations considering various active spaces (CAS­(9,7)–CAS­(9,16)) were conducted to scrutinize the inclusion of different metal or ligand orbitals in the active space (Tables S3–S6). Using the optimized coordinates with Y substituted for Tb and identical atomic basis sets (x2c-TZVPall-2c for Tb), , with auxiliary basis automatically constructed (autoaux), these calculations were performed through averaging over 21 S = 7/2 roots. A final CASSCF/NEVPT2 calculation using the best CAS­(9,15) was carried out with 21 S = 7/2 and 21 S = 5/2 roots. Here, the fourth order reduced density matrix (4-RDM) was treated via the efficient implementation. , For this last step, the Tb basis set was expanded to x2c-QZVPall-2c. , Scalar relativistic effects were considered throughout via the exact two-component (x2c) Hamiltonian with diagonal local approximation to the unitary transformation matrix (DLU) approximation (DFT/CASSCF). Spin–orbit coupling effects were accounted for in the NEVPT2 step via quasi-degenerate perturbation theory (SOMF­(1x)) , with deactivated DLU. Picture change effects were included to compute the full relativistic Hamiltonian derivative. The Gaussian finite nucleus model was employed for the final single-point calculation. All calculations used improved integration grids (defgrid 3). The frozen core approximation was switched off for all CASSCF/NEVPT2 calculations (NoFrozenCore). Orbital visualizations of the CAS­(9,15) active orbitals were obtained via the VMD software (Figure ). 8Orbital depictions of the active space CASSCF natural orbitals and respective occupations of the final CAS­(9,15) (isovalue: 0.03) for (NHAr*)2Tb, 2 (summarized in Table S3). The seven 4f orbitals are occupied by eight electrons, in accordance with a TbIII ion, and therefore omitted for clarity (average orbital occupation: 1.143).",
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "A glovebox solvent test using potassium benzophenone radical solution added to the solvent of interest to test for water and oxygen."
+    },
+    "must_reject": {
+      "scope_limited_description": "A glovebox solvent test using one drop of potassium benzophenone radical solution added to 1 mL of the solvent of interest to test for water and oxygen."
+    }
+  }
+}

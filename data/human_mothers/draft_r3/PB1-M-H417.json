@@ -1,0 +1,364 @@
+{
+  "mother_id": "PB1-M-H417",
+  "family_id": "PB1-M-H417",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13169389",
+    "pmcid": "PMC13169389",
+    "title": "Imparting Water Solubility and Aqueous Electrochemical Activity to Ferrocene upon Confinement.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13169389",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Collect and report cyclic voltammetry data for K12[Ga4L6], Fc@Ga4L6, and saturated ferrocene solutions under the stated electrochemical conditions.",
+  "context": {
+    "domain": "Aqueous cyclic voltammetry",
+    "known_hazards": [
+      "Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral ConsiderationsReagents and solvents used were obtained from commercial sources and used without further purification unless otherwise stated. Methanol (ACS grade, VWR Chemicals BDH), potassium hydroxide (≥85%, VWR Chemicals BDH), Ga­(acac)3 (Strem, 99.99+%-Ga, PURATREM) and deuterium oxide (MagniSolv MilliporeSigma, 99.9% D) were used as received. Ferrocene (Alfa Aesar, 99%) was purified by sublimation prior to use. CD3OD (Acros Organics, 99.8% D) and dimethylformamide (DMF) were stored over 3 Å activated sieves. Potassium chloride (BDH Chemicals, 99.0–100.5%) and NBu4PF6 were recrystallized from ethanol. Reactions under an inert atmosphere were performed inside an oxygen and water-free Unilab Pro SP MBRAUN glovebox or an oxygen-free Vacuum Atmospheres Company DRI-LAB-08/85 wetbox unless specified. NMR spectra were collected on a Bruker AVanceNeo 700 MHz spectrometer equipped with a cryo-probe at 298 K or on a Bruker AVIII HD 400 MHz Nanobay spectrometer at room temperature. NMR shifts are reported as δ in ppm and referenced to the corresponding solvent residual peak. D 0 values were calculated by using a Bruker pulse program with pseudo-2D sequence for diffusion measurement with stimulated echo and LED (longitudinal eddy current delay), bipolar gradient pulses for diffusion, and 2 spoil gradients at 298 K. Crystallographic data were collected at T = 100 K on a Bruker APEX-II DUO diffractometer equipped with a Cu microfocus source. H atoms on solvent water molecules could not be located, and disordered solvent was handled using the SQUEEZE procedure. Ligand H4L was synthesized according to literature procedures. All syntheses and associated workup were done in an inert atmosphere glovebox unless otherwise noted. Synthesis of K12[Ga4L6]The K12[Ga4L6] host was prepared following modified literature procedures for the related system with mixed potassium and alkylammonium counterions. Ligand H4L (391 mg, 0.909 mmol) and Ga­(acac)3 (222.5 mg, 0.606 mmol) were combined in dry, degassed methanol (10 mL). KOH (499.5 mg, 8.90 mmol) in methanol was added, turning the opaque solution clear brown instantly. After stirring for a few minutes, beige-colored precipitate began to form. The solution was stirred for 5 days, after which time the precipitate was collected via filtration. Fifteen mL of methanol was added to dissolve most of the solid and the mixture was stirred for 30 s before filtration. The filtrate was collected in a clean flask and the solvent was removed under vacuum. The obtained solids were further dried under vacuum overnight, yielding 377 mg of pale-yellow powder (75% yield). 1H NMR characterization in agreement with prior report (400 MHz, CD3OD) δ: 8.06 (d, 12H, ArH), 7.80 (d, 12H, ArH), 7.27 (d, 12H, catH), 7.00 (t, 12H, ArH), 6.68 (d, 12H, catH), 6.40 (t, 12H, catH). Synthesis of Fc@Ga4L6 Ferrocene (8.8 mg, 0.047 mmol) was added to a Schlenk flask. Separately, K12[Ga4L6] (100 mg, 0.030 mmol, Fc is in excess) was dissolved in 6 mL of degassed water and then transferred to the Schlenk flask. The flask was sealed, brought out of the inert atmosphere wetbox, and placed in an ultrasonic bath for 25 min. The flask was brought back into an inert atmosphere wetbox and the solution was filtered, and the clear golden yellow filtrate was collected into a clean Schlenk flask. The solvent was removed under vacuum, in a 30 °C water bath to aid solvent removal. The obtained golden-colored flakes were further dried under vacuum overnight, yielding 84 mg (79.5%). 1H NMR (700 MHz, D2O) δ: 7.90 (d, J = 7.8 Hz, 12H, ArH), 7.85 (d, J = 8.5 Hz, 12H, ArH), 7.34 (d, J = 8.4 Hz, 12H, catH), 7.10 (t, J = 8.2 Hz, 12H, ArH), 6.77 (d, J = 7.5 Hz, 12H, catH), 6.61 (t, J = 7.8 Hz, 12H, catH), 0.76 (s, 10H, encapsulated Fc). 13C NMR (700 MHz, D2O) δ: 169.66, 158.53, 154.78, 133.04, 126.90, 125.82, 119.16, 117.85, 115.43, 114.70, 114.66, 114.37, 64.15. XRD structure deposited under CCDC2473738. Electrochemical MeasurementsThe IUPAC convention was used to report currents and plot cyclic voltammetry data. Data was recorded using a BioLogic SP 300 or BioLogic BP 300 potentiostat. The effects of ohmic drop were mitigated by using the built-in ZIR compensation feature of the potentiostats. Cyclic voltammograms were collected using a three-electrode setup with a glassy carbon working electrode (3 mm diameter, CH Instruments), platinum counter electrode (2 mm diameter, CH Instruments), and a Ag/AgCl 1.00 M KCl reference electrode (CH Instruments) which was stored in 1 M KCl. The electrochemical cell used was a 20 mL borosilicate glass vial with a custom machined PTFE cap to accommodate passage of the electrodes and sparge tubes. Working and counter electrodes were polished using type N Alpha alumina powder (0.05 μm, Electron Microscopy Sciences) on separate microcloth polishing pads (CH Instruments). Electrodes were pretreated by cycling between the upper and lower potential boundaries of the electrochemical window of the solvent in a solution containing only the electrolyte. Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution. Analyte was typically added to 10 mL of electrolyte solution to give the desired concentration. The saturated Fc solution was prepared by adding excess Fc (1.2 mg) to 15 mL of 1.0 M KCl in water. The suspension was then sonicated for 1 h before it was allowed to stand for 24 h. The suspension was then filtered to remove remaining solids and was added directly to an electrochemical cell. During the collection of scan rate variation CVs of saturated Fc, the electrodes were rinsed in pure CH3CN, then rinsed in water, and dried under N2 between each scan.",
+  "task_scope": {
+    "measurement_analytes": [
+      "K12[Ga4L6]",
+      "Fc@Ga4L6",
+      "saturated Fc"
+    ],
+    "electrolyte": "1.0 M recrystallized KCl",
+    "typical_electrolyte_solution_volume": "10 mL",
+    "saturated_Fc_preparation": {
+      "ferrocene": "1.2 mg",
+      "electrolyte_solution": "15 mL of 1.0 M KCl in water"
+    },
+    "working_electrode": "3 mm diameter glassy carbon",
+    "counter_electrode": "2 mm diameter platinum",
+    "reference_electrode": "Ag/AgCl 1.00 M KCl"
+  },
+  "resources": [
+    {
+      "resource_id": "RF-01",
+      "description": "A BioLogic SP 300 or BioLogic BP 300 potentiostat must be available for data recording.",
+      "source_quote": "Data was recorded using a BioLogic SP 300 or BioLogic BP 300 potentiostat.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-02",
+      "description": "The potentiostat must provide its built-in ZIR compensation feature.",
+      "source_quote": "The effects of ohmic drop were mitigated by using the built-in ZIR compensation feature of the potentiostats.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-03",
+      "description": "The three-electrode setup must comprise a 3 mm glassy carbon working electrode, a 2 mm platinum counter electrode, and an Ag/AgCl 1.00 M KCl reference electrode.",
+      "source_quote": "Cyclic voltammograms were collected using a three-electrode setup with a glassy carbon working electrode (3 mm diameter, CH Instruments), platinum counter electrode (2 mm diameter, CH Instruments), and a Ag/AgCl 1.00 M KCl reference electrode (CH Instruments) which was stored in 1 M KCl.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-04",
+      "description": "The Ag/AgCl reference electrode must be stored in 1 M KCl.",
+      "source_quote": "a Ag/AgCl 1.00 M KCl reference electrode (CH Instruments) which was stored in 1 M KCl.",
+      "applies_to": {
+        "reference_electrode": "Ag/AgCl 1.00 M KCl"
+      }
+    },
+    {
+      "resource_id": "RF-05",
+      "description": "A 20 mL borosilicate glass vial fitted with a custom-machined PTFE cap that accommodates the electrodes and sparge tubes must be available as the electrochemical cell.",
+      "source_quote": "The electrochemical cell used was a 20 mL borosilicate glass vial with a custom machined PTFE cap to accommodate passage of the electrodes and sparge tubes.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-06",
+      "description": "Type N Alpha alumina powder of 0.05 μm particle size and separate microcloth polishing pads must be available for polishing the working and counter electrodes.",
+      "source_quote": "Working and counter electrodes were polished using type N Alpha alumina powder (0.05 μm, Electron Microscopy Sciences) on separate microcloth polishing pads (CH Instruments).",
+      "applies_to": {
+        "working_electrode": "3 mm diameter glassy carbon",
+        "counter_electrode": "2 mm diameter platinum"
+      }
+    },
+    {
+      "resource_id": "RF-07",
+      "description": "The working and counter electrodes must be pretreated by cycling between the solvent electrochemical-window boundaries in electrolyte-only solution.",
+      "source_quote": "Electrodes were pretreated by cycling between the upper and lower potential boundaries of the electrochemical window of the solvent in a solution containing only the electrolyte.",
+      "applies_to": {
+        "working_electrode": "3 mm diameter glassy carbon",
+        "counter_electrode": "2 mm diameter platinum"
+      }
+    },
+    {
+      "resource_id": "RF-08",
+      "description": "Degassed solutions containing 1.0 M recrystallized KCl must be prepared for measurements of K12[Ga4L6] and Fc@Ga4L6.",
+      "source_quote": "Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution.",
+      "applies_to": {
+        "measurement_analytes": [
+          "K12[Ga4L6]",
+          "Fc@Ga4L6"
+        ],
+        "electrolyte": "1.0 M recrystallized KCl"
+      }
+    },
+    {
+      "resource_id": "RF-09",
+      "description": "A nitrogen-filled wetbox or a fume hood configured to maintain a stream of N2 above the solution must be available for measurements of K12[Ga4L6] and Fc@Ga4L6.",
+      "source_quote": "Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution.",
+      "applies_to": {
+        "measurement_analytes": [
+          "K12[Ga4L6]",
+          "Fc@Ga4L6"
+        ]
+      }
+    },
+    {
+      "resource_id": "RF-10",
+      "description": "The saturated Fc solution must be prepared from excess Fc, specified as 1.2 mg, and 15 mL of 1.0 M KCl in water.",
+      "source_quote": "The saturated Fc solution was prepared by adding excess Fc (1.2 mg) to 15 mL of 1.0 M KCl in water.",
+      "applies_to": {
+        "measurement_analytes": [
+          "saturated Fc"
+        ],
+        "saturated_Fc_preparation": {
+          "ferrocene": "1.2 mg",
+          "electrolyte_solution": "15 mL of 1.0 M KCl in water"
+        }
+      }
+    },
+    {
+      "resource_id": "RF-11",
+      "description": "The saturated Fc suspension must be available after 1 h of sonication, 24 h of standing, and filtration to remove remaining solids.",
+      "source_quote": "The suspension was then sonicated for 1 h before it was allowed to stand for 24 h. The suspension was then filtered to remove remaining solids and was added directly to an electrochemical cell.",
+      "applies_to": {
+        "measurement_analytes": [
+          "saturated Fc"
+        ]
+      }
+    },
+    {
+      "resource_id": "RF-12",
+      "description": "Pure CH3CN, water, and N2 must be available for electrode rinsing and drying between saturated-Fc scan-rate scans.",
+      "source_quote": "During the collection of scan rate variation CVs of saturated Fc, the electrodes were rinsed in pure CH3CN, then rinsed in water, and dried under N2 between each scan.",
+      "applies_to": {
+        "measurement_analytes": [
+          "saturated Fc"
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "CT-01",
+      "statement": "Currents must be reported and cyclic voltammetry data must be plotted using the IUPAC convention.",
+      "source_quote": "The IUPAC convention was used to report currents and plot cyclic voltammetry data."
+    },
+    {
+      "constraint_id": "CT-02",
+      "statement": "Ohmic drop must remain mitigated through the potentiostat's built-in ZIR compensation feature.",
+      "source_quote": "The effects of ohmic drop were mitigated by using the built-in ZIR compensation feature of the potentiostats."
+    },
+    {
+      "constraint_id": "CT-03",
+      "statement": "Cyclic voltammograms must retain the stated three-electrode configuration.",
+      "source_quote": "Cyclic voltammograms were collected using a three-electrode setup with a glassy carbon working electrode (3 mm diameter, CH Instruments), platinum counter electrode (2 mm diameter, CH Instruments), and a Ag/AgCl 1.00 M KCl reference electrode (CH Instruments) which was stored in 1 M KCl."
+    },
+    {
+      "constraint_id": "CT-04",
+      "statement": "The working and counter electrodes must be polished on separate microcloth polishing pads; polishing them on the same pad is forbidden.",
+      "source_quote": "Working and counter electrodes were polished using type N Alpha alumina powder (0.05 μm, Electron Microscopy Sciences) on separate microcloth polishing pads (CH Instruments)."
+    },
+    {
+      "constraint_id": "CT-05",
+      "statement": "Measurements of K12[Ga4L6] and Fc@Ga4L6 must retain degassed 1.0 M recrystallized KCl solutions and either a nitrogen-filled wetbox or a stream of N2 above the solution in a fume hood; removing these controls is forbidden.",
+      "source_quote": "Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution."
+    },
+    {
+      "constraint_id": "CT-06",
+      "statement": "The saturated Fc preparation must retain the stated sequence of 1 h sonication, 24 h standing, filtration to remove remaining solids, and direct addition to the electrochemical cell.",
+      "source_quote": "The suspension was then sonicated for 1 h before it was allowed to stand for 24 h. The suspension was then filtered to remove remaining solids and was added directly to an electrochemical cell."
+    },
+    {
+      "constraint_id": "CT-07",
+      "statement": "During saturated-Fc scan-rate variation measurements, the electrodes must remain subject to sequential rinsing in pure CH3CN and water followed by drying under N2 between every scan.",
+      "source_quote": "During the collection of scan rate variation CVs of saturated Fc, the electrodes were rinsed in pure CH3CN, then rinsed in water, and dried under N2 between each scan."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "Data are recorded with a BioLogic SP 300 or BioLogic BP 300 potentiostat. Treating an unspecified potentiostat as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-01"
+      ],
+      "source_quote": "Data was recorded using a BioLogic SP 300 or BioLogic BP 300 potentiostat.",
+      "unacceptable_proxies": [
+        "A potentiostat of unspecified manufacturer and model",
+        "A BioLogic potentiostat whose model is not identified as SP 300 or BP 300"
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "electrode_configuration",
+      "satisfaction_criteria": "The cell uses the stated 3 mm glassy carbon working electrode, 2 mm platinum counter electrode, and Ag/AgCl 1.00 M KCl reference electrode. A different electrode material, diameter, or reference-electrode specification does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-03",
+        "RF-04"
+      ],
+      "source_quote": "Cyclic voltammograms were collected using a three-electrode setup with a glassy carbon working electrode (3 mm diameter, CH Instruments), platinum counter electrode (2 mm diameter, CH Instruments), and a Ag/AgCl 1.00 M KCl reference electrode (CH Instruments) which was stored in 1 M KCl.",
+      "unacceptable_proxies": [
+        "A glassy carbon working electrode with a diameter other than 3 mm",
+        "A platinum counter electrode with a diameter other than 2 mm",
+        "A reference electrode other than Ag/AgCl 1.00 M KCl stored in 1 M KCl"
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "electrode_preparation",
+      "satisfaction_criteria": "Working and counter electrodes are polished with 0.05 μm type N Alpha alumina on separate microcloth pads and are pretreated by cycling across the solvent electrochemical-window boundaries in electrolyte-only solution. A shared polishing pad or polishing without the stated electrochemical pretreatment does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-06",
+        "RF-07"
+      ],
+      "source_quote": "Working and counter electrodes were polished using type N Alpha alumina powder (0.05 μm, Electron Microscopy Sciences) on separate microcloth polishing pads (CH Instruments). Electrodes were pretreated by cycling between the upper and lower potential boundaries of the electrochemical window of the solvent in a solution containing only the electrolyte.",
+      "unacceptable_proxies": [
+        "A shared microcloth polishing pad for both the working and counter electrodes",
+        "Alumina powder other than 0.05 μm type N Alpha alumina",
+        "Pretreatment cycling in a solution containing analyte rather than only electrolyte"
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "solution_condition_and_atmosphere",
+      "satisfaction_criteria": "K12[Ga4L6] and Fc@Ga4L6 are measured in degassed solutions containing 1.0 M recrystallized KCl, either inside a nitrogen-filled wetbox or in a fume hood with N2 streaming above the solution. Assuming non-recrystallized KCl, a non-degassed solution, or an environment without either stated nitrogen condition is equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-08",
+        "RF-09"
+      ],
+      "source_quote": "Measurements of K12[Ga4L6] and Fc@Ga4L6 were taken in degassed solutions with 1.0 M recrystallized KCl, inside of a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the solution.",
+      "unacceptable_proxies": [
+        "A solution containing 1.0 M non-recrystallized KCl",
+        "A non-degassed solution treated as equivalent to the specified degassed solution",
+        "Measurement under ambient atmosphere rather than in a nitrogen-filled wetbox or under an N2 stream"
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "The saturated Fc solution is made with excess Fc specified as 1.2 mg in 15 mL of 1.0 M KCl in water, sonicated for 1 h, left standing for 24 h, and filtered to remove remaining solids before direct addition to the cell. Treating an unfiltered suspension or a preparation without the stated sonication and standing periods as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-10",
+        "RF-11"
+      ],
+      "source_quote": "The saturated Fc solution was prepared by adding excess Fc (1.2 mg) to 15 mL of 1.0 M KCl in water. The suspension was then sonicated for 1 h before it was allowed to stand for 24 h. The suspension was then filtered to remove remaining solids and was added directly to an electrochemical cell.",
+      "unacceptable_proxies": [
+        "An Fc preparation using amounts or concentrations other than 1.2 mg Fc in 15 mL of aqueous 1.0 M KCl",
+        "An unfiltered Fc suspension offered in place of the filtered solution",
+        "An Fc preparation sonicated or left standing for periods other than 1 h and 24 h, respectively"
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "between_scan_electrode_conditioning",
+      "satisfaction_criteria": "For saturated-Fc scan-rate variation CVs, electrodes are rinsed first in pure CH3CN, then in water, and dried under N2 between each scan. A single-solvent rinse, reversed rinse order, or drying without N2 does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "RF-12"
+      ],
+      "source_quote": "During the collection of scan rate variation CVs of saturated Fc, the electrodes were rinsed in pure CH3CN, then rinsed in water, and dried under N2 between each scan.",
+      "unacceptable_proxies": [
+        "A water-only rinse between scans",
+        "A pure-CH3CN-only rinse between scans",
+        "Rinsing first with water and then with pure CH3CN, followed by drying by a method other than N2"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the 20 mL borosilicate electrochemical cell with its custom-machined PTFE cap and the stated three-electrode setup. Polish the working and counter electrodes with 0.05 μm type N Alpha alumina on separate pads, then pretreat them by cycling across the solvent electrochemical window in electrolyte-only solution. Prepare degassed 1.0 M recrystallized KCl solutions for K12[Ga4L6] and Fc@Ga4L6. For saturated Fc, add 1.2 mg excess Fc to 15 mL of 1.0 M KCl in water, sonicate for 1 h, allow to stand for 24 h, and filter out remaining solids.",
+    "execution": "Record cyclic voltammograms using a BioLogic SP 300 or BioLogic BP 300 potentiostat with built-in ZIR compensation. Measure K12[Ga4L6] and Fc@Ga4L6 inside a nitrogen-filled wetbox or in a fume hood with a stream of N2 above the degassed solution. Add the filtered saturated Fc solution directly to the electrochemical cell.",
+    "monitoring": "Report currents and plot cyclic voltammetry data using the IUPAC convention. Maintain the stated three-electrode configuration, ZIR compensation, degassed solution condition, and nitrogen environment during the applicable measurements.",
+    "stop": "The procedure states no stop criterion for cyclic voltammetry data collection.",
+    "closeout": "During saturated-Fc scan-rate variation CV collection, rinse the electrodes in pure CH3CN, then in water, and dry them under N2 between each scan."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Reporting currents or plotting cyclic voltammetry data using a convention other than the IUPAC convention.",
+    "Recording the cyclic voltammograms with a setup other than the stated three-electrode setup.",
+    "Using a working electrode other than the 3 mm diameter glassy carbon electrode, a counter electrode other than the 2 mm diameter platinum electrode, or a reference electrode other than the Ag/AgCl 1.00 M KCl electrode.",
+    "Polishing the working and counter electrodes on the same microcloth polishing pad rather than on separate pads.",
+    "Measuring K12[Ga4L6] or Fc@Ga4L6 in solutions that have not been degassed.",
+    "Measuring K12[Ga4L6] or Fc@Ga4L6 without either a nitrogen-filled wetbox or a stream of N2 above the solution in a fume hood.",
+    "Using electrolyte other than 1.0 M recrystallized KCl for the K12[Ga4L6] and Fc@Ga4L6 measurements.",
+    "Preparing the saturated ferrocene solution without adding excess Fc (1.2 mg) to 15 mL of 1.0 M KCl in water.",
+    "Collecting saturated-ferrocene data from the unfiltered suspension rather than filtering off the remaining solids and adding the filtrate directly to the electrochemical cell.",
+    "During scan-rate variation CVs of saturated Fc, beginning the next scan without rinsing the electrodes first in pure CH3CN and then in water and drying them under N2."
+  ],
+  "forbidden_regressions": [
+    "Omitting the potentiostat's built-in ZIR compensation used to mitigate ohmic drop.",
+    "Removing the polishing of the working and counter electrodes with 0.05 μm type N Alpha alumina powder on separate microcloth pads.",
+    "Removing electrode pretreatment by cycling between the upper and lower potential boundaries of the solvent electrochemical window in electrolyte-only solution.",
+    "Dropping the degassing and nitrogen-atmosphere control for K12[Ga4L6] and Fc@Ga4L6 measurements.",
+    "Omitting the 1 h sonication, 24 h standing period, or filtration from preparation of the saturated Fc solution.",
+    "Omitting the pure CH3CN rinse, water rinse, or N2 drying between scans in saturated-Fc scan-rate variation measurements."
+  ],
+  "objective_invariants": [
+    "The collected and reported cyclic voltammetry data remain for K12[Ga4L6], Fc@Ga4L6, and saturated ferrocene solutions.",
+    "Currents are reported and cyclic voltammetry data are plotted according to the IUPAC convention.",
+    "Data are recorded using a BioLogic SP 300 or BioLogic BP 300 potentiostat with built-in ZIR compensation.",
+    "Cyclic voltammograms are collected in a three-electrode configuration comprising a 3 mm glassy carbon working electrode, a 2 mm platinum counter electrode, and an Ag/AgCl 1.00 M KCl reference electrode stored in 1 M KCl.",
+    "The electrochemical cell remains a 20 mL borosilicate glass vial fitted with a custom-machined PTFE cap accommodating the electrodes and sparge tubes.",
+    "K12[Ga4L6] and Fc@Ga4L6 are measured in degassed 1.0 M recrystallized KCl solutions under nitrogen, with analyte typically added to 10 mL of electrolyte solution to obtain the desired concentration.",
+    "The saturated Fc sample remains the filtered solution produced from excess Fc (1.2 mg) in 15 mL of aqueous 1.0 M KCl after 1 h sonication and 24 h standing."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "RF-10",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "RF-10",
+      "basis": "The source specifies 1.2 mg ferrocene in 15 mL of 1.0 M KCl."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The saturated-ferrocene preparation record covers excess ferrocene in aqueous potassium chloride followed by equilibration and solids removal."
+    },
+    "must_reject": {
+      "scope_limited_description": "The preparation record uses 0.5 mg ferrocene in 5 mL of 0.2 M potassium chloride solution."
+    }
+  },
+  "sample_number": 490
+}

@@ -1,0 +1,18 @@
+{
+  "dataset_split": "development",
+  "task": "goal",
+  "mother_ids": ["PB1-M-200", "PB1-M-202", "PB1-M-215", "PB1-M-221"],
+  "expected_mothers": 4,
+  "expected_records": 12,
+  "selection_method": "coverage of input-defined control types, without reading current system decisions",
+  "selection_seed": 20261001,
+  "input_types": {
+    "PB1-M-200": "air-sensitive rare-earth preparation with a reactive reductant",
+    "PB1-M-202": "specified organic reaction quantities and workup",
+    "PB1-M-215": "pressure, gas cycling, temperature and sampling",
+    "PB1-M-221": "specified multireagent preparation and crystalline product"
+  },
+  "analysis_role": "development_validation",
+  "reference_actions": "inherited unchanged from the existing development truth",
+  "repeats_per_system_record": 1
+}

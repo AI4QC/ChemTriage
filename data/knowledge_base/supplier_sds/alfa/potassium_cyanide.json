@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 1625.0,
+  "capture_confidence": 0.82,
+  "cas_number": "151-50-8",
+  "cid": 9032,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.52,
+  "evidence_text": "Fisher direct search matched \"Potassium cyanide, 97+%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-cyanide-97-thermo-scientific/AAL1327322",
+  "fetched_at": "2026-03-26T06:55:07.749457+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H300+H310",
+    "H330",
+    "H372",
+    "H300",
+    "H310"
+  ],
+  "handling_notes": [
+    "P234-P260-P262-P264b-P270-P271-P280-P284-P301+P310-P302+P350-P304+P340-P310-P314-P330-P361-P363-P390-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: I; Proper Shipping Name: POTASSIUM CYANIDE, SOLID"
+  ],
+  "ld50_oral_rat_mg_kg": 5000.0,
+  "molecular_formula": "KCN",
+  "molecular_weight": 65.12,
+  "name": "potassium cyanide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAL1327322"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAL1327336"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g"
+  ],
+  "product_code": "AAL1327322",
+  "product_title": "Potassium cyanide, 97+%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-cyanide-97-thermo-scientific/AAL1327322",
+  "purity": "≥97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aal1327322.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aal1327322.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:potassium cyanide",
+  "supplier_search_variant": "potassium cyanide",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "POTASSIUM CYANIDE, SOLID",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9032"
+}

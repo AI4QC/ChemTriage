@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "485-47-2",
+  "cid": 10236,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:53Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.81,
+  "evidence_text": "Fisher direct search matched \"Thermo Scientific Chemicals Ninhydrin, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ninhydrin-reagent-acs/AC415721000",
+  "fetched_at": "2026-03-29T09:23:43.741182+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement: Avoid breathing dust/fume/gas/mist/vapors/spray. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell. IF ON SKIN: Wash with plenty of soap and water. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 178.14,
+  "name": "ninhydrin",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC415721000"
+    },
+    {
+      "package_size": "10 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC415720100"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC415720250"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC415720010"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "10 g",
+    "25 g",
+    "1 kg"
+  ],
+  "physical_form": "Crystals",
+  "product_code": "AC415721000",
+  "product_title": "Thermo Scientific Chemicals Ninhydrin, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/ninhydrin-reagent-acs/AC415721000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac415721000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac415721000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:ninhydrin",
+  "supplier_search_variant": "ninhydrin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10236"
+}

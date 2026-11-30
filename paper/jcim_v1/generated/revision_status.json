@@ -1,0 +1,64 @@
+{
+  "recorded_on": "2026-10-02",
+  "status": "revised_and_compiled_for_author_review",
+  "scope": "Completed component evidence, recorded-stage value analysis, synchronized prose and editable supplemental figures",
+  "primary_result_table_changed": false,
+  "human_reference_review": "complete, including the confirmed targeted corrections",
+  "independent_blinded_review": "not performed",
+  "completed_studies": {
+    "prompt_matched": {"attempts": 120, "terminal": 120},
+    "committee_pair": {"attempts": 24, "terminal": 20, "provider_failures": 4},
+    "scope_candidate": {"attempts": 30, "terminal": 29, "provider_failures": 1},
+    "scope_fixed_trace": {"attempts": 1, "terminal": 1},
+    "wording_pair": {"attempts": 288, "terminal": 287, "normalization_failures": 1}
+  },
+  "verified_outputs": ["build/main.pdf", "build_si/si.pdf", "figures/editable/figureS2_component_controls.pptx", "figures/editable/figureS3_review_value.pptx", "submission/cover_letter_JCIM/cover_letter_JCIM.pdf"],
+  "recorded_stage_analysis": {
+    "entry_point": "scripts/analyze_router_stage_value.py",
+    "router_requests_read": 204,
+    "collection_waves": 4,
+    "model_requests": 0,
+    "first_review_scope": "normalized first action inside the same router run; independent Terra arm remains separate",
+    "original_numeric_sections_and_macros_changed": false,
+    "existing_macros_compared": 476,
+    "primary_stage_cost_split": "unavailable; not imputed",
+    "figure_master": "figures/editable/figureS3_review_value.pptx"
+  },
+  "portable_recomputation": {
+    "status": "all_six_analyses_reproduced_from_archive_in_an_independent_directory",
+    "model_requests": 0,
+    "source_records_modified": false,
+    "entry_point": "scripts/recompute_correction_studies.py",
+    "compared": "condition counts, error rates, recorded costs, clustered intervals and paired action changes"
+  },
+  "previous_mechanical_audit": "review/archive/manuscript_audit_before_20261001.json",
+  "current_mechanical_audit": {
+    "path": "generated/manuscript_audit.json",
+    "scope": "combined-branch source, numeric, citation and compilation check; author review remains separate",
+    "rebuild_entry_point": "make paper-jcim-v1",
+    "historical_prompts": "read directly from the recorded primary execution commit; 15 texts unchanged",
+    "primary_macros_changed": false,
+    "existing_editable_figure_masters_changed": false,
+    "new_editable_figure_master": "figureS3_review_value.pptx"
+  },
+  "overleaf_round_trip": {
+    "verified_on": "2026-10-02",
+    "verified_files": ["generated/numbers.tex", "sections/results.tex", "sections/discussion.tex", "sections/correction_studies_si.tex", "figures/figureS3_review_value.pdf"],
+    "saved_source_matches_local": true,
+    "other_cloud_files_changed": false,
+    "main_pages": 15,
+    "si_pages": 41,
+    "default_document": "main.tex"
+  },
+  "collaborator_handoff": {
+    "integrated_package_pull_request": 67,
+    "integrated_package_state": "merged",
+    "supplement_branch": "codex/jcim-verification-value",
+    "target_branch": "main",
+    "all_materials_in_one_checkout": true,
+    "source_branches_preserved": true,
+    "navigation": "repository README: Current paper package",
+    "combined_checkout_checks": "six prior offline analyses reproduced; new recorded-stage counts/costs reconciled; paper target passed; local and cloud main 15 pages and SI 41 pages"
+  },
+  "remaining_author_information": ["release and reviewer access", "CRediT roles", "funding", "competing interests", "publication status and related submissions/preprints", "author approval of disclosure and submission", "suggested reviewers and conflicts"]
+}

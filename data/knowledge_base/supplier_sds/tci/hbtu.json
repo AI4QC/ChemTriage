@@ -1,0 +1,131 @@
+{
+  "capture_confidence": null,
+  "cas_number": "94790-37-1",
+  "cid": 2733084,
+  "commercially_available": true,
+  "condition_to_avoid": "Light Sensitive,Moisture Sensitive",
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:35Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "evidence_text": null,
+  "evidence_url": null,
+  "fetched_at": "2026-03-26T06:52:21.297490+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319"
+  ],
+  "handling_notes": [],
+  "hs_number": "2933.99.7900",
+  "ld50_oral_rat_mg_kg": null,
+  "mdl_number": "MFCD00075445",
+  "molecular_formula": "C11H16F6N5OP",
+  "molecular_weight": 379.25,
+  "name": "hbtu",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "≥100",
+        "Philadelphia, PA": "17",
+        "Portland, OR": "4"
+      },
+      "currency": "USD",
+      "package_size": "5G",
+      "price": "51.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "≥100",
+        "Philadelphia, PA": "6",
+        "Portland, OR": "9"
+      },
+      "currency": "USD",
+      "package_size": "25G",
+      "price": "162.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "≥40",
+        "Philadelphia, PA": "2",
+        "Portland, OR": "7"
+      },
+      "currency": "USD",
+      "package_size": "100G",
+      "price": "470.00"
+    }
+  ],
+  "package_sizes": [
+    "5G",
+    "25G",
+    "100G"
+  ],
+  "physical_form": "Solid",
+  "product_categories": [
+    "Chemistry",
+    "Chemical Biology",
+    "Peptide Chemistry",
+    "Peptide Coupling Agents",
+    "Phosphonium Salts, Uronium Salts, Formamidinium Salts [Peptide Chemistry]",
+    "Pharmaceutical Development and Drug Discovery Research Reagents",
+    "Synthetic Reagents",
+    "Coupling [Synthetic Reagents]",
+    "Phosphonium Salts, Uronium Salts, Formamidinium Salts [Coupling Reagents]",
+    "Life Science",
+    "Pharmaceutical Development and Drug Discovery Research",
+    "Chemicals by Class",
+    "5-Membered Heterocyclic Compounds [Chemical Structural Class]",
+    "Triazoles [Chemical Structural Class]",
+    "1,2,3-Triazoles [Chemical Structural Class]",
+    "Compounds by Element Classes",
+    "Phosphorous Compounds [Chemical Structural Class]",
+    "Hexafluorophosphates [Chemical Structural Class]"
+  ],
+  "product_code": "B1657",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/B1657#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/B1657#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/B1657#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/B1657#docomentsSectionPDP"
+  },
+  "product_title": "HBTU [Coupling Reagent for Peptide]",
+  "product_url": "https://www.tcichemicals.com/US/en/p/B1657",
+  "pubchem_substance_id": "87564558",
+  "purity": ">98.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/b1657.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/b1657.html",
+  "reaxys_registry_number": "4650356",
+  "signal_word": "Warning",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "1-[Bis(dimethylamino)methylene]-1 H-benzotriazolium 3-Oxide Hexafluorophosphate"
+  ],
+  "unit_price": "51.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2733084"
+}

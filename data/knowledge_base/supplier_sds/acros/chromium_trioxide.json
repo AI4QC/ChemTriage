@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 250.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1333-82-0",
+  "cid": 14915,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:18Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 2.7,
+  "evidence_text": "Fisher direct search matched \"Chromium(VI) oxide, 98+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chromium-vi-oxide-98-acs-reagent-thermo-scientific/AC405230025",
+  "fetched_at": "2026-03-26T06:46:38.107326+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H271",
+    "H301",
+    "H310",
+    "H311",
+    "H314",
+    "H317",
+    "H318",
+    "H330",
+    "H334",
+    "H340"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection.  IF ON SKIN: Gently wash with plenty of soap and water.  IF SWALLOWED: rinse mouth. Do NOT induce vomiting.  IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing.  IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing.  Keep away from heat/sparks/open flames/hot surfaces. - No smoking.  Do not breathe dust/fume/gas/mist/vapors/spray.  Avoid release to the environment."
+  ],
+  "ld50_oral_rat_mg_kg": 80000.0,
+  "molecular_formula": "CrO 3",
+  "molecular_weight": 99.99,
+  "name": "chromium trioxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC405230025"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC405230010"
+    }
+  ],
+  "package_sizes": [
+    "2.5 kg",
+    "1 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "AC405230025",
+  "product_title": "Chromium(VI) oxide, 98+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/chromium-vi-oxide-98-acs-reagent-thermo-scientific/AC405230025",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac405230025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac405230025.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:chromium(VI) oxide",
+  "supplier_search_variant": "chromium(VI) oxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14915"
+}

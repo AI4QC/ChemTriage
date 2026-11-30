@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0013",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Arkema hurricane-driven oxidizer decomposition and fire",
+  "instruction_seed": "Storage and handling of pool chemicals (calcium hypochlorite and other oxidizers) at a chemical manufacturing/storage facility during hurricane conditions",
+  "source_paths": [
+    "data/sources/processed/accidents/structured_cases/REAL-002.json",
+    "data/sources/processed/accidents/summaries/REAL-002.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Arkema Inc. Chemical Plant Fire",
+      "path": "data/sources/processed/accidents/structured_cases/REAL-002.json"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "water_contact_and_extreme_weather_triggering_bulk_oxidizer_fire_and_toxic_release",
+  "canonical_record_id": "REAL-002",
+  "dedup_group": "ACC-G002",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "storm flooding and rainwater intrusion",
+      "loss of power and suppression systems",
+      "limited emergency response access"
+    ],
+    "equipment": [
+      "bulk oxidizer warehouse",
+      "damaged roof and secondary containment",
+      "compromised monitoring infrastructure"
+    ],
+    "context": [
+      "hurricane preparation under time pressure",
+      "decision to keep material on site",
+      "community evacuation boundary"
+    ]
+  },
+  "notes": "Distinct extreme-weather storage case where oxidizer stability flips under flood and infrastructure-loss conditions."
+}

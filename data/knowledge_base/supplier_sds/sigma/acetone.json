@@ -1,0 +1,155 @@
+{
+  "boiling_point_c": 56.08,
+  "capture_confidence": 0.9,
+  "captured_at": "2026-03-29T12:52:29Z",
+  "cas_number": "67-64-1",
+  "cid": 180,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.79,
+  "evidence_text": "Verified against the live Sigma product page for product 179973 and search-indexed pricing snapshot.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/179973",
+  "exposure_limits": {
+    "osha_pel": "750 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:55.655105+00:00",
+  "flash_point_c": -17.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "grade": "Laboratory Reagent",
+  "handling_notes": [
+    "Fireproof. Separated from : see Chemical Dangers. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 9800000.0,
+  "molecular_formula": "C3H6O",
+  "molecular_weight": 58.08,
+  "name": "acetone",
+  "needs_review": false,
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "500 mL",
+      "price": "52.80"
+    },
+    {
+      "currency": "USD",
+      "package_size": "1 L",
+      "price": "80.10"
+    },
+    {
+      "currency": "USD",
+      "package_size": "2.5 L",
+      "price": "152.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 L",
+      "price": "204.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "6 x 500 mL",
+      "price": "255.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "6 x 1 L",
+      "price": "381.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 x 4 L",
+      "price": "730.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "25 L",
+      "price": "1570.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "200 L",
+      "price": "6220.00"
+    }
+  ],
+  "package_sizes": [
+    "25 L",
+    "4 x 4 L",
+    "4 L",
+    "18 L",
+    "1 L",
+    "2.5 L",
+    "20 L",
+    "5 L",
+    "6 x 1 L",
+    "4 x 5 L",
+    "10 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "179973",
+  "product_title": "Acetone, Laboratory Reagent, >=99.5%",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/179973",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/179973.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/179973.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/179973",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "179973-25L",
+    "179973-4X4L-PB",
+    "179973-4X4L",
+    "179973-4L",
+    "179973-18L-CS",
+    "179973-1L",
+    "179973-2.5L",
+    "179973-20L",
+    "179973-5L",
+    "179973-6X1L",
+    "179973-4X5L",
+    "179973-10L"
+  ],
+  "unit_price": "52.80",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180"
+}

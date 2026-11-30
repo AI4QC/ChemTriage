@@ -1,0 +1,97 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "865-47-4",
+  "cid": 86639980,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.82,
+  "evidence_text": "Fisher direct search matched \"Potassium tert-butoxide, 97%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-97-thermo-scientific/AAA1394736",
+  "fetched_at": "2026-03-26T06:53:09.688965+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H228",
+    "H252",
+    "H314",
+    "H335",
+    "H251",
+    "H318"
+  ],
+  "handling_notes": [
+    "P210-P235+P410-P240-P241-P260-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 4.2; Packing Group: II; Proper Shipping Name: ALKALI METAL ALCOHOLATES, SELF-HEATING, CORROSIVE, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 COK",
+  "molecular_weight": 112.22,
+  "name": "potassium tert-butoxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1394736"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1394714"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1394722"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1394730"
+    },
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA139470B"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "25 g",
+    "100 g",
+    "250 g",
+    "1000 g"
+  ],
+  "product_code": "AAA1394736",
+  "product_title": "Potassium tert-butoxide, 97%",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-97-thermo-scientific/AAA1394736",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1394736.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1394736.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:potassium tert-butoxide",
+  "supplier_search_variant": "potassium tert-butoxide",
+  "transport_hazard_class": "4.2",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "ALKALI METAL ALCOHOLATES, SELF-HEATING, CORROSIVE, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980"
+}

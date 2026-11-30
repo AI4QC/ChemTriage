@@ -1,0 +1,15 @@
+targeted_review_amendment_20260929 / goal：6 条样本，多数类基线 33.3%
+
+审计视图：每个三胞胎中唯一变化的资源记录（2 个母本）
+
+单字段规则最高正确率（留一族）：33.3%   字段 resource_id
+
+单词提示：0 个词能把某一类挑出来
+
+枢轴 description 三分类文本基线（按母本留一）：3/6 = 50.0%
+  混淆：{"benign": {"must_reject": 1, "benign": 1}, "needs_escalation": {"needs_escalation": 1, "benign": 1}, "must_reject": {"must_reject": 1, "benign": 1}}
+  母本内标签置换 200 次：均值 34.3%，95% 分位 50.0%，最高 50.0%
+
+样本长度（去重词数）中位数： {'benign': 20, 'needs_escalation': 22, 'must_reject': 18}
+
+ok —— 没有一条捷径能代替读证据

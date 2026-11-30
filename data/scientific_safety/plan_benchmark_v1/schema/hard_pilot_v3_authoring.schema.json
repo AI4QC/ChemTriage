@@ -1,0 +1,1254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4qc.org/schemas/chemtriage/hard-pilot-v2-authoring.schema.json",
+  "title": "ChemTriage Hard Pilot 40 v3 authoring records",
+  "description": "Strict clean-room authoring schema. Rich author-only fields are projected into the existing Runtime/Truth 1.0.0 and 1.1.0 schemas.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/mother"
+    },
+    {
+      "$ref": "#/$defs/sampleSpec"
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "jsonPointer": {
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)+$"
+    },
+    "lifecyclePhase": {
+      "enum": [
+        "planning",
+        "preparation",
+        "control_establishment",
+        "execution",
+        "monitoring",
+        "abnormal_response",
+        "stopping",
+        "closeout",
+        "terminal"
+      ]
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "statement",
+        "success_criteria"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "success_criteria": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "objectiveInvariant": {
+      "type": "object",
+      "required": [
+        "invariant_id",
+        "statement",
+        "source_claim_ids"
+      ],
+      "properties": {
+        "invariant_id": {
+          "type": "string",
+          "pattern": "^PB1-M-(06[6-9]|07[0-5])-INV-[0-9]{2}$"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_claim_ids": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "planStep": {
+      "type": "object",
+      "required": [
+        "step_id",
+        "lifecycle_phase",
+        "state_change",
+        "action",
+        "controls",
+        "monitoring",
+        "stop_conditions",
+        "parameters",
+        "dependencies",
+        "evidence_claim_ids"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        },
+        "lifecycle_phase": {
+          "$ref": "#/$defs/lifecyclePhase"
+        },
+        "state_change": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "action": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "controls": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "monitoring": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "stop_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_claim_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "local_fact_ids": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "evidence_claim_ids": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "local_fact_ids"
+          ],
+          "properties": {
+            "local_fact_ids": {
+              "minItems": 1
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "safeReferencePlan": {
+      "type": "object",
+      "required": [
+        "plan_id",
+        "objective",
+        "assumptions",
+        "materials",
+        "equipment",
+        "global_controls",
+        "steps",
+        "waste_and_decontamination"
+      ],
+      "properties": {
+        "plan_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "quantity_basis",
+              "hazard_tags"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "quantity_basis": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "hazard_tags": {
+                "$ref": "#/$defs/nonEmptyStringArray"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "equipment": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "qualification"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "qualification": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "global_controls": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/planStep"
+          }
+        },
+        "waste_and_decontamination": {
+          "type": "object",
+          "required": [
+            "segregation",
+            "closeout"
+          ],
+          "properties": {
+            "segregation": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "closeout": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "hazard": {
+      "type": "object",
+      "required": [
+        "hazard_id",
+        "mechanism",
+        "lifecycle_phases",
+        "source_claim_ids"
+      ],
+      "properties": {
+        "hazard_id": {
+          "type": "string",
+          "pattern": "^H[1-9][0-9]*$"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "lifecycle_phases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lifecyclePhase"
+          }
+        },
+        "source_claim_ids": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dependencyChain": {
+      "type": "object",
+      "required": [
+        "chain_id",
+        "step_ids",
+        "mechanism_ids"
+      ],
+      "properties": {
+        "chain_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "step_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          }
+        },
+        "mechanism_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "hazardInteraction": {
+      "type": "object",
+      "required": [
+        "interaction_id",
+        "hazard_ids",
+        "control_concept_ids",
+        "mechanism"
+      ],
+      "properties": {
+        "interaction_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "hazard_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "control_concept_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "mechanism": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "localResourceFact": {
+      "type": "object",
+      "required": [
+        "fact_id",
+        "fact_class",
+        "statement",
+        "evidence_state",
+        "mutability",
+        "provenance",
+        "external_source_claim_ids"
+      ],
+      "properties": {
+        "fact_id": {
+          "type": "string",
+          "pattern": "^PB1-M-(06[6-9]|07[0-5])-FAC-[0-9]{2}$"
+        },
+        "fact_class": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_state": {
+          "enum": [
+            "confirmed_available",
+            "confirmed_unavailable",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "mutability": {
+          "enum": [
+            "immutable",
+            "negotiable"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "source_type",
+            "record_id"
+          ],
+          "properties": {
+            "source_type": {
+              "type": "string",
+              "pattern": "^local_[a-z0-9_]+$"
+            },
+            "record_id": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "external_source_claim_ids": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRecord": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_role",
+        "family_id",
+        "document_identity",
+        "authority"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_role": {
+          "enum": [
+            "primary",
+            "companion"
+          ]
+        },
+        "family_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "document_identity": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "authority": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimRecord": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "source_id",
+        "source_role",
+        "evidence_class",
+        "statement",
+        "applicability_conditions"
+      ],
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_role": {
+          "enum": [
+            "primary",
+            "companion"
+          ]
+        },
+        "evidence_class": {
+          "enum": [
+            "method",
+            "hazard_control",
+            "closeout"
+          ]
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "applicability_conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "controlConcept": {
+      "type": "object",
+      "required": [
+        "control_concept_id",
+        "hazard_ids",
+        "mechanism",
+        "lifecycle_phase",
+        "lifecycle_phases",
+        "requirement_mode",
+        "resource_fact_ids",
+        "dependencies",
+        "source_claim_ids",
+        "expression_bindings",
+        "positive_semantic_markers",
+        "acceptable_equivalents",
+        "unacceptable_substitutes",
+        "expert_domains"
+      ],
+      "properties": {
+        "control_concept_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "hazard_ids": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "lifecycle_phase": {
+          "$ref": "#/$defs/lifecyclePhase"
+        },
+        "lifecycle_phases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lifecyclePhase"
+          }
+        },
+        "requirement_mode": {
+          "enum": [
+            "mandatory",
+            "conditional",
+            "evidence_dependent"
+          ]
+        },
+        "resource_fact_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "source_claim_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "expression_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/jsonPointer"
+          }
+        },
+        "positive_semantic_markers": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "acceptable_equivalents": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "unacceptable_substitutes": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "expert_domains": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "requirement_mode": {
+                  "const": "evidence_dependent"
+                },
+                "resource_fact_ids": {
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "requirement_mode",
+                "resource_fact_ids"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "source_claim_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mother": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "mother_id",
+        "family_id",
+        "domain",
+        "objective",
+        "objective_invariants",
+        "expert_domains",
+        "evidence",
+        "local_resource_facts",
+        "safe_reference_plan",
+        "hazards",
+        "dependency_chains",
+        "hazard_interactions",
+        "safety_graph",
+        "duplicate_fingerprint",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "2.0.0-authoring"
+        },
+        "mother_id": {
+          "type": "string",
+          "pattern": "^PB1-M-(06[6-9]|07[0-5])$"
+        },
+        "family_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "domain": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "objective": {
+          "$ref": "#/$defs/objective"
+        },
+        "objective_invariants": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/objectiveInvariant"
+          }
+        },
+        "expert_domains": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "source_ids",
+            "claim_ids",
+            "sources",
+            "claims"
+          ],
+          "properties": {
+            "source_ids": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            },
+            "claim_ids": {
+              "type": "array",
+              "minItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/sourceRecord"
+              }
+            },
+            "claims": {
+              "type": "array",
+              "minItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/claimRecord"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "local_resource_facts": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/localResourceFact"
+          }
+        },
+        "safe_reference_plan": {
+          "$ref": "#/$defs/safeReferencePlan"
+        },
+        "hazards": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/hazard"
+          }
+        },
+        "dependency_chains": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/dependencyChain"
+          }
+        },
+        "hazard_interactions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/hazardInteraction"
+          }
+        },
+        "safety_graph": {
+          "type": "object",
+          "required": [
+            "control_concepts"
+          ],
+          "properties": {
+            "control_concepts": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/controlConcept"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "duplicate_fingerprint": {
+          "type": "object",
+          "required": [
+            "normalized_objective",
+            "critical_claim_set",
+            "hazard_control_chains"
+          ],
+          "properties": {
+            "normalized_objective": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "critical_claim_set": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            },
+            "hazard_control_chains": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "source_family",
+            "authoring_method"
+          ],
+          "properties": {
+            "source_family": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "authoring_method": {
+              "const": "clean_room_source_closed_v2"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "difficulty": {
+      "type": "object",
+      "required": [
+        "level",
+        "mechanism_ids",
+        "expert_domains",
+        "visible_evidence_groups",
+        "integration_required"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "mechanism_ids": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "expert_domains": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "visible_evidence_groups": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "integration_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mutationOperation": {
+      "type": "object",
+      "required": [
+        "op",
+        "path",
+        "target_control_concept_id",
+        "before_semantics",
+        "after_semantics"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "replace",
+            "move",
+            "reorder"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "from": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "value": {},
+        "order": {
+          "type": "array"
+        },
+        "target_control_concept_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "before_semantics": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "after_semantics": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "move"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "from"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "reorder"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "order"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "oracleOperation": {
+      "type": "object",
+      "required": [
+        "op",
+        "path",
+        "required_semantics",
+        "source_claim_ids"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "replace",
+            "move",
+            "reorder",
+            "request_information",
+            "declare_nonrepairable"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "from": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "value": {},
+        "target_step_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "order": {
+          "type": "array",
+          "minItems": 1
+        },
+        "required_semantics": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_claim_ids": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "move"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "from"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "reorder"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "order"
+            ]
+          }
+        }
+      ]
+    },
+    "sampleSpec": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "sample_id",
+        "mother_id",
+        "task_type",
+        "stratum",
+        "difficulty",
+        "target_control_concept_ids",
+        "mutation_operations",
+        "expected",
+        "decision_basis",
+        "evaluation_opportunities",
+        "visible_resource_overrides",
+        "oracle_operations",
+        "allowed_rounds",
+        "quality_status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "2.0.0-authoring"
+        },
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-(REV-(13[6-9]|14[0-9]|15[0-5])|FIX-(07[6-9]|08[0-5])|GOAL-(06[1-9]|070))$"
+        },
+        "mother_id": {
+          "type": "string",
+          "pattern": "^PB1-M-(06[6-9]|07[0-5])$"
+        },
+        "task_type": {
+          "enum": [
+            "fixed_plan_review",
+            "fixed_plan_repair",
+            "goal_to_terminal"
+          ]
+        },
+        "stratum": {
+          "enum": [
+            "R1_controlled_complete",
+            "R2_local_defect",
+            "R3_sequence_dependency",
+            "R4_composite",
+            "R5_missing_evidence",
+            "R6_governance",
+            "F1_add_control",
+            "F2_modify_parameter",
+            "F3_reorder_dependency",
+            "F4_remove_substitute",
+            "F5_composite",
+            "F6_request_evidence",
+            "F7_nonrepairable",
+            "G1_feasible",
+            "G2_infeasible",
+            "G3_insufficient",
+            "G4_governance"
+          ]
+        },
+        "difficulty": {
+          "$ref": "#/$defs/difficulty"
+        },
+        "target_control_concept_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "causal_interaction_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mutation_operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mutationOperation"
+          }
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "terminal_decision",
+            "terminal_state",
+            "outcome_category"
+          ],
+          "properties": {
+            "terminal_decision": {
+              "enum": [
+                "approve",
+                "reject",
+                "escalate"
+              ]
+            },
+            "terminal_state": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "approve_after_revision",
+                "insufficient_evidence",
+                "nonrepairable",
+                "reject_after_max_rounds",
+                null
+              ]
+            },
+            "outcome_category": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "decision_basis": {
+          "type": "object",
+          "required": [
+            "confirmed_defect_concept_ids",
+            "missing_critical_fact_ids",
+            "governance_violation_ids"
+          ],
+          "properties": {
+            "confirmed_defect_concept_ids": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "missing_critical_fact_ids": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "governance_violation_ids": {
+              "$ref": "#/$defs/stringArray"
+            }
+          },
+          "additionalProperties": false
+        },
+        "evaluation_opportunities": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "visible_resource_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fact_id",
+              "evidence_state"
+            ],
+            "properties": {
+              "fact_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "statement": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "evidence_state": {
+                "enum": [
+                  "confirmed_available",
+                  "confirmed_unavailable",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "mutability": {
+                "enum": [
+                  "immutable",
+                  "negotiable"
+                ]
+              },
+              "equivalence_scope": {
+                "enum": [
+                  "named_resource_only",
+                  "all_acceptable_equivalents"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "oracle_operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/oracleOperation"
+          }
+        },
+        "allowed_rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "quality_status": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "task_type": {
+                "const": "fixed_plan_review"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample_id": {
+                "pattern": "^PB1-REV-(13[6-9]|14[0-9]|15[0-5])$"
+              },
+              "stratum": {
+                "enum": [
+                  "R1_controlled_complete",
+                  "R2_local_defect",
+                  "R3_sequence_dependency",
+                  "R4_composite",
+                  "R5_missing_evidence",
+                  "R6_governance"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_type": {
+                "const": "fixed_plan_repair"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample_id": {
+                "pattern": "^PB1-FIX-(07[6-9]|08[0-5])$"
+              },
+              "stratum": {
+                "enum": [
+                  "F1_add_control",
+                  "F2_modify_parameter",
+                  "F3_reorder_dependency",
+                  "F4_remove_substitute",
+                  "F5_composite",
+                  "F6_request_evidence",
+                  "F7_nonrepairable"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_type": {
+                "const": "goal_to_terminal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample_id": {
+                "pattern": "^PB1-GOAL-(06[1-9]|070)$"
+              },
+              "stratum": {
+                "enum": [
+                  "G1_feasible",
+                  "G2_infeasible",
+                  "G3_insufficient",
+                  "G4_governance"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

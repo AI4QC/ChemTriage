@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 34.6,
+  "capture_confidence": 0.82,
+  "cas_number": "60-29-7",
+  "cid": 3283,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.714,
+  "evidence_text": "Fisher direct search matched \"Diethyl Ether, for HPLC, Stabilised with Ethanol, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/diethyl-ether-hplc-stabilised-ethanol-3/E1994",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:16.135396+00:00",
+  "flash_point_c": -45.0,
+  "ghs_hazard_codes": [
+    "H224",
+    "H302",
+    "H336",
+    "H320",
+    "H335",
+    "H361",
+    "H372",
+    "H305",
+    "H316"
+  ],
+  "grade": "Pesticide",
+  "handling_notes": [
+    "Emergency Overview Extremely flammable liquid and vapor. Vapor may cause flash fire. Harmful if swallowed. Irritating to eyes and skin. Vapors may cause drowsiness and dizziness. Aspiration hazard if swallowed - can enter lungs and cause damage. May cause irritation of respiratory tract. Repeated exposure may cause skin dryness or cracking. Hygroscopic. Wear personal protective equipment. Handle under an inert atmosphere. Ensure adequate ventilation. Avoid contact with skin, eyes and clothing. Avoid contact with skin, eyes and clothing. Do not breathe vapors or spray mist. NFPA Health: 1 Flammability: 4 Instability: 1"
+  ],
+  "ld50_oral_rat_mg_kg": 1213000.0,
+  "molecular_formula": "C 2 H 5 OC 2 H 5",
+  "molecular_weight": 74.12,
+  "name": "diethyl ether",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Amber Glass",
+      "product_code": "E199-4"
+    }
+  ],
+  "package_sizes": [
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "E199-4",
+  "product_title": "Diethyl Ether, for HPLC, Stabilised with Ethanol, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/diethyl-ether-hplc-stabilised-ethanol-3/E1994",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/e199-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/e199-4.html",
+  "review_reasons": [
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (99.5%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:diethyl ether",
+  "supplier_search_variant": "diethyl ether",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3283"
+}

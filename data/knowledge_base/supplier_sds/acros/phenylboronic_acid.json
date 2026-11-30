@@ -1,0 +1,81 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "98-80-6",
+  "cid": 66827,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:03Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Phenylboronic acid, 98+%, may contain varying amounts of anhydride\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phenylboronic-acid-98-may-contain-varying-amounts-anhydride-thermo-scientific/AC130360500",
+  "fetched_at": "2026-03-29T09:18:45.087109+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 6 H 5 B(OH) 2",
+  "molecular_weight": 121.93,
+  "name": "phenylboronic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC130360500"
+    },
+    {
+      "package_size": "10 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC130360100"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC130362500"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "10 g",
+    "250 g"
+  ],
+  "physical_form": "Crystalline Powder",
+  "product_code": "AC130360500",
+  "product_title": "Phenylboronic acid, 98+%, may contain varying amounts of anhydride",
+  "product_url": "https://www.fishersci.com/shop/products/phenylboronic-acid-98-may-contain-varying-amounts-anhydride-thermo-scientific/AC130360500",
+  "purity": ">98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac130360500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac130360500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:phenylboronic acid",
+  "supplier_search_variant": "phenylboronic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/66827"
+}

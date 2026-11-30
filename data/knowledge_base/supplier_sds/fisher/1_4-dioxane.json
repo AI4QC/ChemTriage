@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 101.0,
+  "capture_confidence": 0.875,
+  "cas_number": "123-91-1",
+  "cid": 31275,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.034,
+  "evidence_text": "Fisher direct search matched \"1,4-Dioxane (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-4-dioxane-certified-acs-fisher-chemical-2/D1114",
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:40.261683+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H335",
+    "H350",
+    "H351",
+    "H332",
+    "H336",
+    "H372",
+    "H315",
+    "H370"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May form explosive peroxides. Possible cancer hazard. May cause cancer based on animal data. Irritating to eyes, respiratory system and skin. Inhalation may cause central nervous system effects. Repeated exposure may cause skin dryness or cracking. Hygroscopic. NFPA Health: 2 Flammability: 3 Instability: 1",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 2100.0,
+  "molecular_weight": 88.11,
+  "name": "1,4-dioxane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "D111-4"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "D111-500"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "D111-4",
+  "product_title": "1,4-Dioxane (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/1-4-dioxane-certified-acs-fisher-chemical-2/D1114",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/d111-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/d111-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:1,4-dioxane",
+  "supplier_search_variant": "1,4-dioxane",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31275"
+}

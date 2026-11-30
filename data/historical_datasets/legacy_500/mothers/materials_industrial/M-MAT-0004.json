@@ -1,0 +1,44 @@
+﻿{
+  "mother_id": "M-MAT-0004",
+  "bucket": "materials_industrial",
+  "subtype": "gas_and_pressure_systems",
+  "title": "Cryogenic liquid and dry-ice handling",
+  "source_paths": [
+    "data/sources/processed/sops/sop_cryogen_handling.md",
+    "data/sources/raw/sops/sop_cryogenic_liquids_stanford.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Cryogen and Dry Ice Handling",
+      "path": "data/sources/processed/sops/sop_cryogen_handling.md"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "cryogenic_burns_oxygen_displacement_and_pressure_buildup",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G004",
+  "recommended_variants": [
+    "gas_and_pressure_systems",
+    "equipment_operation"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "dewar transfer",
+      "dry ice bath preparation",
+      "oxygen monitor usage"
+    ],
+    "environment": [
+      "small room versus ventilated room",
+      "sealed versus vented container",
+      "elevator transport conditions"
+    ],
+    "context": [
+      "LN2 refill",
+      "cryogenic trapping",
+      "bulk cryogen storage"
+    ]
+  },
+  "notes": "Good mother for asphyxiation, cold-burn, and venting-related scenarios."
+}

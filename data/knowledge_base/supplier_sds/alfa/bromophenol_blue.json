@@ -1,0 +1,71 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "115-39-9",
+  "cid": 8272,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.0,
+  "evidence_text": "Fisher direct search matched \"Thermo Scientific Chemicals Bromophenol Blue\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/bromophenol-blue-89/AAA1846909",
+  "fetched_at": "2026-03-29T09:23:51.785404+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H500"
+  ],
+  "handling_notes": [
+    "P210-P241"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 669.98,
+  "name": "bromophenol blue",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "10 g",
+      "product_code": "AAA1846909"
+    },
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1846918"
+    }
+  ],
+  "package_sizes": [
+    "10 g",
+    "50 g"
+  ],
+  "product_code": "AAA1846909",
+  "product_title": "Thermo Scientific Chemicals Bromophenol Blue",
+  "product_url": "https://www.fishersci.com/shop/products/bromophenol-blue-89/AAA1846909",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1846909.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1846909.html",
+  "signal_word": "",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:bromophenol blue",
+  "supplier_search_variant": "bromophenol blue",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8272"
+}

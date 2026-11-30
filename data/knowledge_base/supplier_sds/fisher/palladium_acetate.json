@@ -1,0 +1,93 @@
+{
+  "active_metal": "palladium",
+  "capture_confidence": 0.82,
+  "cas_number": "3375-31-3",
+  "cid": 167845,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:30Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Palladium(II) acetate, 47.5% Pd\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/palladium-ii-acetate-47-5-pd-thermo-scientific/AC195180010",
+  "fetched_at": "2026-03-29T09:17:38.342344+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H317",
+    "H318",
+    "H400",
+    "H410"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear eye protection/face protection. Immediately call a POISON CENTER or doctor/physician. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present and easy to do. Continue rinsi"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "metal_content_percent": "47.5%",
+  "molecular_formula": "(CH 3 CO 2 ) 2 Pd",
+  "molecular_weight": 224.51,
+  "name": "palladium acetate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195180010"
+    },
+    {
+      "package_size": "2 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195180020"
+    },
+    {
+      "package_size": "10 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195180100"
+    },
+    {
+      "package_size": "50 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC195180500"
+    }
+  ],
+  "package_sizes": [
+    "1 g",
+    "2 g",
+    "10 g",
+    "50 g"
+  ],
+  "product_code": "AC195180010",
+  "product_title": "Palladium(II) acetate, 47.5% Pd",
+  "product_url": "https://www.fishersci.com/shop/products/palladium-ii-acetate-47-5-pd-thermo-scientific/AC195180010",
+  "purity": "47.5%",
+  "purity_basis": "metal content",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac195180010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac195180010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:palladium(II) acetate",
+  "supplier_search_variant": "palladium(II) acetate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/167845"
+}

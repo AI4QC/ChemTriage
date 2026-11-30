@@ -1,0 +1,60 @@
+{
+  "schema_version": "chemtriage_prompt_matched_development_pilot_v1",
+  "recorded_on": "2026-09-28",
+  "status": "frozen_before_development_pilot_execution",
+  "analysis_role": "engineering_pilot",
+  "dataset_split": "development",
+  "claim_eligible": false,
+  "question": "Do the four prompt-matched conditions execute cleanly on every router-development mother, and do their descriptive error directions justify the predeclared held-out ablation?",
+  "dataset": {
+    "source": "the locked 10-publication, 30-record router-development set",
+    "independent_unit": "mother_id",
+    "records_per_mother": 3,
+    "technical_repeats_per_record_condition": 1
+  },
+  "conditions": [
+    {
+      "name": "Sol-Compact",
+      "model_path": "S-Sol",
+      "prompt": "single-agent compact goal prompt"
+    },
+    {
+      "name": "Terra-Ledger-Only",
+      "model_path": "S-Terra",
+      "prompt": "obligation_router_v2"
+    },
+    {
+      "name": "Sol-Ledger-Only",
+      "model_path": "S-Sol",
+      "prompt": "obligation_router_v2"
+    },
+    {
+      "name": "Ledger-Router",
+      "model_path": "S-Terra then selective S-Sol",
+      "prompt": "obligation_router_v2 at both semantic review stages"
+    }
+  ],
+  "execution": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "per_call_retries": 0,
+    "outer_sample_retries": 0,
+    "provider": "CLIProxyAPI with the OpenAI official subscription",
+    "openrouter_allowed": false,
+    "condition_order": "seeded cyclic order within each mother",
+    "provider_failures": "retained as execution outcomes and never converted to chemistry decisions"
+  },
+  "interpretation": {
+    "allowed": [
+      "execution feasibility",
+      "descriptive condition differences on the development set",
+      "cost and latency planning for the held-out ablation"
+    ],
+    "forbidden": [
+      "held-out capability claims",
+      "router superiority claims",
+      "replacement of the final blinded-label evaluation"
+    ],
+    "negative_results_retained": true
+  }
+}

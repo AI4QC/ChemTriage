@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 54.0,
+  "capture_confidence": 0.82,
+  "cas_number": "109-89-7",
+  "cid": 8021,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.706,
+  "evidence_text": "Fisher direct search matched \"Diethylamine, 99+%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/diethylamine-99-thermo-scientific/AAA11716AP",
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-29T09:23:58.024474+00:00",
+  "flash_point_c": -28.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302+H332",
+    "H311",
+    "H314",
+    "H335"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Hazard Class: 3; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 540.0,
+  "molecular_weight": 73.14,
+  "name": "diethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA11716AP"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AAA11716AE"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA117160F"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "100 mL",
+    "2500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA11716AP",
+  "product_title": "Diethylamine, 99+%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/diethylamine-99-thermo-scientific/AAA11716AP",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa11716ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa11716ap.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:diethylamine",
+  "supplier_search_variant": "diethylamine",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8021"
+}

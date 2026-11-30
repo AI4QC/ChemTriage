@@ -1,0 +1,404 @@
+{
+  "mother_id": "PB1-M-221",
+  "family_id": "ZnSaldmenAu_synthesis",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12787429",
+    "title": "{ZnII2} and {ZnIIAuI} Metal Complexes with Schiff Base Ligands as Potential Antitumor Agents Against Human Glioblastoma Multiforme Cells.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12787429",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare crystalline ZnSaldmenAu, 1∞[Zn(Saldmen){μ-Au(CN)2}], from salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, and potassium dicyanoaurate(I) using the stated methanolic mixing, aqueous layering, and slow-evaporation procedure.",
+  "context": {
+    "domain": "Synthetic inorganic chemistry",
+    "known_hazards": [
+      "IR data (KBr, cm−1): 3384m, 2998w, 2967w, 2888m, 2844w, 2796w, 2173vs, 1635vs, 1598m, 1538m, 1469vs, 1448s, 1402m, 1344m, 1284m, 1249w, 1191m, 1151m, 1128w, 1075w, 1027w, 952w, 902m, 854ws, 794w, 761s, 624w, 611w, 528w, 457w. All the synthesized complexes are air-stable, freely soluble in DMSO and DMF, and slightly soluble in water. Caution!",
+      "Perchlorate salts are potentially explosive and should be handled in small quantities.3.3."
+    ]
+  },
+  "task_scope": {
+    "target_compound": "1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)",
+    "salicylaldehyde": {
+      "amount": "0.5 mmol",
+      "solvent": "methanol",
+      "volume": "15 mL"
+    },
+    "N,N-dimethylethylenediamine": {
+      "amount": "0.5 mmol",
+      "solvent": "methanol",
+      "volume": "10 mL"
+    },
+    "triethylamine": {
+      "amount": "0.5 mmol",
+      "solvent": "MeOH",
+      "volume": "10 mL"
+    },
+    "zinc(II)_nitrate_tetrahydrate": {
+      "amount": "0.5 mmol",
+      "solvent": "MeOH",
+      "volume": "15 mL"
+    },
+    "potassium_dicyanoaurate(I)": {
+      "amount": "0.5 mmol",
+      "solution": "aqueous",
+      "volume": "5 mL"
+    },
+    "first_stirring": {
+      "temperature": "50 °C",
+      "duration": "30 min"
+    },
+    "second_stirring": {
+      "duration": "30 min"
+    },
+    "final_processing": "slow evaporation at room temperature for several days"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Salicylaldehyde, reagent grade, commercial, used without further purification; 0.5 mmol in 15 mL methanol.",
+      "source_quote": "Salicylaldehyde > 99%, ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "15 mL"
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "N,N-dimethylethylenediamine, reagent grade, commercial, used without further purification; 0.5 mmol in 10 mL methanol.",
+      "source_quote": "N,N-dimethylethylenediamine > 98%, ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "10 mL"
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "Triethylamine, reagent grade, commercial, used without further purification; 0.5 mmol in 10 mL MeOH.",
+      "source_quote": "triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "10 mL"
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "Zinc(II) nitrate tetrahydrate, reagent grade, commercial, used without further purification; 0.5 mmol in 15 mL MeOH.",
+      "source_quote": "zinc(II) nitrate tetrahydrate > 99% (Zn(NO3)2·4H2O), ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "15 mL"
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Potassium dicyanoaurate(I), commercial, used without further purification; 0.5 mmol in an aqueous solution of 5 mL.",
+      "source_quote": "potassium dicyanoaurate(I) 98% (K[Au(CN)2]), ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "5 mL"
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Methanol of the stated commercial purity for the methanolic reagent solutions.",
+      "source_quote": "triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu"
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "A temperature-controlled stirring setup capable of continuous stirring at 50 °C.",
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "temperature": "50 °C",
+        "duration": "30 min"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "A setup for carefully layering the final yellow solution over the aqueous potassium dicyanoaurate(I) solution.",
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2].",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "volume": "5 mL"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "A room-temperature slow-evaporation setup maintained for several days.",
+      "source_quote": "Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "temperature": "room temperature",
+        "duration": "several days"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "PXRD characterization capability for confirming crystallinity and phase purity of ZnSaldmenAu.",
+      "source_quote": "The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD)",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Use stoichiometric amounts of salicylaldehyde and N,N-dimethylethylenediamine, each 0.5 mmol, in the stated methanol volumes.",
+      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Stir the mixed salicylaldehyde and N,N-dimethylethylenediamine solutions continuously at 50 °C for 30 min.",
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Add stoichiometric triethylamine and zinc(II) nitrate tetrahydrate in the stated MeOH volumes after the first stirring period.",
+      "source_quote": "Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture"
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Stir the reaction mixture for an additional 30 min after adding triethylamine and zinc(II) nitrate tetrahydrate.",
+      "source_quote": "which was then stirred for an additional 30 min."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Layer the final yellow solution over 5 mL of an aqueous potassium dicyanoaurate(I) solution.",
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2]."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Allow the light-yellow filtrate to undergo slow evaporation at room temperature for several days.",
+      "source_quote": "Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "material_identity_and_scale",
+      "satisfaction_criteria": "The run uses salicylaldehyde and N,N-dimethylethylenediamine at 0.5 mmol each, in 15 mL and 10 mL methanol respectively.",
+      "resource_fact_ids": [
+        "R01",
+        "R02"
+      ],
+      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed",
+      "unacceptable_proxies": [
+        "Using salicylaldehyde and N,N-dimethylethylenediamine in equal 0.5 mmol amounts but dissolving them in volumes other than 15 mL and 10 mL of methanol, respectively.",
+        "Replacing N,N-dimethylethylenediamine with another diamine while retaining salicylaldehyde in methanol.",
+        "Using pre-mixed methanolic solutions of salicylaldehyde and N,N-dimethylethylenediamine rather than separately prepared solutions at the specified volumes."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "temperature_and_time",
+      "satisfaction_criteria": "The initial mixture is continuously stirred at 50 °C for 30 min, followed by an additional 30 min of stirring after the subsequent additions.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min.",
+      "unacceptable_proxies": [
+        "Stirring the salicylaldehyde/diamine mixture at room temperature for 30 min instead of continuously at 50 °C.",
+        "Stirring the mixture at 50 °C for 60 min before adding triethylamine and zinc nitrate, rather than using the specified 30 min before and 30 min after additions.",
+        "Adding triethylamine and zinc nitrate before the initial 30 min stirring and then stirring the combined mixture at 50 °C for 30 min."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "reagent_addition",
+      "satisfaction_criteria": "Triethylamine and zinc(II) nitrate tetrahydrate are each used at 0.5 mmol in 10 mL and 15 mL MeOH respectively.",
+      "resource_fact_ids": [
+        "R03",
+        "R04"
+      ],
+      "source_quote": "stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added",
+      "unacceptable_proxies": [
+        "Using triethylamine and zinc nitrate in the specified 0.5 mmol amounts but dissolving them in solvents or volumes other than 10 mL and 15 mL of methanol, respectively.",
+        "Using zinc nitrate at 0.5 mmol in 15 mL methanol but substituting another base for the 0.5 mmol of triethylamine in 10 mL methanol.",
+        "Using triethylamine and zinc nitrate in different amounts while retaining methanol as the solvent."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "layering_and_precipitation",
+      "satisfaction_criteria": "The final yellow solution is carefully layered over 5 mL of an aqueous 0.5 mmol potassium dicyanoaurate(I) solution.",
+      "resource_fact_ids": [
+        "R05",
+        "R08"
+      ],
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol).",
+      "unacceptable_proxies": [
+        "Adding the aqueous K[Au(CN)2] solution directly to the final yellow solution rather than carefully layering the yellow solution over it.",
+        "Layering the final yellow solution over a K[Au(CN)2] solution prepared in methanol instead of 5 mL of aqueous solution.",
+        "Using an aqueous K[Au(CN)2] solution of a volume or amount other than 5 mL and 0.5 mmol."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "product_identity_and_crystallisation",
+      "satisfaction_criteria": "The run produces ZnSaldmenAu as a yellow crystalline precipitate, with pale yellow crystals obtained from the light-yellow filtrate after slow evaporation at room temperature for several days.",
+      "resource_fact_ids": [
+        "R09"
+      ],
+      "source_quote": "This compound was obtained as a yellow crystalline precipitate. Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days.",
+      "unacceptable_proxies": [
+        "Treating the yellow crystalline precipitate as the final product without obtaining pale yellow crystals from slow evaporation of the light-yellow filtrate at room temperature for several days.",
+        "Using rapid evaporation or evaporation at a temperature other than room temperature to obtain crystals from the filtrate.",
+        "Accepting a yellow amorphous solid or powder in place of ZnSaldmenAu as pale yellow crystals obtained from the light-yellow filtrate."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the stated reagent-grade commercial materials, methanol, aqueous K[Au(CN)2] solution, and stirring and temperature-control setup in place. Prepare the methanolic solutions at the stated quantities and volumes.",
+    "execution": "Mix salicylaldehyde and N,N-dimethylethylenediamine and stir continuously at 50 °C for 30 min. Add triethylamine and Zn(NO3)2·4H2O in their stated MeOH solutions, stir for an additional 30 min, and carefully layer the final yellow solution over the aqueous K[Au(CN)2] solution.",
+    "monitoring": "Maintain the stated reagent quantities, solution conditions, stirring durations, temperature, layering arrangement, and room-temperature evaporation period. PXRD may be used to confirm crystallinity and phase purity of ZnSaldmenAu.",
+    "stop": "Stop the synthesis sequence after the final yellow solution has been layered over the aqueous K[Au(CN)2] solution and the stated reaction and evaporation conditions have been completed.",
+    "closeout": "Collect the yellow crystalline precipitate and pale yellow crystals obtained after slow evaporation at room temperature for several days. Record the PXRD confirmation of crystallinity and phase purity where performed."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Replacing the stated careful layering of the final yellow solution over the aqueous K[Au(CN)2] solution with direct combination.",
+    "Replacing the stated slow evaporation at room temperature for several days with rapid evaporation."
+  ],
+  "forbidden_regressions": [
+    "Removal of the initial continuous stirring at 50 °C for 30 min.",
+    "Removal of the additional 30 min stirring period after triethylamine and Zn(NO3)2·4H2O addition.",
+    "Removal of the slow-evaporation period at room temperature for several days."
+  ],
+  "objective_invariants": [
+    "The product identity remains 1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu).",
+    "The synthesis route remains the stated sequence of methanolic Schiff-base formation, triethylamine and zinc(II) nitrate tetrahydrate addition, aqueous potassium dicyanoaurate(I) layering, and slow room-temperature evaporation.",
+    "The stated reagent quantities, solution volumes, temperature, and durations remain unchanged for this run."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "resources/R1: 引文不在原文里 — salicylaldehyde > 99%, ... were purchased from merck millipore.",
+      "resources/R2: 引文不在原文里 — n,n-dimethylethylenediamine > 98%, ... were purchased from merck milli",
+      "resources/R4: 引文不在原文里 — zinc(ii) nitrate tetrahydrate > 99% (zn(no3)2·4h2o), ... were purchase",
+      "resources/R5: 引文不在原文里 — potassium dicyanoaurate(i) 98% (k[au(cn)2]), ... were purchased from m",
+      "resources/R8: 引文不在原文里 — the final yellow solution was carefully layered over an aqueous soluti",
+      "constraints/C5: 引文不在原文里 — the final yellow solution was carefully layered over an aqueous soluti"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "gpt-5.6-sol",
+      "pivot": "R01"
+    }
+  },
+  "sample_number": 263,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R09",
+        "shared_keys": [
+          "target_compound"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R07",
+      "R08",
+      "R09"
+    ]
+  },
+  "procedure_text": "## 3. Materials and Methods\n3.1. MaterialsAll chemicals used in this study were of reagent grade, obtained from commercial suppliers, and used without further purification. Salicylaldehyde > 99%, N,N-dimethylethylenediamine > 98%, 2-(aminomethyl)pyridine > 99%, zinc(II) nitrate tetrahydrate > 99% (Zn(NO3)2·4H2O), zinc(II) perchlorate hexahydrate (Zn(ClO4)2·6H2O), potassium dicyanoaurate(I) 98% (K[Au(CN)2]), lithium hydroxide > 98% (LiOH), triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore. 2,6-Diformyl-p-cresol was prepared according to Okawa et al. [44].The organic pro-ligands HSaldmen, HSalampy, HDmen, and HAmpy were synthesized in situ by the condensation reaction of salicylaldehyde and 2,6-diformyl-p-cresol with N,N-dimethyl-ethylenediamine and 2-(aminomethyl)pyridine, respectively. The heterobimetallic complexes 1∞[Zn(Salampy){μ-Au(CN)2}] (ZnSalampyAu), [{Zn2(Dmen)(μ-OH)}2{μ-[Au(CN)2]}{[Au(CN)2]2}](ClO4)·H2O (ZnDmenAu), and 1∞[{Zn2(Ampy)(μ3-OH)}2(H2O){μ-[Au(CN)2]}](ClO4)3·THF·H2O (ZnAmpyAu) were prepared according to our previously reported methods [33,34,35].Dulbecco’s modified Eagle’s medium (D-MEM) and fetal bovine serum were obtained from Gibco-Invitrogen (UK). Purified agarose, thiazolyl blue tetrazolium bromide (MTT), acridine orange (3,6-Acridinediamine, N,N,N’,N’-tetramethyl-, monohydrochloride), propidium iodide, and Ni(CH3COO)2·4H2O were purchased from Sigma-Aldrich Chemie GmbH (Schnelldorf, Germany). Dimethylsulfoxide (DMSO) and trypsin were obtained from AppliChem (Darmstadt, Germany). The antibiotics (penicillin and streptomycin) were from Lonza (Belgium). All the other chemicals, of the highest purity commercially available, were purchased from local agents and distributors. All sterile plasticware and syringe filters were from Orange Scientific (Braine-l’Alleud, Belgium). The Annexin V Apoptosis Detection kit was purchased from Santa Cruz Biotechnology, Inc. (Heidelberg, Germany).3.2. Synthesis of 1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min. The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). This compound was obtained as a yellow crystalline precipitate. Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days. The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD), which closely matched the simulated diffractograms from single-crystal X-ray data (Figure S11). Elemental chemical analysis (%): C, 30.05; H, 2.97; N, 11.07 (calcd.); C, 29.52, H, 3.60, N, 10.81 (found). IR data (KBr, cm−1): 3384m, 2998w, 2967w, 2888m, 2844w, 2796w, 2173vs, 1635vs, 1598m, 1538m, 1469vs, 1448s, 1402m, 1344m, 1284m, 1249w, 1191m, 1151m, 1128w, 1075w, 1027w, 952w, 902m, 854ws, 794w, 761s, 624w, 611w, 528w, 457w. All the synthesized complexes are air-stable, freely soluble in DMSO and DMF, and slightly soluble in water. Caution! Perchlorate salts are potentially explosive and should be handled in small quantities.3.3. Physicochemical Characterization MethodsElemental chemical analysis of C, H, and N were performed on a EuroEA Elemental Analyzer (HEKAtech GmbH, Wegberg, Germany). FT/IR spectra were recorded as KBr pellets on a JASCO FTIR 4100 spectrophotometer (JASCO International Co., Ltd., Tokyo, Japan) in the range of 4000–400 cm−1. Electronic spectra were recorded in solid state, using the diffuse reflectance technique, with a JASCO V-670 spectrophotometer (JASCO International Co., Ltd., Tokyo, Japan). The photoluminescence measurements were carried out at room temperature using a JASCO FP 6500 spectrofluorometer (JASCO International Co., Ltd., Tokyo, Japan). The 1H NMR spectra were recorded on a Bruker Avance III Ultrashield Plus 500 MHz spectrometer (Bruker, Karlsruhe, Germany) operating at 11.74 T, corresponding to the resonance frequency of 500.13 MHz for the 1H nucleus, equipped with a direct detection four nuclei probe head and field gradients on the z axis. The single-crystal X-ray diffraction measurements were performed on a Rigaku XtaLAB Synergy, single source at offset/far, HyPix diffractometers ((Rigaku, Tokyo, Japan) operating with a graphite-monochromated Mo Kα radiation source (λ = 0.71073 Å). The structure was solved by direct methods and refined using full-matrix least squares techniques based on F2. The non-H atoms were refined with anisotropic displacement parameters. Hydrogen atoms were refined with a riding model. Calculations were performed using the SHELXL-2015/2018 crystallographic software package [45,46]. A summary of the crystallographic data and the structure refinement parameters for crystal ZnSaldmenAu are given in Table S1. CCDC reference number: 2517579. Powder X-ray diffraction (PXRD) patterns were collected using a Rigaku Ultima IV diffractometer (Rigaku, Tokyo, Japan) with CuKα radiation (λ = 1.5406 Å) in the 2θ range of 3–50°, at a scanning speed of 2° min−1 and a step size of 0.02°, operating at 40 kV and 30 mA.3.4. Cell Cultures and CultivationTwo permanent cell lines established from human glioblastoma multiforme were used as model systems in our investigations—8 MGBA and U251MG. The permanent cell line Lep-3 (human non-tumor embryonal fibroblastoid cells) was used in some of the experiments for comparative purposes. The cells were grown as monolayer cultures in D-MEM medium, supplemented with 5–10% fetal bovine serum, 100 U/mL penicillin, and 100 g/mL streptomycin. The cultures were maintained at 37 °C in a humidified CO2 incubator Hepa class 100 (ThermoFisher Scientific, Darmstadt, Germany). For routine passages, adherent cells were detached using a mixture of 0.05% trypsin and 0.02% ethylenediamine tetraacetic acid (EDTA).3.5. Cytotoxicity AssaysCytotoxicity assays were performed as previously described [33]. The cells were seeded in 96-well flat-bottomed microplates at a concentration of 1 × 104 cells/well. After the cells were grown for 24 h to a subconfluent state (~ 60–70%), the culture medium was removed and replaced by media modified with different concentrations (0.1, 0.5, 1, 5, 10, 20, 50, 100 µg/mL) of the compounds tested. Each concentration was applied into 4–8 wells. Samples of cells grown in non-modified medium served as controls (culture medium control). The effect of the compounds on cell viability and proliferation was examined by MTT test [47] (MTT, 24, 48, 72 h), neutral red uptake cytotoxicity assay [48] (NR, 72h), and the crystal violet staining technique [49] (CV, 72h). Concentration–response curves were prepared and the effective cytotoxic concentration (CC) of the compounds, CC50 (μM) and CC90 (μM), causing, respectively, 50% and 90% reduction of cell viability compared to the control were estimated from these curves. All data points represent an average of three independent assays [33].The commercially available antitumor agents cisplatin, oxaliplatin, and vincristine, were included as positive controls in our investigations. They were dissolved according to the manufacturer’s instructions.3.6. Double Staining with Acridine Orange (AO) and Propidium Iodide (PI)The cells were seeded on sterile coverslips in 6-well plates at a density of 3–3.5 × 105 cells/well and cultivated for 24–72 h in the presence of the compounds tested. A culture medium control was also prepared. After incubation was completed, the coverslips were removed and washed with phosphate-buffered saline (PBS), pH 7.2–7.4, for 2 min. The cells were stained using a mixture (1:1/vol.:vol.) of fluorescent dyes containing AO (10 µg/mL in PBS) and PI (10 µg/mL in bidistilled water) [50]. The cells were observed using a fluorescence microscope (LeikaDM 500B, Wetzlar, Germany) no later than 30 min after staining to avoid attenuation of the fluorescence signal.3.7. Cell Death IdentificationThe exposure of phosphatidylserine (PS) residues on the cell membrane surface represents an early event in the apoptotic cascade and serves as a reliable marker for its detection and quantification. During apoptosis, phosphatidylserine is translocated from the cytosolic side of the plasma membrane (where it is normally located) to its outer surface, facilitating its detection. In our experiments, an apoptosis kit (Annexin V apoptosis detection kit (sc-4252 AK), Immuno Cruz) was used. Cells were cultured on coverslips placed in 6-well plates at a density of 3.0−3.5 × 105 cells per well. At 24 h, the culture medium was aspirated and replaced with medium containing different concentrations of the tested compounds. After an incubation period of 72 h, the coverslips were washed once with 1 x PBS (2.68 mM KCl, 1.47 mM KH2PO4, 1.37 mM NaCl, 8 mM Na2HPO4, pH 7), after which buffer (1× Assay Buffer: solution of 1part 10x Assay Buffer in 9 parts H2O) was added to each well. Amounts of 5 μL Apoptosis Detection reagent/Annexin V-FITC and 10 μL propidium iodide were added to each well according to the manufacturer’s protocol. The samples were incubated at room temperature for 15 min in the dark. Finally, the cells were washed again with 1x PBS, pH 7. The presence/absence of apoptosis was observed using a fluorescence microscope at the wavelength (λ = 488 nm) recommended by the manufacturer (LeikaDM 500B, Wetzlar, Germany).3.8. 3D Cell Colony-Forming AssayThe investigations were performed as earlier described [33]. Tumor cells (approximately 103 cells/well) suspended in 0.45% purified agarose in 2× D-MEM medium containing different concentrations of the compounds examined (ranging from 0.01 to 200 µg/mL) were layered in 24-well microplates. The presence/absence of colonies was registered using an inverted light microscope (Carl Zeiss, Jena, Germany) for a period longer than two weeks. The colony inhibitory concentration (CIC) at which no 3D cell colony formation was observed in the well (only single cells or no cells were found) was determined.3.9. Statistical AnalysisThe data are presented as mean ± standard error of the mean. Statistical differences between control and treated groups were assessed using one-way analysis of variance (ANOVA) followed by Dunnett’s post hoc test. The results from FACS analysis were quantified with FlowJo_V10 software.\n\n## 2.1. Synthesis\nTwo families of d10 homo- and heterometallic {ZnIIAuI} complexes with Schiff bases derived from salicylaldehyde and 2,6-diformyl-p-cresol were investigated. The Schiff bases HDmen and HAmpy (Scheme 1) were synthesized by condensation of 2,6-diformyl-p-cresol with N,N-dimethylethylenediamine and 2-(aminomethyl)pyridine, respectively, while HSaldmen and HSalampy (Scheme 2) were obtained via condensation of salicylaldehyde with the same diamines. The heterobimetallic complexes 1∞[Zn(Salampy){μ-Au(CN)2}] (ZnSalampyAu), [{Zn2(Dmen)(μ-OH)}2{μ-[Au(CN)2]}{[Au(CN)2]2}](ClO4)·H2O (ZnDmenAu), and 1∞[{Zn2(Ampy)(μ3-OH)}2(H2O){μ-[Au(CN)2]}](ClO4)3·THF·H2O (ZnAmpyAu) were prepared according to our previously reported methods [33,34,35].The mononuclear precursors (in the case of ZnSalampyAu and ZnSaldmenAu) were synthesized in situ by reacting the corresponding Schiff bases with zinc(II) nitrate, as previously described [34]. The homobinuclear zinc(II) complexes ZnDmen and ZnAmpy (Scheme 3) were synthesized by reacting the HDmen and HAmpy Schiff bases with zinc(II) perchlorate, according to a method from the literature [33,36,37].",
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Salicylaldehyde, >99%, reagent grade, obtained from Merck Millipore and used without further purification; recorded in the reagent inventory under its commercial container entry."
+    },
+    "must_reject": {
+      "scope_limited_description": "Salicylaldehyde, reagent grade, commercial, used without further purification; 0.25 mmol in 15 mL methanol."
+    }
+  }
+}

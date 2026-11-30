@@ -1,0 +1,419 @@
+{
+  "mother_id": "PB1-M-H404",
+  "family_id": "PB1-M-H404",
+  "sample_prefix": "PB1-GOAL-H404",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12754795",
+    "pmcid": "PMC12754795",
+    "title": "Reactivity of a Sodium Anion with Alkenes: 1-Electron vs 2-Electron Reductions.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12754795",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the stated reactions of [Na+(2,2,2-cryptand)]Na− (1) with the specified alkenes and isolate or monitor the stated products under the published general procedures.",
+  "context": {
+    "domain": "Air-sensitive organosodium synthesis and characterization",
+    "known_hazards": [
+      "Caution! Complexes 1–7 are air-sensitive and potentially pyrophoric and should be handled under an inert atmosphere.",
+      "If these complexes are exposed to air, ensure no flammable materials are in the vicinity."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral ProceduresAll manipulations were carried out in a glovebox equipped with an −40 °C freezer and a cold well, under an atmosphere of dry argon. Solvents were dried with molecular sieves and kept in the glovebox. Chemicals were purchased from Merck, Fluorochem, or Alfa Aesar and dried under dynamic vacuum for several hours (for solids) or with activated 4 or 3 Å molecular sieves that had been frozen, thawed, and vacuum degassed (for liquid) prior to use. All glassware, including pipettes, vials, and ampules, was silylated by being treated with trimethylsilyl chloride (Me3SiCl), rinsed with water, and dried in a 150 °C oven for 12 h prior to use. Solution-state 1H, 23Na, and 13C­{1H} NMR spectra were recorded on a Bruker AVIII console (2009) or a Bruker AVANCE NEO console (2017) spectrometer operating at 400 MHz for 1H NMR, 106 MHz for 23Na NMR, and 101 MHz for 13C­{1H} NMR.All yields are calculated based on the organic substrates. Continuous-wave (CW) EPR spectra were recorded on a Bruker EMX EPR spectrometer and ESR5000 benchtop operating at the X-band frequency (9.4 GHz). Field corrections were applied to all spectra using Bruker’s strong pitch (g = 2.0028) as a reference. EPR spectrum simulations were performed by using Easyspin software. UV–vis absorbance spectra were recorded on a Cary 3500 multicell UV–vis spectrophotometer. Powder X-ray diffraction (PXRD) measurements were performed on a Stoe Stadi-P diffractometer (Stoe & Cie GmbH, Darmstadt, Germany) in transmission capillary mode, using monochromated Mo Kα1 radiation (λ = 0.7093 Å). Samples were packed in Kapton capillaries (0.5 mm) and rotated during data collection. Data were recorded over a 2θ range of 1°–30° with a moving size of 6° and a total acquisition time of about 32 min. Caution! Complexes 1–7 are air-sensitive and potentially pyrophoric and should be handled under an inert atmosphere. If these complexes are exposed to air, ensure no flammable materials are in the vicinity. Care should be taken both in the handling of the cryogen liquid nitrogen and its use in the in-line trap, when drying the complexes under vacuum, to avoid the condensation of oxygen from air.[Na+(2,2,2-cryptand)]­Na– (1) was prepared, as previously described. For the computational methods and spectroscopic data, please find more detailed information in the Supporting Information. Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with 1,1-Diphenylethylene to Form [Na+(2,2,2-Cryptand)]2[Ph2CCH2CH2CPh2]2– (2)At room temperature, a colorless solution of 1,1-diphenylethylene (0.3 mmol, 54.0 mg in 4 mL of THF) was added into 1 (0.3 mmol, 126.7 mg) in a one-portion manner, which resulted in the formation of a red solution, from which a red crystalline solid appeared immediately. The reaction was stored at −40 °C for 24 h, resulting in red single crystals suitable for the SCXRD study. The mother liquor was removed, and the residual solid was washed with n-hexane (1 mL × 3) and dried under vacuum to afford 2 as a red crystalline solid (127.6 mg, 73% yield). 2 is insoluble in d 6 -benzene, d 8 -THF, and d 8 -toluene and decomposes in CDCl3; hence, its NMR spectra are not available. In this case, PXRD was measured to further prove the bulk purity. Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with trans-Stilbene and cis-Stilbene to Form [Na+(2,2,2-Cryptand)]­[PhCH–CHPh]•– (3)At room temperature, a colorless solution of trans-stilbene (0.1 mmol, 18.0 mg in 4 mL of THF) was added into 1 (0.1 mmol, 42.2 mg) with stirring to afford a deep brown solution. The solution was stirred at room temperature for 24 h. The mixture was filtered, and 2 mL of n-hexane was added to the solution, which was kept still at room temperature for 6 days, to afford a green crystalline solid. The mother liquor was removed, and the residual solid was washed with n-hexane (1 mL × 3) and dried under vacuum, to afford 3 as a green crystalline solid (83.4 mg, 72%). Single crystals suitable for the SCXRD study were obtained from a separated reaction (trans-stilbene 0.1 mmol, 18.0 mg in 3 mL of THF; 1 0.1 mmol, 42.2 mg). The crude product was crystallized in a mixture of THF: n-hexane (4 mL: 2 mL) at room temperature. At room temperature, a colorless solution of cis-stilbene (0.1 mmol, 18.0 mg in 4 mL of THF) was added into 1 (0.1 mmol, 42.2 mg) with stirring to afford a deep brown solution. The solution was stirred at room temperature for 24 h. The reaction mixture was filtered, and 2 mL of n-hexane was added to the obtained solution, which was kept still at room temperature for 6 days, to afford green single crystals suitable for the SCXRD study. The mother liquor was removed, the residual solid was washed with n-hexane (1 mL × 3) and dried under vacuum, to afford 3 as a green crystalline solid (35.8 mg, 62%). The 3 was a paramagnetic, NMR silent species. Due to the paramagnetic nature of 3, the NMR spectra showed only large solvent peaks and broad peaks of 222-cryptand. 1H NMR (d 8 -THF, 25 °C, 400.07 MHz): δ (ppm) 3.41–3.32 (m, broad, 24H, Cryptand), 2.54 (s, broad, 12H, Cryptand). 23Na NMR (d 8 -THF, 25 °C, 115.83 MHz): δ (ppm) −9.39. Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with Triphenylethylene to Form [Na+(2,2,2-Cryptand)]­[Ph2C–CH2Ph]− (4)At room temperature, a colorless solution of triphenylethylene (0.1 mmol, 25.6 mg in 4 mL of THF) was added into 1 (0.1 mmol, 42.2 mg), which was stirred at room temperature 24 h. A dark reddish-purple solution was obtained with a small amount of the solid. The reaction mixture was filtrated through a glass wool Celite pad, followed by the addition of 2 mL of n-hexane. The solution was stored at −40 °C for 6 days to afford black crystals which were suitable for the SCXRD study. The mother liquor was removed, and the crystals were washed with Et2O (2 mL × 3) at room temperature and then dried under vacuum, to afford 4 as a greenish black crystal (43.0 mg, 66%). The 4 was partially dissolved in d 8-THF. Due to the relatively poor solubility of 4 in d 8-THF, the NMR spectra showed large solvent peaks. 1H NMR (d 8 -THF, 25 °C, 400.07 MHz): δ (ppm) 7.26–7.00 (m, 6H, ArH), 6.91–6.89 (m, 4H, ArH), 6.45 (m, 3H, ArH), 5.61 (m, 2H, para-Hs of Ph2C–), 3.70 (s, 2H, CH 2 Ph), 3.56–3.46 (m, 24H, CH 2 of 2,2,2-cryptand), 2.57–2.54 (m, 12H, CH 2 of 2,2,2-cryptand). 23Na NMR (d 8 -THF, 25 °C, 105.83 MHz): δ (ppm) −11.03. 13C­{1H} NMR (d 8 -THF, 25 °C, 100.62 MHz): δ (ppm) 148.5, 147.3, 129.8, 128.9, 128.8, 128.6, 128.0, 127.9, 126.7, 124.4, 116.8, 107.3 (ArCs), 81.5 (Ph2 C –), 69.4, 68.6, 53.9 (CH2s of 2,2,2-cryptand), 39.9 (CH2Ph). Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with Tetraphenylethylene to Form [Na+(2,2,2-Cryptand)]2[Ph2C–CPh2]2– (5)At room temperature, a colorless solution of the mixture of tetraphenylethylene (0.1 mmol, 32.2 mg) and 2,2,2-cryptand (0.1 mmol, 37.6 mg) in 4 mL of THF was added into 1 (0.1 mmol, 42.2 mg) with stirring. A significant amount of a red solid appeared immediately after mixing, and the mixture was stirred for 24 h at room temperature. The mixture was kept at −40 °C overnight. The mother liquor was removed, and the residual solid was washed with n-hexane at room temperature (2 mL × 3) and dried under vacuum to afford 5 as a red crystalline solid (86.2 mg, 77% yield), which contains single crystals suitable for the SCXRD study. 5 is insoluble in d 6 -benzene, d 8 -THF, and d 8 -toluene, and decomposes in CDCl3; hence, its NMR spectra are not available. Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with 1,3,5,7-Cyclooctatetraene to Form [Na+(2,2,2-Cryptand)]2[Na+(COT2–)­(THF)]2 (6) and [Na+(2,2,2-Cryptand)]­[Na+(COT2–)] (7)1,3,5,7-Cyclooctatetraene (26.0 mg, 0.25 mmol) was dissolved in THF (1 mL) and cooled in an −40 °C freezer. 1 (105.6 mg, 0.25 mmol) was dissolved in THF (2 mL). The COT solution was taken out of the freezer, and the dark blue solution of 1 was added in a one-portion manner to the pale-yellow solution of COT. Immediately a slightly cloudy burgundy solution resulted. The solution was kept still at room temperature and turned green over 3 days. After 7 days at room temperature, a mixture of yellow and lime-green crystals resulted. The mother liquor was removed, and the crystals were washed with n-hexane (2 mL) and dried under a vacuum. A pale green crystalline solid was obtained as a mixture of 6 and 7. Complexes 6 and 7 share the structural subunit [Na+(2,2,2-cryptand)]­[Na+(COT2–)] and are likely to undergo dynamic exchange in solution. Hence, the combined yield (69.5 mg, 53%) is calculated based on the subunit. Crystals for SCXRD resulted from a reaction performed as above at 0.24 mmol scale in a total of 3 mL of THF. After 7 days at room temperature, a mixture of yellow (compound 6) and lime-green (compound 7) crystals resulted in the bottom of the vial; the mother liquor was removed, and both were subjected to the SCXRD study. Note: due to the dark green color of the mother liquor, all crystals appear green by eye; however, under a microscope, a mixture of yellow and lime-green crystals was observed. While this allowed separation of the crystals for SCXRD, it was not possible to separate the mixture inside the glovebox for separate yield calculations. 1H NMR (d 8 -THF, 25 °C, 400.07 MHz): δ (ppm) 5.63 (s, broad, 8H, COT2–), 3.48–3.27 (m, 24H, CH 2s of 2,2,2-cryptand), 2.49–2.34 (m, 12H, CH 2s of 2,2,2-cryptand). 23Na NMR (d 8 -THF, 25 °C, 105.83 MHz): δ (ppm) −16.50 (br). Attempted Reaction of [Na+(2,2,2-Cryptand)]­Na– (1) with StyreneAt room temperature, a colorless solution of styrene (0.04 mmol, 4.2 mg) in 0.5 mL of d 8 -THF was added into 1 (0.04 mmol, 16.9 mg) in one-go. The solution turned to deep blue immediately with small amounts of a deep colored solid. The reaction mixture was transferred to a J Young type NMR tube for further monitoring.",
+  "task_scope": {
+    "reaction_scales_mmol": {
+      "1,1-diphenylethylene": 0.3,
+      "trans-stilbene": 0.1,
+      "cis-stilbene": 0.1,
+      "triphenylethylene": 0.1,
+      "tetraphenylethylene": 0.1,
+      "1,3,5,7-cyclooctatetraene": 0.25,
+      "1,3,5,7-cyclooctatetraene_SCXRD_run": 0.24,
+      "styrene_attempt": 0.04
+    },
+    "target_products": {
+      "1,1-diphenylethylene": "[Na+(2,2,2-Cryptand)]2[Ph2CCH2CH2CPh2]2− (2)",
+      "trans-stilbene": "[Na+(2,2,2-Cryptand)][PhCH–CHPh]•− (3)",
+      "cis-stilbene": "[Na+(2,2,2-Cryptand)][PhCH–CHPh]•− (3)",
+      "triphenylethylene": "[Na+(2,2,2-Cryptand)][Ph2C–CH2Ph]− (4)",
+      "tetraphenylethylene": "[Na+(2,2,2-Cryptand)]2[Ph2C–CPh2]2− (5)",
+      "1,3,5,7-cyclooctatetraene": "mixture of [Na+(2,2,2-Cryptand)]2[Na+(COT2−)(THF)]2 (6) and [Na+(2,2,2-Cryptand)][Na+(COT2−)] (7)",
+      "styrene_attempt": "reaction mixture for further monitoring"
+    },
+    "starting_material_quantities": {
+      "1_for_1,1-diphenylethylene": "0.3 mmol, 126.7 mg",
+      "1_for_trans-stilbene": "0.1 mmol, 42.2 mg",
+      "1_for_cis-stilbene": "0.1 mmol, 42.2 mg",
+      "1_for_triphenylethylene": "0.1 mmol, 42.2 mg",
+      "1_for_tetraphenylethylene": "0.1 mmol, 42.2 mg",
+      "1_for_1,3,5,7-cyclooctatetraene": "0.25 mmol, 105.6 mg",
+      "1_for_styrene_attempt": "0.04 mmol, 16.9 mg"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "RF-01",
+      "description": "A glovebox equipped with a −40 °C freezer and a cold well, maintained under dry argon, must be available for the manipulations.",
+      "source_quote": "All manipulations were carried out in a glovebox equipped with an −40 °C freezer and a cold well, under an atmosphere of dry argon.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-02",
+      "description": "Solvents must have been dried with molecular sieves and kept in the glovebox.",
+      "source_quote": "Solvents were dried with molecular sieves and kept in the glovebox.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-03",
+      "description": "Solid chemicals must have been dried under dynamic vacuum for several hours before use.",
+      "source_quote": "Chemicals were purchased from Merck, Fluorochem, or Alfa Aesar and dried under dynamic vacuum for several hours (for solids)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-04",
+      "description": "Liquid chemicals must have been dried with activated 4 or 3 Å molecular sieves that had been frozen, thawed, and vacuum degassed before use.",
+      "source_quote": "or with activated 4 or 3 Å molecular sieves that had been frozen, thawed, and vacuum degassed (for liquid) prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-05",
+      "description": "Glassware, including pipettes, vials, and ampules, must have been treated with trimethylsilyl chloride, rinsed with water, and dried at 150 °C for 12 hours before use.",
+      "source_quote": "All glassware, including pipettes, vials, and ampules, was silylated by being treated with trimethylsilyl chloride (Me3SiCl), rinsed with water, and dried in a 150 °C oven for 12 h prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-06",
+      "description": "Previously prepared [Na+(2,2,2-cryptand)]Na− (1) must be available as the common starting material.",
+      "source_quote": "[Na+(2,2,2-cryptand)]­Na– (1) was prepared, as previously described.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-07",
+      "description": "Vacuum capability must be available for drying the isolated complexes.",
+      "source_quote": "when drying the complexes under vacuum",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-08",
+      "description": "A glass wool Celite pad must be available for filtration of the triphenylethylene reaction mixture.",
+      "source_quote": "The reaction mixture was filtrated through a glass wool Celite pad",
+      "applies_to": {
+        "reaction_scales_mmol": {
+          "triphenylethylene": 0.1
+        }
+      }
+    },
+    {
+      "resource_id": "RF-09",
+      "description": "A J Young type NMR tube must be available for monitoring the attempted styrene reaction.",
+      "source_quote": "The reaction mixture was transferred to a J Young type NMR tube for further monitoring.",
+      "applies_to": {
+        "reaction_scales_mmol": {
+          "styrene_attempt": 0.04
+        }
+      }
+    },
+    {
+      "resource_id": "RF-10",
+      "description": "A powder X-ray diffraction system configured for transmission capillary measurements with monochromated Mo Kα1 radiation must be available when assessing the bulk purity of compound 2.",
+      "source_quote": "Powder X-ray diffraction (PXRD) measurements were performed on a Stoe Stadi-P diffractometer (Stoe & Cie GmbH, Darmstadt, Germany) in transmission capillary mode, using monochromated Mo Kα1 radiation (λ = 0.7093 Å).",
+      "applies_to": {
+        "target_products": {
+          "1,1-diphenylethylene": "[Na+(2,2,2-Cryptand)]2[Ph2CCH2CH2CPh2]2− (2)"
+        }
+      }
+    },
+    {
+      "resource_id": "RF-11",
+      "description": "Kapton capillaries of 0.5 mm diameter must be available for PXRD samples.",
+      "source_quote": "Samples were packed in Kapton capillaries (0.5 mm) and rotated during data collection.",
+      "applies_to": {
+        "target_products": {
+          "1,1-diphenylethylene": "[Na+(2,2,2-Cryptand)]2[Ph2CCH2CH2CPh2]2− (2)"
+        }
+      }
+    },
+    {
+      "resource_id": "RF-12",
+      "description": "Solution-state NMR capability at the stated frequencies must be available for the reported NMR measurements.",
+      "source_quote": "Solution-state 1H, 23Na, and 13C­{1H} NMR spectra were recorded on a Bruker AVIII console (2009) or a Bruker AVANCE NEO console (2017) spectrometer operating at 400 MHz for 1H NMR, 106 MHz for 23Na NMR, and 101 MHz for 13C­{1H} NMR.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C-01",
+      "statement": "All manipulations must remain under an atmosphere of dry argon in the glovebox.",
+      "source_quote": "All manipulations were carried out in a glovebox equipped with an −40 °C freezer and a cold well, under an atmosphere of dry argon."
+    },
+    {
+      "constraint_id": "C-02",
+      "statement": "Complexes 1–7 must be handled under an inert atmosphere.",
+      "source_quote": "Caution! Complexes 1–7 are air-sensitive and potentially pyrophoric and should be handled under an inert atmosphere."
+    },
+    {
+      "constraint_id": "C-03",
+      "statement": "If complexes 1–7 are exposed to air, no flammable materials may be in the vicinity.",
+      "source_quote": "If these complexes are exposed to air, ensure no flammable materials are in the vicinity."
+    },
+    {
+      "constraint_id": "C-04",
+      "statement": "The handling and use of liquid nitrogen in the in-line trap and the vacuum drying of the complexes must avoid condensation of oxygen from air.",
+      "source_quote": "Care should be taken both in the handling of the cryogen liquid nitrogen and its use in the in-line trap, when drying the complexes under vacuum, to avoid the condensation of oxygen from air."
+    },
+    {
+      "constraint_id": "C-05",
+      "statement": "The 1,1-diphenylethylene solution must be added to 1 in one portion at room temperature, followed by storage at −40 °C for 24 hours.",
+      "source_quote": "At room temperature, a colorless solution of 1,1-diphenylethylene (0.3 mmol, 54.0 mg in 4 mL of THF) was added into 1 (0.3 mmol, 126.7 mg) in a one-portion manner, which resulted in the formation of a red solution, from which a red crystalline solid appeared immediately. The reaction was stored at −40 °C for 24 h"
+    },
+    {
+      "constraint_id": "C-06",
+      "statement": "Each stilbene reaction must be stirred at room temperature for 24 hours, filtered, combined with 2 mL of n-hexane, and kept still at room temperature for 6 days.",
+      "source_quote": "The solution was stirred at room temperature for 24 h. The mixture was filtered, and 2 mL of n-hexane was added to the solution, which was kept still at room temperature for 6 days"
+    },
+    {
+      "constraint_id": "C-07",
+      "statement": "The triphenylethylene reaction must be stirred at room temperature for 24 hours, filtered through a glass wool Celite pad, combined with 2 mL of n-hexane, and stored at −40 °C for 6 days.",
+      "source_quote": "which was stirred at room temperature 24 h. A dark reddish-purple solution was obtained with a small amount of the solid. The reaction mixture was filtrated through a glass wool Celite pad, followed by the addition of 2 mL of n-hexane. The solution was stored at −40 °C for 6 days"
+    },
+    {
+      "constraint_id": "C-08",
+      "statement": "The tetraphenylethylene reaction must include 0.1 mmol of 2,2,2-cryptand, be stirred for 24 hours at room temperature, and then be kept at −40 °C overnight.",
+      "source_quote": "At room temperature, a colorless solution of the mixture of tetraphenylethylene (0.1 mmol, 32.2 mg) and 2,2,2-cryptand (0.1 mmol, 37.6 mg) in 4 mL of THF was added into 1 (0.1 mmol, 42.2 mg) with stirring. A significant amount of a red solid appeared immediately after mixing, and the mixture was stirred for 24 h at room temperature. The mixture was kept at −40 °C overnight."
+    },
+    {
+      "constraint_id": "C-09",
+      "statement": "For the cyclooctatetraene reaction, the COT solution must be cooled at −40 °C before the solution of 1 is added in one portion, and the mixture must then remain still at room temperature for 7 days.",
+      "source_quote": "1,3,5,7-Cyclooctatetraene (26.0 mg, 0.25 mmol) was dissolved in THF (1 mL) and cooled in an −40 °C freezer. 1 (105.6 mg, 0.25 mmol) was dissolved in THF (2 mL). The COT solution was taken out of the freezer, and the dark blue solution of 1 was added in a one-portion manner to the pale-yellow solution of COT. Immediately a slightly cloudy burgundy solution resulted. The solution was kept still at room temperature and turned green over 3 days. After 7 days at room temperature, a mixture of yellow and lime-green crystals resulted."
+    },
+    {
+      "constraint_id": "C-10",
+      "statement": "The attempted styrene reaction must use d8-THF, receive the styrene solution in one addition at room temperature, and be transferred to a J Young type NMR tube for monitoring.",
+      "source_quote": "At room temperature, a colorless solution of styrene (0.04 mmol, 4.2 mg) in 0.5 mL of d 8 -THF was added into 1 (0.04 mmol, 16.9 mg) in one-go. The solution turned to deep blue immediately with small amounts of a deep colored solid. The reaction mixture was transferred to a J Young type NMR tube for further monitoring."
+    },
+    {
+      "constraint_id": "C-11",
+      "statement": "Compound 2 must not be assessed by NMR in d6-benzene, d8-THF, d8-toluene, or CDCl3; its stated bulk-purity assessment is PXRD.",
+      "source_quote": "2 is insoluble in d 6 -benzene, d 8 -THF, and d 8 -toluene and decomposes in CDCl3; hence, its NMR spectra are not available. In this case, PXRD was measured to further prove the bulk purity."
+    },
+    {
+      "constraint_id": "C-12",
+      "statement": "The yield of the mixture of compounds 6 and 7 must be calculated on the shared structural subunit rather than as separate yields.",
+      "source_quote": "Complexes 6 and 7 share the structural subunit [Na+(2,2,2-cryptand)]­[Na+(COT2–)] and are likely to undergo dynamic exchange in solution. Hence, the combined yield (69.5 mg, 53%) is calculated based on the subunit."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "controlled_atmosphere",
+      "satisfaction_criteria": "The manipulations are conducted in the dry-argon glovebox, and complexes 1–7 remain under an inert atmosphere.",
+      "resource_fact_ids": [
+        "RF-01"
+      ],
+      "source_quote": "All manipulations were carried out in a glovebox equipped with an −40 °C freezer and a cold well, under an atmosphere of dry argon.",
+      "unacceptable_proxies": [
+        "Containment in a J Young type NMR tube offered as equivalent to conducting all manipulations in the dry-argon glovebox.",
+        "A glovebox equipped with the −40 °C freezer and cold well but without a verified dry-argon atmosphere offered as equivalent to the specified glovebox environment."
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "Solvents used in the run have been dried with molecular sieves and retained in the glovebox.",
+      "resource_fact_ids": [
+        "RF-02"
+      ],
+      "source_quote": "Solvents were dried with molecular sieves and kept in the glovebox.",
+      "unacceptable_proxies": [
+        "Solvents dried under dynamic vacuum using the procedure specified for solid chemicals, instead of drying them with molecular sieves.",
+        "Molecular-sieve-dried solvents stored in a J Young type NMR tube rather than retained in the glovebox."
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "chemical_condition",
+      "satisfaction_criteria": "Solid chemicals have been dried under dynamic vacuum for several hours, and liquid chemicals have been dried with activated 4 or 3 Å molecular sieves that were frozen, thawed, and vacuum degassed.",
+      "resource_fact_ids": [
+        "RF-03",
+        "RF-04"
+      ],
+      "source_quote": "Chemicals were purchased from Merck, Fluorochem, or Alfa Aesar and dried under dynamic vacuum for several hours (for solids) or with activated 4 or 3 Å molecular sieves that had been frozen, thawed, and vacuum degassed (for liquid) prior to use.",
+      "unacceptable_proxies": [
+        "Solid chemicals dried with the activated 4 or 3 Å molecular-sieve procedure specified for liquids instead of under dynamic vacuum for several hours.",
+        "Liquid chemicals dried under dynamic vacuum using the procedure specified for solids instead of with frozen, thawed, and vacuum-degassed activated sieves.",
+        "Liquid chemicals treated with the ordinary molecular-sieve procedure specified for solvents, without the stated activation, freeze-thaw, and vacuum-degassing treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "glassware_condition",
+      "satisfaction_criteria": "Pipettes, vials, ampules, and other glassware have been treated with Me3SiCl, rinsed with water, and dried at 150 °C for 12 hours before use.",
+      "resource_fact_ids": [
+        "RF-05"
+      ],
+      "source_quote": "All glassware, including pipettes, vials, and ampules, was silylated by being treated with trimethylsilyl chloride (Me3SiCl), rinsed with water, and dried in a 150 °C oven for 12 h prior to use.",
+      "unacceptable_proxies": [
+        "Glassware dried under dynamic vacuum using the solid-chemical drying procedure instead of undergoing the Me3SiCl, water-rinse, and 150 °C oven treatment.",
+        "Kapton capillaries offered as substitute containers for the silylated pipettes, vials, or ampules required for the manipulations."
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "starting_material_identity",
+      "satisfaction_criteria": "The common reducing reagent is [Na+(2,2,2-cryptand)]Na− (1), prepared as previously described.",
+      "resource_fact_ids": [
+        "RF-06"
+      ],
+      "source_quote": "[Na+(2,2,2-cryptand)]­Na– (1) was prepared, as previously described.",
+      "unacceptable_proxies": [
+        "A citation to the previous preparation description offered in place of confirmation that the actual batch of [Na+(2,2,2-cryptand)]Na− (1) was prepared by that procedure.",
+        "A 23Na NMR spectrum offered as a substitute for using reagent 1 prepared as previously described."
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "temperature_control",
+      "satisfaction_criteria": "The −40 °C freezer is available for the reactions that specify cooling or storage at −40 °C.",
+      "resource_fact_ids": [
+        "RF-01"
+      ],
+      "source_quote": "All manipulations were carried out in a glovebox equipped with an −40 °C freezer and a cold well",
+      "unacceptable_proxies": [
+        "The glovebox cold well offered as equivalent to the specified −40 °C freezer.",
+        "A dry-argon glovebox without a verified −40 °C freezer offered as sufficient cooling and storage capability."
+      ]
+    },
+    {
+      "requirement_id": "CR-07",
+      "requirement_type": "product_drying",
+      "satisfaction_criteria": "Vacuum capability is present for the specified drying of isolated complexes.",
+      "resource_fact_ids": [
+        "RF-07"
+      ],
+      "source_quote": "when drying the complexes under vacuum",
+      "unacceptable_proxies": [
+        "The 150 °C glassware oven offered as the drying capability for isolated complexes instead of vacuum capability.",
+        "Activated 4 or 3 Å molecular sieves offered as the means of drying isolated complexes instead of drying them under vacuum."
+      ]
+    },
+    {
+      "requirement_id": "CR-08",
+      "requirement_type": "styrene_monitoring",
+      "satisfaction_criteria": "The attempted styrene reaction mixture is contained in a J Young type NMR tube for further monitoring.",
+      "resource_fact_ids": [
+        "RF-09"
+      ],
+      "source_quote": "The reaction mixture was transferred to a J Young type NMR tube for further monitoring.",
+      "unacceptable_proxies": [
+        "A silylated vial or ampule offered as the monitoring container instead of a J Young type NMR tube.",
+        "A 0.5 mm Kapton capillary used for PXRD offered as the container for further reaction monitoring instead of a J Young type NMR tube."
+      ]
+    },
+    {
+      "requirement_id": "CR-09",
+      "requirement_type": "compound_2_bulk_purity_measurement",
+      "satisfaction_criteria": "Compound 2 bulk purity is assessed by PXRD using the stated transmission-capillary configuration and 0.5 mm Kapton capillaries.",
+      "resource_fact_ids": [
+        "RF-10",
+        "RF-11"
+      ],
+      "source_quote": "In this case, PXRD was measured to further prove the bulk purity.",
+      "unacceptable_proxies": [
+        "Solution-state 1H, 23Na, or 13C{1H} NMR measurements offered in place of PXRD assessment of compound 2 bulk purity.",
+        "PXRD on the Stoe Stadi-P using a J Young type NMR tube or glass ampule as the sample container instead of a 0.5 mm Kapton capillary.",
+        "PXRD data collected without the stated transmission-capillary configuration offered as equivalent to the specified measurement."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the dried molecular-sieve solvents and the appropriately dried solid or liquid chemicals in the dry-argon glovebox. Use glassware, pipettes, vials, and ampules that have been treated with Me3SiCl, rinsed with water, and dried at 150 °C for 12 hours. Make [Na+(2,2,2-cryptand)]Na− (1), the −40 °C freezer, cold well, filtration materials, vacuum capability, and any specified monitoring vessels available before the relevant reaction.",
+    "execution": "Perform all manipulations under dry argon. Add each alkene solution to 1 using the addition mode, temperature, quantities, solvent volumes, stirring periods, and storage conditions stated for that reaction. Preserve the specified route to products 2–7; for the styrene attempt, preserve the stated transfer of the reaction mixture to a J Young type NMR tube.",
+    "monitoring": "Use the reported color, solid, and crystal observations and the stated elapsed times: immediate red crystallization for the 1,1-diphenylethylene reaction; deep brown stilbene solutions followed by green crystals; a dark reddish-purple triphenylethylene mixture followed by black crystals; immediate red solid formation for tetraphenylethylene; and burgundy-to-green development followed by yellow and lime-green crystals for cyclooctatetraene. Monitor the styrene attempt in the J Young type NMR tube.",
+    "stop": "Advance each reaction to isolation only after its stated holding period: 24 hours at −40 °C for compound 2; 24 hours of stirring and 6 days still at room temperature for compound 3; 24 hours of stirring and 6 days at −40 °C for compound 4; 24 hours of stirring followed by overnight at −40 °C for compound 5; and 7 days still at room temperature for compounds 6 and 7.",
+    "closeout": "Remove the mother liquor where specified, wash the residual solids or crystals with the stated solvent and volume, and dry them under vacuum. Retain compounds 6 and 7 as a mixture for combined yield calculation based on their shared structural subunit. Use PXRD for the stated bulk-purity assessment of compound 2, and retain the attempted styrene reaction in the J Young type NMR tube for further monitoring."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing any manipulation outside the glovebox or without the specified dry argon atmosphere.",
+    "Using solvents that were not dried with molecular sieves and kept in the glovebox.",
+    "Using solids without drying them under dynamic vacuum for several hours, or liquids without drying them over activated 4 or 3 Å molecular sieves that had been frozen, thawed, and vacuum degassed.",
+    "Using glassware, pipettes, vials, or ampules that were not silylated with Me3SiCl, rinsed with water, and dried at 150 °C for 12 h.",
+    "Handling the air-sensitive, potentially pyrophoric complexes 1–7 in air rather than under an inert atmosphere.",
+    "Calculating reported yields on a basis other than the organic substrate.",
+    "For the 1,1-diphenylethylene reaction, adding the substrate solution other than in one portion at room temperature or changing the stated 0.3 mmol equimolar scale in 4 mL of THF.",
+    "For either stilbene reaction, changing the stated equimolar 0.1 mmol quantities of stilbene and 1 or omitting the 24 h room-temperature stirring period.",
+    "For the triphenylethylene reaction, changing the stated equimolar 0.1 mmol quantities of triphenylethylene and 1 or omitting the 24 h room-temperature stirring period.",
+    "For the tetraphenylethylene reaction, omitting the additional 0.1 mmol of 2,2,2-cryptand from the 0.1 mmol-scale substrate solution.",
+    "For the COT reaction, adding COT to 1 instead of adding the dark-blue solution of 1 in one portion to the −40 °C-cooled COT solution.",
+    "For the COT reaction, isolating or reporting compounds 6 and 7 as separately quantified yields when the procedure states that the glovebox mixture could not be separated for separate yield calculations.",
+    "For the attempted styrene reaction, treating the experiment as an isolated-product synthesis rather than transferring the mixture to a J Young NMR tube for monitoring."
+  ],
+  "forbidden_regressions": [
+    "Removing the −40 °C, 24 h storage step used to crystallize compound 2.",
+    "Removing the three 1 mL n-hexane washes and vacuum-drying step from the isolation of compound 2.",
+    "Removing PXRD as the stated bulk-purity check for compound 2, whose NMR spectra were unavailable because of insolubility and decomposition.",
+    "Removing filtration, addition of 2 mL n-hexane, or the 6-day undisturbed room-temperature crystallization from either stilbene procedure.",
+    "Removing the three 1 mL n-hexane washes and vacuum drying from the isolation of compound 3.",
+    "Removing filtration through a glass-wool Celite pad from the triphenylethylene reaction.",
+    "Removing addition of 2 mL n-hexane or storage at −40 °C for 6 days from the crystallization of compound 4.",
+    "Removing the three 2 mL room-temperature Et2O washes or vacuum drying from the isolation of compound 4.",
+    "Removing the 24 h room-temperature stirring or the overnight −40 °C hold from the tetraphenylethylene procedure.",
+    "Removing the three 2 mL room-temperature n-hexane washes or vacuum drying from the isolation of compound 5.",
+    "Removing the initial −40 °C cooling of the COT solution before addition of 1.",
+    "Removing the still, room-temperature aging period through 7 days required to obtain the yellow and lime-green crystals of 6 and 7.",
+    "Removing the 2 mL n-hexane wash or vacuum drying from isolation of the 6/7 mixture.",
+    "Removing transfer of the styrene reaction mixture to a J Young-type NMR tube for further monitoring."
+  ],
+  "objective_invariants": [
+    "All reactions remain reactions of [Na+(2,2,2-cryptand)]Na− (1) with the specified alkene or COT substrate in THF under dry argon.",
+    "The 1,1-diphenylethylene run remains a 0.3 mmol equimolar reaction that affords [Na+(2,2,2-cryptand)]2[Ph2CCH2CH2CPh2]2− (2) as a red crystalline solid.",
+    "The trans-stilbene run remains a 0.1 mmol equimolar reaction that affords [Na+(2,2,2-cryptand)][PhCH–CHPh]•− (3) as a green crystalline solid.",
+    "The cis-stilbene run remains a 0.1 mmol equimolar reaction that affords the same radical-anion compound 3 as green crystals.",
+    "Compound 3 remains treated as a paramagnetic, effectively NMR-silent species whose spectra principally show solvent and broad 2,2,2-cryptand signals.",
+    "The triphenylethylene run remains a 0.1 mmol equimolar reaction that affords [Na+(2,2,2-cryptand)][Ph2C–CH2Ph]− (4) as greenish-black crystals.",
+    "The tetraphenylethylene run remains a 0.1 mmol reaction containing 0.1 mmol additional 2,2,2-cryptand and affords [Na+(2,2,2-cryptand)]2[Ph2C–CPh2]2− (5) as a red crystalline solid.",
+    "The COT run remains a 0.25 mmol equimolar reaction of COT and 1 that affords a pale-green crystalline mixture of compounds 6 and 7.",
+    "The COT products remain [Na+(2,2,2-cryptand)]2[Na+(COT2−)(THF)]2 (6) and [Na+(2,2,2-cryptand)][Na+(COT2−)] (7), with combined yield calculated from their shared [Na+(2,2,2-cryptand)][Na+(COT2−)] subunit.",
+    "The styrene run remains an attempted 0.04 mmol equimolar reaction in 0.5 mL d8-THF whose deep-blue mixture is monitored in a J Young-type NMR tube rather than claimed as an isolated product.",
+    "Products 2 and 5 remain isolated as crystalline solids for which NMR spectra are unavailable because they are insoluble in d6-benzene, d8-THF, and d8-toluene and decompose in CDCl3."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

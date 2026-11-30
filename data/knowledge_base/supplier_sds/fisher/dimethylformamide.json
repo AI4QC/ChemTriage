@@ -1,0 +1,104 @@
+{
+  "boiling_point_c": 153.0,
+  "capture_confidence": 0.82,
+  "cas_number": "68-12-2",
+  "cid": 6228,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:49Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.945,
+  "evidence_text": "Fisher direct search matched \"N,N-Dimethylformamide (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-n-dimethylformamide-certified-acs-fisher-chemical-6/D1194",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "30"
+  },
+  "fetched_at": "2026-03-26T06:39:10.121301+00:00",
+  "flash_point_c": 58.0,
+  "ghs_hazard_codes": [
+    "H312",
+    "H319",
+    "H332",
+    "H360",
+    "H226",
+    "H315",
+    "H331",
+    "H350",
+    "H370",
+    "H372"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. May cause methemoglobinemia. Irritating to eyes and skin. Lachrymator (substance which increases the flow of tears). May cause central nervous system effects. May cause adverse liver effects. May cause adverse kidney effects. May cause harm to the unborn child. Use personal protective equipment. Keep away from open flames",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 2800000.0,
+  "molecular_weight": 73.09,
+  "name": "dimethylformamide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "D119-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "D119-1"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Poly Pail",
+      "product_code": "D119-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "HDPE Drum",
+      "product_code": "D119-200"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "20 L",
+    "200 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "D119-4",
+  "product_title": "N,N-Dimethylformamide (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/n-n-dimethylformamide-certified-acs-fisher-chemical-6/D1194",
+  "purity": "≥99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/d119-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/d119-4.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:N,N-dimethylformamide",
+  "supplier_search_variant": "N,N-dimethylformamide",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6228"
+}

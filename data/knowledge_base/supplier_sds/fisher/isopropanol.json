@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 81.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-63-0",
+  "cid": 3776,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:07Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.785,
+  "evidence_text": "Fisher direct search matched \"Isopropanol (IPA), Optima™ for HPLC, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/isopropanol-ipa-optima-hplc-fisher-chemical/A4641",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:14.073606+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H318",
+    "H373",
+    "H400",
+    "H410",
+    "H335",
+    "H361",
+    "H370"
+  ],
+  "grade": "High purity mobile phase for HPLC and/or extraction solvent",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Cannot be made non-poisonous. Vapor harmful. Toxic by inhalation, in contact with skin and if swallowed. Irritating to eyes and skin. May cause irritation of respiratory tract. Toxic: danger of very serious irreversible effects through inhalation, in contact with skin and if s. Explosive. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. NFPA Health: 1 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 300.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "(CH 3 ) 2 CHOH",
+  "molecular_weight": 60.1,
+  "name": "isopropanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Amber Soda Lime Glass",
+      "product_code": "A464-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Amber Soda Lime Glass",
+      "product_code": "A464-4"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Safe-Cote™ Amber Glass",
+      "product_code": "A464SK-4"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A464-1",
+  "product_title": "Isopropanol (IPA), Optima™ for HPLC, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/isopropanol-ipa-optima-hplc-fisher-chemical/A4641",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a464-1.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a464-1.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:isopropanol",
+  "supplier_search_variant": "isopropanol",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3776"
+}

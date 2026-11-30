@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 80.0,
+  "capture_confidence": 0.82,
+  "cas_number": "78-93-3",
+  "cid": 6569,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:38Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.805,
+  "evidence_text": "Fisher direct search matched \"2-Butanone, ACS, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/2-butanone-acs-99-thermo-scientific/AA39119AP",
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-29T09:09:14.872325+00:00",
+  "flash_point_c": -3.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H373"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P312-P314-P370+P378q-P501c",
+    "DOT Class: 3, Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 3400.0,
+  "molecular_weight": 72.11,
+  "name": "2-butanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA39119AP"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA39119K2"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA39119M1"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA39119K7"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "4 x 1 L",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA39119AP",
+  "product_title": "2-Butanone, ACS, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/2-butanone-acs-99-thermo-scientific/AA39119AP",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa39119ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa39119ap.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:2-butanone",
+  "supplier_search_variant": "2-butanone",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6569"
+}

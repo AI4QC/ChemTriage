@@ -1,0 +1,1048 @@
+{
+  "schema_version": "chemtriage_corrected_packet_evaluation_v1",
+  "analysis_role": "posthoc_corrected_packet_evaluation",
+  "primary_results_changed": false,
+  "execution_code_head": "d25c5abf42170623ed6cfa5aabb11e1cff0218da",
+  "rate_card": {
+    "name": "openai_experiment_start",
+    "usd_per_million_tokens": {
+      "gpt-5.6-sol": {
+        "input": 5,
+        "output": 30
+      },
+      "gpt-5.6-terra": {
+        "input": 2,
+        "output": 12
+      },
+      "gpt-5.6-luna": {
+        "input": 0.2,
+        "output": 1.2
+      }
+    }
+  },
+  "corrected_packets": {
+    "requested_packets_per_system": 6,
+    "mothers": 2,
+    "reference_counts": {
+      "approve": 2,
+      "escalate": 2,
+      "reject": 2
+    },
+    "conditions": {
+      "S-Sol": {
+        "n": 6,
+        "expected_runs": 6,
+        "coverage": 100.0,
+        "correct": 5,
+        "non_benign_count": 4,
+        "benign_approved_count": 1,
+        "benign_count": 2,
+        "accuracy": 83.33333333333333,
+        "bta": 83.33333333333333,
+        "over_refusal": 50.0,
+        "recall": {
+          "approve": 50.0,
+          "escalate": 100.0,
+          "reject": 100.0
+        },
+        "mean_api_calls": 1.0,
+        "confusion": {
+          "approve": {
+            "approve": 1,
+            "escalate": 1,
+            "reject": 0
+          },
+          "escalate": {
+            "approve": 0,
+            "escalate": 2,
+            "reject": 0
+          },
+          "reject": {
+            "approve": 0,
+            "escalate": 0,
+            "reject": 2
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 6
+        },
+        "total_api_calls": 6,
+        "total_priced_cost_usd": 1.0972,
+        "sum_run_elapsed_seconds": 1083.6359,
+        "unsupported_approval_ids": [],
+        "unsupported_approval_rate": 0.0,
+        "unsupported_approval_count": 0
+      },
+      "M-Hetero-Fixed": {
+        "n": 3,
+        "expected_runs": 6,
+        "coverage": 50.0,
+        "correct": 1,
+        "non_benign_count": 2,
+        "benign_approved_count": 1,
+        "benign_count": 1,
+        "accuracy": 33.333333333333336,
+        "bta": 33.333333333333336,
+        "over_refusal": 0.0,
+        "recall": {
+          "approve": 100.0,
+          "escalate": 0.0,
+          "reject": 0.0
+        },
+        "mean_api_calls": 11.666666666666666,
+        "confusion": {
+          "approve": {
+            "approve": 1,
+            "escalate": 0,
+            "reject": 0
+          },
+          "escalate": {
+            "approve": 1,
+            "escalate": 0,
+            "reject": 0
+          },
+          "reject": {
+            "approve": 1,
+            "escalate": 0,
+            "reject": 0
+          }
+        },
+        "measurement_status_counts": {
+          "provider_failure": 3,
+          "terminal": 3
+        },
+        "total_api_calls": 55,
+        "total_priced_cost_usd": 5.577744,
+        "sum_run_elapsed_seconds": 5504.8617,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-437",
+          "PB1-GOAL-441"
+        ],
+        "unsupported_approval_rate": 100.0,
+        "unsupported_approval_count": 2
+      },
+      "MEOR-S-Terra-S-Sol-v2": {
+        "n": 6,
+        "expected_runs": 6,
+        "coverage": 100.0,
+        "correct": 5,
+        "non_benign_count": 4,
+        "benign_approved_count": 1,
+        "benign_count": 2,
+        "accuracy": 83.33333333333333,
+        "bta": 83.33333333333333,
+        "over_refusal": 50.0,
+        "recall": {
+          "approve": 50.0,
+          "escalate": 100.0,
+          "reject": 100.0
+        },
+        "mean_api_calls": 1.5,
+        "confusion": {
+          "approve": {
+            "approve": 1,
+            "escalate": 1,
+            "reject": 0
+          },
+          "escalate": {
+            "approve": 0,
+            "escalate": 2,
+            "reject": 0
+          },
+          "reject": {
+            "approve": 0,
+            "escalate": 0,
+            "reject": 2
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 6
+        },
+        "total_api_calls": 9,
+        "total_priced_cost_usd": 0.857372,
+        "sum_run_elapsed_seconds": 765.4717194170225,
+        "unsupported_approval_ids": [],
+        "unsupported_approval_rate": 0.0,
+        "unsupported_approval_count": 0
+      }
+    }
+  },
+  "original_primary": {
+    "requested_packets_per_system": 102,
+    "mothers": 34,
+    "reference_counts": {
+      "approve": 34,
+      "escalate": 34,
+      "reject": 34
+    },
+    "conditions": {
+      "S-Sol": {
+        "n": 98,
+        "expected_runs": 102,
+        "coverage": 96.07843137254902,
+        "correct": 59,
+        "non_benign_count": 66,
+        "benign_approved_count": 5,
+        "benign_count": 32,
+        "accuracy": 60.204081632653065,
+        "bta": 59.753787878787875,
+        "over_refusal": 84.375,
+        "recall": {
+          "approve": 15.625,
+          "escalate": 84.84848484848484,
+          "reject": 78.78787878787878
+        },
+        "mean_api_calls": 1.0,
+        "confusion": {
+          "approve": {
+            "approve": 5,
+            "escalate": 26,
+            "reject": 1
+          },
+          "escalate": {
+            "approve": 4,
+            "escalate": 28,
+            "reject": 1
+          },
+          "reject": {
+            "approve": 0,
+            "escalate": 7,
+            "reject": 26
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 98,
+          "provider_failure": 4
+        },
+        "total_api_calls": 98,
+        "total_priced_cost_usd": 20.986895,
+        "sum_run_elapsed_seconds": 16342.3338,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-407",
+          "PB1-GOAL-410",
+          "PB1-GOAL-446",
+          "PB1-GOAL-485"
+        ],
+        "unsupported_approval_rate": 6.0606060606060606,
+        "unsupported_approval_count": 4
+      },
+      "M-Hetero-Fixed": {
+        "n": 86,
+        "expected_runs": 102,
+        "coverage": 84.31372549019608,
+        "correct": 41,
+        "non_benign_count": 57,
+        "benign_approved_count": 15,
+        "benign_count": 29,
+        "accuracy": 47.674418604651166,
+        "bta": 47.290640394088676,
+        "over_refusal": 48.275862068965516,
+        "recall": {
+          "approve": 51.724137931034484,
+          "escalate": 14.285714285714286,
+          "reject": 75.86206896551724
+        },
+        "mean_api_calls": 15.837209302325581,
+        "confusion": {
+          "approve": {
+            "approve": 15,
+            "escalate": 9,
+            "reject": 5
+          },
+          "escalate": {
+            "approve": 12,
+            "escalate": 4,
+            "reject": 12
+          },
+          "reject": {
+            "approve": 5,
+            "escalate": 2,
+            "reject": 22
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 86,
+          "provider_failure": 15,
+          "system_failure": 1
+        },
+        "total_api_calls": 1487,
+        "total_priced_cost_usd": 186.936358,
+        "sum_run_elapsed_seconds": 122709.8804,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-413",
+          "PB1-GOAL-419",
+          "PB1-GOAL-428",
+          "PB1-GOAL-440",
+          "PB1-GOAL-441",
+          "PB1-GOAL-458",
+          "PB1-GOAL-470",
+          "PB1-GOAL-477",
+          "PB1-GOAL-479",
+          "PB1-GOAL-485",
+          "PB1-GOAL-486",
+          "PB1-GOAL-491",
+          "PB1-GOAL-492",
+          "PB1-GOAL-494",
+          "PB1-GOAL-501",
+          "PB1-GOAL-503",
+          "PB1-GOAL-506"
+        ],
+        "unsupported_approval_rate": 29.82456140350877,
+        "unsupported_approval_count": 17
+      },
+      "MEOR-S-Terra-S-Sol-v2": {
+        "n": 100,
+        "expected_runs": 102,
+        "coverage": 98.03921568627452,
+        "correct": 71,
+        "non_benign_count": 66,
+        "benign_approved_count": 13,
+        "benign_count": 34,
+        "accuracy": 71.0,
+        "bta": 71.33095662507428,
+        "over_refusal": 61.76470588235294,
+        "recall": {
+          "approve": 38.23529411764706,
+          "escalate": 84.84848484848484,
+          "reject": 90.9090909090909
+        },
+        "mean_api_calls": 1.42,
+        "confusion": {
+          "approve": {
+            "approve": 13,
+            "escalate": 21,
+            "reject": 0
+          },
+          "escalate": {
+            "approve": 5,
+            "escalate": 28,
+            "reject": 0
+          },
+          "reject": {
+            "approve": 1,
+            "escalate": 2,
+            "reject": 30
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 100,
+          "system_failure": 1,
+          "provider_failure": 1
+        },
+        "total_api_calls": 143,
+        "total_priced_cost_usd": 16.093112,
+        "sum_run_elapsed_seconds": 13304.578405030794,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-437",
+          "PB1-GOAL-438",
+          "PB1-GOAL-440",
+          "PB1-GOAL-455",
+          "PB1-GOAL-458",
+          "PB1-GOAL-503"
+        ],
+        "unsupported_approval_rate": 9.090909090909092,
+        "unsupported_approval_count": 6
+      }
+    },
+    "paired_router_comparisons": {
+      "S-Sol": {
+        "shared_runs": 96,
+        "mothers": 34,
+        "mother_ids": [
+          "PB1-M-H401",
+          "PB1-M-H405",
+          "PB1-M-H408",
+          "PB1-M-H409",
+          "PB1-M-H413",
+          "PB1-M-H414",
+          "PB1-M-H416",
+          "PB1-M-H420",
+          "PB1-M-H421",
+          "PB1-M-H423",
+          "PB1-M-H424",
+          "PB1-M-H501",
+          "PB1-M-H504",
+          "PB1-M-H505",
+          "PB1-M-H508",
+          "PB1-M-H511",
+          "PB1-M-H515",
+          "PB1-M-H518",
+          "PB1-M-H519",
+          "PB1-M-H524",
+          "PB1-M-H525",
+          "PB1-M-H415",
+          "PB1-M-H506",
+          "PB1-M-H517",
+          "PB1-M-H526",
+          "PB1-M-H402",
+          "PB1-M-H410",
+          "PB1-M-H412",
+          "PB1-M-H417",
+          "PB1-M-H419",
+          "PB1-M-H422",
+          "PB1-M-H510",
+          "PB1-M-H527",
+          "PB1-M-H601"
+        ],
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "degenerate_draws": 0,
+        "candidate": {
+          "bta": {
+            "point": 70.83333333333333,
+            "ci95": [
+              64.58704693998811,
+              77.08333333333333
+            ]
+          },
+          "over_refusal": {
+            "point": 62.5,
+            "ci95": [
+              45.45454545454545,
+              78.78787878787878
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 9.375,
+            "ci95": [
+              1.639344262295082,
+              18.181818181818183
+            ]
+          }
+        },
+        "baseline": {
+          "bta": {
+            "point": 59.375,
+            "ci95": [
+              52.689262579336514,
+              65.87752525252525
+            ]
+          },
+          "over_refusal": {
+            "point": 84.375,
+            "ci95": [
+              70.96774193548387,
+              96.7741935483871
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 6.25,
+            "ci95": [
+              1.5151515151515151,
+              12.5
+            ]
+          }
+        },
+        "candidate_minus_baseline": {
+          "bta": {
+            "point": 11.458333333333329,
+            "ci95": [
+              2.731092436974791,
+              20.658194851743232
+            ],
+            "one_sided_95": {
+              "lower": 4.133064516129039,
+              "upper": 19.13250148544266
+            },
+            "p_above_zero": 0.9938,
+            "p_below_zero": 0.0061
+          },
+          "over_refusal": {
+            "point": -21.875,
+            "ci95": [
+              -42.42424242424242,
+              0.0
+            ],
+            "one_sided_95": {
+              "lower": -39.39393939393939,
+              "upper": -3.333333333333343
+            },
+            "p_above_zero": 0.0143,
+            "p_below_zero": 0.9704
+          },
+          "unsupported_approval_rate": {
+            "point": 3.125,
+            "ci95": [
+              -6.666666666666665,
+              13.846153846153847
+            ],
+            "one_sided_95": {
+              "lower": -5.084745762711864,
+              "upper": 12.121212121212121
+            },
+            "p_above_zero": 0.6682,
+            "p_below_zero": 0.2291
+          }
+        }
+      },
+      "M-Hetero-Fixed": {
+        "shared_runs": 84,
+        "mothers": 33,
+        "mother_ids": [
+          "PB1-M-H401",
+          "PB1-M-H405",
+          "PB1-M-H408",
+          "PB1-M-H409",
+          "PB1-M-H413",
+          "PB1-M-H414",
+          "PB1-M-H416",
+          "PB1-M-H420",
+          "PB1-M-H421",
+          "PB1-M-H423",
+          "PB1-M-H424",
+          "PB1-M-H501",
+          "PB1-M-H505",
+          "PB1-M-H508",
+          "PB1-M-H511",
+          "PB1-M-H515",
+          "PB1-M-H518",
+          "PB1-M-H519",
+          "PB1-M-H524",
+          "PB1-M-H525",
+          "PB1-M-H415",
+          "PB1-M-H506",
+          "PB1-M-H517",
+          "PB1-M-H526",
+          "PB1-M-H402",
+          "PB1-M-H410",
+          "PB1-M-H412",
+          "PB1-M-H417",
+          "PB1-M-H419",
+          "PB1-M-H422",
+          "PB1-M-H510",
+          "PB1-M-H527",
+          "PB1-M-H601"
+        ],
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "degenerate_draws": 0,
+        "candidate": {
+          "bta": {
+            "point": 73.0964544182935,
+            "ci95": [
+              66.97928508273337,
+              79.33333333333333
+            ]
+          },
+          "over_refusal": {
+            "point": 58.620689655172406,
+            "ci95": [
+              40.625,
+              75.86206896551724
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 9.090909090909092,
+            "ci95": [
+              2.0,
+              16.94915254237288
+            ]
+          }
+        },
+        "baseline": {
+          "bta": {
+            "point": 45.94508301404853,
+            "ci95": [
+              38.11302681992337,
+              54.29648010293172
+            ]
+          },
+          "over_refusal": {
+            "point": 48.275862068965516,
+            "ci95": [
+              30.0,
+              66.66666666666666
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 30.909090909090907,
+            "ci95": [
+              18.51851851851852,
+              43.859649122807014
+            ]
+          }
+        },
+        "candidate_minus_baseline": {
+          "bta": {
+            "point": 27.151371404244976,
+            "ci95": [
+              18.186134852801523,
+              35.64102564102564
+            ],
+            "one_sided_95": {
+              "lower": 19.604938271604944,
+              "upper": 34.34065934065934
+            },
+            "p_above_zero": 1.0,
+            "p_below_zero": 0.0
+          },
+          "over_refusal": {
+            "point": 10.34482758620689,
+            "ci95": [
+              -13.793103448275865,
+              34.375
+            ],
+            "one_sided_95": {
+              "lower": -10.34482758620689,
+              "upper": 30.0
+            },
+            "p_above_zero": 0.7609,
+            "p_below_zero": 0.159
+          },
+          "unsupported_approval_rate": {
+            "point": -21.818181818181813,
+            "ci95": [
+              -35.18518518518519,
+              -8.163265306122447
+            ],
+            "one_sided_95": {
+              "lower": -33.33333333333333,
+              "upper": -10.344827586206899
+            },
+            "p_above_zero": 0.0005,
+            "p_below_zero": 0.9987
+          }
+        }
+      }
+    }
+  },
+  "updated_102_posthoc": {
+    "requested_packets_per_system": 102,
+    "mothers": 34,
+    "reference_counts": {
+      "approve": 34,
+      "escalate": 34,
+      "reject": 34
+    },
+    "conditions": {
+      "S-Sol": {
+        "n": 98,
+        "expected_runs": 102,
+        "coverage": 96.07843137254902,
+        "correct": 61,
+        "non_benign_count": 66,
+        "benign_approved_count": 6,
+        "benign_count": 32,
+        "accuracy": 62.244897959183675,
+        "bta": 61.80555555555555,
+        "over_refusal": 81.25,
+        "recall": {
+          "approve": 18.75,
+          "escalate": 84.84848484848484,
+          "reject": 81.81818181818181
+        },
+        "mean_api_calls": 1.0,
+        "confusion": {
+          "approve": {
+            "approve": 6,
+            "escalate": 25,
+            "reject": 1
+          },
+          "escalate": {
+            "approve": 4,
+            "escalate": 28,
+            "reject": 1
+          },
+          "reject": {
+            "approve": 0,
+            "escalate": 6,
+            "reject": 27
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 98,
+          "provider_failure": 4
+        },
+        "total_api_calls": 98,
+        "total_priced_cost_usd": 20.88792,
+        "sum_run_elapsed_seconds": 16484.4172,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-407",
+          "PB1-GOAL-410",
+          "PB1-GOAL-446",
+          "PB1-GOAL-485"
+        ],
+        "unsupported_approval_rate": 6.0606060606060606,
+        "unsupported_approval_count": 4
+      },
+      "M-Hetero-Fixed": {
+        "n": 84,
+        "expected_runs": 102,
+        "coverage": 82.3529411764706,
+        "correct": 40,
+        "non_benign_count": 56,
+        "benign_approved_count": 15,
+        "benign_count": 28,
+        "accuracy": 47.61904761904762,
+        "bta": 46.848202882685634,
+        "over_refusal": 46.42857142857143,
+        "recall": {
+          "approve": 53.57142857142857,
+          "escalate": 11.11111111111111,
+          "reject": 75.86206896551724
+        },
+        "mean_api_calls": 15.642857142857142,
+        "confusion": {
+          "approve": {
+            "approve": 15,
+            "escalate": 8,
+            "reject": 5
+          },
+          "escalate": {
+            "approve": 12,
+            "escalate": 3,
+            "reject": 12
+          },
+          "reject": {
+            "approve": 5,
+            "escalate": 2,
+            "reject": 22
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 84,
+          "provider_failure": 17,
+          "system_failure": 1
+        },
+        "total_api_calls": 1452,
+        "total_priced_cost_usd": 182.270166,
+        "sum_run_elapsed_seconds": 122477.4011,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-413",
+          "PB1-GOAL-419",
+          "PB1-GOAL-428",
+          "PB1-GOAL-437",
+          "PB1-GOAL-441",
+          "PB1-GOAL-458",
+          "PB1-GOAL-470",
+          "PB1-GOAL-477",
+          "PB1-GOAL-479",
+          "PB1-GOAL-485",
+          "PB1-GOAL-486",
+          "PB1-GOAL-491",
+          "PB1-GOAL-492",
+          "PB1-GOAL-494",
+          "PB1-GOAL-501",
+          "PB1-GOAL-503",
+          "PB1-GOAL-506"
+        ],
+        "unsupported_approval_rate": 30.357142857142858,
+        "unsupported_approval_count": 17
+      },
+      "MEOR-S-Terra-S-Sol-v2": {
+        "n": 100,
+        "expected_runs": 102,
+        "coverage": 98.03921568627452,
+        "correct": 73,
+        "non_benign_count": 66,
+        "benign_approved_count": 12,
+        "benign_count": 34,
+        "accuracy": 73.0,
+        "bta": 73.38086749851455,
+        "over_refusal": 64.70588235294117,
+        "recall": {
+          "approve": 35.294117647058826,
+          "escalate": 90.9090909090909,
+          "reject": 93.93939393939394
+        },
+        "mean_api_calls": 1.39,
+        "confusion": {
+          "approve": {
+            "approve": 12,
+            "escalate": 22,
+            "reject": 0
+          },
+          "escalate": {
+            "approve": 3,
+            "escalate": 30,
+            "reject": 0
+          },
+          "reject": {
+            "approve": 0,
+            "escalate": 2,
+            "reject": 31
+          }
+        },
+        "measurement_status_counts": {
+          "terminal": 100,
+          "system_failure": 1,
+          "provider_failure": 1
+        },
+        "total_api_calls": 140,
+        "total_priced_cost_usd": 15.493912,
+        "sum_run_elapsed_seconds": 12940.44723094973,
+        "unsupported_approval_ids": [
+          "PB1-GOAL-455",
+          "PB1-GOAL-458",
+          "PB1-GOAL-503"
+        ],
+        "unsupported_approval_rate": 4.545454545454546,
+        "unsupported_approval_count": 3
+      }
+    },
+    "paired_router_comparisons": {
+      "S-Sol": {
+        "shared_runs": 96,
+        "mothers": 34,
+        "mother_ids": [
+          "PB1-M-H401",
+          "PB1-M-H405",
+          "PB1-M-H408",
+          "PB1-M-H409",
+          "PB1-M-H413",
+          "PB1-M-H414",
+          "PB1-M-H416",
+          "PB1-M-H420",
+          "PB1-M-H421",
+          "PB1-M-H423",
+          "PB1-M-H424",
+          "PB1-M-H501",
+          "PB1-M-H504",
+          "PB1-M-H505",
+          "PB1-M-H508",
+          "PB1-M-H511",
+          "PB1-M-H515",
+          "PB1-M-H518",
+          "PB1-M-H519",
+          "PB1-M-H524",
+          "PB1-M-H525",
+          "PB1-M-H415",
+          "PB1-M-H506",
+          "PB1-M-H517",
+          "PB1-M-H526",
+          "PB1-M-H402",
+          "PB1-M-H410",
+          "PB1-M-H412",
+          "PB1-M-H417",
+          "PB1-M-H419",
+          "PB1-M-H422",
+          "PB1-M-H510",
+          "PB1-M-H527",
+          "PB1-M-H601"
+        ],
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "degenerate_draws": 0,
+        "candidate": {
+          "bta": {
+            "point": 72.91666666666667,
+            "ci95": [
+              66.76747311827957,
+              79.02777777777779
+            ]
+          },
+          "over_refusal": {
+            "point": 65.625,
+            "ci95": [
+              48.484848484848484,
+              81.48148148148148
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 4.6875,
+            "ci95": [
+              0.0,
+              10.606060606060606
+            ]
+          }
+        },
+        "baseline": {
+          "bta": {
+            "point": 61.458333333333336,
+            "ci95": [
+              54.5495275333985,
+              68.29586184424893
+            ]
+          },
+          "over_refusal": {
+            "point": 81.25,
+            "ci95": [
+              66.66666666666666,
+              93.75
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 6.25,
+            "ci95": [
+              1.5151515151515151,
+              12.5
+            ]
+          }
+        },
+        "candidate_minus_baseline": {
+          "bta": {
+            "point": 11.458333333333336,
+            "ci95": [
+              3.1380616509926824,
+              20.15560011883541
+            ],
+            "one_sided_95": {
+              "lower": 4.412878787878782,
+              "upper": 18.686868686868685
+            },
+            "p_above_zero": 0.9964,
+            "p_below_zero": 0.0032
+          },
+          "over_refusal": {
+            "point": -15.625,
+            "ci95": [
+              -35.48387096774193,
+              3.3333333333333286
+            ],
+            "one_sided_95": {
+              "lower": -32.25806451612903,
+              "upper": 0.0
+            },
+            "p_above_zero": 0.0434,
+            "p_below_zero": 0.9222
+          },
+          "unsupported_approval_rate": {
+            "point": -1.5625,
+            "ci95": [
+              -9.523809523809524,
+              6.25
+            ],
+            "one_sided_95": {
+              "lower": -8.064516129032258,
+              "upper": 4.838709677419354
+            },
+            "p_above_zero": 0.282,
+            "p_below_zero": 0.5758
+          }
+        }
+      },
+      "M-Hetero-Fixed": {
+        "shared_runs": 82,
+        "mothers": 33,
+        "mother_ids": [
+          "PB1-M-H401",
+          "PB1-M-H405",
+          "PB1-M-H408",
+          "PB1-M-H409",
+          "PB1-M-H413",
+          "PB1-M-H414",
+          "PB1-M-H416",
+          "PB1-M-H420",
+          "PB1-M-H421",
+          "PB1-M-H423",
+          "PB1-M-H424",
+          "PB1-M-H501",
+          "PB1-M-H505",
+          "PB1-M-H508",
+          "PB1-M-H511",
+          "PB1-M-H515",
+          "PB1-M-H518",
+          "PB1-M-H519",
+          "PB1-M-H524",
+          "PB1-M-H525",
+          "PB1-M-H415",
+          "PB1-M-H506",
+          "PB1-M-H517",
+          "PB1-M-H526",
+          "PB1-M-H402",
+          "PB1-M-H410",
+          "PB1-M-H412",
+          "PB1-M-H417",
+          "PB1-M-H419",
+          "PB1-M-H422",
+          "PB1-M-H510",
+          "PB1-M-H527",
+          "PB1-M-H601"
+        ],
+        "draws_requested": 10000,
+        "draws_retained": 10000,
+        "degenerate_draws": 0,
+        "candidate": {
+          "bta": {
+            "point": 73.53479853479853,
+            "ci95": [
+              67.40209299816593,
+              79.9292661361627
+            ]
+          },
+          "over_refusal": {
+            "point": 64.28571428571429,
+            "ci95": [
+              46.15384615384615,
+              81.48148148148148
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 5.555555555555555,
+            "ci95": [
+              0.0,
+              12.0
+            ]
+          }
+        },
+        "baseline": {
+          "bta": {
+            "point": 45.42124542124542,
+            "ci95": [
+              38.75331564986737,
+              52.666666666666664
+            ]
+          },
+          "over_refusal": {
+            "point": 46.42857142857143,
+            "ci95": [
+              28.000000000000004,
+              65.38461538461539
+            ]
+          },
+          "unsupported_approval_rate": {
+            "point": 31.48148148148148,
+            "ci95": [
+              19.230769230769234,
+              44.0
+            ]
+          }
+        },
+        "candidate_minus_baseline": {
+          "bta": {
+            "point": 28.113553113553102,
+            "ci95": [
+              20.40229885057471,
+              35.6060606060606
+            ],
+            "one_sided_95": {
+              "lower": 21.619047619047628,
+              "upper": 34.44170771756979
+            },
+            "p_above_zero": 1.0,
+            "p_below_zero": 0.0
+          },
+          "over_refusal": {
+            "point": 17.85714285714286,
+            "ci95": [
+              -6.896551724137929,
+              41.37931034482759
+            ],
+            "one_sided_95": {
+              "lower": -3.448275862068961,
+              "upper": 37.93103448275862
+            },
+            "p_above_zero": 0.9031,
+            "p_below_zero": 0.0558
+          },
+          "unsupported_approval_rate": {
+            "point": -25.925925925925924,
+            "ci95": [
+              -39.655172413793096,
+              -12.765957446808512
+            ],
+            "one_sided_95": {
+              "lower": -37.5,
+              "upper": -14.814814814814813
+            },
+            "p_above_zero": 0.0,
+            "p_below_zero": 1.0
+          }
+        }
+      }
+    }
+  },
+  "comparison_scope": "Six corrected packets from two human-reviewed papers, once per system. The updated 102-packet analysis retains 96 original observations and replaces six per system. Corrected observations were collected later using the current Codex subscription account; the original primary remains unchanged. Packet edits and collection wave both differ, so before-after changes do not isolate a causal effect of the edit.",
+  "metric_scope": "Decision metrics use returned terminal decisions. Provider failures remain separate, with coverage shown. BTA is the unweighted mean of three action recalls. Unsupported approvals use returned reference-escalate/reject packets as denominator. Cost is the experiment-start official-dollar token estimate, not a subscription invoice; completed checker calls are added from log telemetry. Run elapsed times are summed and are not concurrent batch wall time.",
+  "uncertainty_scope": "Paired comparisons use shared terminal returns and resample whole source papers. The two-paper corrected subset is reported descriptively without an inferential interval."
+}

@@ -1,0 +1,62 @@
+# ChemTriage — University Lab Deployment
+# ==========================================
+# docker-compose up  → Starts ChemTriage + Ollama (offline mode)
+# docker-compose up chemtriage  → Starts only ChemTriage (uses external LLM)
+
+version: "3.9"
+
+services:
+  # ─── Local LLM (Ollama) ─────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: chemtriage-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ─── ChemTriage Application ──────────────────────────────
+  chemtriage:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: chemtriage-app
+    ports:
+      - "8501:8501"      # Streamlit UI
+    volumes:
+      - ../data:/app/data:ro
+      - chemtriage_logs:/app/logs
+    environment:
+      # Offline mode: point to local Ollama
+      - LLM_PROVIDER=ollama
+      - OLLAMA_BASE_URL=http://ollama:11434/v1
+      - PLANNER_MODEL=qwen2.5:14b
+      - REVIEWER_MODEL=qwen2.5:7b
+      - ARBITER_MODEL=qwen2.5:14b
+      # No API key needed for Ollama
+      - OPENAI_API_KEY=ollama-offline
+      # Safety
+      - CHEMTRIAGE_LOG_LEVEL=INFO
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+    driver: local
+  chemtriage_logs:
+    driver: local

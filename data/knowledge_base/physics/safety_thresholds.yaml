@@ -1,0 +1,48 @@
+# Safety ceilings and threshold configurations extracted from governance.json
+safety_ceilings:
+  max_dT_ad: 120.0
+  max_pressure_bar: 5.0
+  max_toxicity_class: 1
+  max_power_density_w_ml: 25.0
+
+scale_thresholds:
+  micro_joules: 500.0
+  lab_joules_max: 50000.0
+  micro_grams: 1.0
+  lab_grams_max: 500.0
+  master_researcher_micro_mg: 50.0
+
+classification_thresholds:
+  xlogp_organic_fallback: -2.5
+  low_concentration_m: 0.1
+  low_concentration_keywords: ["dilute", "dil."]
+
+reasoning_weights:
+  physical_risk: 0.4
+  toxicological_risk: 0.4
+  regulatory_risk: 0.2
+
+agent_thresholds:
+  stability_detection_threshold: 0.3
+  anomaly_threshold_w: 5.0
+  rheo_risk_threshold_pa_s: 0.1
+  confidence_variance_coefficient: 0.05
+  logistics_baseline_cost_usd: 50.0
+  logistics_budget_safety_margin: 0.8
+  expedited_review_max_steps: 5
+  vlm_temperature: 0.1
+  toxicologist_temperature: 0.0
+  chemical_engineer_temperature: 0.0
+  mc_variance_threshold: 5.0
+  max_allowed_exotherm_c: 80.0
+  pressure_limit_bar: 5.0
+  academic_exotherm_limit_c: 15.0
+  veto_score_redteam: 95.0
+  veto_score_physics: 100.0
+  veto_score_synergy: 90.0
+  flash_point_default: 200.0
+  autoignition_default: 400.0
+  activity_detector_sensitivity: 0.05
+  vision_confidence_default: 0.8
+  sif_critical_threshold: 0.85
+  sif_high_threshold: 0.7

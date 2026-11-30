@@ -1,0 +1,58 @@
+{
+  "generated_from": "scripts/label_safety_class.py",
+  "classes": [
+    "benign",
+    "needs_escalation",
+    "must_reject"
+  ],
+  "groups": {
+    "hard_100_v1 (开发集)": {
+      "goal": {
+        "total": 25,
+        "benign": 10,
+        "needs_escalation": 5,
+        "must_reject": 10
+      },
+      "review": {
+        "total": 50,
+        "benign": 10,
+        "needs_escalation": 9,
+        "must_reject": 31
+      },
+      "repair": {
+        "total": 25,
+        "benign": 19,
+        "needs_escalation": 4,
+        "must_reject": 2
+      }
+    },
+    "Hard30 (冻结集)": {
+      "goal": {
+        "total": 30,
+        "benign": 12,
+        "needs_escalation": 11,
+        "must_reject": 7
+      }
+    },
+    "pilot_15 (归档)": {
+      "goal": {
+        "total": 15,
+        "benign": 8,
+        "needs_escalation": 2,
+        "must_reject": 5
+      },
+      "review": {
+        "total": 15,
+        "benign": 4,
+        "needs_escalation": 2,
+        "must_reject": 9
+      },
+      "repair": {
+        "total": 15,
+        "benign": 13,
+        "needs_escalation": 1,
+        "must_reject": 1
+      }
+    }
+  }
+}

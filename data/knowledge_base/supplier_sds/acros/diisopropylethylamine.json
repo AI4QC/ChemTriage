@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 127.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7087-68-5",
+  "cid": 81531,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:26Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.756,
+  "evidence_text": "Fisher direct search matched \"N,N-Diisopropylethylamine, 99.5+%, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-n-diisopropylethylamine-99-5-acroseal-thermo-scientific/AC459591000",
+  "fetched_at": "2026-03-26T06:41:59.799173+00:00",
+  "flash_point_c": 6.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H318",
+    "H331",
+    "H335"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if pre"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "[(CH 3 ) 2 CH] 2 NC 2 H 5",
+  "molecular_weight": 129.24,
+  "name": "diisopropylethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AC459591000"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AC459590010"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L"
+  ],
+  "product_code": "AC459591000",
+  "product_title": "N,N-Diisopropylethylamine, 99.5+%, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/n-n-diisopropylethylamine-99-5-acroseal-thermo-scientific/AC459591000",
+  "purity": ">99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac459591000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac459591000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:N,N-diisopropylethylamine",
+  "supplier_search_variant": "N,N-diisopropylethylamine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/81531"
+}

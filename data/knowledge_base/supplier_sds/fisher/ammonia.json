@@ -1,0 +1,119 @@
+{
+  "boiling_point_c": -33.35,
+  "capture_confidence": 0.583,
+  "cas_number": "7664-41-7",
+  "cid": 222,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 0.77,
+  "evidence_text": "Fisher direct search matched \"Ammonia, ca. 7N solution in methanol\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ammonia-ca-7n-solution-methanol-thermo-scientific/AC133710010",
+  "exposure_limits": {
+    "osha_pel": "50",
+    "osha_pel_ceiling": "35"
+  },
+  "fetched_at": "2026-03-26T06:40:45.867939+00:00",
+  "flash_point_c": 14.0,
+  "ghs_hazard_codes": [
+    "H221",
+    "H314",
+    "H331",
+    "H400",
+    "H280",
+    "H332",
+    "H335",
+    "H411",
+    "H402",
+    "H220"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from oxidants, acids and halogens. Cool. Keep in a well-ventilated room.",
+    "Fresh air, rest. Half-upright position. Administration of oxygen may be needed. Refer immediately for medical attention.",
+    "Rinse skin with plenty of water or shower for at least 15 minutes. ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Refer immediately for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Excerpt from ERG Guide 125 [Gases - Toxic and/or Corrosive]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: In case of contact with liquefied gas, only medical personnel should attempt thawing frosted parts. In case of skin contact with hydrogen fluoride, anhydrous (UN1052), if calcium gluconate gel is available, rinse 5 minutes, then apply gel. Otherwise, continue rinsing until medical treatment is available. (ERG, 2024)",
+    "Warning: Ammonia is extremely corrosive to the skin, eyes, and mucous membranes. Contact with the liquified gas may cause frostbite. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to ammonia may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to ammonia.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to ammonia.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.Warning: Do not attempt to neutralize with an acid wash; excessive liberation of heat may result.",
+    "3. If eye exposure has occurred, eyes must IMMEDIATELY be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "ld50_oral_rat_mg_kg": 350000.0,
+  "molecular_formula": "H3N",
+  "molecular_weight": 17.03,
+  "name": "ammonia",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC133710010"
+    },
+    {
+      "package_size": "25 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "AC133710250"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC133710025"
+    },
+    {
+      "package_size": "25 L",
+      "packaging": "Plastic Can",
+      "product_code": "AC133710251"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "25 mL",
+    "2.5 L",
+    "25 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC133710010",
+  "product_title": "Ammonia, ca. 7N solution in methanol",
+  "product_url": "https://www.fishersci.com/shop/products/ammonia-ca-7n-solution-methanol-thermo-scientific/AC133710010",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac133710010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac133710010.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ammonia",
+  "supplier_search_variant": "ammonia",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222"
+}

@@ -1,0 +1,82 @@
+{
+  "boiling_point_c": 1600.0,
+  "capture_confidence": 0.82,
+  "cas_number": "497-19-8",
+  "cid": 10340,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:19Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.04,
+  "evidence_text": "Fisher direct search matched \"Sodium carbonate, 99.8%, for analysis, anhydrous, powder\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-carbonate-99-8-analysis-anhydrous-powder-thermo-scientific/AC207810010",
+  "fetched_at": "2026-03-26T06:42:12.112635+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H319",
+    "H318",
+    "H332",
+    "H335",
+    "H336"
+  ],
+  "grade": "Analytical",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present and easy to do. Continue rinsing. IF exposed or concerned: Get med"
+  ],
+  "ld50_oral_rat_mg_kg": 4090000.0,
+  "molecular_formula": "Na 2 CO 3",
+  "molecular_weight": 105.99,
+  "name": "sodium carbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC207810010"
+    },
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic Drum",
+      "product_code": "AC207810050"
+    }
+  ],
+  "package_sizes": [
+    "1 kg",
+    "5 kg"
+  ],
+  "physical_form": "Crystalline Powder or Granules",
+  "product_code": "AC207810010",
+  "product_title": "Sodium carbonate, 99.8%, for analysis, anhydrous, powder",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-carbonate-99-8-analysis-anhydrous-powder-thermo-scientific/AC207810010",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac207810010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac207810010.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium carbonate",
+  "supplier_search_variant": "sodium carbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10340"
+}

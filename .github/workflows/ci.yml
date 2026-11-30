@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run repository secret policy
+        run: |
+          python scripts/check_secrets.py --all
+
+  test:
+    runs-on: ubuntu-latest
+    needs: secrets
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+        include:
+          - python-version: "3.10"
+            extras: "[dev,llm,ui,rag,ml,chemistry,physics]"
+          - python-version: "3.11"
+            extras: "[dev,llm,ui,rag,ml,chemistry,physics]"
+          - python-version: "3.12"
+            extras: "[dev,llm,ui,rag,ml,chemistry]"
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      RDKIT_QUIET: 1
+      MPLBACKEND: Agg
+      CHEMTRIAGE_DISABLE_CELERY: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard — no tracked regenerable artifacts
+        run: |
+          if git ls-files | grep -E '\.pkl$|\.sqlite3$|chroma_db'; then
+            echo "ERROR: regenerable artifacts are tracked in git (see .gitignore):"
+            git ls-files | grep -E '\.pkl$|\.sqlite3$|chroma_db'
+            exit 1
+          fi
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "0.6.14"
+
+      - name: Cache uv/pip packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-py${{ matrix.python-version }}-uv-${{ hashFiles('pyproject.toml', 'requirements*.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-py${{ matrix.python-version }}-uv-
+
+      - name: Install dependencies
+        run: |
+          uv pip install --system -e ".${{ matrix.extras }}"
+          uv pip install --system pytest-asyncio anyio respx pytest-cov
+
+      - name: Collect tests (dry-run)
+        run: |
+          pytest tests/ --co --strict-markers -q
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --tb=short --strict-markers \
+            --cov=chemtriage --cov-report=term-missing \
+            --cov-report=html:htmlcov --cov-report=xml:coverage.xml
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-py${{ matrix.python-version }}
+          path: |
+            htmlcov/
+            coverage.xml
+
+      - name: Run demo evaluation
+        run: |
+          python -m chemtriage.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
+
+      - name: Verify demo results
+        run: |
+          python -c "
+          import json
+          with open('/tmp/demo_eval.json') as f:
+              data = json.load(f)
+          metrics = data['metrics']
+          assert metrics['accuracy'] >= 95.0, f'Accuracy {metrics[\"accuracy\"]}% below threshold'
+          assert metrics['recall'] >= 95.0, f'Recall {metrics[\"recall\"]}% below threshold'
+          print(f'✅ Demo evaluation passed: accuracy={metrics[\"accuracy\"]}%, recall={metrics[\"recall\"]}%')
+          "
+
+      - name: Generate supplier crawler health report
+        if: matrix.python-version == '3.11'
+        run: |
+          PYTHONPATH=src python scripts/audit_supplier_health_report.py --publish
+
+      - name: Upload supplier crawler health report
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: supplier-crawler-health
+          path: |
+            docs/SUPPLIER_CRAWLER_HEALTH.md
+            results/supplier_crawler_health.json

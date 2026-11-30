@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 20.8,
+  "capture_confidence": 0.99,
+  "cas_number": "75-07-0",
+  "cid": 177,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.78,
+  "evidence_text": "Sigma search matched \"Acetaldehyde ACS reagent, = 99.5 75-07-0 - Sigma-Aldrich\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/402788",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:26.973259+00:00",
+  "flash_point_c": -38.89,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS07"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 1930000.0,
+  "molecular_formula": "C2H4O",
+  "molecular_weight": 44.05,
+  "name": "acetaldehyde",
+  "needs_review": false,
+  "package_sizes": [
+    "100 mL",
+    "10 L",
+    "1 L",
+    "5 mL",
+    "250 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "402788",
+  "product_title": "Acetaldehyde ACS reagent, = 99.5 75-07-0",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/402788",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/402788.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/402788.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/402788",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ acetaldehyde Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "402788-100ML",
+    "402788-10L",
+    "402788-1L",
+    "402788-VAR",
+    "402788-5ML",
+    "402788-PZ",
+    "402788-250ML"
+  ],
+  "synonyms": [
+    "Ethanal"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/177"
+}

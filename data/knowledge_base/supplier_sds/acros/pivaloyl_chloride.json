@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 105.0,
+  "capture_confidence": 0.82,
+  "cas_number": "3282-30-2",
+  "cid": 62493,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:06Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.98,
+  "evidence_text": "Fisher direct search matched \"Trimethylacetyl chloride, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/trimethylacetyl-chloride-99-thermo-scientific/AC140052500",
+  "fetched_at": "2026-03-26T06:51:24.968910+00:00",
+  "flash_point_c": 14.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H290",
+    "H302",
+    "H314",
+    "H318",
+    "H330",
+    "H319",
+    "H370",
+    "H371"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if pre"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 CCOCl",
+  "molecular_weight": 120.58,
+  "name": "pivaloyl chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC140052500"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC140050050"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC140050010"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "5 g",
+    "1 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC140052500",
+  "product_title": "Trimethylacetyl chloride, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/trimethylacetyl-chloride-99-thermo-scientific/AC140052500",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac140052500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac140052500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:trimethylacetyl chloride",
+  "supplier_search_variant": "trimethylacetyl chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62493"
+}

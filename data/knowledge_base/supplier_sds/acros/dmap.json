@@ -1,0 +1,101 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "1122-58-3",
+  "cid": 14284,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:29Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"4-Dimethylaminopyridine, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/4-dimethylaminopyridine-99-thermo-scientific/AC148271000",
+  "fetched_at": "2026-03-29T09:12:14.870216+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H310",
+    "H314",
+    "H315",
+    "H318",
+    "H319",
+    "H331",
+    "H335",
+    "H370",
+    "H411"
+  ],
+  "handling_notes": [
+    "GHS P Statement: Wear protective gloves/protective clothing/eye protection/face protection. Remove/Take off immediately all contaminated clothing. IF ON SKIN: Gently wash with plenty of soap and water. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a POISON CENTER or doctor/physician. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C7H10N2",
+  "molecular_weight": 122.171,
+  "name": "dmap",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC148271000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC148270050"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC148270250"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC148275000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC148270025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "5 g",
+    "25 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "product_code": "AC148271000",
+  "product_title": "4-Dimethylaminopyridine, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/4-dimethylaminopyridine-99-thermo-scientific/AC148271000",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac148271000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac148271000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:4-dimethylaminopyridine",
+  "supplier_search_variant": "4-dimethylaminopyridine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14284"
+}

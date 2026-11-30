@@ -1,0 +1,72 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "1122-58-3",
+  "cid": 14284,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": false,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:49Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "evidence_text": "Fisher direct search matched \"DMAP, Advanced ChemTech\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dmap-advanced-chemtech/01339353",
+  "fetched_at": "2026-03-29T09:12:14.870216+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H310",
+    "H314",
+    "H315",
+    "H318",
+    "H319",
+    "H331",
+    "H335",
+    "H370",
+    "H411"
+  ],
+  "grade": "Biochemical",
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "dmap",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "01-339-353"
+    }
+  ],
+  "package_sizes": [
+    "500 g"
+  ],
+  "product_code": "01-339-353",
+  "product_title": "DMAP, Advanced ChemTech",
+  "product_url": "https://www.fishersci.com/shop/products/dmap-advanced-chemtech/01339353",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/01-339-353.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/01-339-353.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:dmap",
+  "supplier_search_variant": "dmap",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14284"
+}

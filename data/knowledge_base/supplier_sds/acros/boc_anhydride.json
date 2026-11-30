@@ -1,0 +1,86 @@
+{
+  "capture_confidence": 0.95,
+  "cas_number": "24424-99-5",
+  "cid": 90495,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:09Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 0.913,
+  "evidence_text": "Fisher direct search matched \"Di-tert-butyl dicarbonate, 1M solution in THF, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/di-tert-butyl-dicarbonate-1m-solution-thf-acroseal-thermo-scientific/AC426801000",
+  "fetched_at": "2026-03-26T06:54:12.607822+00:00",
+  "flash_point_c": 17.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H226",
+    "H228",
+    "H315",
+    "H317",
+    "H318",
+    "H319",
+    "H330",
+    "H335"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 10 H 18 O 5",
+  "molecular_weight": 218.25,
+  "name": "boc anhydride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC426801000"
+    },
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC426808000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "800 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC426801000",
+  "product_title": "Di-tert-butyl dicarbonate, 1M solution in THF, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/di-tert-butyl-dicarbonate-1m-solution-thf-acroseal-thermo-scientific/AC426801000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac426801000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac426801000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:di-tert-butyl dicarbonate",
+  "supplier_search_variant": "di-tert-butyl dicarbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/90495"
+}

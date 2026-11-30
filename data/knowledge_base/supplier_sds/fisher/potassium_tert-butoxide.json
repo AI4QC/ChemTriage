@@ -1,0 +1,99 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "865-47-4",
+  "cid": 86639980,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:47Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.82,
+  "evidence_text": "Fisher direct search matched \"Potassium tert-butoxide, 98+%, pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-98-pure-thermo-scientific/AC168880250",
+  "fetched_at": "2026-03-26T06:53:09.688965+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H228",
+    "H252",
+    "H302",
+    "H314",
+    "H318"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Wear eye protection/face protection. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. IF IN EYES: Rinse cautiously with water for several min"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(CH 3 ) 3 COK",
+  "molecular_weight": 112.21,
+  "name": "potassium tert-butoxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC168880250"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC168880050"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC168881000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC168885000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC168880025"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "5 g",
+    "100 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC168880250",
+  "product_title": "Potassium tert-butoxide, 98+%, pure",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-tert-butoxide-98-pure-thermo-scientific/AC168880250",
+  "purity": ">98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac168880250.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac168880250.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:potassium tert-butoxide",
+  "supplier_search_variant": "potassium tert-butoxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980"
+}

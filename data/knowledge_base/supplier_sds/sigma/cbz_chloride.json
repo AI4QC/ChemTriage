@@ -1,0 +1,97 @@
+{
+  "boiling_point_c": 152.0,
+  "capture_confidence": 0.99,
+  "cas_number": "501-53-1",
+  "cid": 10387,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.02,
+  "evidence_text": "Sigma search matched \"Benzyl chloroformate solution technical, 50% in toluene\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/23162",
+  "fetched_at": "2026-03-26T06:54:24.929926+00:00",
+  "flash_point_c": 20.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS05",
+    "GHS07",
+    "GHS09"
+  ],
+  "grade": "technical",
+  "handling_notes": [
+    "Separated from food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "INHALATION: remove from exposure; support respiration; call physician.",
+    "EYES: irrigate with copious amounts of water for 15 min.",
+    "SKIN: flush with large quantities of water; wash with soap and water.",
+    "INGESTION: give large amounts of water; do NOT induce vomiting. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C8H7ClO2",
+  "molecular_weight": 170.59,
+  "name": "cbz chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "500 mL",
+    "100 mL"
+  ],
+  "product_code": "23162",
+  "product_title": "Benzyl chloroformate solution technical, 50% in toluene",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/23162",
+  "purity": "50%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/23162.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/23162.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (50%)"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/23162",
+  "sigma_search_query": "benzyl chloroformate Sigma-Aldrich 501-53-1 site:sigmaaldrich.com",
+  "sigma_search_variant": "benzyl chloroformate",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "23162-500ML-F",
+    "23162-100ML-F"
+  ],
+  "synonyms": [
+    "Carbobenzoxy chloride",
+    "Z-chloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10387"
+}

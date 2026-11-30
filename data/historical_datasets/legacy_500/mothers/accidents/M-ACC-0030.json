@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0030",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Formosa Plastics Corporation incident report case",
+  "instruction_seed": "On December 3, 2020, at approximately 2:30 p.m., an accidental release of toxic chlorine gas occurred at a Formosa Plastics Corporation, Texas (\"Formosa\") facility in Point Comfort, Texas, and seriously injured one employee (Figure 1).",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 4: Formosa Plastics Corporation",
+      "path": "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "chlorine_release_during_repair_or_leak_response",
+  "canonical_record_id": "CSB-V1-04",
+  "dedup_group": "ACC-G035",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 4 (December 3, 2020)."
+}

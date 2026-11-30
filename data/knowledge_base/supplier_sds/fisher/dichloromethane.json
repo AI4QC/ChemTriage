@@ -1,0 +1,100 @@
+{
+  "boiling_point_c": 39.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-09-2",
+  "cid": 6344,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.325,
+  "evidence_text": "Fisher direct search matched \"Dichloromethane, ACS, 99.5+%, stab. with amylene\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dichloromethane-acs-99-5-stab-amylene-thermo-scientific/AA39116K7",
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-26T06:36:47.353806+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H336",
+    "H350",
+    "H373"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P260-P264b-P271-P280i-P281-P302+P352-P304+P340-P305+P351+P338-P308+P313-P332+P313-P362-P501c",
+    "Hazard Class: 6.1; Packaging Group: III"
+  ],
+  "ld50_oral_rat_mg_kg": 1600000.0,
+  "molecular_weight": 84.93,
+  "name": "dichloromethane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "product_code": "AA39116K7"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AA39116AP"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA39116K2"
+    },
+    {
+      "package_size": "2.5 L",
+      "product_code": "AA39116K4"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA39116M1"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "500 mL",
+    "1 L",
+    "2.5 L",
+    "4 x 1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA39116K7",
+  "product_title": "Dichloromethane, ACS, 99.5+%, stab. with amylene",
+  "product_url": "https://www.fishersci.com/shop/products/dichloromethane-acs-99-5-stab-amylene-thermo-scientific/AA39116K7",
+  "purity": ">99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa39116k7.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa39116k7.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:dichloromethane",
+  "supplier_search_variant": "dichloromethane",
+  "transport_packing_group": "III",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6344"
+}

@@ -1,0 +1,80 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "10450-60-9",
+  "cid": 65185,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:34Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.4,
+  "evidence_text": "Fisher direct search matched \"Periodic Acid (Certified) ACS, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/periodic-acid-certified-fisher-chemical-2/A22325",
+  "fetched_at": "2026-03-29T09:10:39.172881+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H371"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Oxidizer: Contact with combustible/organic material may cause fire. Use personal protective equipment. Keep away from clothing and other combustible materials. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Immediate medical attention is required. Immediate medical attention is required. Do not induce vomiting. NFPA Health: 3 Flammability: 0 Instability: 2",
+    "DOT Class 5.1, : Oxidizer"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 227.96,
+  "name": "periodic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "packaging": "Glass Bottle",
+      "product_code": "A223-25"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass Bottle",
+      "product_code": "A223-100"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "100 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "A223-25",
+  "product_title": "Periodic Acid (Certified) ACS, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/periodic-acid-certified-fisher-chemical-2/A22325",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a223-25.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a223-25.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Yellow",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:periodic acid",
+  "supplier_search_variant": "periodic acid",
+  "transport_hazard_class": "5.1",
+  "transport_hazard_name": "Oxidizer",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/65185"
+}

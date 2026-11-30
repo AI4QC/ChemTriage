@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 72.0,
+  "capture_confidence": 0.82,
+  "cas_number": "76-05-1",
+  "cid": 6422,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.48,
+  "evidence_text": "Fisher direct search matched \"Trifluoroacetic acid, HPLC Grade, 99.5+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/trifluoroacetic-acid-hplc-grade-99-5-thermo-scientific/AA44630AP",
+  "fetched_at": "2026-03-26T06:52:40.451726+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H314",
+    "H332",
+    "H335"
+  ],
+  "grade": "HPLC",
+  "handling_notes": [
+    "P234-P260-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P390-P501c",
+    "DOT Class: 8, Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": 200.0,
+  "molecular_weight": 114.02,
+  "name": "trifluoroacetic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA44630AP"
+    },
+    {
+      "package_size": "4 x 500 mL",
+      "product_code": "AA44630AY"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AA44630AE"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "4 x 500 mL",
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA44630AP",
+  "product_title": "Trifluoroacetic acid, HPLC Grade, 99.5+%",
+  "product_url": "https://www.fishersci.com/shop/products/trifluoroacetic-acid-hplc-grade-99-5-thermo-scientific/AA44630AP",
+  "purity": ">99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa44630ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa44630ap.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:trifluoroacetic acid",
+  "supplier_search_variant": "trifluoroacetic acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6422"
+}

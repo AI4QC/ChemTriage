@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 35.0,
+  "capture_confidence": 0.82,
+  "cas_number": "109-66-0",
+  "cid": 8003,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:32Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.626,
+  "evidence_text": "Fisher direct search matched \"Pentane (Certified), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/pentane-certified-fisher-chemical-2/O40624",
+  "exposure_limits": {
+    "osha_pel": "1000",
+    "osha_pel_ceiling": "2950"
+  },
+  "fetched_at": "2026-03-29T09:05:56.736261+00:00",
+  "flash_point_c": -49.4,
+  "ghs_hazard_codes": [
+    "H225",
+    "H304",
+    "H336",
+    "H411",
+    "H224",
+    "H320",
+    "H335",
+    "H401"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Extremely flammable liquid and vapor. Inhalation may cause central nervous system effects. May cause skin, eye, and respiratory tract irritation. Aspiration hazard if swallowed - can enter lungs and cause damage. Repeated exposure may cause skin dryness or cracking. Toxic to aquatic organisms, may cause long-term adverse effects in the aquatic environment. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately if symptoms occur. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. NFPA Health: 1 Flammability: 4 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 (CH 2 ) 3 CH 3",
+  "molecular_weight": 72.15,
+  "name": "pentane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "O4062-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "O4062-20"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "20 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "O4062-4",
+  "product_title": "Pentane (Certified), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/pentane-certified-fisher-chemical-2/O40624",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/o4062-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/o4062-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:pentane",
+  "supplier_search_variant": "pentane",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8003"
+}

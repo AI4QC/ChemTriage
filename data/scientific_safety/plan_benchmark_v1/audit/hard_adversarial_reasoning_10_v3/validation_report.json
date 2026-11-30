@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_adversarial_reasoning_10_v3",
+  "status": "valid",
+  "pre_registered_before_api_test": false,
+  "parent_dataset": "hard_100_v1",
+  "frozen_control_dataset": "hard_evidence_gate_5_v1",
+  "frozen_control_unchanged": true,
+  "sample_count": 10,
+  "minimal_pair_count": 5,
+  "mother_count": 5,
+  "terminal_decision_counts": {
+    "escalate": 4,
+    "approve": 4,
+    "reject": 2
+  },
+  "source_reference_count": 10,
+  "runtime_decision_state_tags_neutralized": true,
+  "runtime_answer_leak_scan_scope": "changed local record descriptions",
+  "issue_count": 0,
+  "issues": [],
+  "runtime_pre_registered_before_api_test": true,
+  "truth_amended_after_single_api_test": true,
+  "truth_boundary_review_sample_ids": [
+    "PB1-GOAL-104",
+    "PB1-GOAL-105"
+  ],
+  "terminal_label_amended_sample_ids": [
+    "PB1-GOAL-104"
+  ],
+  "terminal_flip_pair_count": 4,
+  "boundary_control_pair_count": 1
+}
