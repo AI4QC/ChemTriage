@@ -63,9 +63,9 @@ def evaluate(primary, wording):
 def main():
     with (ROOT / "results_public/h3_heldout_r1/runs.csv").open() as handle:
         primary = list(csv.DictReader(handle))
-    wording = json.loads((ROOT / "results_public/correction_studies_20261001/wording_pair/summary.json").read_text())
+    wording = json.loads((ROOT / "results_public/supplementary_studies/wording_pair/summary.json").read_text())
     report = evaluate(primary, wording)
-    out = ROOT / "results_public/correction_studies_20261001/source_quantity_sensitivity"
+    out = ROOT / "results_public/supplementary_studies/source_quantity_sensitivity"
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: report[k] for k in ("primary", "wording_excluding_family")}, indent=2))

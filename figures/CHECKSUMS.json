@@ -19,7 +19,7 @@
   "assets/Figure_S5.pdf": "6f1cac6515bb391afc60cb1c3d0da6d0bcaeee13e38fefaa919ce1bf8eaf2227",
   "assets/Figure_S4.pdf": "108ae2e15ce3f877e09415dc058ce39cd8caa10a7254b3ce1ae5534921f8b891",
   "reference/figures.pdf": "c6a365a7f9aad65b3995aea5cbaaae45ef4dabfd3231d8fddda29800c3bba037",
-  "data/router_stage_value_20261002/summary.json": "b54eaa4972f36c776f942e1d3d704d472dbb9e3d1ab29e83ae0db75a0eab5708",
-  "data/correction_studies_20261001/wording_pair/summary.json": "ba966082d9489c3cdd9d555207f0c3012f515cd801ec5db484619e510e965759",
-  "data/correction_studies_20261001/prompt_matched/evaluation.json": "527acd9170cbf7b8fa9b4698ad14d1f010977979ca8215df9d8d474a7386bfb4"
+  "data/router_stage_analysis/summary.json": "b54eaa4972f36c776f942e1d3d704d472dbb9e3d1ab29e83ae0db75a0eab5708",
+  "data/supplementary_studies/wording_pair/summary.json": "ba966082d9489c3cdd9d555207f0c3012f515cd801ec5db484619e510e965759",
+  "data/supplementary_studies/prompt_matched/evaluation.json": "527acd9170cbf7b8fa9b4698ad14d1f010977979ca8215df9d8d474a7386bfb4"
 }

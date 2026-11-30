@@ -21,7 +21,7 @@ def save(fig,name):
 def spine(ax):
  ax.spines['left'].set_visible(False);ax.tick_params(axis='y',length=0);ax.set_axisbelow(True);ax.grid(axis='x',color='#dedede',lw=.45)
 # S2: preserve the old interface/stage evidence structure; the groups are separate studies.
-d=json.loads((SRC/'correction_studies_20261001/prompt_matched/evaluation.json').read_text())
+d=json.loads((SRC/'supplementary_studies/prompt_matched/evaluation.json').read_text())
 conds=['Sol-Compact','Sol-Ledger-Only','Terra-Ledger-Only','Ledger-Router']
 print('conditions',list(d['conditions']))
 assert all(k in d['conditions'] for k in conds)
@@ -40,7 +40,7 @@ b.set_xticks([.5,1.5],['Correct','Incorrect']);b.xaxis.tick_top();b.set_yticks([
 for s in b.spines.values():s.set_visible(False)
 b.text(0,-.22,'37 verified pairs; all 99 stage pairs: 70 → 71 correct',transform=b.transAxes,fontsize=8)
 c=fig.add_subplot(gs[1,1]);title(c,'c','First-to-final correct counts');c.axis('off')
-st=json.loads((SRC/'router_stage_value_20261002/summary.json').read_text())
+st=json.loads((SRC/'router_stage_analysis/summary.json').read_text())
 rows=[]
 for k,l in [('primary','Main run'),('development','Development'),('wording_original','Original wording'),('wording_reworded','Rewritten')]:
  v=st['conditions'][k];rows.append([l,str(v['paired']),str(v['first_correct_paired']),str(v['final_correct_paired'])])
@@ -49,7 +49,7 @@ for (i,j),cell in tb.get_celld().items():cell.set_edgecolor(C['edge']);cell.set_
 save(fig,'Figure_S2')
 # S3: match the before/after structure in the downloaded rewriting demo.
 fig=plt.figure(figsize=(8.25,4.9));gs=fig.add_gridspec(2,2,height_ratios=[1.4,.9],hspace=.72,wspace=.5)
-wd=json.loads((SRC/'correction_studies_20261001/wording_pair/summary.json').read_text())
+wd=json.loads((SRC/'supplementary_studies/wording_pair/summary.json').read_text())
 order=['Sol-Compact','Terra-Ledger-Only','Sol-Ledger-Only','Ledger-Router']
 orig=[wd['conditions'][k]['original']['bta'] for k in order];rev=[wd['conditions'][k]['reworded']['bta'] for k in order]
 assert [wd['conditions'][k]['original']['correct'] for k in order]==[22,23,21,24]

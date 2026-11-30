@@ -17,7 +17,7 @@ from evaluate_wording_comparison import evaluate as evaluate_wording
 from run_obligation_gap_resolver import merge_prediction
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "results_public/correction_studies_20261001"
+RELEASE = ROOT / "results_public/supplementary_studies"
 
 
 def read_json(path):

@@ -18,7 +18,7 @@ from pathlib import Path
 from benchmark_profiles import RATE_CARDS
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "results_public/correction_studies_20261001"
+RELEASE = ROOT / "results_public/supplementary_studies"
 DECISIONS = ("approve", "escalate", "reject")
 ROUTER = "MEOR-S-Terra-S-Sol-v2"
 LABELS = {
@@ -184,7 +184,7 @@ def analyze(archive_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ROOT / "results_archives/correction_experiments_20261001_all_attempts.tar.gz")
-    parser.add_argument("--output", type=Path, default=ROOT / "results_public/router_stage_value_20261002")
+    parser.add_argument("--output", type=Path, default=ROOT / "results_public/router_stage_analysis")
     args = parser.parse_args()
     rows, summary, sensitivity = analyze(args.archive)
     args.output.mkdir(parents=True, exist_ok=True)

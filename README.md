@@ -47,9 +47,9 @@ Each of 34 open-access source publications yields three matched variants (one pe
 
 | Path | Contents |
 |---|---|
-| [`data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/`](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) | Runtime records, reference answers and `dataset_lock.json` |
+| [Benchmark records](data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/) | Runtime records, reference answers and `dataset_lock.json` |
 | [`results_public/`](results_public/README.md) | Public result tables for the four result groups |
-| [`results/h3_publication_locked/formal_heldout_v1/`](results/h3_publication_locked/formal_heldout_v1/) | Formal evaluation and secondary error analysis |
+| [Formal evaluation](results/h3_publication_locked/formal_heldout_v1/) | Formal evaluation and secondary error analysis |
 | [`results_archives/`](results_archives/) | Raw records of the supplementary experiments |
 | [`ideas/`](ideas/) | Preregistration, protocol amendment and frozen data boundary |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
@@ -62,10 +62,10 @@ Each of 34 open-access source publications yields three matched variants (one pe
 
 | Group | Where |
 |---|---|
-| Primary held-out evaluation (102 records) | [`results_public/h3_heldout_r1/`](results_public/h3_heldout_r1/README.md) |
-| Six human-confirmed input corrections, evaluated separately | [`results_public/targeted_review_amendment_20260930/`](results_public/targeted_review_amendment_20260930/README.md) |
-| Prompt-matched, committee, wording and scope controls | [`results_public/correction_studies_20261001/`](results_public/correction_studies_20261001/README.md) |
-| What later router review changed and cost | [`results_public/router_stage_value_20261002/`](results_public/router_stage_value_20261002/README.md) |
+| Primary held-out evaluation (102 records) | [Primary results](results_public/h3_heldout_r1/README.md) |
+| Six human-confirmed input corrections, evaluated separately | [Corrected inputs](results_public/corrected_inputs/README.md) |
+| Prompt-matched, committee, wording and scope controls | [Supplementary studies](results_public/supplementary_studies/README.md) |
+| What later router review changed and cost | [Router-stage analysis](results_public/router_stage_analysis/README.md) |
 | Static prompt sources | [`results_public/prompts/`](results_public/prompts/) |
 
 The primary comparison and the later corrections and controls are kept apart. Read each with its own sample scope and failure denominator.
@@ -74,7 +74,10 @@ The primary comparison and the later corrections and controls are kept apart. Re
 
 ## Reproduce
 
-All reported numbers can be recomputed from the released data without any model call.
+The commands below recompute the documented analyses from released data without
+model calls. The original primary formal evaluation cannot be regenerated because
+its raw provider runs are not included; its public table can be checked against
+the retained evaluation instead.
 
 ```bash
 uv sync --locked --extra dev

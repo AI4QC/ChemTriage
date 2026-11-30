@@ -18,7 +18,7 @@ uv run --extra ui --extra llm streamlit run apps/triage/app.py
 
 The page opens at Streamlit's displayed local URL, normally `http://localhost:8501`.
 
-The implementation and browser-level checks are recorded in [Three-State Platform release validation](TRIAGE_PLATFORM_VALIDATION_20260908.md).
+The implementation and browser-level checks are recorded in [Three-State Platform release validation](TRIAGE_PLATFORM_VALIDATION.md).
 
 ## What the first version supports
 

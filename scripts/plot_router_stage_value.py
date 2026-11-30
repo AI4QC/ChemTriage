@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.plot_jcim_v1_figures import apply_figure_style, panel_letter, SYSTEM_COLOR, SOL
 from scripts.mpl_to_pptx import figure_to_pptx
 
-SOURCE = ROOT / "results_public/router_stage_value_20261002"
+SOURCE = ROOT / "results_public/router_stage_analysis"
 FIGURES = ROOT / "figures/jcim_v1"
 COHORTS = ("primary", "development", "wording_original", "wording_reworded")
 NAMES = ("Primary evaluation", "Development control", "Original wording", "Revised wording")
