@@ -4,8 +4,7 @@ Six packets from the two human-reviewed source papers were evaluated once under
 each original system. All 18 attempts finished. Fifteen returned a decision;
 three committee attempts ended with provider errors. No failed attempt was rerun.
 The original execution code was `d25c5ab`; the newer component-study prompt was
-not used. Access was through the account currently signed into Codex and a local
-CLIProxyAPI instance, following two successful full-profile probes.
+not used.
 
 | System | Decisions returned / requested | Correct / returned | Unsupported approvals / returned non-approve references | Estimated USD for all six attempts | Recorded calls |
 |---|---:|---:|---:|---:|---:|
@@ -88,17 +87,6 @@ the unsupported-approval difference is -1.56 points with a 95% interval from
 replacement observations. The original primary table remains unchanged in
 `results/primary/runs.csv`.
 
-From the repository root, using the preserved private run directory:
-
-```bash
-python scripts/evaluate_targeted_review_rerun.py \
-  --run-root results/targeted_review_rerun/current_account_20260930_proxy \
-  --output results/corrected_inputs
-python scripts/replay_corrected_committee_policy.py \
-  --run-root results/targeted_review_rerun/current_account_20260930_proxy \
-  --output results/corrected_inputs/committee_policy_replay.json
-```
-
-The raw directory contains the plan, two preflight logs, all 18 attempt logs and
-raw results, all 15 predictions, the launcher summary and the retained proxy
-access log. Credentials are stored separately and are excluded from this package.
+The raw rerun directory is not included in this repository. The released CSVs
+allow readers to inspect the decisions, failures and reported counts, but the
+evaluation and policy replay cannot be regenerated from the public package.

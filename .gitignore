@@ -236,6 +236,7 @@ data/thermo/experience/
 !/results/primary/
 !/results/corrected_inputs/
 !/results/supplementary_studies/
+!/results/numerical_diagnostics/
 !/results/router_stage_analysis/
 !/results/prompts/
 !/results/raw/

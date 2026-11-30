@@ -1,6 +1,13 @@
 # ChemTriage figure sources
 
-Portable figure assembly and selected statistical plotting code, for the submitted Figures 1–6 and S1–S5.
+`manuscript/` contains the seven main and four supplementary figure PDFs used by
+the current manuscript. The plotting and assembly package described below is an
+earlier figure set; it does not regenerate the current seven-figure sequence.
+
+The current supplementary files are numbered S1–S4 to match the manuscript
+captions. In the manuscript source, S2–S4 use the files `figs3.pdf`, `figs4.pdf`
+and `figs5.pdf`, respectively. The former supplementary component figure was
+incorporated into main Figure 7.
 
 ## Install and build
 
@@ -21,11 +28,12 @@ To redraw statistical panels S2–S5 before assembly:
 python scripts/build.py --redraw-supplements
 ```
 
-## What is reproduced
+## Earlier figure-assembly package
 
 The default build assembles preserved main-panel PDFs and approved artwork, adds the case panels and captions, and uses preserved S2–S5 PDFs. It does **not** redraw all main panels from raw benchmark records. The optional statistical build redraws S2–S5 from the included summaries and reported aggregate counts; several diagnostic values are explicitly encoded in the plotting script. This is not a new statistical evaluation.
 
-`reference/figures.pdf` is the retained reference rendering of the submitted figures; later manual manuscript or PowerPoint changes are not certified by this package.
+`reference/figures.pdf` is an earlier reference rendering; its correspondence to
+the current manuscript figures is not certified by this package.
 
 The default and optional redraw builds have not been fully validated in a clean environment.
 

@@ -55,7 +55,7 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | [Review records](data/review/) | Benchmark and targeted human-review materials |
 | `scripts/` | Runners, evaluation, recompute and plotting scripts |
 | `src/chemtriage/` | System implementation (agents, committee, router) |
-| [`figures/`](figures/README.md) | Source package for Figures 1–6 and S1–S5 |
+| [`figures/`](figures/README.md) | Current manuscript figure PDFs and earlier figure-assembly sources |
 | `apps/triage/` | Interactive three-state comparison platform |
 | [`docs/`](docs/) | Platform guide |
 
@@ -67,6 +67,7 @@ Each of 34 open-access source publications yields three matched variants (one pe
 | Six human-confirmed input corrections, evaluated separately | [Corrected inputs](results/corrected_inputs/README.md) |
 | Prompt-matched, committee, wording and scope controls | [Supplementary studies](results/supplementary_studies/README.md) |
 | What later router review changed and cost | [Router-stage analysis](results/router_stage_analysis/README.md) |
+| Numerical representation and isolated-quantity diagnostics | [Numerical diagnostics](results/numerical_diagnostics/README.md) |
 | Static prompt sources | [`results/prompts/`](results/prompts/) |
 
 The primary comparison and the later corrections and controls are kept apart. Read each with its own sample scope and failure denominator.
@@ -98,8 +99,9 @@ make figures
 
 - `make test-public` checks the public table `runs.csv` against the formal evaluation.
 - `make recompute` reruns the post-hoc analyses and recomputes the six supplementary studies from the archived raw records.
-- `make figures` redraws the reference figures under `figures/jcim_v1/`.
-- The figures are assembled from [`figures/`](figures/README.md); see its README for the build command.
+- `make figures` redraws earlier reference panels under `figures/jcim_v1/`; these are not a complete rebuild of the current manuscript figures.
+- The [numerical diagnostics](results/numerical_diagnostics/README.md) can be recomputed separately from their released decision tables.
+- The current figure PDFs and the limits of the earlier assembly package are described in [`figures/`](figures/README.md).
 
 The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
 
