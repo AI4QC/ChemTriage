@@ -105,6 +105,10 @@ make figures
 
 The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
 
+The current source includes maintenance changes made after the recorded runs.
+It should not be treated as the exact frozen execution snapshot; the retained
+historical records describe the original runs.
+
 ## Interactive platform
 
 The platform runs a single model, a configurable committee, or the H3 router on the same closed evidence packet, and exports a credential-free JSON result.

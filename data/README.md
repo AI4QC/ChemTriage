@@ -36,3 +36,9 @@ The historical datasets, legacy `sources/` collection, and earlier hard-pilot
 benchmark data have been removed from the working tree. They are not inputs to
 the documented paper-result recomputation, but older construction scripts and
 tests may still refer to them. Tracked files remain available in Git history.
+
+The older scenario-evaluation interface accepts separately supplied scenario
+files; its historical datasets are not bundled. The paper's matched-record
+JSONL has a different schema and is evaluated through the paper scripts. The
+optional manual, SOP and accident retrieval collections are also not bundled;
+users must supply their own sources for those collections.
