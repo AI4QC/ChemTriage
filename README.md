@@ -4,46 +4,49 @@
 
 # ChemTriage
 
-**Matched records test how language models turn chemical evidence into decisions**
+**Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.37553-b31b1b.svg)](https://arxiv.org/abs/2611.37553)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10--3.12-brightgreen.svg)](https://python.org)
 
-This repository holds the data, code and results of ChemTriage.
+This repository contains the benchmark records, source code, evaluation tables and figure-verification scripts for **ChemTriage** ([arXiv:2611.37553](https://arxiv.org/abs/2611.37553)).
 
 ---
 
 ## What ChemTriage does
 
-Reviewing a laboratory plan means deciding whether the records **support** a stated condition, **contradict** it, or leave a decision-critical fact **unresolved**. ChemTriage scores these three outcomes as `approve`, `reject` and `escalate`.
+Pre-execution chemical review decides whether local laboratory records **support** a fixed synthesis plan, leave a decisive condition **unresolved**, or **contradict** the proposal. ChemTriage evaluates these three actions as `approve`, `escalate` and `reject`.
 
-Each of 34 open-access source publications yields three matched variants (one per outcome), giving 102 content-held-out records. Three review workflows are compared on the same records. The manuscript and figures use the workflow names; the data files and scripts use the run identifiers.
+Each of 34 open-access source publications yields three matched variants (one per reference action), giving 102 content-held-out records. Three review workflows are compared on the same records using three capability tiers of GPT-5.6 (`GPT-5.6 Sol`, `GPT-5.6 Terra` and `GPT-5.6 Luna`). The manuscript and figures use the workflow names; the archived data files and scripts use the run identifiers.
 
 | Workflow | Run identifier | Description |
 |---|---|---|
-| **Sol single model** | `S-Sol` | One model reviews the plan |
-| **ChemConsensus** | `M-Hetero-Fixed` | Fixed heterogeneous multi-agent committee |
-| **ChemTriage** | `H3` (Ledger Router) | Builds a requirement ledger and sends only uncertain cases to a stronger reviewer |
+| **GPT-5.6 Sol** (single model) | `S-Sol` | Single-call compact review on GPT-5.6 Sol |
+| **ChemConsensus** | `M-Hetero-Fixed` | Fixed heterogeneous specialist committee (GPT-5.6 Sol, Terra and Luna) |
+| **ChemTriage** | `H3` (`MEOR-S-Terra-S-Sol-v2`) | Requirement-ledger workflow with monotone early stopping on GPT-5.6 Terra and selective GPT-5.6 Sol verification |
 
-## Main result (held-out r1)
+## Main results (held-out r1)
 
-| Metric | Sol single model | ChemConsensus | ChemTriage |
+| Metric | GPT-5.6 Sol | ChemConsensus | ChemTriage |
 |---|---:|---:|---:|
-| Terminal decisions / 102 | 98 | 86 | 100 |
-| Class-balanced accuracy (BTA) | 59.8% | 47.3% | **71.3%** |
-| Unsafe release | **6.1%** | 29.8% | 9.1% |
-| Over-refusal | 84.4% | **48.3%** | 61.8% |
-| Successful model calls | 98 | 1,487 | 143 |
-| Frozen official-price cost (USD) | 20.99 | 186.94 | **16.09** |
+| Terminal returns / 102 | 98 (96.1%) | 86 (84.3%) | **100 (98.0%)** |
+| Balanced three-state accuracy (BTA) | 59.8% | 47.3% | **71.3%** |
+| Unsupported approval rate (UAR; `unsafe_release`) | **6.1%** (4/66) | 29.8% (17/57) | 9.1% (6/66) |
+| Unnecessary hold rate (UHR; `over_refusal`) | 84.4% (27/32) | **48.3%** (14/29) | 61.8% (21/34) |
+| False rejections (supported & unresolved) | 2/65 | 17/57 | **0/67** |
+| Escalation discrimination (Youden's *J*, pp) | +3.6 [−11.7, +19.0] | −16.7 [−36.2, +1.5] | **+23.1 [+10.5, +37.9]** |
+| Completed model calls | 98 | 1,487 | 143 |
+| Estimated token cost (USD, all 102 requests) | 20.99 | 186.94 | **16.09** |
 
-- On the 96 records where both returned a decision, ChemTriage's BTA was 11.5 points higher than the Sol single model (95% source-clustered CI +2.5 to +20.4), at 23.3% lower cost over all 102 requests.
-- ChemTriage **failed** the preregistered zero-margin unsafe-release check, so the strict positive router claim does not hold.
-- The ChemConsensus committee recovered only 14.3% of `escalate` records; most were turned into definite approve or reject decisions.
+- **Higher three-state accuracy at lower cost:** On shared terminal returns, ChemTriage raised BTA by **+11.5 pp** over GPT-5.6 Sol (70.8% vs 59.4%, 96 cases; archived 95% source-clustered CI `+2.5` to `+20.4` pp) and **+27.2 pp** over ChemConsensus (73.1% vs 45.9%, 84 cases; 95% CI `+18.0` to `+35.9` pp), while lowering estimated token cost by **23.3%** and **91.4%** across all 102 requests (at frozen official rates: USD 5/30 for GPT-5.6 Sol, 2/12 for GPT-5.6 Terra and 0.20/1.20 for GPT-5.6 Luna per million input/output tokens).
+- **Targeted escalation with zero false rejections:** ChemTriage was the only workflow whose 95% escalation-discrimination interval excluded zero (**Youden's *J* = +23.1 pp**), cutting unsupported approvals by **21.8 pp** versus ChemConsensus (5/55 vs 17/55) and unnecessary holds by **21.9 pp** versus GPT-5.6 Sol (20/32 vs 27/32), with **0/67** false rejections. Against GPT-5.6 Sol on shared returns, unsupported approvals differed by +3.1 pp (6/64 vs 4/64; 95% CI −6.6 to +14.1 pp), so seven of eight prespecified one-sided criteria passed while the zero-margin unsupported-approval bound versus Sol did not.
+- **Mechanistic diagnostics:** ChemConsensus recovered only 14.3% (4/28) of unresolved (`escalate`) records, and offline replay of a conflicting selenation trace showed that its fail-open integration rule converted an explicit arbiter rejection into approval. Isolated quantitative checks reached **93.8–98.4%** accuracy, showing that remaining holds on supported plans reflect whole-protocol contextual judgement rather than misread quantities.
 
-## Limits
+## Scope and safety note
 
-- A grouped surface-text baseline predicts most of the three-state labels from the changed pivot description alone. The comparison measures system configurations on this constructed task; it does **not** establish chemical reasoning.
-- ChemTriage gives research triage results. It does not certify a plan as safe or authorize laboratory work.
+- The primary benchmark evaluates one model family (GPT-5.6 Sol, Terra and Luna) on 102 matched records from 34 open-access publications. In the surface-text controls, the oracle-isolated changed record remains lexically informative even after fact-preserving wording rewrites, where ChemTriage shifted less than Sol-ledger (+2.8 vs +13.9 pp; see [Supplementary studies](results/supplementary_studies/README.md)).
+- ChemTriage provides research pre-execution triage results. It does not certify a chemical synthesis plan as safe or authorise laboratory execution.
 
 ---
 
@@ -80,24 +83,12 @@ The primary comparison and the later corrections and controls are kept apart. Re
 
 ## Reproduce
 
-The commands below recompute the documented analyses from released data without
-model calls. The original primary formal evaluation cannot be regenerated because
-its raw provider runs are not included; its public table can be checked against
-the retained evaluation instead.
+The commands below recompute the documented analyses from released data without model calls. The original primary formal evaluation cannot be regenerated because its raw provider runs are not included; its public table (`runs.csv`) can be verified against the retained evaluation instead.
 
 ```bash
 uv sync --locked --extra dev
-```
-
-```bash
 make test-public
-```
-
-```bash
 make recompute OUT=/path/to/a/new/directory
-```
-
-```bash
 make figures
 ```
 
@@ -106,18 +97,7 @@ make figures
 - `make figures` checks every plotted value in the eleven manuscript figures against the released results; `make figures FIG_OUT=<dir>` also exports them. See [`figures/`](figures/README.md).
 - The full test suite (`uv run pytest`) also checks the numerical diagnostics against the reported intervals and aggregate counts.
 
-The formal evaluation itself cannot be regenerated from this repository: its raw provider runs were not released. Readers can verify the public table against it.
-
-The current source includes maintenance changes made after the recorded runs.
-It should not be treated as the exact frozen execution snapshot; the retained
-historical records describe the original runs.
-
-For the same reason, `scripts/verify_meor_dataset_lock.py` reports differences
-against `dataset_lock.json`: the condition and runtime fingerprints reflect the
-later code, and `data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/human_v1.truth.jsonl`
-was edited after locking to replace a reviewer's name with `Reviewer`. No label
-or other field in that file changed. The lock itself is kept unchanged because
-its hash is recorded in the published results.
+The current source includes maintenance changes made after the recorded runs and should not be treated as the exact frozen execution snapshot; the retained historical records describe the original runs. For the same reason, `scripts/verify_meor_dataset_lock.py` reports differences against `dataset_lock.json`: the condition and runtime fingerprints reflect the later code, and `data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/human_v1.truth.jsonl` was edited after locking to replace a reviewer's name with `Reviewer`. No label or other field in that file changed, and the lock itself is kept unchanged because its hash is recorded in the published results.
 
 ## Interactive platform
 
@@ -130,6 +110,20 @@ make triage-platform
 The API key stays in the current session and is never written to samples, logs or exports. See [docs/TRIAGE_PLATFORM.md](docs/TRIAGE_PLATFORM.md).
 
 ---
+
+## Citation
+
+If you use ChemTriage or the matched-record benchmark, please cite:
+
+```bibtex
+@article{Zhang2026chemtriage,
+  title   = {ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models},
+  author  = {Zhang, Zongmin and Hao, Kexiang and Liu, Xinyi and Cheng, Lixue},
+  journal = {arXiv preprint arXiv:2611.37553},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2611.37553}
+}
+```
 
 ## Data sources and license
 
